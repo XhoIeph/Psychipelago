@@ -458,7 +458,8 @@
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "published"
+      "status": "published",
+      "context_incomplete": true
     },
     {
       "id": "xhs-374ed8d30d",
@@ -680,7 +681,8 @@
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "published"
+      "status": "published",
+      "context_incomplete": true
     },
     {
       "id": "xhs-425f6e2373",
@@ -752,7 +754,8 @@
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "published"
+      "status": "published",
+      "context_incomplete": true
     },
     {
       "id": "xhs-4caedbfb23",
@@ -1020,7 +1023,8 @@
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "published"
+      "status": "published",
+      "context_incomplete": true
     },
     {
       "id": "xhs-6ce0359028",
@@ -1248,7 +1252,8 @@
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "published"
+      "status": "published",
+      "context_incomplete": true
     },
     {
       "id": "xhs-8ac161a122",
@@ -1967,7 +1972,8 @@
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "published"
+      "status": "published",
+      "context_incomplete": true
     },
     {
       "id": "xhs-a83e200907",
@@ -2004,7 +2010,8 @@
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "published"
+      "status": "published",
+      "context_incomplete": true
     },
     {
       "id": "xhs-a95bf0fb5c",
