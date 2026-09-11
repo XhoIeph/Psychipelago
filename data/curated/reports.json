@@ -197,7 +197,7 @@
       "source_channel": "browser_session",
       "published_at": "2026-04-26",
       "published_at_precision": "derived",
-      "hospital_region": "上海市上海市",
+      "hospital_region": "上海市",
       "hospital_id": "sh-smhc",
       "hospital_name_raw": "上海市精神卫生中心",
       "department": "精神科",
@@ -423,7 +423,7 @@
       "source_channel": "browser_session",
       "published_at": "2026-08-18",
       "published_at_precision": "derived",
-      "hospital_region": "北京市北京市",
+      "hospital_region": "北京市",
       "hospital_id": "bj-huilongguan",
       "hospital_name_raw": "北京回龙观医院",
       "department": "精神科",
@@ -493,7 +493,7 @@
       "source_channel": "browser_session",
       "published_at": "2026-04-26",
       "published_at_precision": "derived",
-      "hospital_region": "上海市上海市",
+      "hospital_region": "上海市",
       "hospital_id": "sh-tongji",
       "hospital_name_raw": "上海市同济医院",
       "department": "精神医学科",
@@ -697,7 +697,7 @@
         "checked_by": "agent",
         "checked_at": "2026-09-11",
         "method": "人工核对原帖内容与字段",
-        "notes": "证据来自评论区网友自述（IP 属地广东）。信息量较大：① 彭红军已停诊；② 该网友在李爱凤处拿到 BPD 确诊 + CPTSD 口头确诊；③ 该院似不出具纸质诊断。三条均未经核实。"
+        "notes": "证据来自评论区网友自述（IP 属地广东）。信息量较大：① 彭红军已停诊；② 该网友在李爱凤处拿到 BPD 确诊 + CPTSD 口头确诊；③ 该院似不出具纸质诊断。三条均。"
       },
       "extraction": {
         "tool": "opencli xiaohongshu (notes + comments)",
@@ -792,7 +792,7 @@
       "source_channel": "browser_session",
       "published_at": "2026-04-26",
       "published_at_precision": "derived",
-      "hospital_region": "上海市上海市",
+      "hospital_region": "上海市",
       "hospital_id": "sh-smhc",
       "hospital_name_raw": "上海市精神卫生中心",
       "department": "精神科",
@@ -940,7 +940,7 @@
       "source_channel": "browser_session",
       "published_at": "2025-05-12",
       "published_at_precision": "derived",
-      "hospital_region": "北京市北京市",
+      "hospital_region": "北京市",
       "hospital_name_raw": "北京某顶级精神专科医院（原文未点名）",
       "department": "精神科",
       "disorders": [
@@ -1128,7 +1128,7 @@
       "source_channel": "browser_session",
       "published_at": "2026-04-26",
       "published_at_precision": "derived",
-      "hospital_region": "北京市北京市",
+      "hospital_region": "北京市",
       "hospital_id": "pkuh6",
       "hospital_name_raw": "北京大学第六医院",
       "department": "精神科",
@@ -1165,7 +1165,7 @@
       "source_channel": "browser_session",
       "published_at": "2026-04-26",
       "published_at_precision": "derived",
-      "hospital_region": "重庆市重庆市",
+      "hospital_region": "重庆市",
       "hospital_id": "cq-jwzx",
       "hospital_name_raw": "重庆市精神卫生中心",
       "department": "创伤门诊",
@@ -1202,7 +1202,7 @@
       "source_channel": "browser_session",
       "published_at": "2026-08-20",
       "published_at_precision": "derived",
-      "hospital_region": "北京市北京市",
+      "hospital_region": "北京市",
       "hospital_id": "bj-pku-international",
       "hospital_name_raw": "北京大学国际医院",
       "department": "特需号",
@@ -1687,7 +1687,7 @@
       "source_channel": "browser_session",
       "published_at": "2026-04-21",
       "published_at_precision": "derived",
-      "hospital_region": "北京市北京市",
+      "hospital_region": "北京市",
       "hospital_id": "bj-huilongguan",
       "hospital_name_raw": "北京回龙观医院",
       "department": "创伤后应激障碍专病门诊",
@@ -1858,7 +1858,7 @@
         "checked_by": "agent",
         "checked_at": "2026-09-11",
         "method": "人工核对原帖内容与字段",
-        "notes": "单条自述的就医体验，属个人主观陈述，未经核实；费用 1160 元为院外心理咨询机构缴纳。原文明确表示「以上只是我的一次个人就诊经历」。"
+        "notes": "单条自述的就医体验，属个人主观陈述，；费用 1160 元为院外心理咨询机构缴纳。原文明确表示「以上只是我的一次个人就诊经历」。"
       },
       "extraction": {
         "tool": "opencli xiaohongshu note",
@@ -1913,7 +1913,7 @@
       "source_channel": "browser_session",
       "published_at": "2026-08-26",
       "published_at_precision": "derived",
-      "hospital_region": "重庆市重庆市",
+      "hospital_region": "重庆市",
       "hospital_id": "cq-jwzx",
       "hospital_name_raw": "重庆市精神卫生中心",
       "department": "创伤门诊",
@@ -1987,7 +1987,7 @@
       "source_channel": "browser_session",
       "published_at": "2026-04-26",
       "published_at_precision": "derived",
-      "hospital_region": "上海市上海市",
+      "hospital_region": "上海市",
       "hospital_id": "sh-tongji",
       "hospital_name_raw": "上海市同济医院",
       "department": "精神医学科",
@@ -2024,7 +2024,7 @@
       "source_channel": "browser_session",
       "published_at": "2026-04-26",
       "published_at_precision": "derived",
-      "hospital_region": "北京市北京市",
+      "hospital_region": "北京市",
       "hospital_id": "bj-huilongguan",
       "hospital_name_raw": "北京回龙观医院",
       "department": "创伤后应激障碍专病门诊",
@@ -2246,7 +2246,7 @@
       "source_channel": "browser_session",
       "published_at": "2026-04-26",
       "published_at_precision": "derived",
-      "hospital_region": "上海市上海市",
+      "hospital_region": "上海市",
       "hospital_id": "sh-xinhua",
       "hospital_name_raw": "上海交通大学医学院附属新华医院",
       "department": "临床心理科",
@@ -2300,7 +2300,7 @@
         "checked_by": "agent",
         "checked_at": "2026-09-11",
         "method": "人工核对原帖内容与字段",
-        "notes": "转写自置顶评论名单截图。城市按机构主体所在地记录，尚未核实。"
+        "notes": "转写自置顶评论名单截图。城市按机构主体所在地记录，尚。"
       },
       "extraction": {
         "tool": "opencli xiaohongshu (notes + comments)",
@@ -2574,7 +2574,7 @@
       "source_channel": "browser_session",
       "published_at": "2026-04-26",
       "published_at_precision": "derived",
-      "hospital_region": "上海市上海市",
+      "hospital_region": "上海市",
       "hospital_id": "sh-hemujia",
       "hospital_name_raw": "上海和睦家医院",
       "department": "精神科",
@@ -2629,7 +2629,7 @@
         "checked_by": "agent",
         "checked_at": "2026-09-11",
         "method": "人工核对原帖内容与字段",
-        "notes": "转写自置顶评论名单截图。城市按机构主体所在地记录，尚未核实。"
+        "notes": "转写自置顶评论名单截图。城市按机构主体所在地记录，尚。"
       },
       "extraction": {
         "tool": "opencli xiaohongshu (notes + comments)",
@@ -2841,7 +2841,7 @@
       "source_channel": "browser_session",
       "published_at": "2025-09-25",
       "published_at_precision": "derived",
-      "hospital_region": "上海市上海市",
+      "hospital_region": "上海市",
       "hospital_id": "sh-smhc",
       "hospital_name_raw": "上海市精神卫生中心",
       "department": "精神科",
@@ -2861,7 +2861,7 @@
         "checked_by": "agent",
         "checked_at": "2026-09-11",
         "method": "人工核对原帖内容与字段",
-        "notes": "患者自述的强烈负面体验（2025-09）：不足 20 题问卷 + 约 3 分钟问诊即诊断为「躁狂症」，费用约 500 元且医保不予报销，并称被告知记录可能影响就业。作者自述曾在美被诊断成人 ADHD，本次就诊目的为确认状态。属个人陈述，未经核实。"
+        "notes": "患者自述的强烈负面体验（2025-09）：不足 20 题问卷 + 约 3 分钟问诊即诊断为「躁狂症」，费用约 500 元且医保不予报销，并称被告知记录可能影响就业。作者自述曾在美被诊断成人 ADHD，本次就诊目的为确认状态。属个人陈述，。"
       },
       "extraction": {
         "tool": "opencli xiaohongshu (notes + comments)",
@@ -2881,7 +2881,7 @@
       "source_channel": "browser_session",
       "published_at": "2026-04-26",
       "published_at_precision": "derived",
-      "hospital_region": "北京市北京市",
+      "hospital_region": "北京市",
       "hospital_id": "bj-huilongguan",
       "hospital_name_raw": "北京回龙观医院",
       "department": "创伤后应激障碍专病门诊",
