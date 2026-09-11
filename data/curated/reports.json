@@ -175,7 +175,7 @@
         "checked_by": "agent",
         "checked_at": "2026-09-11",
         "method": "人工核对原帖内容与字段",
-        "notes": "帖主转述：有人住院期间在朱鸿儒医生课题组得到诊断（未写明病名，结合提问上下文为 CPTSD）；同时有人说朱医生不看复杂创伤。是对既有线索 xhs-383fe22b8b 的反面对照，原样保留两种说法。"
+        "notes": "帖主转述：有人住院期间在朱鸿儒医生课题组得到诊断（未写明病名，结合提问上下文为 CPTSD）；同时有人说朱医生不看复杂创伤。是对既有线索 xhs-383fe22b8b 的反面对照，原样保留两种说法。（父评论摘录已按 2026-09-12 审计补入：「层主」指代与「华西」语境。）"
       },
       "extraction": {
         "tool": "record.ts（离线摘取 2026-09-11 已抓取 raw，无网络请求）",
@@ -216,6 +216,45 @@
       "extraction": {
         "tool": "opencli xiaohongshu (notes + comments)",
         "run_id": "2026-09-11-xhs-1",
+        "captured_at": "2026-09-11"
+      },
+      "flags": {
+        "contains_minor": false,
+        "contains_selfharm_detail": false,
+        "sensitive": false
+      },
+      "status": "published"
+    },
+    {
+      "id": "xhs-084f8f6d4c",
+      "platform": "xiaohongshu",
+      "source_channel": "browser_session",
+      "published_at": "2026-09-07",
+      "published_at_precision": "derived",
+      "hospital_region": "江苏省南京市",
+      "hospital_id": "js-njbk",
+      "hospital_name_raw": "南京脑科医院心理咨迅缩量了。",
+      "disorders": [
+        "other"
+      ],
+      "stage": "consulted",
+      "experience": null,
+      "cost_cny": {
+        "min": 180,
+        "max": 180
+      },
+      "evidence_quote": "历史文本已撤回",
+      "evidence_source": "note_body",
+      "verification": {
+        "level": "unverified",
+        "checked_by": "agent",
+        "checked_at": "2026-09-11",
+        "method": "人工核对原帖内容与字段",
+        "notes": "南京脑科医院心理咨询号源量价信息（帖题原文「咨迅」为「咨询」笔误，逐字保留）：正文「180二十分钟昵」即约 20 分钟 180 元、号源缩量。就诊病名未写明，disorders 记 other。"
+      },
+      "extraction": {
+        "tool": "record.ts（离线摘取 2026-09-11 已抓取 raw，无网络请求；来源为复扫兜底）",
+        "run_id": "2026-09-12-offline-mining-2",
         "captured_at": "2026-09-11"
       },
       "flags": {
@@ -398,7 +437,7 @@
         "checked_by": "agent",
         "checked_at": "2026-09-11",
         "method": "人工核对原帖内容与字段",
-        "notes": "评论区网友反馈（IP 属地辽宁）：丹东三院郑艳医生已退休。另一条评论补充「可以线上找郑主任，她京东健康还能看，线下好像被一个私立医院返聘」。时效性需自行核实。"
+        "notes": "评论区网友反馈：丹东三院郑艳医生已退休。另一条评论补充「可以线上找郑主任，她京东健康还能看，线下好像被一个私立医院返聘」。时效性需自行核实。"
       },
       "extraction": {
         "tool": "opencli xiaohongshu (notes + comments)",
@@ -688,7 +727,7 @@
         "checked_by": "agent",
         "checked_at": "2026-09-11",
         "method": "人工核对原帖内容与字段",
-        "notes": "提问者当天到院发现冉曼利当时在青少年门诊出诊（与既有「创伤门诊找冉曼利」线索互为补充，供挂号参考）；同时表达了对创伤门诊是否接诊 CPTSD 的顾虑。原帖上下文：帖主答复只有网友在创伤门诊找冉曼利确诊过的反馈。"
+        "notes": "提问者当天到院发现冉曼利当时在青少年门诊出诊（与既有「创伤门诊找冉曼利」线索互为补充，供挂号参考）；同时表达了对创伤门诊是否接诊 CPTSD 的顾虑。原帖上下文：帖主答复只有网友在创伤门诊找冉曼利确诊过的反馈。（父评论摘录已按 2026-09-12 审计补入：「冉」指代与重庆精卫语境。）"
       },
       "extraction": {
         "tool": "record.ts（离线摘取 2026-09-11 已抓取 raw，无网络请求）",
@@ -945,7 +984,7 @@
         "checked_by": "agent",
         "checked_at": "2026-09-11",
         "method": "人工核对原帖内容与字段",
-        "notes": "证据来自评论区网友自述（IP 属地广东）。信息量较大：① 彭红军已停诊；② 该网友在李爱凤处拿到 BPD 确诊 + CPTSD 口头确诊；③ 该院似不出具纸质诊断。三条均。"
+        "notes": "证据来自评论区网友自述。信息量较大：① 彭红军已停诊；② 该网友在李爱凤处拿到 BPD 确诊 + CPTSD 口头确诊；③ 该院似不出具纸质诊断。三条均。"
       },
       "extraction": {
         "tool": "opencli xiaohongshu (notes + comments)",
@@ -979,7 +1018,7 @@
         "checked_by": "agent",
         "checked_at": "2026-09-11",
         "method": "人工核对原帖内容与字段",
-        "notes": "证据来自他人笔记的评论（评论者 IP 属地显示云南）。医院全称由「重庆附一医院」推断为重庆医科大学附属第一医院，尚未在官方渠道核实，故未建立机构条目。"
+        "notes": "证据来自他人笔记的评论。医院全称由「重庆附一医院」推断为重庆医科大学附属第一医院，尚未在官方渠道核实，故未建立机构条目。"
       },
       "extraction": {
         "tool": "opencli browser eval (comments)",
@@ -1015,7 +1054,7 @@
         "checked_by": "agent",
         "checked_at": "2026-09-11",
         "method": "人工核对原帖内容与字段",
-        "notes": "对既有线索 xhs-861253eeb4 的负面补充：作者自述张艳萍称「你会发现（DID）这回事是大家都有的」，作者感觉被否认痛苦；三天后补评「被一整个创飞了 解离闪回了两天才缓过来」。另据同条评论：张艳萍以前在回龙观出诊、当时自述暂不出诊（回龙观名单含其名，供对照）。"
+        "notes": "对既有线索 xhs-861253eeb4 的负面补充：作者自述张艳萍称「你会发现（DID）这回事是大家都有的」，作者感觉被否认痛苦；三天后补评「被一整个创飞了 解离闪回了两天才缓过来」。另据同条评论：张艳萍以前在回龙观出诊、当时自述暂不出诊（回龙观名单含其名，供对照）。（父评论摘录已按 2026-09-12 审计补入：「她」=张艳萍，来自同作者上一条评论。）"
       },
       "extraction": {
         "tool": "record.ts（离线摘取 2026-09-11 已抓取 raw，无网络请求）",
@@ -1092,7 +1131,7 @@
         "checked_by": "agent",
         "checked_at": "2026-09-11",
         "method": "人工核对原帖内容与字段",
-        "notes": "外地出差患者带书面「情况说明」就诊的正面体验：谈话治疗、给了后续联系方式便于外地诊疗；作者自述因创伤来源避开男医生，但对该医生无抗拒。就诊语言为层主自述，医生为帖内既有反馈所指张滢。"
+        "notes": "外地出差患者带书面「情况说明」就诊的正面体验：谈话治疗、给了后续联系方式便于外地诊疗；作者自述因创伤来源避开男医生，但对该医生无抗拒。就诊语言为层主自述，医生为帖内既有反馈所指张滢。（父评论摘录已按 2026-09-12 审计补入：「张医生/张老师」姓名指向。）"
       },
       "extraction": {
         "tool": "record.ts（离线摘取 2026-09-11 已抓取 raw，无网络请求）",
@@ -1389,7 +1428,7 @@
         "checked_by": "agent",
         "checked_at": "2026-09-11",
         "method": "人工核对原帖内容与字段",
-        "notes": "证据来自评论区网友自述（IP 属地辽宁）。涉及「疑似分离性转换障碍」写法，对应本站 other 类目。"
+        "notes": "证据来自评论区网友自述。涉及「疑似分离性转换障碍」写法，对应本站 other 类目。"
       },
       "extraction": {
         "tool": "opencli xiaohongshu (notes + comments)",
@@ -1791,7 +1830,7 @@
         "checked_by": "agent",
         "checked_at": "2026-09-11",
         "method": "人工核对原帖内容与字段",
-        "notes": "证据来自评论区网友自述（IP 属地北京），属个人体验；原文亦提到该医生曾在回龙观出诊但暂时不去。"
+        "notes": "证据来自评论区网友自述，属个人体验；原文亦提到该医生曾在回龙观出诊但暂时不去。"
       },
       "extraction": {
         "tool": "opencli xiaohongshu (notes + comments)",
@@ -1870,7 +1909,7 @@
         "checked_by": "agent",
         "checked_at": "2026-09-11",
         "method": "人工核对原帖内容与字段",
-        "notes": "证据来自该笔记评论区中作者本人的回复（IP 属地显示河南）。同日收录的正文线索（同一作者）已标为多源印证；本条单独看仍是单条自述。"
+        "notes": "证据来自该笔记评论区中作者本人的回复。同日收录的正文线索（同一作者）已标为多源印证；本条单独看仍是单条自述。"
       },
       "extraction": {
         "tool": "opencli browser eval (comments)",
@@ -2430,7 +2469,7 @@
         "checked_by": "agent",
         "checked_at": "2026-09-11",
         "method": "人工核对原帖内容与字段",
-        "notes": "帖主答复层主提问（「治疗主要是吃药吗」）：张滢以药物治疗为主，属精神科而非心理科，可以书面确诊 PTSD。帖内「张医生/张老师」与既有线索 xhs-c28fcd6daa 指向同一医生（浙江省立同德医院 张滢）。"
+        "notes": "帖主答复层主提问（「治疗主要是吃药吗」）：张滢以药物治疗为主，属精神科而非心理科，可以书面确诊 PTSD。帖内「张医生/张老师」与既有线索 xhs-c28fcd6daa 指向同一医生（浙江省立同德医院 张滢）。（父评论摘录已按 2026-09-12 审计补入：「对的主要是吃药」的提问方，含提问者自述 cptsd。）"
       },
       "extraction": {
         "tool": "record.ts（离线摘取 2026-09-11 已抓取 raw，无网络请求）",
@@ -2734,6 +2773,41 @@
       "extraction": {
         "tool": "opencli xiaohongshu (notes + comments)",
         "run_id": "2026-09-11-xhs-1",
+        "captured_at": "2026-09-11"
+      },
+      "flags": {
+        "contains_minor": false,
+        "contains_selfharm_detail": false,
+        "sensitive": false
+      },
+      "status": "published"
+    },
+    {
+      "id": "xhs-b533b8a920",
+      "platform": "xiaohongshu",
+      "source_channel": "browser_session",
+      "published_at": "2025-02-13",
+      "published_at_precision": "derived",
+      "hospital_region": "江苏省南京市",
+      "hospital_id": "js-njbk",
+      "hospital_name_raw": "南京脑科医院就诊",
+      "disorders": [
+        "other"
+      ],
+      "stage": "diagnosed",
+      "experience": null,
+      "evidence_quote": "历史文本已撤回",
+      "evidence_source": "note_body",
+      "verification": {
+        "level": "unverified",
+        "checked_by": "agent",
+        "checked_at": "2026-09-11",
+        "method": "人工核对原帖内容与字段",
+        "notes": "南京脑科医院第一手确诊就诊经历（正文未写明具体诊断病名与医生，故 disorders 记 other）；作者自述经自救与就诊后状态好转。库内该院既有条目（史家波/王纯/刘海燕、DBT 基地）均来自汇总帖，本条为个人经历类证据。"
+      },
+      "extraction": {
+        "tool": "record.ts（离线摘取 2026-09-11 已抓取 raw，无网络请求；来源为复扫兜底）",
+        "run_id": "2026-09-12-offline-mining-2",
         "captured_at": "2026-09-11"
       },
       "flags": {
@@ -3218,6 +3292,41 @@
       "status": "published"
     },
     {
+      "id": "xhs-df946a907e",
+      "platform": "xiaohongshu",
+      "source_channel": "browser_session",
+      "published_at": "2025-03-16",
+      "published_at_precision": "derived",
+      "hospital_region": "北京市",
+      "hospital_id": "bjad",
+      "hospital_name_raw": "北京安定给开了药和休假，终究是确诊了。",
+      "disorders": [
+        "other"
+      ],
+      "stage": "diagnosed",
+      "experience": null,
+      "evidence_quote": "历史文本已撤回",
+      "evidence_source": "note_body",
+      "verification": {
+        "level": "unverified",
+        "checked_by": "agent",
+        "checked_at": "2026-09-11",
+        "method": "人工核对原帖内容与字段",
+        "notes": "北京安定医院首诊信息（帖题「北京安定给开了药和休假，终究是确诊了」）：检查含自测、听力反应测试、心脏抗压，开两周药后需复查；作者吐槽复查距离远。原文未写明具体诊断病名，disorders 记 other。与既有安定负向线索（6a40f6d0）互为正反面。"
+      },
+      "extraction": {
+        "tool": "record.ts（离线摘取 2026-09-11 已抓取 raw，无网络请求；来源为复扫兜底）",
+        "run_id": "2026-09-12-offline-mining-2",
+        "captured_at": "2026-09-11"
+      },
+      "flags": {
+        "contains_minor": false,
+        "contains_selfharm_detail": false,
+        "sensitive": false
+      },
+      "status": "published"
+    },
+    {
       "id": "xhs-e0d1adec9b",
       "platform": "xiaohongshu",
       "source_channel": "browser_session",
@@ -3319,6 +3428,47 @@
       "extraction": {
         "tool": "opencli xiaohongshu (notes + comments)",
         "run_id": "2026-09-11-xhs-1",
+        "captured_at": "2026-09-11"
+      },
+      "flags": {
+        "contains_minor": false,
+        "contains_selfharm_detail": false,
+        "sensitive": false
+      },
+      "status": "published"
+    },
+    {
+      "id": "xhs-e6dd92c6ce",
+      "platform": "xiaohongshu",
+      "source_channel": "browser_session",
+      "published_at": "2025-02-06",
+      "published_at_precision": "derived",
+      "hospital_region": "河南省郑州市",
+      "hospital_id": "zdyfy",
+      "hospital_name_raw": "郑大一附院東區 C-PTSD郭慧荣医生地圖",
+      "doctor_name_raw": "郭慧荣",
+      "disorders": [
+        "cptsd"
+      ],
+      "stage": "diagnosed",
+      "diagnosis_claimed": {
+        "code_raw": "CPTSD（手写病历）",
+        "basis": "medical_record",
+        "confidence": "high"
+      },
+      "experience": null,
+      "evidence_quote": "历史文本已撤回",
+      "evidence_source": "note_body",
+      "verification": {
+        "level": "unverified",
+        "checked_by": "agent",
+        "checked_at": "2026-09-11",
+        "method": "人工核对原帖内容与字段",
+        "notes": "郑大一附院东区（帖名用繁体「東區」）郭慧荣特需号就诊流程帖（帖首注明「AI生成，匿名分享，已经当事人审核」，引文为原文逐字）：医生判断 CPTSD 为核心问题、建议停药转其他治疗；面诊允许念准备好的「情况草稿」；量表项目多（SCL-90、艾森克等）；关键提醒——处方单写「焦虑抑郁状态」只为开药，诊断以手写病历为准（可拍照留存）。与既有线索 xhs-8e10e971a2（同医生）互为补充。"
+      },
+      "extraction": {
+        "tool": "record.ts（离线摘取 2026-09-11 已抓取 raw，无网络请求；来源为复扫兜底）",
+        "run_id": "2026-09-12-offline-mining-2",
         "captured_at": "2026-09-11"
       },
       "flags": {
