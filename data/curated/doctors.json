@@ -417,7 +417,9 @@
       "title": "",
       "credentials": [],
       "profile_urls": [],
-      "specialties": [],
+      "specialties": [
+        "创伤应激障碍"
+      ],
       "official_sources": []
     },
     {
@@ -846,7 +848,10 @@
       "title": "",
       "credentials": [],
       "profile_urls": [],
-      "specialties": [],
+      "specialties": [
+        "人格障碍",
+        "多重人格"
+      ],
       "official_sources": []
     },
     {
@@ -890,7 +895,15 @@
       "title": "",
       "credentials": [],
       "profile_urls": [],
-      "specialties": [],
+      "specialties": [
+        "精神分裂症",
+        "心境障碍",
+        "焦虑",
+        "失眠",
+        "抑郁",
+        "多重人格障碍",
+        "分离性障碍"
+      ],
       "official_sources": []
     },
     {
@@ -1000,7 +1013,10 @@
       "title": "",
       "credentials": [],
       "profile_urls": [],
-      "specialties": [],
+      "specialties": [
+        "创伤后应激障碍",
+        "多重人格"
+      ],
       "official_sources": []
     },
     {
@@ -1682,7 +1698,9 @@
       "title": "",
       "credentials": [],
       "profile_urls": [],
-      "specialties": [],
+      "specialties": [
+        "人格障碍"
+      ],
       "official_sources": []
     },
     {
@@ -1748,7 +1766,9 @@
       "title": "",
       "credentials": [],
       "profile_urls": [],
-      "specialties": [],
+      "specialties": [
+        "进食障碍"
+      ],
       "official_sources": []
     },
     {
@@ -1924,7 +1944,12 @@
       "title": "",
       "credentials": [],
       "profile_urls": [],
-      "specialties": [],
+      "specialties": [
+        "自恋型人格障碍",
+        "边缘型人格障碍",
+        "摄食障碍",
+        "创伤后应激障碍"
+      ],
       "official_sources": []
     },
     {

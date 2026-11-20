@@ -3,7 +3,7 @@
   "updated_at": "2026-11-09",
   "items": [
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r2",
+      "id": "kdocs-s1-r2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -33,7 +33,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r2-p2",
+      "id": "kdocs-s1-r2-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -63,7 +63,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r2-p3",
+      "id": "kdocs-s1-r2-p3",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -93,7 +93,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r3",
+      "id": "kdocs-s1-r3",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -124,7 +124,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r4",
+      "id": "kdocs-s1-r4",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -155,7 +155,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r4-p2",
+      "id": "kdocs-s1-r4-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -186,7 +186,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r4-p3",
+      "id": "kdocs-s1-r4-p3",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -217,7 +217,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r4-p4",
+      "id": "kdocs-s1-r4-p4",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -248,7 +248,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r4-p5",
+      "id": "kdocs-s1-r4-p5",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -279,7 +279,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r5",
+      "id": "kdocs-s1-r5",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -310,7 +310,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r6",
+      "id": "kdocs-s1-r6",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -341,7 +341,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r6-p2",
+      "id": "kdocs-s1-r6-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -372,7 +372,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r6-p3",
+      "id": "kdocs-s1-r6-p3",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -403,7 +403,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r6-p4",
+      "id": "kdocs-s1-r6-p4",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -434,7 +434,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r6-p5",
+      "id": "kdocs-s1-r6-p5",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -465,7 +465,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r7",
+      "id": "kdocs-s1-r7",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -496,7 +496,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r8",
+      "id": "kdocs-s1-r8",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -532,7 +532,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r8-p2",
+      "id": "kdocs-s1-r8-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -568,7 +568,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r8-p3",
+      "id": "kdocs-s1-r8-p3",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -604,7 +604,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r9",
+      "id": "kdocs-s1-r9",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -635,7 +635,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r9-p2",
+      "id": "kdocs-s1-r9-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -666,7 +666,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r10",
+      "id": "kdocs-s1-r10",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -697,7 +697,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r10-p2",
+      "id": "kdocs-s1-r10-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -728,7 +728,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r10-p3",
+      "id": "kdocs-s1-r10-p3",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -759,7 +759,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r11",
+      "id": "kdocs-s1-r11",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -790,7 +790,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r11-p2",
+      "id": "kdocs-s1-r11-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -821,7 +821,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r11-p3",
+      "id": "kdocs-s1-r11-p3",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -852,7 +852,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r11-p4",
+      "id": "kdocs-s1-r11-p4",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -883,7 +883,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r11-p5",
+      "id": "kdocs-s1-r11-p5",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -914,7 +914,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r11-p6",
+      "id": "kdocs-s1-r11-p6",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -945,7 +945,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r12",
+      "id": "kdocs-s1-r12",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -976,7 +976,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r13",
+      "id": "kdocs-s1-r13",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1007,7 +1007,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r14",
+      "id": "kdocs-s1-r14",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1043,7 +1043,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r15",
+      "id": "kdocs-s1-r15",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1074,7 +1074,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r16",
+      "id": "kdocs-s1-r16",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1105,7 +1105,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r17",
+      "id": "kdocs-s1-r17",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1139,7 +1139,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r18",
+      "id": "kdocs-s1-r18",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1170,7 +1170,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r19",
+      "id": "kdocs-s1-r19",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1201,7 +1201,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r20",
+      "id": "kdocs-s1-r20",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1232,7 +1232,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r21",
+      "id": "kdocs-s1-r21",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1263,7 +1263,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r22",
+      "id": "kdocs-s1-r22",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1294,7 +1294,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r22-p2",
+      "id": "kdocs-s1-r22-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1325,7 +1325,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r22-p3",
+      "id": "kdocs-s1-r22-p3",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1356,7 +1356,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r22-p4",
+      "id": "kdocs-s1-r22-p4",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1387,7 +1387,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r23",
+      "id": "kdocs-s1-r23",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1418,7 +1418,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r24",
+      "id": "kdocs-s1-r24",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1449,7 +1449,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r25",
+      "id": "kdocs-s1-r25",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1480,7 +1480,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r25-p2",
+      "id": "kdocs-s1-r25-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1511,7 +1511,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r26",
+      "id": "kdocs-s1-r26",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1542,7 +1542,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r27",
+      "id": "kdocs-s1-r27",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1573,7 +1573,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r27-p2",
+      "id": "kdocs-s1-r27-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1604,7 +1604,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r27-p3",
+      "id": "kdocs-s1-r27-p3",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1635,7 +1635,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r27-p4",
+      "id": "kdocs-s1-r27-p4",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1666,7 +1666,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r28",
+      "id": "kdocs-s1-r28",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1697,7 +1697,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r28-p2",
+      "id": "kdocs-s1-r28-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1728,7 +1728,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r29",
+      "id": "kdocs-s1-r29",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1759,7 +1759,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r30",
+      "id": "kdocs-s1-r30",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1790,7 +1790,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r30-p2",
+      "id": "kdocs-s1-r30-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1821,38 +1821,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r30-p3",
-      "platform": "web",
-      "source_channel": "browser_session",
-      "published_at_precision": "unknown",
-      "hospital_region": "广东",
-      "hospital_id": "kdocs-amap-b00140hu1b",
-      "hospital_name_raw": "广州医科大学附属脑科医院",
-      "department": "临床心理科",
-      "doctor_name_raw": "彭红军",
-      "disorders": [
-        "cptsd"
-      ],
-      "stage": "unknown",
-      "experience": null,
-      "evidence_quote": "历史文本已撤回",
-      "evidence_source": "article",
-      "verification": {
-        "level": "unverified"
-      },
-      "extraction": {
-        "tool": "kdocs-sheet-transcription",
-        "captured_at": "2026-11-09"
-      },
-      "flags": {
-        "contains_minor": false,
-        "contains_selfharm_detail": false,
-        "sensitive": false
-      },
-      "status": "published"
-    },
-    {
-      "id": "kdocs-cp3b7toqal3j-s1-r31",
+      "id": "kdocs-s1-r31",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1883,7 +1852,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r32",
+      "id": "kdocs-s1-r32",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1914,7 +1883,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r33",
+      "id": "kdocs-s1-r33",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1945,7 +1914,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r33-p2",
+      "id": "kdocs-s1-r33-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1976,7 +1945,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r34",
+      "id": "kdocs-s1-r34",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2007,7 +1976,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r35",
+      "id": "kdocs-s1-r35",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2038,7 +2007,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r36",
+      "id": "kdocs-s1-r36",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2069,7 +2038,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r37",
+      "id": "kdocs-s1-r37",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2100,7 +2069,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r38",
+      "id": "kdocs-s1-r38",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2131,7 +2100,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r39",
+      "id": "kdocs-s1-r39",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2162,38 +2131,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r39-p2",
-      "platform": "web",
-      "source_channel": "browser_session",
-      "published_at_precision": "unknown",
-      "hospital_region": "福建",
-      "hospital_id": "kdocs-amap-b025003yih",
-      "hospital_name_raw": "厦门仙岳医院",
-      "department": "心理咨询科 / 儿童青少年心理科",
-      "doctor_name_raw": "吴为阁",
-      "disorders": [
-        "cptsd"
-      ],
-      "stage": "unknown",
-      "experience": null,
-      "evidence_quote": "历史文本已撤回",
-      "evidence_source": "article",
-      "verification": {
-        "level": "unverified"
-      },
-      "extraction": {
-        "tool": "kdocs-sheet-transcription",
-        "captured_at": "2026-11-09"
-      },
-      "flags": {
-        "contains_minor": false,
-        "contains_selfharm_detail": false,
-        "sensitive": false
-      },
-      "status": "published"
-    },
-    {
-      "id": "kdocs-cp3b7toqal3j-s1-r40",
+      "id": "kdocs-s1-r40",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2224,7 +2162,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r41",
+      "id": "kdocs-s1-r41",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2255,7 +2193,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r42",
+      "id": "kdocs-s1-r42",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2291,7 +2229,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r43",
+      "id": "kdocs-s1-r43",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2321,7 +2259,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r44",
+      "id": "kdocs-s1-r44",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2352,7 +2290,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r45",
+      "id": "kdocs-s1-r45",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2383,7 +2321,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r46",
+      "id": "kdocs-s1-r46",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2414,7 +2352,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r47",
+      "id": "kdocs-s1-r47",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2445,7 +2383,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r47-p2",
+      "id": "kdocs-s1-r47-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2476,7 +2414,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r47-p3",
+      "id": "kdocs-s1-r47-p3",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2507,7 +2445,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r47-p4",
+      "id": "kdocs-s1-r47-p4",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2538,7 +2476,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r48",
+      "id": "kdocs-s1-r48",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2569,7 +2507,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r49",
+      "id": "kdocs-s1-r49",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2600,7 +2538,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r50",
+      "id": "kdocs-s1-r50",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2630,7 +2568,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r51",
+      "id": "kdocs-s1-r51",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2661,7 +2599,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r52",
+      "id": "kdocs-s1-r52",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2692,7 +2630,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r53",
+      "id": "kdocs-s1-r53",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2723,7 +2661,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r54",
+      "id": "kdocs-s1-r54",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2754,7 +2692,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r55",
+      "id": "kdocs-s1-r55",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2785,7 +2723,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s1-r56",
+      "id": "kdocs-s1-r56",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2816,7 +2754,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r2",
+      "id": "kdocs-s2-r2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2848,7 +2786,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r3",
+      "id": "kdocs-s2-r3",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2880,7 +2818,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r4",
+      "id": "kdocs-s2-r4",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2912,7 +2850,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r5",
+      "id": "kdocs-s2-r5",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2944,7 +2882,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r5-p2",
+      "id": "kdocs-s2-r5-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2976,7 +2914,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r6",
+      "id": "kdocs-s2-r6",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3008,7 +2946,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r7",
+      "id": "kdocs-s2-r7",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3040,7 +2978,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r8",
+      "id": "kdocs-s2-r8",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3073,7 +3011,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r10",
+      "id": "kdocs-s2-r10",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3105,7 +3043,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r11",
+      "id": "kdocs-s2-r11",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3137,7 +3075,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r12",
+      "id": "kdocs-s2-r12",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3169,7 +3107,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r13",
+      "id": "kdocs-s2-r13",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3200,7 +3138,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r14",
+      "id": "kdocs-s2-r14",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3232,7 +3170,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r15",
+      "id": "kdocs-s2-r15",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3264,7 +3202,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r16",
+      "id": "kdocs-s2-r16",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3296,7 +3234,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r17",
+      "id": "kdocs-s2-r17",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3328,7 +3266,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r17-p2",
+      "id": "kdocs-s2-r17-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3360,7 +3298,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r18",
+      "id": "kdocs-s2-r18",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3392,7 +3330,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r19",
+      "id": "kdocs-s2-r19",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3424,7 +3362,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r19-p2",
+      "id": "kdocs-s2-r19-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3456,7 +3394,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r20",
+      "id": "kdocs-s2-r20",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3488,7 +3426,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r21",
+      "id": "kdocs-s2-r21",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3520,7 +3458,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r22",
+      "id": "kdocs-s2-r22",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3552,7 +3490,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r23",
+      "id": "kdocs-s2-r23",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3584,7 +3522,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r25",
+      "id": "kdocs-s2-r25",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3616,7 +3554,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r25-p2",
+      "id": "kdocs-s2-r25-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3648,7 +3586,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r26",
+      "id": "kdocs-s2-r26",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3680,7 +3618,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r27",
+      "id": "kdocs-s2-r27",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3712,7 +3650,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r28",
+      "id": "kdocs-s2-r28",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3749,44 +3687,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r28-p2",
-      "platform": "web",
-      "source_channel": "browser_session",
-      "published_at_precision": "unknown",
-      "hospital_region": "上海",
-      "hospital_id": "kdocs-amap-b0ffgzngk5",
-      "hospital_name_raw": "上海市精神卫生中心",
-      "department": "精神科",
-      "doctor_name_raw": "杨晓敏",
-      "disorders": [
-        "osdd",
-        "did",
-        "pd"
-      ],
-      "source_topics": [
-        "人格障碍"
-      ],
-      "stage": "unknown",
-      "experience": null,
-      "evidence_quote": "历史文本已撤回",
-      "parts_count": 2,
-      "evidence_source": "article",
-      "verification": {
-        "level": "unverified"
-      },
-      "extraction": {
-        "tool": "kdocs-sheet-transcription",
-        "captured_at": "2026-11-09"
-      },
-      "flags": {
-        "contains_minor": false,
-        "contains_selfharm_detail": false,
-        "sensitive": false
-      },
-      "status": "published"
-    },
-    {
-      "id": "kdocs-cp3b7toqal3j-s2-r29",
+      "id": "kdocs-s2-r29",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3818,7 +3719,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r30",
+      "id": "kdocs-s2-r30",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3850,7 +3751,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r31",
+      "id": "kdocs-s2-r31",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3882,7 +3783,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r32",
+      "id": "kdocs-s2-r32",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3914,7 +3815,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r33",
+      "id": "kdocs-s2-r33",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -3946,39 +3847,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r33-p2",
-      "platform": "web",
-      "source_channel": "browser_session",
-      "published_at_precision": "unknown",
-      "hospital_region": "广东",
-      "hospital_id": "kdocs-amap-b00140uerj",
-      "hospital_name_raw": "广东省人民医院",
-      "department": "心理精神科",
-      "doctor_name_raw": "李刚",
-      "disorders": [
-        "osdd",
-        "did"
-      ],
-      "stage": "unknown",
-      "experience": null,
-      "evidence_quote": "历史文本已撤回",
-      "evidence_source": "article",
-      "verification": {
-        "level": "unverified"
-      },
-      "extraction": {
-        "tool": "kdocs-sheet-transcription",
-        "captured_at": "2026-11-09"
-      },
-      "flags": {
-        "contains_minor": false,
-        "contains_selfharm_detail": false,
-        "sensitive": false
-      },
-      "status": "published"
-    },
-    {
-      "id": "kdocs-cp3b7toqal3j-s2-r34",
+      "id": "kdocs-s2-r34",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4010,7 +3879,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r34-p2",
+      "id": "kdocs-s2-r34-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4042,7 +3911,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r35",
+      "id": "kdocs-s2-r35",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4074,7 +3943,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r35-p2",
+      "id": "kdocs-s2-r35-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4106,39 +3975,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r35-p3",
-      "platform": "web",
-      "source_channel": "browser_session",
-      "published_at_precision": "unknown",
-      "hospital_region": "福建",
-      "hospital_id": "kdocs-amap-b025003yih",
-      "hospital_name_raw": "厦门市仙岳医院",
-      "department": "心理咨询科",
-      "doctor_name_raw": "吴为阁",
-      "disorders": [
-        "osdd",
-        "did"
-      ],
-      "stage": "unknown",
-      "experience": null,
-      "evidence_quote": "历史文本已撤回",
-      "evidence_source": "article",
-      "verification": {
-        "level": "unverified"
-      },
-      "extraction": {
-        "tool": "kdocs-sheet-transcription",
-        "captured_at": "2026-11-09"
-      },
-      "flags": {
-        "contains_minor": false,
-        "contains_selfharm_detail": false,
-        "sensitive": false
-      },
-      "status": "published"
-    },
-    {
-      "id": "kdocs-cp3b7toqal3j-s2-r36",
+      "id": "kdocs-s2-r36",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4170,7 +4007,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r37",
+      "id": "kdocs-s2-r37",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4202,7 +4039,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r38",
+      "id": "kdocs-s2-r38",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4234,7 +4071,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r39",
+      "id": "kdocs-s2-r39",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4266,7 +4103,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r40",
+      "id": "kdocs-s2-r40",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4298,7 +4135,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r41",
+      "id": "kdocs-s2-r41",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4330,7 +4167,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r42",
+      "id": "kdocs-s2-r42",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4362,7 +4199,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r43",
+      "id": "kdocs-s2-r43",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4394,7 +4231,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r43-p2",
+      "id": "kdocs-s2-r43-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4426,7 +4263,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r44",
+      "id": "kdocs-s2-r44",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4458,7 +4295,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r45",
+      "id": "kdocs-s2-r45",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4490,39 +4327,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r46",
-      "platform": "web",
-      "source_channel": "browser_session",
-      "published_at_precision": "unknown",
-      "hospital_region": "海南",
-      "hospital_id": "kdocs-amap-b038202b8m",
-      "hospital_name_raw": "海南安宁医院",
-      "department": "精神科",
-      "doctor_name_raw": "刘向来",
-      "disorders": [
-        "osdd",
-        "did"
-      ],
-      "stage": "unknown",
-      "experience": null,
-      "evidence_quote": "历史文本已撤回",
-      "evidence_source": "article",
-      "verification": {
-        "level": "unverified"
-      },
-      "extraction": {
-        "tool": "kdocs-sheet-transcription",
-        "captured_at": "2026-11-09"
-      },
-      "flags": {
-        "contains_minor": false,
-        "contains_selfharm_detail": false,
-        "sensitive": false
-      },
-      "status": "published"
-    },
-    {
-      "id": "kdocs-cp3b7toqal3j-s2-r47",
+      "id": "kdocs-s2-r47",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4554,7 +4359,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r48",
+      "id": "kdocs-s2-r48",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4586,7 +4391,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r49",
+      "id": "kdocs-s2-r49",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4618,7 +4423,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r50",
+      "id": "kdocs-s2-r50",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4650,7 +4455,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r51",
+      "id": "kdocs-s2-r51",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4687,7 +4492,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r51-p2",
+      "id": "kdocs-s2-r51-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4724,7 +4529,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r52",
+      "id": "kdocs-s2-r52",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4756,7 +4561,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r53",
+      "id": "kdocs-s2-r53",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4788,7 +4593,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r54",
+      "id": "kdocs-s2-r54",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4820,7 +4625,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s2-r54-p2",
+      "id": "kdocs-s2-r54-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4852,7 +4657,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r2",
+      "id": "kdocs-s3-r2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4885,7 +4690,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r3",
+      "id": "kdocs-s3-r3",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4918,7 +4723,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r3-p2",
+      "id": "kdocs-s3-r3-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4951,7 +4756,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r5",
+      "id": "kdocs-s3-r5",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -4984,7 +4789,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r6",
+      "id": "kdocs-s3-r6",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5017,7 +4822,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r7",
+      "id": "kdocs-s3-r7",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5050,7 +4855,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r8",
+      "id": "kdocs-s3-r8",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5083,7 +4888,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r9",
+      "id": "kdocs-s3-r9",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5116,7 +4921,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r10",
+      "id": "kdocs-s3-r10",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5149,7 +4954,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r11",
+      "id": "kdocs-s3-r11",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5182,7 +4987,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r12",
+      "id": "kdocs-s3-r12",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5215,7 +5020,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r13",
+      "id": "kdocs-s3-r13",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5248,7 +5053,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r14",
+      "id": "kdocs-s3-r14",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5281,7 +5086,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r15",
+      "id": "kdocs-s3-r15",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5314,7 +5119,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r16",
+      "id": "kdocs-s3-r16",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5347,7 +5152,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r17",
+      "id": "kdocs-s3-r17",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5380,7 +5185,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r18",
+      "id": "kdocs-s3-r18",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5413,7 +5218,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r19",
+      "id": "kdocs-s3-r19",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5446,7 +5251,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r20",
+      "id": "kdocs-s3-r20",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5479,7 +5284,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r21",
+      "id": "kdocs-s3-r21",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5512,7 +5317,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r22",
+      "id": "kdocs-s3-r22",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5545,7 +5350,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r24",
+      "id": "kdocs-s3-r24",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5578,7 +5383,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r25",
+      "id": "kdocs-s3-r25",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5611,7 +5416,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r26",
+      "id": "kdocs-s3-r26",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5644,7 +5449,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r27",
+      "id": "kdocs-s3-r27",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5677,7 +5482,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r28",
+      "id": "kdocs-s3-r28",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5710,7 +5515,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r29",
+      "id": "kdocs-s3-r29",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5743,7 +5548,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r30",
+      "id": "kdocs-s3-r30",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5776,7 +5581,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r31",
+      "id": "kdocs-s3-r31",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5809,7 +5614,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r32",
+      "id": "kdocs-s3-r32",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5842,7 +5647,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r33",
+      "id": "kdocs-s3-r33",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5875,7 +5680,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r34",
+      "id": "kdocs-s3-r34",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5908,7 +5713,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r35",
+      "id": "kdocs-s3-r35",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5941,7 +5746,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r36",
+      "id": "kdocs-s3-r36",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -5974,7 +5779,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r37",
+      "id": "kdocs-s3-r37",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6007,7 +5812,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r38",
+      "id": "kdocs-s3-r38",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6040,7 +5845,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r39",
+      "id": "kdocs-s3-r39",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6073,7 +5878,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r40",
+      "id": "kdocs-s3-r40",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6106,7 +5911,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r41",
+      "id": "kdocs-s3-r41",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6139,7 +5944,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r42",
+      "id": "kdocs-s3-r42",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6172,7 +5977,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r43",
+      "id": "kdocs-s3-r43",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6205,7 +6010,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r44",
+      "id": "kdocs-s3-r44",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6238,7 +6043,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r45",
+      "id": "kdocs-s3-r45",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6271,7 +6076,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r46",
+      "id": "kdocs-s3-r46",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6304,7 +6109,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r47",
+      "id": "kdocs-s3-r47",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6337,7 +6142,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r48",
+      "id": "kdocs-s3-r48",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6370,7 +6175,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r49",
+      "id": "kdocs-s3-r49",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6403,7 +6208,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r50",
+      "id": "kdocs-s3-r50",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6436,7 +6241,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r51",
+      "id": "kdocs-s3-r51",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6469,7 +6274,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r52",
+      "id": "kdocs-s3-r52",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6502,7 +6307,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r53",
+      "id": "kdocs-s3-r53",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6535,7 +6340,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r54",
+      "id": "kdocs-s3-r54",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6569,7 +6374,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r55",
+      "id": "kdocs-s3-r55",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6603,7 +6408,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r56",
+      "id": "kdocs-s3-r56",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6637,7 +6442,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r58",
+      "id": "kdocs-s3-r58",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6670,7 +6475,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r58-p2",
+      "id": "kdocs-s3-r58-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6703,7 +6508,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r59",
+      "id": "kdocs-s3-r59",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6737,7 +6542,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r60",
+      "id": "kdocs-s3-r60",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6771,7 +6576,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r61",
+      "id": "kdocs-s3-r61",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6805,7 +6610,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r62",
+      "id": "kdocs-s3-r62",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6838,7 +6643,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r63",
+      "id": "kdocs-s3-r63",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6872,7 +6677,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r63-p2",
+      "id": "kdocs-s3-r63-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6906,7 +6711,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r64",
+      "id": "kdocs-s3-r64",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6939,7 +6744,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r65",
+      "id": "kdocs-s3-r65",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -6972,7 +6777,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r66",
+      "id": "kdocs-s3-r66",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7006,7 +6811,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r67",
+      "id": "kdocs-s3-r67",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7040,41 +6845,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r68",
-      "platform": "web",
-      "source_channel": "browser_session",
-      "published_at_precision": "unknown",
-      "hospital_region": "广东",
-      "hospital_id": "kdocs-amap-b00140hu1b",
-      "hospital_name_raw": "广州医科大学附属脑科医院（芳村）",
-      "department": "精神科、儿少精神科",
-      "doctor_name_raw": "钟华清",
-      "disorders": [
-        "pd"
-      ],
-      "source_topics": [
-        "人格障碍"
-      ],
-      "stage": "unknown",
-      "experience": null,
-      "evidence_quote": "历史文本已撤回",
-      "evidence_source": "article",
-      "verification": {
-        "level": "unverified"
-      },
-      "extraction": {
-        "tool": "kdocs-sheet-transcription",
-        "captured_at": "2026-11-09"
-      },
-      "flags": {
-        "contains_minor": false,
-        "contains_selfharm_detail": false,
-        "sensitive": false
-      },
-      "status": "published"
-    },
-    {
-      "id": "kdocs-cp3b7toqal3j-s3-r69",
+      "id": "kdocs-s3-r69",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7107,7 +6878,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r70",
+      "id": "kdocs-s3-r70",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7141,7 +6912,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r71",
+      "id": "kdocs-s3-r71",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7175,7 +6946,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r72",
+      "id": "kdocs-s3-r72",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7208,7 +6979,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r73",
+      "id": "kdocs-s3-r73",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7241,40 +7012,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r74",
-      "platform": "web",
-      "source_channel": "browser_session",
-      "published_at_precision": "unknown",
-      "hospital_region": "广东",
-      "hospital_id": "kdocs-amap-b00140w7rp",
-      "hospital_name_raw": "广东省精神卫生中心",
-      "doctor_name_raw": "许明智",
-      "disorders": [
-        "pd"
-      ],
-      "source_topics": [
-        "人格障碍"
-      ],
-      "stage": "unknown",
-      "experience": null,
-      "evidence_quote": "历史文本已撤回",
-      "evidence_source": "article",
-      "verification": {
-        "level": "unverified"
-      },
-      "extraction": {
-        "tool": "kdocs-sheet-transcription",
-        "captured_at": "2026-11-09"
-      },
-      "flags": {
-        "contains_minor": false,
-        "contains_selfharm_detail": false,
-        "sensitive": false
-      },
-      "status": "published"
-    },
-    {
-      "id": "kdocs-cp3b7toqal3j-s3-r75",
+      "id": "kdocs-s3-r75",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7307,7 +7045,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r76",
+      "id": "kdocs-s3-r76",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7341,7 +7079,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r77",
+      "id": "kdocs-s3-r77",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7375,7 +7113,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r78",
+      "id": "kdocs-s3-r78",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7409,7 +7147,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r79",
+      "id": "kdocs-s3-r79",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7443,7 +7181,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r80",
+      "id": "kdocs-s3-r80",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7477,7 +7215,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r81",
+      "id": "kdocs-s3-r81",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7511,7 +7249,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r82",
+      "id": "kdocs-s3-r82",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7545,7 +7283,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r83",
+      "id": "kdocs-s3-r83",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7579,7 +7317,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r84",
+      "id": "kdocs-s3-r84",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7613,7 +7351,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r85",
+      "id": "kdocs-s3-r85",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7646,7 +7384,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r86",
+      "id": "kdocs-s3-r86",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7679,7 +7417,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r87",
+      "id": "kdocs-s3-r87",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7712,7 +7450,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r88",
+      "id": "kdocs-s3-r88",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7745,7 +7483,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r90",
+      "id": "kdocs-s3-r90",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7779,40 +7517,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r91",
-      "platform": "web",
-      "source_channel": "browser_session",
-      "published_at_precision": "unknown",
-      "hospital_region": "湖北",
-      "hospital_id": "kdocs-amap-b0lamrcibh",
-      "hospital_name_raw": "武汉市精神卫生中心",
-      "doctor_name_raw": "童俊",
-      "disorders": [
-        "pd"
-      ],
-      "source_topics": [
-        "人格障碍"
-      ],
-      "stage": "unknown",
-      "experience": null,
-      "evidence_quote": "历史文本已撤回",
-      "evidence_source": "article",
-      "verification": {
-        "level": "unverified"
-      },
-      "extraction": {
-        "tool": "kdocs-sheet-transcription",
-        "captured_at": "2026-11-09"
-      },
-      "flags": {
-        "contains_minor": false,
-        "contains_selfharm_detail": false,
-        "sensitive": false
-      },
-      "status": "published"
-    },
-    {
-      "id": "kdocs-cp3b7toqal3j-s3-r92",
+      "id": "kdocs-s3-r92",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7845,7 +7550,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r93",
+      "id": "kdocs-s3-r93",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7879,7 +7584,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r93-p2",
+      "id": "kdocs-s3-r93-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7913,7 +7618,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r93-p3",
+      "id": "kdocs-s3-r93-p3",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7947,7 +7652,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r94",
+      "id": "kdocs-s3-r94",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -7980,7 +7685,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r95",
+      "id": "kdocs-s3-r95",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8013,7 +7718,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r97",
+      "id": "kdocs-s3-r97",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8047,7 +7752,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r98",
+      "id": "kdocs-s3-r98",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8081,7 +7786,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r99",
+      "id": "kdocs-s3-r99",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8115,7 +7820,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r100",
+      "id": "kdocs-s3-r100",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8149,7 +7854,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r101",
+      "id": "kdocs-s3-r101",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8183,7 +7888,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r102",
+      "id": "kdocs-s3-r102",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8216,7 +7921,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r103",
+      "id": "kdocs-s3-r103",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8249,7 +7954,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r104",
+      "id": "kdocs-s3-r104",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8282,7 +7987,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r105",
+      "id": "kdocs-s3-r105",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8315,7 +8020,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r106",
+      "id": "kdocs-s3-r106",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8349,7 +8054,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r107",
+      "id": "kdocs-s3-r107",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8382,7 +8087,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r108",
+      "id": "kdocs-s3-r108",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8415,7 +8120,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r109",
+      "id": "kdocs-s3-r109",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8448,7 +8153,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r110",
+      "id": "kdocs-s3-r110",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8481,7 +8186,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r111",
+      "id": "kdocs-s3-r111",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8514,7 +8219,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r111-p2",
+      "id": "kdocs-s3-r111-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8547,7 +8252,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r112",
+      "id": "kdocs-s3-r112",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8580,7 +8285,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r113",
+      "id": "kdocs-s3-r113",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8613,7 +8318,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r114",
+      "id": "kdocs-s3-r114",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8646,7 +8351,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r115",
+      "id": "kdocs-s3-r115",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8679,7 +8384,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r115-p2",
+      "id": "kdocs-s3-r115-p2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8712,7 +8417,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r116",
+      "id": "kdocs-s3-r116",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8745,7 +8450,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r117",
+      "id": "kdocs-s3-r117",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8778,7 +8483,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r118",
+      "id": "kdocs-s3-r118",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8811,7 +8516,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r119",
+      "id": "kdocs-s3-r119",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8844,7 +8549,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r120",
+      "id": "kdocs-s3-r120",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8877,7 +8582,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r121",
+      "id": "kdocs-s3-r121",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8910,7 +8615,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r122",
+      "id": "kdocs-s3-r122",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8943,7 +8648,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r123",
+      "id": "kdocs-s3-r123",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -8976,7 +8681,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r124",
+      "id": "kdocs-s3-r124",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9009,7 +8714,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r125",
+      "id": "kdocs-s3-r125",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9042,7 +8747,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r126",
+      "id": "kdocs-s3-r126",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9075,7 +8780,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r127",
+      "id": "kdocs-s3-r127",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9108,7 +8813,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r128",
+      "id": "kdocs-s3-r128",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9141,7 +8846,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r129",
+      "id": "kdocs-s3-r129",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9174,7 +8879,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r130",
+      "id": "kdocs-s3-r130",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9207,7 +8912,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r131",
+      "id": "kdocs-s3-r131",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9240,7 +8945,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r132",
+      "id": "kdocs-s3-r132",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9273,7 +8978,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r133",
+      "id": "kdocs-s3-r133",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9306,7 +9011,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r134",
+      "id": "kdocs-s3-r134",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9339,7 +9044,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r135",
+      "id": "kdocs-s3-r135",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9372,7 +9077,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r136",
+      "id": "kdocs-s3-r136",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9405,7 +9110,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r137",
+      "id": "kdocs-s3-r137",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9438,7 +9143,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r138",
+      "id": "kdocs-s3-r138",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9471,7 +9176,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r139",
+      "id": "kdocs-s3-r139",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9504,7 +9209,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r140",
+      "id": "kdocs-s3-r140",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9537,7 +9242,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r141",
+      "id": "kdocs-s3-r141",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9570,7 +9275,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r142",
+      "id": "kdocs-s3-r142",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9603,7 +9308,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r143",
+      "id": "kdocs-s3-r143",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9636,7 +9341,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r144",
+      "id": "kdocs-s3-r144",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9669,7 +9374,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r145",
+      "id": "kdocs-s3-r145",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9702,7 +9407,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r146",
+      "id": "kdocs-s3-r146",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9735,7 +9440,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r147",
+      "id": "kdocs-s3-r147",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9768,7 +9473,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r148",
+      "id": "kdocs-s3-r148",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9801,7 +9506,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r149",
+      "id": "kdocs-s3-r149",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9834,7 +9539,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r150",
+      "id": "kdocs-s3-r150",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9867,7 +9572,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r151",
+      "id": "kdocs-s3-r151",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9900,7 +9605,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r152",
+      "id": "kdocs-s3-r152",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9933,7 +9638,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r153",
+      "id": "kdocs-s3-r153",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9966,7 +9671,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r154",
+      "id": "kdocs-s3-r154",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -9999,7 +9704,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r155",
+      "id": "kdocs-s3-r155",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -10032,7 +9737,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r156",
+      "id": "kdocs-s3-r156",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -10065,7 +9770,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r157",
+      "id": "kdocs-s3-r157",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -10098,7 +9803,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r158",
+      "id": "kdocs-s3-r158",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -10131,7 +9836,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r159",
+      "id": "kdocs-s3-r159",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -10164,7 +9869,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r160",
+      "id": "kdocs-s3-r160",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -10197,7 +9902,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r161",
+      "id": "kdocs-s3-r161",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -10230,7 +9935,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r162",
+      "id": "kdocs-s3-r162",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -10263,7 +9968,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r163",
+      "id": "kdocs-s3-r163",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -10296,7 +10001,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r164",
+      "id": "kdocs-s3-r164",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -10329,7 +10034,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r165",
+      "id": "kdocs-s3-r165",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -10362,7 +10067,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r166",
+      "id": "kdocs-s3-r166",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -10395,7 +10100,7 @@
       "unlinked_reason": "机构未定位：高德候选尚未匹配到机构名称"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r167",
+      "id": "kdocs-s3-r167",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -10428,7 +10133,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r168",
+      "id": "kdocs-s3-r168",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -10461,7 +10166,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r169",
+      "id": "kdocs-s3-r169",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -10494,7 +10199,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r170",
+      "id": "kdocs-s3-r170",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -10527,7 +10232,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r171",
+      "id": "kdocs-s3-r171",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -10560,7 +10265,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r172",
+      "id": "kdocs-s3-r172",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -10593,7 +10298,7 @@
       "status": "published"
     },
     {
-      "id": "kdocs-cp3b7toqal3j-s3-r173",
+      "id": "kdocs-s3-r173",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
