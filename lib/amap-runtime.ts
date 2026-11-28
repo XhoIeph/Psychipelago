@@ -595,7 +595,10 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
     return !internalMap.gl && !internalMap.canvas
   }
   function isDomRenderTilesLoaded() {
-    const tiles = Array.from(container.querySelectorAll<HTMLImageElement>('.amap-layer-tile img'))
+    // 只认瓦片图：容器里还有 logo 之类的 img，全是加载完的，按它们放行会在空白地图上开门。
+    const tiles = Array.from(container.querySelectorAll<HTMLImageElement>('img')).filter((img) =>
+      /(appmaptile|autonavi\.com)/i.test(img.currentSrc || img.src),
+    )
     if (tiles.length === 0) return false
     return tiles.every((tile) => tile.complete && tile.naturalWidth > 0)
   }
