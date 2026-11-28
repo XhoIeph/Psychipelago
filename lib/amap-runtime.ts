@@ -46,6 +46,10 @@ type AmapInternalMap = AMap.Map & {
   render?: () => void
   Mv?: { Yh?: Record<string, AmapInternalSource> }
   bZ?: { dynamic?: { get?: (key: string) => unknown } }
+  /** 高德内部字段：'w' 是 WebGL 后端，'d' 是拿不到 WebGL 时的 DomRender 后端。 */
+  baseRender?: string
+  gl?: unknown
+  canvas?: unknown
 }
 
 // The SDK owns geographic rendering; React owns the surrounding application and selection.
@@ -581,6 +585,20 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
     const keys = new Set(loaded.map((tile) => tile.key))
     return required.every((tile) => keys.has(tile.key))
   }
+  /**
+   * 拿不到 WebGL 时高德退到 DomRender：底图变成一串 <img>，bZ.dynamic 那几个 firstPaint
+   * 标记也不再填。只看标记的话这一档永远算「没画好」——底图早画完了，25 秒后照样报加载超时。
+   */
+  function isDomRender() {
+    if (internalMap.baseRender === 'w') return false
+    if (internalMap.baseRender === 'd') return true
+    return !internalMap.gl && !internalMap.canvas
+  }
+  function isDomRenderTilesLoaded() {
+    const tiles = Array.from(container.querySelectorAll<HTMLImageElement>('.amap-layer-tile img'))
+    if (tiles.length === 0) return false
+    return tiles.every((tile) => tile.complete && tile.naturalWidth > 0)
+  }
   function isInitialViewPainted() {
     if (!internalMap.complete || !densityLoaded || cameraTween) return false
     const yh = internalMap.Mv?.Yh
@@ -594,6 +612,8 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
         return false
       }
     }
+    // DomRender 不填 dynamic 标记，改看底图瓦片：全是 <img>，全部解码完就是初始视口到齐了。
+    if (isDomRender()) return isDomRenderTilesLoaded()
     const dyn = internalMap.bZ?.dynamic
     if (dyn && typeof dyn.get === 'function') {
       if (!dyn.get('firstAllLoaded') || !dyn.get('firstLabelDataAllLoaded') || !dyn.get('firstPaint')) {
