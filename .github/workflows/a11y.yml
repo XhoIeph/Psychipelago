@@ -149,15 +149,13 @@ jobs:
           const [width, height] = String(process.env.PROBE_VIEWPORT || '1440x900').split('x').map(Number)
           // 瓦片域的实际响应是判断「出网不通」还是「闸有毛病」的唯一依据。
           // 裸请求这些 URL 一定 403（票是 SDK 按会话签的），所以只看带票的真实响应。
-          const TILE = /(jsapi-data\d*|webst\d*|wprd\d*|webrd\d*)\.amap\.com/i
+          // DomRender 后端的瓦片走 webrdNN.is.autonavi.com，WebGL 走 jsapi-dataN.amap.com，两个都要算。
+          const TILE = /(jsapi-data\d*|webst\d*|wprd\d*|webrd\d*)\.(amap|autonavi)\.com/i
           const AMAP = /(^|\.)amap\.com$/i
           ;(async () => {
             const browser = await chromium.launch()
-            // 高德按 UA 判平台：Linux 的 UA 一律降级到 DomRender，而 DomRender 在本站 25 秒内画不出底图。
-            // runner 全是 Linux，所以探针报一个桌面 Windows 的 UA，测的才是「浏览器能不能画」。
-            const DESKTOP_UA =
-              'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36'
-            const page = await browser.newPage({ viewport: { width, height }, userAgent: DESKTOP_UA })
+            // 用默认 UA（Linux HeadlessChrome）：高德会退到 DomRender，而这正是修好就绪闸之后要验的那一档。
+            const page = await browser.newPage({ viewport: { width, height } })
             let ready = false
             let seen = 'no-canvas'
             let error = ''

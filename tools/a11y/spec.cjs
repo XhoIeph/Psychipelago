@@ -1431,8 +1431,30 @@ async function runSpecial(page, checks) {
 // 直接操作页面（不是参数化的全局开关），这样同一份文件就能说清「这条要在什么状态下量」。
 const PRECONDITION_ACTIONS = new Set(['fill', 'click', 'clickjs', 'clickat', 'wait', 'select', 'key', 'press', 'focus', 'expectfocus', 'reload', 'assertrect', 'drag', 'goto']);
 
+// 画布放行之前，图钉和画布都点不中：DomRender 下 .amap-layers 约 400–950ms 就出现，
+// .tc-map-node 约 1.3–2.3 秒出现，而画布去掉 inert 正好压在这一段里。前置只等前两个选择器，
+// clickat 就会点在还 inert 的画布上，命中链是 DIV.tc-mapapp < BODY < HTML，看着像断言失败。
+// 这里补一次画布就绪等待：没有画布（其他页）或地图已经报错就立刻返回，不拖时间。
+async function waitForMapCanvas(page) {
+  if (MAP_STATE === 'absent') return; // 没 key 时画布根本不建，等下去只会让每条断言各拖 12 秒。
+  const hasCanvas = await page.evaluate(() => Boolean(document.querySelector('.tc-mapapp-canvas')));
+  if (!hasCanvas) return;
+  await page
+    .waitForFunction(() => {
+      const canvas = document.querySelector('.tc-mapapp-canvas');
+      if (!canvas) return true;
+      if (/地图加载失败/.test(document.body.innerText)) return true; // 地图已经拆掉，等也没用
+      return !canvas.hasAttribute('inert') && getComputedStyle(canvas).opacity === '1';
+    }, undefined, { timeout: 12000, polling: 100 })
+    .catch(() => {});
+}
+
 async function applyPrecondition(page, steps) {
   const memo = {};
+  // 前置里带 goto 的意思是「马上要离开这一页」，那就不用等当前页的画布。
+  if (!steps.some((step) => step && String(step.action || '').toLowerCase() === 'goto')) {
+    await waitForMapCanvas(page);
+  }
   for (const step of steps) {
     const action = String((step && step.action) || '').toLowerCase();
     if (!PRECONDITION_ACTIONS.has(action)) {
@@ -1653,9 +1675,6 @@ async function applyPrecondition(page, steps) {
   return { ok: true, note: '', memo };
 }
 
-// 见下方 newContext：高德对 Linux UA 降级到 DomRender，CI 里地图因此画不出来。
-const DESKTOP_UA =
-  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36';
 
 (async () => {
   const dir = path.join(OUT, NAME);
@@ -1669,11 +1688,10 @@ const DESKTOP_UA =
   };
 
   for (const vp of VIEWPORTS) {
-    // 高德按 UA 判渲染后端：Linux 的 UA 会被降级成 DomRender，而 DomRender 在本站画不出底图，
-    // 于是地图断言在 CI 里全红、在本地全绿。runner 全是 Linux，所以这里固定报一个桌面 Windows 的 UA，
-    // 量的是站点本身，而不是「高德怎么对待 Linux 自动化浏览器」。
+    // 用浏览器默认 UA：高德对 Linux UA 会退到 DomRender，而 DomRender 正是真实用户在没有 WebGL 时
+    // 遇到的那一档。就绪闸修好后这一档必须也能画出底图，所以 CI 就用它量，不再伪装桌面 UA。
     const ctx = await browser.newContext({
-      viewport: vp, deviceScaleFactor: 1, locale: 'zh-CN', userAgent: DESKTOP_UA,
+      viewport: vp, deviceScaleFactor: 1, locale: 'zh-CN',
     });
     const page = await ctx.newPage();
     if (MAP_STATE === 'absent') {
