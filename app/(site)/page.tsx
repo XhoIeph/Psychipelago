@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight, Mail } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ClipboardList, Mail, MapPinned, MessageCircle } from 'lucide-react'
 import { TransitionLink } from '@/components/PageTransition'
 import { HomeEmblem } from '@/components/home/HomeEmblem'
 import { HomeMotion } from '@/components/home/HomeMotion'
 import { HomeWater } from '@/components/home/HomeWater'
+import { WeChatProfileLink } from '@/components/home/WeChatProfileLink'
 import { IslandGraph } from '@/components/home/IslandGraph'
 import { SITE_DESCRIPTION, SITE_NAME, SITE_ORIGIN } from '@/lib/site'
 
@@ -79,10 +80,33 @@ export default function HomePage() {
         <div className="tc-container tc-home-sections">
           <section className="tc-home-section" aria-labelledby="home-intro-title">
             <header className="tc-home-section-head" data-reveal>
-              <h2 id="home-intro-title">群岛是？</h2>
+              <h2 id="home-intro-title">群岛是什么？</h2>
               <p>我们是群岛（Psychipelago）——一个公益性非营利组织。我们致力于为创伤相关亲历者、应激以及分离障碍群体、系统/多意识体及人格障碍群体提供科普支持、资源连接、经验分享与社群互助，陪伴更多人获得心理帮助与治疗，共同构建一隅安宁之岛。</p>
             </header>
             <IslandGraph />
+            <nav className="tc-home-guide" aria-label="网站使用指南" data-reveal>
+              <h3>在群岛，你可以</h3>
+              <div className="tc-home-guide-items">
+                <svg className="tc-home-guide-route" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M78 68 C250 18 328 105 500 60 S750 18 922 68" />
+                </svg>
+                <Link className="tc-home-guide-item" href="/map/">
+                  <span className="tc-home-guide-icon"><MapPinned size={24} aria-hidden="true" /></span>
+                  <strong>查找就诊资源</strong>
+                  <span>按省查看医院、医生与就诊线索</span>
+                </Link>
+                <Link className="tc-home-guide-item" href="/psy/">
+                  <span className="tc-home-guide-icon"><ClipboardList size={24} aria-hidden="true" /></span>
+                  <strong>使用量表</strong>
+                  <span>完成自评，查看结果与建议</span>
+                </Link>
+                <a className="tc-home-guide-item" href="#home-feedback-title">
+                  <span className="tc-home-guide-icon"><MessageCircle size={24} aria-hidden="true" /></span>
+                  <strong>提供线索或建议</strong>
+                  <span>提交线索、纠错或建议</span>
+                </a>
+              </div>
+            </nav>
           </section>
 
           <section className="tc-home-section tc-home-section--community" aria-labelledby="home-community-title" data-reveal>
@@ -112,11 +136,12 @@ export default function HomePage() {
             <header className="tc-home-section-head">
               <h2 id="home-feedback-title">联系我们</h2>
               <p>群岛真诚欢迎每一位登岛拜访的朋友</p>
+              <p>就诊线索、信息纠错或建议，欢迎通过邮箱投稿。</p>
             </header>
             <dl className="tc-home-contacts">
               <div>
                 <dt><Mail size={22} aria-hidden="true" />邮箱</dt>
-                <dd><a href="mailto:psychipelago@163.com">psychipelago@163.com</a></dd>
+                <dd><a href="mailto:psychipelago@outlook.com">psychipelago@outlook.com</a></dd>
               </div>
               <div>
                 <dt><img className="tc-github-mark" src={`${basePath}/brand/github.svg`} alt="" width={22} height={22} />GitHub</dt>
@@ -128,14 +153,7 @@ export default function HomePage() {
               </div>
               <div>
                 <dt><img className="tc-home-wechat-mark" src={`${basePath}/brand/wechat.svg`} alt="" width={22} height={22} />微信公众号</dt>
-                <dd>
-                  <details className="tc-home-wechat">
-                    <summary>群岛 Psychipelago</summary>
-                    <div className="tc-home-wechat-qr">
-                      <img src={`${basePath}/brand/psychipelago-wechat.jpg`} alt="群岛 Psychipelago 微信公众号二维码" width={430} height={430} loading="lazy" decoding="async" />
-                    </div>
-                  </details>
-                </dd>
+                <dd><WeChatProfileLink /></dd>
               </div>
             </dl>
           </section>

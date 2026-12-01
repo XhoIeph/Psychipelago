@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>群岛数据控制台</title>
+    <link rel="stylesheet" href="/tokens.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/workbook.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        群岛数据控制台
+      </div>
+      <div id="status" class="status">正在读取状态…</div>
+      <button id="themeToggle" class="ghost small" type="button" aria-pressed="false">夜间</button>
+    </header>
+    <p id="editorStatus" class="editor-status" role="status"></p>
+
+    <section class="workbook-toolbar" aria-label="本地工作簿导入">
+      <input id="workbookFile" class="workbook-file-input" type="file" aria-label="选择本机工作簿" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+      <button id="workbookChoose" class="ghost small" type="button">选择文件</button>
+      <span id="workbookFileStatus" class="meta" role="status">未选择</span>
+      <button id="workbookReview" class="primary small" type="button">预览差异</button>
+      <button id="workbookApply" class="ghost small" type="button" disabled>应用审核结果</button>
+      <span id="workbookStatus" class="meta" role="status"></span>
+    </section>
+    <section id="workbookReviewPanel" class="workbook-review" aria-label="工作簿差异审核" hidden>
+      <div id="workbookCounts" class="workbook-counts"></div>
+      <div class="workbook-table-wrap">
+        <table class="workbook-table">
+          <thead><tr><th>状态</th><th>机构 / 医生</th><th>当前记录</th><th>新评价（确认后可公开）</th><th>确认</th></tr></thead>
+          <tbody id="workbookRows"></tbody>
+        </table>
+      </div>
+      <div class="actions"><button id="workbookCancel" class="ghost small" type="button">丢弃预览</button></div>
+    </section>
+
+    <main class="layout">
+      <section class="list-pane" aria-label="数据列表">
+        <div class="pane-head">
+          <div class="tabs" role="tablist" aria-label="条目类型">
+            <button class="tab is-active" data-entity="reports" role="tab" aria-selected="true">线索</button>
+            <button class="tab" data-entity="doctors" role="tab" aria-selected="false">医生</button>
+            <button class="tab" data-entity="hospitals" role="tab" aria-selected="false">医院</button>
+          </div>
+          <button id="newButton" class="ghost small" type="button">＋ 新增</button>
+          <input id="search" type="search" aria-label="搜索条目" placeholder="搜索医院、医生、原文…" autocomplete="off" />
+        </div>
+        <ul id="results" class="results"></ul>
+        <p id="listMeta" class="meta" role="status">正在加载…</p>
+      </section>
+
+      <section class="edit-pane" aria-label="条目编辑">
+        <p id="editorEmpty" class="empty">从列表选择要编辑的条目。</p>
+        <form id="editor" hidden>
+          <h2 id="editorTitle" tabindex="-1"></h2>
+          <p id="editorMeta" class="meta"></p>
+          <div class="actions">
+            <button type="submit" class="primary">保存</button>
+            <button type="button" id="resetButton" class="ghost">还原为原值</button>
+            <button type="button" id="deleteButton" class="ghost danger">删除</button>
+          </div>
+          <div id="fields" class="fields"></div>
+          <div id="contextBlock" class="context" hidden>
+            <h3>原文上下文</h3>
+            <p class="meta">结构字段，只读展示；改原文请用「原文摘录」。</p>
+            <dl id="contextList" class="context-list"></dl>
+          </div>
+          <div id="readonlyBlock" class="context" hidden>
+            <h3>结构字段</h3>
+            <p class="meta">枚举与数组字段，只读展示。</p>
+            <dl id="readonlyList" class="context-list"></dl>
+          </div>
+          <div id="geoBlock" class="context" hidden>
+            <h3>地图定位</h3>
+            <p class="meta">候选是高德原样返回；选定后写入 <code>data/evidence/locations/amap-manual.json</code>。新机构要等页面接入定位数据后才会在地图上出现图钉。</p>
+            <p id="geoCurrent" class="meta"></p>
+            <div class="actions">
+              <button type="button" id="geoQuery" class="ghost">查候选</button>
+              <button type="button" id="geoPick" class="primary" disabled>用这个位置写入</button>
+            </div>
+            <p id="geoStatus" class="meta"></p>
+            <div class="field">
+              <label for="geoFilter">按名称过滤候选 <span class="hint">完全一致的名才代表同一个机构</span></label>
+              <input id="geoFilter" type="search" autocomplete="off" placeholder="输入机构名的一部分" />
+            </div>
+            <p id="geoExact" class="meta"></p>
+            <div id="geoCandidates" class="geo-candidates"></div>
+            <div id="geoResult" class="diff" hidden aria-live="polite"></div>
+          </div>
+          <div class="field reason-field">
+            <label for="reasonField">修改说明 <span class="hint">留空会按改动自动生成</span></label>
+            <input id="reasonField" type="text" autocomplete="off" placeholder="为什么要改（可选）" />
+          </div>
+          <div id="diffPanel" class="diff" hidden aria-live="polite"></div>
+        </form>
+        <form id="insertForm" hidden>
+          <h2 id="insertTitle">新增</h2>
+          <div class="actions">
+            <button type="submit" class="primary">新增并保存</button>
+            <button type="button" id="insertCancel" class="ghost">取消</button>
+          </div>
+          <div id="insertFields" class="fields"></div>
+          <div class="field reason-field">
+            <label for="insertReason">修改说明 <span class="hint">留空会按内容自动生成</span></label>
+            <input id="insertReason" type="text" autocomplete="off" placeholder="这条记录从哪来（可选）" />
+          </div>
+          <div id="insertDiff" class="diff" hidden aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+
+    <section class="pipeline" aria-label="数据管线">
+      <button id="pipelineToggle" class="ghost" type="button" aria-expanded="false">
+        管线与日志
+      </button>
+      <div id="pipelineBody" class="pipeline-body" hidden>
+        <div class="pipeline-head">
+          <div>
+            <strong>八步管线</strong>
+            <p class="meta">保存改的是 data/overrides；整条管线会重跑导入、校验与构建。</p>
+          </div>
+          <div class="actions">
+            <button id="runButton" class="primary small" type="button">开始整条管线</button>
+            <button id="cancelButton" class="ghost small" type="button">取消</button>
+          </div>
+        </div>
+        <ol id="steps" class="steps"></ol>
+        <pre id="log" class="log" aria-live="polite"></pre>
+        <div class="history">
+          <h3>最近运行</h3>
+          <ul id="runs" class="runs"></ul>
+        </div>
+      </div>
+    </section>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

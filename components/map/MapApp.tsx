@@ -14,16 +14,17 @@ import type { MapCamera } from '@/lib/map-camera'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { sidebarCameraFrame } from '@/lib/map-sidebar'
-import type { Disorder, Doctor, Hospital, Province, Report } from '@/lib/schema'
+import type { Disorder, Hospital, Province, Report } from '@/lib/schema'
 import { HospitalExplorer, type DisorderGroup, type ResultFilter } from '@/components/HospitalExplorer'
 import { Sidebar, type SidebarTabId } from './Sidebar'
 import { MapSheet, type SheetHeights, type SheetLevel, type SheetStop } from './MapSheet'
+import { MapPrivacyDialog } from './MapPrivacyDialog'
 import { MapSubmissions } from './MapSubmissions'
 import { ThemeToggle } from './ThemeToggle'
 import { HospitalDetail } from './HospitalDetail'
 import { DoctorDetail, type DoctorDisorderStat } from './DoctorDetail'
 import { ProvinceDetail } from './ProvinceDetail'
-import type { MapHospital, MapLead, MapProvinceStat, SearchGroup, SearchResult } from './types'
+import type { MapDoctorProfile, MapHospital, MapLead, MapProvinceStat, SearchGroup, SearchResult } from './types'
 import { TransitionLink, usePageTransition } from '@/components/PageTransition'
 import { ClipboardList, Home, Info, LocateFixed, Menu, Search, X } from 'lucide-react'
 
@@ -126,7 +127,8 @@ type Props = {
   reports: Report[]
   disorders: Disorder[]
   reportCounts: Record<string, number>
-  doctorProfiles: Doctor[]
+  doctorProfiles: MapDoctorProfile[]
+  privacyNotice: ReactNode
 }
 
 export function MapApp(props: Props) {
@@ -159,7 +161,9 @@ export function MapApp(props: Props) {
   const [mapError, setMapError] = useState('')
   const [mapReady, setMapReady] = useState(false)
   const [densityReady, setDensityReady] = useState(false)
-  const pageTransition = usePageTransition()
+  const { signalMapSettled, mapRevealPending } = usePageTransition() ?? {}
+  const initialViewReady = mapReady && densityReady
+  const mapSettled = initialViewReady || Boolean(mapError)
   const [limits, setLimits] = useState({ atMin: true, atMax: false })
   const [cluster, setCluster] = useState<{ members: MapHospital[]; key: string; x: number; y: number } | null>(null)
   const clusterRef = useRef<HTMLDivElement | null>(null)
@@ -355,7 +359,8 @@ export function MapApp(props: Props) {
     dockTweenRef.current?.kill()
     cancelDockCameraRef.current?.()
     const dock = dockRef.current
-    if (dockDesktopRef.current !== isDesktop) dock.inset = 0
+    const layoutChanged = dockDesktopRef.current !== isDesktop
+    if (layoutChanged) dock.inset = 0
     dockDesktopRef.current = isDesktop
     const map = mapRef.current
     const fromInset = dock.inset
@@ -373,7 +378,8 @@ export function MapApp(props: Props) {
     const anchor = map?.unproject(map.project(map.getCenter(), map.getZoom()).add([fromInset / 2, 0]), map.getZoom())
     const startZoom = map?.getZoom() ?? 0
     const startMinZoom = map?.getMinZoom() ?? 0
-    let moving = !!map && fromInset !== inset && navigationInsetRef.current !== inset && !runtimeRef.current?.isNavigating()
+    const refitOverview = layoutChanged && !!map && startZoom <= startMinZoom + .001
+    let moving = !refitOverview && !!map && fromInset !== inset && navigationInsetRef.current !== inset && !runtimeRef.current?.isNavigating()
     navigationInsetRef.current = undefined
     const finishCamera = () => {
       if (moving && map) {
@@ -403,7 +409,11 @@ export function MapApp(props: Props) {
           map.move(frame.center, frame.zoom)
         }
       },
-      onComplete: finishCamera,
+      onComplete: () => {
+        finishCamera()
+        // A breakpoint change needs the new viewport and final sidebar width for the country fit.
+        if (refitOverview) runtimeRef.current?.remeasure()
+      },
     })
   }, { scope: shellRef, dependencies: [sidebarOpen, isDesktop, mapReady, mapError] })
 
@@ -606,10 +616,8 @@ export function MapApp(props: Props) {
   }, [])
 
   useEffect(() => {
-    if ((mapReady && densityReady) || mapError) {
-      pageTransition?.signalMapSettled(!mapError && mapReady && densityReady)
-    }
-  }, [densityReady, mapError, mapReady, pageTransition])
+    if (mapSettled) signalMapSettled?.(initialViewReady && !mapError)
+  }, [initialViewReady, mapError, mapSettled, signalMapSettled])
 
   const backToCountry = () => {
     setSelectedDoctor(null)
@@ -1478,6 +1486,8 @@ export function MapApp(props: Props) {
           <span className="tc-mapapp-ctl-label">回到全国</span>
         </button>
       </div>
+      {/* A modal enters the top layer, so it must wait for the loading curtain to leave. */}
+      {mapSettled && !mapRevealPending && <MapPrivacyDialog>{props.privacyNotice}</MapPrivacyDialog>}
     </div>
   )
 }

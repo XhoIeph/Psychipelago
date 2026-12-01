@@ -28,7 +28,7 @@ const contributors: Contributor[] = [
   },
   { id: 'pangtong', name: '髈桐', tags: ['国内外就诊线索'] },
   {
-    id: 'aimomao', name: '爱摸猫手斯基', tags: ['线索收集与审核', '项目管理'], note: '多意识体图书馆的群友',
+    id: 'aimomao', name: '爱摸猫手斯基', tags: ['线索收集与审核', '项目管理'],
     links: [['xiaohongshu', 'https://www.xiaohongshu.com/user/profile/6408091f000000002a0091f4']],
   },
   { id: 'xiongxiong', name: '熊熊', tags: ['症状科普', '文献核对'] },

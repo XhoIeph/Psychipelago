@@ -11,7 +11,7 @@ import type { Hospital, Report } from '../lib/schema.ts'
 import { acceptsManualCoordinate, hospitalsFromRun, withManualCoordinates } from './lib/hospitals.ts'
 import { doctorsFromDocument, hospitalsWithOverrides, markUnlinked, reportsFromDocument, sourceHospitalNames, SOURCE_BATCH, SOURCE_CAPTURE } from './import-kdocs.ts'
 import type { SourceDocument } from './import-kdocs.ts'
-import { LOCATION_EVIDENCE, locationTargets, searchName, searchCity, selectPoi, searchAmap, linkLocationReports } from './lib/amap.ts'
+import { LOCATION_EVIDENCE, locationTargets, reusableLocation, searchName, searchCity, selectPoi, searchAmap, linkLocationReports } from './lib/amap.ts'
 import type { LocationRun, Poi } from './lib/amap.ts'
 import { pickCandidate, queryLocation, readManualLocations, resolveTarget, upsertManualLocation } from './lib/locations.ts'
 import { CURATED_FILES, readJson, writeJson } from './lib/paths.ts'
@@ -59,6 +59,13 @@ async function main() {
   if (args.includes('--apply')) {
     const run = readJson<LocationRun>(args[args.indexOf('--apply') + 1])
     if (!args.includes('--write')) throw new Error('应用定位报告须明确 --write')
+    const reusePath = args.includes('--reuse') ? args[args.indexOf('--reuse') + 1] : undefined
+    const previous = reusePath ? readJson<LocationRun>(reusePath).results : []
+    const hospitals = hospitalsWithOverrides() ?? []
+    run.results = run.results.map(result => {
+      if (result.status !== 'not_found') return result
+      return reusableLocation(result, previous, hospitals) ?? result
+    })
     const candidates = run.results.flatMap(result => result.candidates)
     run.results = run.results.map(result => {
       // A saved decision can include an address-verified campus label or unresolved site.
@@ -132,7 +139,7 @@ async function main() {
   const targets = locationTargets(reports, sourceHospitalNames(document))
   const run: LocationRun = { source_batch: SOURCE_BATCH, generated_at: new Date().toISOString(), requests: 0, requests_total: 0,
     results: targets.map(target => ({ ...target, status: 'not_queried', reason: '尚未查询', candidates: [] })) }
-  const rawPath = 'data/raw/amap-2026-11-21.json'
+  const rawPath = 'data/raw/amap-2026-11-27.json'
   if (args.includes('--missing') && existsSync(LOCATION_EVIDENCE)) {
     const previous = readJson<LocationRun>(LOCATION_EVIDENCE)
     if (previous.source_batch !== SOURCE_BATCH) throw new Error('已有定位不属于当前批次，须重新全量定位')
@@ -150,10 +157,12 @@ async function main() {
   }
   // 上一轮主线已确认的同一家机构可直接复用 POI，避免为改造来源结构白查一遍高德配额。
   const reusePath = args.includes('--reuse') ? args[args.indexOf('--reuse') + 1] : undefined
-  const reusable = new Map<string, Poi>()
+  const reusable = new Map<string, LocationRun['results'][number]>()
   if (reusePath) {
-    for (const result of readJson<LocationRun>(reusePath).results) {
-      if (result.status === 'geocoded' && result.chosen) reusable.set(result.name, result.chosen)
+    const previous = readJson<LocationRun>(reusePath).results
+    for (const target of targets) {
+      const result = reusableLocation(target, previous)
+      if (result) reusable.set(`${target.name}\u0000${target.region}`, result)
     }
     console.log(`复用上一轮定位：${reusable.size} 家机构可跳过查询`)
   }
@@ -162,10 +171,10 @@ async function main() {
     for (let index = 0; index < targets.length; index++) {
       if (run.results[index].status === 'geocoded') continue
       const target = targets[index]
-      const known = reusable.get(target.name)
+      const known = reusable.get(`${target.name}\u0000${target.region}`)
       if (known) {
-        run.results[index] = { ...target, status: 'geocoded', reason: '复用上一轮同一机构的定位结果', candidates: [known], chosen: known, matched_name: known.name, selection_rule: 'base-name' }
-        console.log(`${index + 1}/${targets.length} 复用 ${target.name} -> ${known.name}`)
+        run.results[index] = known
+        console.log(`${index + 1}/${targets.length} 复用 ${target.name} (${target.region})`)
         writeJson(rawPath, run)
         continue
       }

@@ -181,10 +181,11 @@ export default function PsyReport({
     '如果有几道题特别贴近你的感受，可以先记下来。以后回看，或和信任的人聊起时，可以从这些题说起。',
   ]
   const oldItq = result.scaleId === 'itq' && !result.scoringVersion
-  const readingNote = result.scaleId === 'itq' && !oldItq
+  const readingNote = result.scaleId === 'pid5' && result.scoringVersion === 'pid5-zh-dsm5-220' ? '' : result.scaleId === 'itq' && !oldItq
     ? '可以从各维度看起，留意哪些感受在过去一个月里对生活影响最大。'
     : '回看这次的分数时，可以想想哪些感受最近更常出现，又在哪些时候轻一些。'
   const dso = result.scaleId === 'itq' && result.scoringVersion ? result.secondaryMetrics?.[0] : undefined
+  const hasPrimaryScore = result.primaryScore !== undefined
   const barMax = useMemo(() => dimensionMax(dimensions, result.scaleId), [dimensions, result.scaleId])
   const tone = toneFor(result.levelType)
   // 引擎给的单位常带一段「(0 - 40)」，与右侧的「/ 40」重复，页面上只留纯单位。
@@ -197,8 +198,9 @@ export default function PsyReport({
     const lines = [
       `${result.scaleName}（${result.scaleFullName}）`,
       oldItq ? '旧版总分结果' : '',
-      `${result.primaryMetric?.label ?? '得分'}：${result.primaryScore} ${unitText}${result.primaryMetric?.max ? ` / ${result.primaryMetric.max}` : ''}`,
+      hasPrimaryScore ? `${result.primaryMetric?.label ?? '得分'}：${result.primaryScore} ${unitText}${result.primaryMetric?.max ? ` / ${result.primaryMetric.max}` : ''}` : '',
       dso ? `${dso.label}：${dso.value} ${dso.unit} / ${dso.max}` : '',
+      ...(!dso ? (result.secondaryMetrics ?? []).map(({ label, value, unit }) => [label, value, unit].filter((part) => part !== undefined).join(' ')) : []),
       result.level ? `结果：${result.level}` : '',
       result.genderLabel ? `常模：${result.genderLabel}` : '',
       result.validityConclusion ?? '',
@@ -299,36 +301,40 @@ export default function PsyReport({
         {result.genderLabel && <p className="tc-psy-note">常模：{result.genderLabel}</p>}
       </header>
 
-      <section className="tc-psy-score" aria-label="得分与结果">
-        <div className="tc-psy-score-main">
-          <p className="tc-psy-score-label">{result.primaryMetric?.label ?? '总分'}</p>
-          <p className="tc-psy-score-line">
-            <span className="tc-psy-score-value">{result.primaryScore}</span>
-            <span className="tc-psy-score-unit">
-              {unitText}
-              {result.primaryMetric?.max ? <em> / {result.primaryMetric.max}</em> : null}
-            </span>
-          </p>
-        </div>
-        {dso && (
-          <div className="tc-psy-score-main">
-            <p className="tc-psy-score-label">{dso.label}</p>
-            <p className="tc-psy-score-line">
-              <span className="tc-psy-score-value">{dso.value}</span>
-              <span className="tc-psy-score-unit">{dso.unit} <em> / {dso.max}</em></span>
-            </p>
-          </div>
-        )}
-        {result.level && (
-          <div className="tc-psy-score-side">
-            <p className="tc-psy-badge" data-tone={tone}>{result.level}</p>
-          </div>
-        )}
-      </section>
+      {(hasPrimaryScore || dso || result.level) && (
+        <section className="tc-psy-score" aria-label="得分与结果">
+          {hasPrimaryScore && (
+            <div className="tc-psy-score-main">
+              <p className="tc-psy-score-label">{result.primaryMetric?.label ?? '总分'}</p>
+              <p className="tc-psy-score-line">
+                <span className="tc-psy-score-value">{result.primaryScore}</span>
+                <span className="tc-psy-score-unit">
+                  {unitText}
+                  {result.primaryMetric?.max ? <em> / {result.primaryMetric.max}</em> : null}
+                </span>
+              </p>
+            </div>
+          )}
+          {dso && (
+            <div className="tc-psy-score-main">
+              <p className="tc-psy-score-label">{dso.label}</p>
+              <p className="tc-psy-score-line">
+                <span className="tc-psy-score-value">{dso.value}</span>
+                <span className="tc-psy-score-unit">{dso.unit} <em> / {dso.max}</em></span>
+              </p>
+            </div>
+          )}
+          {result.level && (
+            <div className="tc-psy-score-side">
+              <p className="tc-psy-badge" data-tone={tone}>{result.level}</p>
+            </div>
+          )}
+        </section>
+      )}
 
       <section className="tc-psy-summary" aria-labelledby="psy-summary-title">
         <h2 id="psy-summary-title">结果解读</h2>
-        <p>{readingNote}</p>
+        {readingNote && <p>{readingNote}</p>}
         {summaryLines.map((line) => <p key={line}>{line}</p>)}
       </section>
 
@@ -390,14 +396,14 @@ export default function PsyReport({
       )}
 
       {!dso && (result.secondaryMetrics?.length ?? 0) > 0 && (
-        <section className="tc-psy-metrics" aria-label="其他指标">
-          <h2>其他指标</h2>
+        <section className="tc-psy-metrics" aria-labelledby="psy-metrics-title">
+          <h2 id="psy-metrics-title">{result.secondaryMetricsTitle ?? '其他指标'}</h2>
           <dl>
             {result.secondaryMetrics!.map((metric) => (
               <div key={metric.label}>
                 <dt>{metric.label}</dt>
                 <dd>
-                  {typeof metric.value === 'number' ? metric.value : metric.value}
+                  {metric.value}
                   {metric.unit ? ` ${metric.unit}` : ''}
                 </dd>
               </div>
@@ -417,6 +423,20 @@ export default function PsyReport({
         <a href={SITE_ORIGIN}>{new URL(SITE_ORIGIN).hostname}</a>
         <img src={`${BASE_PATH}/brand/psychipelago-site-qr.svg`} alt="群岛网站二维码" width={64} height={64} />
       </div>
+
+      {result.exposureAnswers?.length ? (
+        <details className="tc-psy-answers tc-pcl5-answers">
+          <summary>创伤事件答卷</summary>
+          <dl>
+            {result.exposureAnswers.map(({ label, answer }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+      ) : null}
 
       {(result.answers?.length ?? 0) > 0 && (
         <details className="tc-psy-answers">
