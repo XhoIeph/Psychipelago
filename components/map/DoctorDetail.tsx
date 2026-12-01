@@ -1,8 +1,7 @@
 'use client'
 
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import type { Doctor } from '@/lib/schema'
-import type { MapHospital } from './types'
+import type { MapDoctorProfile, MapHospital } from './types'
 
 export type DoctorDisorderStat = { id: string; label: string; count?: number }
 
@@ -16,7 +15,7 @@ export function DoctorDetail({
   name: string
   hospital: MapHospital
   disorders: DoctorDisorderStat[]
-  profile: Doctor | null
+  profile: MapDoctorProfile | null
   onBackToHospital: () => void
 }) {
   // 没有收录的字段写「无」并压成次一级颜色，不能留空行。
@@ -27,9 +26,8 @@ export function DoctorDetail({
   // 「评价」一律渲染：有评价显示原文，没有写「无」；与线索原文重复时两处文本相同，
   // 评价节不能凭空消失。数据侧的 evaluation_echoes_report 只留作分析，不在渲染里读。
   const clinic = field(profile?.department)
-  const note = field(profile?.note)
   // `evaluation_items` 是纯增量字段（没评价的医生没有这个键），每位医生可能有多条评价。
-  const ratingItems = ((profile as (Doctor & { evaluation_items?: { text?: string }[] }) | null)?.evaluation_items ?? [])
+  const ratingItems = (profile?.evaluation_items ?? [])
     .map((item) => item.text?.trim())
     .filter((text): text is string => Boolean(text))
 
@@ -65,10 +63,6 @@ export function DoctorDetail({
             <span className="tc-doctor-meta-value">{hospital.name}</span>
             <ChevronRight className="tc-row-chev" size={16} aria-hidden="true" />
           </button>
-        </p>
-        <p className="tc-doctor-meta tc-doctor-meta--note">
-          <span className="tc-doctor-meta-label">备注</span>
-          <span className={note.empty ? 'tc-doctor-meta-value is-empty' : 'tc-doctor-meta-value'}>{note.text}</span>
         </p>
       </div>
 

@@ -1,7 +1,7 @@
 import { gsap } from 'gsap'
 import type { MapHospital, MapProvinceStat } from '../components/map/types'
 import { MAP_MAX_ZOOM, MapPoint, project, unproject, fitMapBounds, fitProvinceFrame, type GeoPoint, type MapCamera, type MapPadding } from './map-camera'
-import { CHINA_BOUNDS, constrainChinaCenter } from './map-sidebar'
+import { CHINA_BOUNDS, chinaViewportKeep, constrainChinaCenter } from './map-sidebar'
 import { gcjCoordinateTree, type CoordinateTree } from './map-coordinates'
 import { mapNodeLayout, NODE_SPACING } from './map-nodes'
 import { NODE_ZOOM_THRESHOLD, showMapNodes } from './map-mode'
@@ -94,13 +94,14 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
       getMaxZoom: () => MAP_MAX_ZOOM,
     } as MapCamera,
     initialFrame.center,
-    48,
+    chinaViewportKeep(size),
   )
   const map = new sdk.Map(container, {
     mapStyle: options.theme === 'dark' ? 'amap://styles/grey' : 'amap://styles/whitesmoke',
     // 标注层压在矢量色块之上：否则省份密度填充会把底图文字染成灰绿。
     labelzIndex: 130,
     viewMode: '2D',
+    features: ['bg', 'road', 'point'],
     center: [initialTarget.lng, initialTarget.lat],
     zoom: initialFrame.zoom,
     zooms: [minZoom, MAP_MAX_ZOOM],
@@ -114,6 +115,7 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
   let readyFired = false
   let readyRaf = 0
   let settledFrames = 0
+  let basePaintedAt = 0
   const internalMap = map as unknown as AmapInternalMap
   const liveNodes = new Map<string, LiveNode>()
   let pinOrbit: { node: LiveNode; hide(): void } | undefined
@@ -148,7 +150,7 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
     move(point, zoom) {
       clearProvinceLift()
       clearPinOrbit()
-      const target = constrainChinaCenter({ ...camera, getZoom: () => zoom }, point, 48)
+      const target = constrainChinaCenter({ ...camera, getZoom: () => zoom }, point, chinaViewportKeep(size))
       map.setZoomAndCenter(zoom, [target.lng, target.lat], true)
     },
     endMove() { update() },
@@ -340,8 +342,10 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
   }
 
   function showProvinceLift() {
-    liftCanvas.width = size.x
-    liftCanvas.height = size.y
+    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    liftCanvas.width = Math.round(size.x * dpr)
+    liftCanvas.height = Math.round(size.y * dpr)
+    liftContext.setTransform(dpr, 0, 0, dpr, 0, 0)
     const sw = map.containerToLngLat(new sdk.Pixel(0, size.y))
     const ne = map.containerToLngLat(new sdk.Pixel(size.x, 0))
     if (liftLayer) {
@@ -582,22 +586,35 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
     return required.every((tile) => keys.has(tile.key))
   }
   function isInitialViewPainted() {
-    if (!internalMap.complete || !densityLoaded || cameraTween) return false
+    if (!internalMap.complete || !densityLoaded || cameraTween) {
+      basePaintedAt = 0
+      return false
+    }
     const yh = internalMap.Mv?.Yh
     if (yh) {
       const vec = Object.values(yh).find((src) => Array.isArray(src?._overlays))
       const overlays = vec?._overlays ?? []
       if (provinces.size > 0 && (overlays.length === 0 || overlays.some((item) => item && item._needUpdate))) {
+        basePaintedAt = 0
         return false
       }
-      if (!isSourceTilesLoaded(yh.nebula) || !isSourceTilesLoaded(yh.nebulaLabel)) {
-        return false
+      if (!basePaintedAt) basePaintedAt = performance.now()
+      const tilesReady = isSourceTilesLoaded(yh.nebula) && isSourceTilesLoaded(yh.nebulaLabel)
+      const dyn = internalMap.bZ?.dynamic
+      const dynReady = !(dyn && typeof dyn.get === 'function')
+        || Boolean(dyn.get('firstAllLoaded') && dyn.get('firstLabelDataAllLoaded') && dyn.get('firstPaint'))
+      if (!tilesReady || !dynReady) {
+        // On second SPA visits after map.destroy(), AMap paints from cache without re-populating `nebula.a_` or `firstPaint`.
+        if (performance.now() - basePaintedAt < 650) return false
+        internalMap.render?.()
       }
+      return true
     }
     const dyn = internalMap.bZ?.dynamic
     if (dyn && typeof dyn.get === 'function') {
       if (!dyn.get('firstAllLoaded') || !dyn.get('firstLabelDataAllLoaded') || !dyn.get('firstPaint')) {
-        return false
+        if (!basePaintedAt) basePaintedAt = performance.now()
+        if (performance.now() - basePaintedAt < 650) return false
       }
     }
     return true

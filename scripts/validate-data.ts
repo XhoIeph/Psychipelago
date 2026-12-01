@@ -62,6 +62,15 @@ function rejectPrivateFields(value: unknown, path: string): void {
 for (const [name, value] of Object.entries({ hospitals: hospitalsRaw, doctors: doctorsRaw, reports: reportsRaw })) {
   rejectPrivateFields(value, name)
 }
+for (const doctor of (doctorsRaw as { items?: Array<Record<string, unknown>> } | null)?.items ?? []) {
+  if ('note' in doctor) errors.push(`doctors.json → ${String(doctor.id)}: 公开数据不得包含医生备注`)
+}
+for (const report of (reportsRaw as { items?: Array<Record<string, unknown>> } | null)?.items ?? []) {
+  const context = report.evidence_context as Record<string, unknown> | undefined
+  if (context?.index_in_capture || context?.capture_scope) {
+    errors.push(`reports.json → ${String(report.id)}: 公开数据不得包含工作表、行号或本地快照路径`)
+  }
+}
 
 const disorders = parseOrReport('disorders.json', disordersFileSchema, disordersRaw) as
   | { items: Array<Record<string, unknown>> }
@@ -255,15 +264,23 @@ if (disorders && hospitals && doctors && reports && provinces) {
   }
   const statusSummary = [...statusCounts].map(([status, count]) => `${status} ${count}`).join('、')
   if (published === 0) errors.push(`reports.json: 一条已发布线索都没有（${statusSummary}），状态分布不像真实数据`)
-  if (reports.items.length < hospitals.items.length) {
-    errors.push(`reports.json: 线索数 ${reports.items.length} 少于机构数 ${hospitals.items.length}，烘焙多半只做了一半`)
+  // Roster-only doctors can keep a located institution visible without a lead.
+  // Validate the actual references instead of assuming every institution needs a report.
+  const referencedHospitalIds = new Set([
+    ...reports.items.map((report) => report.hospital_id).filter(Boolean),
+    ...doctors.items.map((doctor) => doctor.hospital_id).filter(Boolean),
+  ])
+  for (const hospital of hospitals.items) {
+    if (!referencedHospitalIds.has(hospital.id)) {
+      errors.push(`hospitals.json → ${hospital.id}: 没有线索或医生档案引用`)
+    }
   }
   // id 是位置的坐标，只有表序号、行号与段号；分享 id 与表名都不许出现在这里。
   const oddIds = reports.items
     .map((item) => String(item.id))
-    .filter((id) => !/^(?:kdocs-s\d+-r\d+(?:-p\d+)?|local-[a-z0-9-]+)$/u.test(id))
+    .filter((id) => !/^(?:lead-[a-f0-9]{16}(?:-d\d+)?(?:-p\d+)?|local-[a-z0-9-]+)$/u.test(id))
   for (const id of oddIds.slice(0, 5)) {
-    errors.push(`reports.json → ${id}: 线索 id 必须形如 kdocs-s1-r39 或 local-…，不得带表标识或分享 id`)
+    errors.push(`reports.json → ${id}: 线索 id 必须使用不含来源位置的标识`)
   }
 
   console.log(

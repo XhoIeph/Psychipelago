@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import PsyRunner from '@/components/psy/PsyRunner';
 import { CATALOGUE_BY_ID, CATALOGUE_ITEMS } from '@/lib/psy/catalogue';
+import { versionFamily } from '@/lib/psy/versions';
 
 export function generateStaticParams() {
   return CATALOGUE_ITEMS.map((item) => ({ id: item.id }));
@@ -24,5 +25,7 @@ export default async function ScalePage({ params }: { params: Promise<{ id: stri
   const { id } = await params;
   const item = CATALOGUE_BY_ID.get(id);
   if (!item) notFound();
-  return <PsyRunner key={item.id} item={item} />;
+  const family = versionFamily(id);
+  const versions = family ? CATALOGUE_ITEMS.filter((candidate) => versionFamily(candidate.id) === family) : [];
+  return <PsyRunner key={item.id} item={item} versions={versions} />;
 }

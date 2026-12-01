@@ -28,6 +28,15 @@ test('静态目录不能读出工作区与环境文件', () => {
   assert.equal(previewPath(root,'/index.html'),resolve(root,'index.html'))
 })
 
+test('静态预览将 Next 导出路由数据映射到其嵌套文件', () => {
+  const root = resolve('out')
+  assert.equal(previewPath(root,'/__next._tree.txt'),resolve(root,'__next._tree.txt'))
+  assert.equal(previewPath(root,'/map/__next._full.txt'),resolve(root,'map','__next._full.txt'))
+  assert.equal(previewPath(root,'/__next.!KHNpdGUp.__PAGE__.txt'),resolve(root,'__next.!KHNpdGUp','__PAGE__.txt'))
+  assert.equal(previewPath(root,'/map/__next.!KG1hcCk.map.__PAGE__.txt'),resolve(root,'map','__next.!KG1hcCk','map','__PAGE__.txt'))
+  assert.equal(previewPath(root,'/psy/pcl5/__next.!KHNpdGUp.psy.$d$id.__PAGE__.txt'),resolve(root,'psy','pcl5','__next.!KHNpdGUp','psy','$d$id','__PAGE__.txt'))
+})
+
 test('缺安全码返回 503，不假装地图服务已配置；静态入口仍可用', async () => {
   const server = createPreviewServer('public')
   await new Promise(resolve => server.listen(0,'127.0.0.1',resolve))

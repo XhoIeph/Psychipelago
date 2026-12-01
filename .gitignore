@@ -34,6 +34,9 @@ data/raw/
 # scratch space for collection runs (opencli json output, drafts)
 tmp/
 
+# local console sessions may contain source excerpts and review state
+/tools/console/runs/
+
 # env
 .env
 .env*.local

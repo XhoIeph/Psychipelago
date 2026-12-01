@@ -179,6 +179,7 @@ export function buildLocationIndex(
   manual: ManualLocation[],
 ): GeneratedLocations {
   const results = new Map<string, GeneratedLocation>()
+  const hospitalIds = new Set(hospitals.map(hospital => hospital.id))
   for (const result of evidence) {
     const hospitalId = evidenceHospitalId(result)
     if (!hospitalId || result.status !== 'geocoded' || !result.chosen) continue
@@ -188,7 +189,7 @@ export function buildLocationIndex(
   for (const entry of manual) {
     // 只合已经选定的记录：查到候选但还没人选，就没有坐标可画，
     // 这时仍用证据里的落点，别把已有的图钉弄没。
-    if (!entry.hospital_id || entry.status !== 'geocoded' || !entry.chosen) continue
+    if (!entry.hospital_id || !hospitalIds.has(entry.hospital_id) || entry.status !== 'geocoded' || !entry.chosen) continue
     results.set(entry.hospital_id, {
       hospital_id: entry.hospital_id,
       name: entry.name,

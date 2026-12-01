@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { mapHospitalInputs, wgs84ToGcj02, gcjCoordinateTree } from '../lib/map-coordinates.ts'
 import { gcj02ToWgs84 } from '../scripts/geocode-hospitals.ts'
 import { MAP_MAX_ZOOM, MapPoint, project, unproject, fitMapBounds } from '../lib/map-camera.ts'
-import { constrainChinaCenter } from '../lib/map-sidebar.ts'
+import { chinaViewportKeep, constrainChinaCenter } from '../lib/map-sidebar.ts'
 
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
 const hospitals = read('../data/curated/hospitals.json').items
@@ -72,6 +72,25 @@ test('全国构图装入桌面与窄屏，边界约束不产生反向区间', ()
       const visibleW = Math.min(width, se.x - (mid.x - width / 2)) - Math.max(0, nw.x - (mid.x - width / 2))
       const visibleH = Math.min(height, se.y - (mid.y - height / 2)) - Math.max(0, nw.y - (mid.y - height / 2))
       assert.ok(visibleW >= 47.9 && visibleH >= 47.9, `${width}×${height} 拖到 ${target.lat},${target.lng} 后中国只剩 ${visibleW}×${visibleH}`)
+    }
+  }
+})
+
+test('国内地图拖动边缘按视口比例保留中国范围', () => {
+  const bounds = [{ lat: 17.5, lng: 73 }, { lat: 53.8, lng: 135.5 }]
+  for (const [width, height] of [[320, 568], [390, 844], [1440, 960]]) {
+    const size = new MapPoint(width, height)
+    const frame = fitMapBounds(bounds, size, 0, [12, 12, 12, 12])
+    const keep = chinaViewportKeep(size)
+    const camera = { project, unproject, getSize: () => size, getZoom: () => frame.zoom }
+    const nw = project({ lat: bounds[1].lat, lng: bounds[0].lng }, frame.zoom)
+    const se = project({ lat: bounds[0].lat, lng: bounds[1].lng }, frame.zoom)
+    for (const target of [{ lat: 35, lng: 0 }, { lat: 35, lng: 180 }, { lat: 0, lng: 105 }, { lat: 70, lng: 105 }]) {
+      const center = project(constrainChinaCenter(camera, target, keep), frame.zoom)
+      const left = center.x - width / 2, top = center.y - height / 2
+      const visibleW = Math.min(width, se.x - left) - Math.max(0, nw.x - left)
+      const visibleH = Math.min(height, se.y - top) - Math.max(0, nw.y - top)
+      assert.ok(visibleW >= keep - .1 && visibleH >= keep - .1, width + '×' + height + ' 视口应保留至少 ' + keep + 'px 中国范围')
     }
   }
 })

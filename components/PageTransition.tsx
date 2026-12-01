@@ -7,6 +7,7 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useState,
   type MouseEvent,
   type ReactNode,
 } from 'react'
@@ -19,6 +20,7 @@ type TransitionPhase = 'idle' | 'entering' | 'holding' | 'settling' | 'exiting'
 type TransitionContextValue = {
   navigateWithTransition: (href: string) => void
   signalMapSettled: (ready: boolean) => void
+  mapRevealPending: boolean
 }
 
 const TransitionContext = createContext<TransitionContextValue | null>(null)
@@ -48,6 +50,7 @@ export function usePageTransition() {
 export function TransitionProvider({ children }: { children: ReactNode }) {
   const router = useRouter()
   const pathname = usePathname()
+  const [mapRevealPending, setMapRevealPending] = useState(false)
 
   const overlayRef = useRef<HTMLDivElement>(null)
   const waterRef = useRef<HTMLDivElement>(null)
@@ -184,6 +187,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     curtainTweenRef.current = null
     stopMgLoop()
     phaseRef.current = 'idle'
+    setMapRevealPending(false)
     targetPathRef.current = null
     needsMapReadyRef.current = false
     enterDoneRef.current = false
@@ -334,6 +338,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       curtainTweenRef.current?.kill()
 
       const needsMap = nextPath === '/map/'
+      setMapRevealPending(needsMap)
       phaseRef.current = 'entering'
       targetPathRef.current = nextPath
       needsMapReadyRef.current = needsMap
@@ -366,8 +371,8 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
   )
 
   const value = useMemo(
-    () => ({ navigateWithTransition, signalMapSettled }),
-    [navigateWithTransition, signalMapSettled],
+    () => ({ navigateWithTransition, signalMapSettled, mapRevealPending }),
+    [navigateWithTransition, signalMapSettled, mapRevealPending],
   )
 
   return (

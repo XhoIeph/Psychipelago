@@ -4,7 +4,7 @@ import { ChevronLeft, MapPin } from 'lucide-react'
 import { knownText } from '@/lib/hospital-row'
 import { splitDoctorNames } from '@/lib/doctor-leads'
 import { displayDisorderLabels } from '@/lib/disorder-labels'
-import type { MapHospital, MapLead } from './types'
+import type { MapDoctorProfile, MapHospital, MapLead } from './types'
 
 /** 没有 disorders 字段的旧线索不出标签，避免整站冒出一堆「其他」 */
 function disorderLabelsOf(lead: MapLead): string[] {
@@ -16,14 +16,6 @@ type LeadGroup = {
   names: string[]
   tags: string[]
   leads: MapLead[]
-}
-
-/** 只取卡片要用的档案字段；`department` / `note` 可能缺省，由 knownText 兜底。 */
-type DoctorCardProfile = {
-  hospital_id: string
-  name: string
-  department?: string | null
-  note?: string | null
 }
 
 /**
@@ -72,8 +64,7 @@ export function HospitalDetail({
   leads: MapLead[]
   /** 省份简称：返回按钮和没有城市时的兜底都写它。 */
   provinceName: string
-  /** 医生档案：只用来取卡片的诊室与备注，按 hospital_id + 医生名查。 */
-  doctorProfiles?: DoctorCardProfile[]
+  doctorProfiles?: MapDoctorProfile[]
   onBackToProvince: () => void
   onLocate: () => void
   onSelectDoctor: (name: string) => void
@@ -110,7 +101,6 @@ export function HospitalDetail({
         groupLeadsByDoctor(leads).map((group) => {
           const profile = profileFor(group.names)
           const department = knownText(profile?.department)
-          const note = knownText(profile?.note)
           return (
             <section key={group.key} className="tc-doctor-card">
               {(group.names.length > 0 || group.tags.length > 0) && (
@@ -127,7 +117,6 @@ export function HospitalDetail({
                 </p>
               )}
               <p className={department ? 'tc-doctor-card-dept' : 'tc-doctor-card-dept is-empty'}>{department || '暂无门诊收录'}</p>
-              <p className={note ? 'tc-doctor-card-note' : 'tc-doctor-card-note is-empty'}>{note || '暂无备注记录'}</p>
             </section>
           )
         })

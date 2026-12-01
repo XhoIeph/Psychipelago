@@ -2,6 +2,10 @@ import type { GeoPoint, MapCamera, MapProjection } from './map-camera.ts'
 
 export const CHINA_BOUNDS: [[number, number], [number, number]] = [[17.5, 73], [53.8, 135.5]]
 
+export function chinaViewportKeep(size: { x: number; y: number }) {
+  return Math.round(Math.max(48, Math.min(160, Math.min(size.x, size.y) * .18)))
+}
+
 // Insets are screen pixels; the geographic anchor stays centered in the visible area.
 export function sidebarCameraFrame(
   map: MapProjection,
@@ -23,10 +27,9 @@ export function sidebarCameraFrame(
 }
 
 // Constrain the requested camera before it reaches the renderer, not after a drag has painted.
-// The only rule is independent of zoom: China must keep at least `keep` pixels on screen, and the
-// center is free everywhere else. Requiring the country to cover the whole viewport (the old
-// rule) squeezed the allowed centers into a narrow band at intermediate zooms, so a phone could
-// never pan down to Guangdong and shrinking from z7 to z5 pulled the camera back north.
+// The center can pan freely while the requested minimum in-frame margin remains visible.
+// Requiring the country to cover the whole viewport squeezed intermediate-zoom panning, so a phone
+// could not pan down to Guangdong and shrinking from z7 to z5 pulled the camera back north.
 export function constrainChinaCenter(
   map: Pick<MapCamera, 'getZoom' | 'getSize' | 'project' | 'unproject'>,
   center: GeoPoint,

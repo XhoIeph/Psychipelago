@@ -62,7 +62,7 @@ function fitProjectedBounds(a: MapPoint, b: MapPoint, size: MapPoint, inset: num
 }
 
 export function fitMapBounds(bounds: readonly [GeoPoint, GeoPoint], size: MapPoint, inset: number, padding: MapPadding) {
-  return fitProjectedBounds(project(bounds[0], 0), project(bounds[1], 0), size, inset, padding, 2, MAP_MAX_ZOOM, 1)
+  return fitProjectedBounds(project(bounds[0], 0), project(bounds[1], 0), size, inset, padding, 2, MAP_MAX_ZOOM, 10)
 }
 
 export function fitProvinceFrame(bounds: readonly [GeoPoint, GeoPoint], pins: readonly GeoPoint[], size: MapPoint, inset: number, padding: MapPadding, minZoom: number) {

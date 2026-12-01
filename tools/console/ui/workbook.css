@@ -1,0 +1,12 @@
+.workbook-toolbar { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:12px var(--tc-gutter); border-bottom:1px solid var(--tc-border); background:var(--tc-surface); }
+.workbook-toolbar label { font-weight:600; }
+.workbook-file-input { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.workbook-review { padding:12px var(--tc-gutter); border-bottom:1px solid var(--tc-border); }
+.workbook-counts { display:flex; flex-wrap:wrap; gap:8px 16px; margin-bottom:12px; font-weight:600; }
+.workbook-table-wrap { max-height:55vh; overflow:auto; border:1px solid var(--tc-border); }
+.workbook-table { width:100%; border-collapse:collapse; min-width:960px; }
+.workbook-table th,.workbook-table td { padding:8px 10px; text-align:left; vertical-align:top; border-bottom:1px solid var(--tc-border); }
+.workbook-table th { position:sticky; top:0; z-index:1; background:var(--tc-surface); }
+.workbook-table textarea { width:100%; min-height:72px; resize:vertical; }
+.workbook-table .review-item { min-width:150px; max-width:240px; overflow-wrap:anywhere; }
+.workbook-table .review-actions { min-width:120px; }
