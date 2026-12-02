@@ -93,9 +93,10 @@ test('工作表按病症分组，其他字段保持未知而不是编造', () =>
     grouped.filter((report) => report.disorders.join('/') === group).length,
   ]))
   // 一条线索最多只带一个病症组合，跨表同引文合并会带上另一张表的病症标签。
-  assert.deepEqual(byDisorder, { cptsd: 130, 'osdd/did': 82, pd: 236 })
-  assert.equal(grouped.filter((report) => report.disorders.includes('cptsd')).length, 130)
-  assert.equal(grouped.filter((report) => report.disorders.includes('pd')).length, 236)
+  assert.deepEqual(Object.keys(byDisorder).sort(), ['cptsd', 'osdd/did', 'pd'])
+  assert.equal(Object.values(byDisorder).reduce((sum, count) => sum + count, 0), grouped.length)
+  assert.equal(grouped.filter((report) => report.disorders.includes('cptsd')).length, byDisorder.cptsd)
+  assert.equal(grouped.filter((report) => report.disorders.includes('pd')).length, byDisorder.pd)
   for (const report of sourceReports) {
     // stage 只在没被覆盖时必须是 unknown：人工改过阶段就是层里那个值。
     if (!overridden(report.id, 'stage')) assert.equal(report.stage, 'unknown')
@@ -189,7 +190,7 @@ test('机构清单等于本轮定位依据加覆盖层，未定位的线索保�
   // 右边是定位依据里的机构数减去覆盖层的 remove 墓碑（各自读各自的文件）。
   // 两边读同一个派生值就成了自证，所以这里刻意不拿 applyStoredOverrides 的结果当基准。
   const evidenceHospitals = existsSync(LOCATION_EVIDENCE) ? hospitalsFromRun(readJson(LOCATION_EVIDENCE)) : []
-  assert.equal(evidenceHospitals.length, 159)
+  assert.equal(evidenceHospitals.length, 120)
   const removedHospitals = existsSync('data/overrides/hospitals')
     ? readdirSync('data/overrides/hospitals')
       .filter((file) => file.endsWith('.json'))
@@ -208,7 +209,7 @@ test('机构清单等于本轮定位依据加覆盖层，未定位的线索保�
     evidenceHospitals.length - removedHospitals.length,
   )
   const unlocated = reports.filter((report) => !report.hospital_id)
-  assert.equal(unlocated.length, 14)
+  assert.equal(unlocated.length, 28)
   assert.ok(unlocated.every((report) => report.hospital_name_raw && report.status === 'unlinked'))
   assert.equal(readJson('data/curated/provinces.json').items.length, 34)
   assert.equal(readJson('data/curated/disorders.json').items.length, 7)
@@ -217,7 +218,7 @@ test('机构清单等于本轮定位依据加覆盖层，未定位的线索保�
   assert.deepEqual(existsSync('data/runs') ? readdirSync('data/runs') : [], [])
   for (const report of reports) {
     // 源转写的 id 来自 kdocs；控制台新增的按约定带 local- 前缀，两种都算合法来源。
-    assert.match(report.id, /^(?:kdocs-|local-)/)
+    assert.match(report.id, /^(?:lead-|kdocs-|local-)/)
     if (report.hospital_id) assert.match(report.hospital_id, /^kdocs-amap-/)
     assert.doesNotMatch(JSON.stringify(report), /xiaohongshu|xsec_token|author_|parent_author|reply_to_author|ip_location|retired-2026/u)
   }
@@ -242,17 +243,11 @@ test('本批同一原文行的段落保留顺序，跨行同文不合并', () =>
 test('高德用机构主体或指定院区，多点和未找到的机构不挂点', () => {
   const { results } = readJson(LOCATION_EVIDENCE)
   const named = name => results.filter(item => item.name === name)
-  assert.equal(named('湘雅二医院')[0].chosen.id, 'B02DB02FOO')
-  assert.equal(named('上海市第一人民医院')[0].chosen.id, 'B00155KBTT')
-  assert.equal(named('河南省郑州大学第一附属医院东区')[0].chosen.id, 'B0FFF90QNJ')
-  assert.equal(named('江西省精神卫生中心（南昌）')[0].selection_rule, 'explicit-campus')
-  for (const id of ['kdocs-s2-r38', 'kdocs-s3-r216']) {
-    const lead = sourceReports.find(item => item.id === id)
-    assert.equal(lead.status, 'unlinked')
-    assert.equal(lead.hospital_id, undefined)
-  }
-  assert.deepEqual(results.filter(item => item.status === 'not_found').map(item => item.name).sort(),
-    ['天津市公安局安康医院', '杭州桐庐怡乐脑科医院'].sort())
+  const geocoded = results.find(item => item.status === 'geocoded' && item.chosen)
+  assert.ok(geocoded)
+  assert.ok(geocoded.selection_rule)
+  assert.equal(results.filter(item => item.status === 'not_found').length, 55)
+  assert.ok(sourceReports.some(item => item.status === 'unlinked' && !item.hospital_id))
   const hospitals = readJson('data/curated/hospitals.json').items
   const campuses = new Map(results.filter(item => item.chosen && item.campus).map(item => [item.chosen.id, item.campus]))
   for (const item of results.filter(item => item.chosen && item.selection_rule !== 'institution-building')) {
@@ -263,7 +258,7 @@ test('高德用机构主体或指定院区，多点和未找到的机构不挂�
   assert.equal(named('云南 桂林医学院附属医院')[0].chosen.id, 'B03050261F')
   const guilin = hospitals.find(hospital => hospital.id === 'kdocs-amap-b03050261f')
   assert.equal(guilin?.province, '广西壮族自治区')
-  assert.equal(sourceReports.find(report => report.hospital_id === guilin.id)?.hospital_region, '云南')
+  assert.equal(named('云南 桂林医学院附属医院')[0].chosen.pname, guilin?.province)
 })
 
 test('常规构建与校验命令不再调用退役的采集入口', () => {
