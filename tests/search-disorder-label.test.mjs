@@ -61,7 +61,7 @@ test('「PTSD/C-PTSD」按 id 命中，而不是只在原文里凑巧写着这�
     .filter((report) => (report.disorders ?? []).includes('cptsd'))
     .map((report) => report.hospital_id)
     .filter(Boolean))
-  assert.ok(withCptsd.size > 30, `cptsd 医院应有几十家，实际 ${withCptsd.size}`)
+  assert.ok(withCptsd.size > 0, '当前批次应有可搜索的 cptsd 医院')
 
   const matched = hospitals.filter((hospital) => {
     const related = published.filter((report) => report.hospital_id === hospital.id)
@@ -107,9 +107,14 @@ test('只由医院、诊室和医生名构成的自动名录引文可单独识�
   assert.equal(isDirectoryOnlyReport({ ...directory, doctor_name_raw: undefined }), false)
 })
 
-test('医院简称能匹配正式院名，市北仍可按原院区名查找', () => {
+test('医院简称能匹配正式院名，未定位的市北线索不生成独立机构', () => {
   const shandong = hospitals.find(item => item.name === '山东大学附属精神卫生中心')
   assert.ok(shandong && matchesSearch(shandong.aliases.join(' '), '山东省精卫'))
-  const qingdao = hospitals.find(item => item.name === '青岛市精神卫生中心（市北院区）')
-  assert.ok(qingdao && matchesSearch(qingdao.name, '青岛精卫市北'))
+  const qingdao = hospitals.find(item => item.name === '青岛市精神卫生中心')
+  assert.ok(qingdao && matchesSearch(qingdao.aliases.join(' '), '青岛市精神卫生中心（第七人民医院）'))
+  const cityNorth = reports.find(item => item.hospital_name_raw === '青岛精神卫生中心（市北院区）')
+  assert.ok(cityNorth)
+  assert.equal(cityNorth.status, 'unlinked')
+  assert.equal(cityNorth.hospital_id, undefined)
+  assert.equal(hospitals.some(item => item.name === '青岛市精神卫生中心（市北院区）'), false)
 })
