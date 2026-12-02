@@ -8,7 +8,8 @@ import { chinaViewportKeep, constrainChinaCenter } from '../lib/map-sidebar.ts'
 
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
 const hospitals = read('../data/curated/hospitals.json').items
-const reports = read('../data/curated/reports.json').items.filter(report => report.status === 'published')
+const allReports = read('../data/curated/reports.json').items
+const reports = allReports.filter(report => report.status === 'published')
 const saved = read('../data/generated/locations.json').results
 
 test('每个有坐标的机构在地图上恰好一个点，点的线索数总和等于库里的已发布关联数', () => {
@@ -101,12 +102,13 @@ test('小范围构图不再被旧12级截断，仍遵守统一20级上限', () =
   assert.equal(frame.zoom,20)
 })
 
-test('青岛市北与高新各有高德原始坐标，未注明院区的名录不挂到高新', () => {
+test('青岛只保留已定位机构点，未定位线索与无本轮线索的院区不挂点', () => {
   const points = mapHospitalInputs(hospitals, reports, saved)
-  const north = points.find(point => point.name === '青岛市精神卫生中心（市北院区）')
-  const tech = points.find(point => point.name === '青岛市精神卫生中心高新院区')
-  assert.match(north.address, /南京路299号/u)
-  assert.match(tech.address, /振和路10号/u)
-  assert.notDeepEqual([tech.lng, tech.lat], [north.lng, north.lat])
-  assert.equal(tech.leads, 0)
+  const qingdao = points.find(point => point.name === '青岛市精神卫生中心')
+  const cityNorth = allReports.find(report => report.hospital_name_raw === '青岛精神卫生中心（市北院区）')
+  assert.match(qingdao.address, /南京路299号/u)
+  assert.equal(qingdao.leads, 1)
+  assert.ok(cityNorth && cityNorth.status === 'unlinked' && !cityNorth.hospital_id)
+  assert.equal(points.some(point => point.name.includes('市北院区')), false)
+  assert.equal(points.some(point => point.name.includes('高新院区')), false)
 })
