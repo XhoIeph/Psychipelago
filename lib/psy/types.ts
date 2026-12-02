@@ -40,6 +40,8 @@ export type PsyDimensionScore = {
 export type PsyMetric = { label: string; value: number | string; unit?: string; min?: number; max?: number };
 
 export type PsyAnswer = { id: number; text: string; value: number; scored: number; label?: string };
+export type PsyExposureAnswer = { label: string; answer: string };
+export type PsyPcl5Exposure = 'criterion-a' | 'lec5';
 
 export type PsyResult = {
   scaleId: string;
@@ -49,10 +51,11 @@ export type PsyResult = {
   scaleCategory: string;
   scaleDescription?: string;
   scaleTimeframe?: string;
-  primaryScore: number;
-  primaryMetric: PsyMetric;
+  primaryScore?: number;
+  primaryMetric?: PsyMetric;
   scoringVersion?: string;
   secondaryMetrics?: PsyMetric[];
+  secondaryMetricsTitle?: string;
   level: string;
   levelType?: string;
   badgeClass?: string;
@@ -65,6 +68,7 @@ export type PsyResult = {
   validityConclusion?: string;
   codeInterpretation?: string;
   answers?: PsyAnswer[];
+  exposureAnswers?: PsyExposureAnswer[];
   timestamp?: number;
   completedTimeFormatted?: string;
   durationSeconds?: number;
@@ -122,4 +126,6 @@ export type PsyCatalogueItem = {
   formVersion?: string;
   attribution?: { label: string; url: string };
   validationStudy?: { label: string; url: string };
+  relatedForms?: { label: string; url: string }[];
+  exposure?: PsyPcl5Exposure;
 };

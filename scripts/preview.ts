@@ -22,8 +22,22 @@ export function amapProxyTarget(url: URL, securityCode: string) {
 }
 
 export function previewPath(root: string, pathname: string) {
-  const path = resolve(root, `.${decodeURIComponent(pathname)}`)
-  return path === root || path.startsWith(`${root}${sep}`) ? path : undefined
+  const decoded = decodeURIComponent(pathname)
+  const segments = decoded.split('/').filter(Boolean)
+  const routeDataIndex = segments.findIndex(segment => segment.startsWith('__next.') && segment.endsWith('.txt'))
+  const routeDataName = routeDataIndex < 0 ? '' : segments[routeDataIndex]
+  const relative = routeDataIndex < 0
+    ? decoded
+    : routeDataName.startsWith('__next._')
+      ? decoded
+    : (() => {
+      const [marker, routeGroup, ...pageSegments] = segments[routeDataIndex].slice(0, -4).split('.')
+      if (marker !== '__next' || !routeGroup || pageSegments.length === 0) return undefined
+      return '/' + [...segments.slice(0, routeDataIndex), marker + '.' + routeGroup, ...pageSegments].join('/') + '.txt'
+    })()
+  if (!relative) return undefined
+  const path = resolve(root, '.' + relative)
+  return path === root || path.startsWith(root + sep) ? path : undefined
 }
 
 export function previewOptions(args: string[]) {

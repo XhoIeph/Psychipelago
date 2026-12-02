@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { MapApp } from '@/components/map/MapApp'
+import { MapPrivacyNotice } from '@/components/map/MapPrivacyNotice'
 import { formatPublishedAt, formatReportSource } from '@/lib/format'
 import { mapHospitalInputs } from '@/lib/map-coordinates'
 import mapLocations from '@/data/generated/locations.json'
@@ -71,7 +72,13 @@ export default function MapPage() {
       reports={publicReports}
       disorders={disorders}
       reportCounts={reportCounts}
-      doctorProfiles={doctors}
+      doctorProfiles={doctors.map(({ hospital_id, name, department, evaluation_items }) => ({
+        hospital_id,
+        name,
+        department,
+        evaluation_items: evaluation_items?.map(({ text }) => ({ text })),
+      }))}
+      privacyNotice={<MapPrivacyNotice />}
     />
   )
 }

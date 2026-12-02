@@ -1,18 +1,22 @@
 'use client'
 
 import Link from 'next/link'
-import { ChevronLeft, Info } from 'lucide-react'
+import { Check, ChevronDown, ChevronLeft, Info } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
 import PsyReport from './PsyReport'
+import Pcl5Exposure from './Pcl5Exposure'
 import { loadAssessment, loadEngine } from '@/lib/psy/registry'
+import { psyCategoryLabel } from '@/lib/psy/categories'
+import { FAMILY_DESCRIPTIONS, FAMILY_TITLES, VERSION_LABELS, versionFamily } from '@/lib/psy/versions'
 import type {
   PsyAnswer,
   PsyAssessment,
   PsyCatalogueItem,
   PsyEngine,
   PsyEngineConstructor,
+  PsyExposureAnswer,
   PsyOption,
   PsyQuestion,
   PsyResult,
@@ -20,7 +24,7 @@ import type {
 
 gsap.registerPlugin(useGSAP)
 
-type Phase = 'intro' | 'questions' | 'result'
+type Phase = 'intro' | 'exposure' | 'questions' | 'result'
 
 const draftKey = (id: string) => `tc.psy.draft.${id}`
 const resultKey = (id: string) => `tc.psy.result.${id}`
@@ -35,6 +39,7 @@ type Draft = {
   selected?: Record<number, number>
   page: number
   gender: number | null
+  exposureAnswers?: PsyExposureAnswer[]
   savedAt: number
 }
 
@@ -86,7 +91,17 @@ function pageSizeFor(total: number) {
   return total > 20 ? 10 : total
 }
 
-export default function PsyRunner({ item }: { item: PsyCatalogueItem }) {
+export default function PsyRunner({ item, versions }: { item: PsyCatalogueItem; versions: PsyCatalogueItem[] }) {
+  const [version, setVersion] = useState<PsyCatalogueItem | null>(null)
+  return <PsyForm key={version?.id ?? item.id} item={version ?? item} versions={versions} versionSelected={version !== null} onVersionChange={setVersion} />
+}
+
+function PsyForm({ item, versions, versionSelected, onVersionChange }: {
+  item: PsyCatalogueItem
+  versions: PsyCatalogueItem[]
+  versionSelected: boolean
+  onVersionChange(version: PsyCatalogueItem): void
+}) {
   const storageId = item.formVersion ? `${item.id}.${item.formVersion}` : item.id
   const [phase, setPhase] = useState<Phase>('intro')
   const [assessment, setAssessment] = useState<PsyAssessment | null>(null)
@@ -106,10 +121,18 @@ export default function PsyRunner({ item }: { item: PsyCatalogueItem }) {
   const consentRef = useRef<HTMLDialogElement>(null)
   const consentAccepted = useRef(false)
   const pendingDraft = useRef<Draft | undefined>(undefined)
+  const exposureAnswers = useRef<PsyExposureAnswer[] | undefined>(undefined)
   const topRef = useRef<HTMLDivElement | null>(null)
   const stageRef = useRef<HTMLDivElement | null>(null)
   const pageDirectionRef = useRef(1)
   const prevPhaseRef = useRef<Phase>('intro')
+  const [versionOpen, setVersionOpen] = useState(false)
+  const versionPickerRef = useRef<HTMLDivElement>(null)
+  const versionButtonRef = useRef<HTMLButtonElement>(null)
+  const hasVersions = versions.length > 1
+  const needsVersion = hasVersions && !versionSelected
+  const showFamilyOverview = needsVersion && versionFamily(item.id) === item.id
+  const formLinks = item.relatedForms?.filter(({ url }) => !versions.some((version) => url === `/psy/${version.id}/`))
 
   const questions = assessment?.questions ?? []
   const pageSize = pageSizeFor(questions.length)
@@ -119,6 +142,7 @@ export default function PsyRunner({ item }: { item: PsyCatalogueItem }) {
     [questions, page, pageSize]
   )
   const answeredCount = Object.keys(selected).length
+  const draftAnsweredCount = Object.keys(draftNotice?.selected ?? draftNotice?.answers ?? {}).length
   const progress = questions.length ? Math.round((answeredCount / questions.length) * 100) : 0
 
   useEffect(() => {
@@ -127,7 +151,7 @@ export default function PsyRunner({ item }: { item: PsyCatalogueItem }) {
     setPriorDraft(Boolean(item.formVersion && readJson<Draft>(draftKey(item.id))))
     const draft = readJson<Draft>(draftKey(storageId))
     const resumed = draft ? Object.keys(draft.selected ?? draft.answers ?? {}).length : 0
-    if (draft && resumed > 0) {
+    if (draft && (resumed > 0 || draft.exposureAnswers !== undefined)) {
       setDraftNotice(draft)
       setGender(draft.gender ?? readJson<number>(GENDER_KEY))
     } else {
@@ -138,6 +162,19 @@ export default function PsyRunner({ item }: { item: PsyCatalogueItem }) {
   const scrollTop = useCallback(() => {
     topRef.current?.scrollIntoView({ block: 'start', behavior: 'auto' })
   }, [])
+
+  useEffect(() => {
+    if (versionSelected) versionButtonRef.current?.focus()
+  }, [versionSelected])
+
+  useEffect(() => {
+    if (!versionOpen) return
+    const closeOnOutside = (event: PointerEvent) => {
+      if (!versionPickerRef.current?.contains(event.target as Node)) setVersionOpen(false)
+    }
+    document.addEventListener('pointerdown', closeOnOutside)
+    return () => document.removeEventListener('pointerdown', closeOnOutside)
+  }, [versionOpen])
 
   useGSAP(
     () => {
@@ -182,7 +219,7 @@ export default function PsyRunner({ item }: { item: PsyCatalogueItem }) {
       })
       return () => media.revert()
     },
-    { scope: topRef, dependencies: [phase, page] },
+    { scope: topRef, dependencies: [phase, page, versionSelected], revertOnUpdate: true },
   )
 
   const start = useCallback(
@@ -225,7 +262,8 @@ export default function PsyRunner({ item }: { item: PsyCatalogueItem }) {
         pageDirectionRef.current = 1
         setPage(restore?.page ?? 0)
         setDraftNotice(null)
-        setPhase('questions')
+        exposureAnswers.current = restore?.exposureAnswers
+        setPhase(item.exposure && !restore ? 'exposure' : 'questions')
         scrollTop()
       } catch (error) {
         setLoadError(error instanceof Error ? error.message : '量表加载失败')
@@ -233,7 +271,7 @@ export default function PsyRunner({ item }: { item: PsyCatalogueItem }) {
         setLoading(false)
       }
     },
-    [gender, item.id, scrollTop]
+    [gender, item.id, item.exposure, scrollTop]
   )
 
   const saveDraft = useCallback(
@@ -243,6 +281,7 @@ export default function PsyRunner({ item }: { item: PsyCatalogueItem }) {
         selected: choices,
         page: draftPage,
         gender,
+        exposureAnswers: exposureAnswers.current,
         savedAt: Date.now(),
       } satisfies Draft)
     },
@@ -285,7 +324,7 @@ export default function PsyRunner({ item }: { item: PsyCatalogueItem }) {
       return
     }
     const computed = engine.computeResult()
-    const stamped: PsyResult = { ...computed, answers: computed.answers as PsyAnswer[] }
+    const stamped: PsyResult = { ...computed, answers: computed.answers as PsyAnswer[], exposureAnswers: exposureAnswers.current }
     writeJson(resultKey(storageId), stamped)
     try {
       window.localStorage.removeItem(draftKey(storageId))
@@ -316,7 +355,7 @@ export default function PsyRunner({ item }: { item: PsyCatalogueItem }) {
   const genderMissing = item.requiresGender && gender === null
 
   const requestStart = (draft?: Draft) => {
-    if (loading || genderMissing) return
+    if (needsVersion || loading || genderMissing) return
     if (consentAccepted.current) {
       void start(draft)
       return
@@ -341,9 +380,9 @@ export default function PsyRunner({ item }: { item: PsyCatalogueItem }) {
           <h2 id="psy-consent-title">测评前必读与免责声明</h2>
         </header>
         <ul className="tc-psy-consent-list">
-          <li><strong>测评用途</strong><p>量表可用于心理健康科普和自我评估，结果不构成医学诊断或治疗建议。需要诊断或治疗时，请咨询专业人员。</p></li>
-          <li><strong>怎么看结果</strong><p>作答时的状态和环境会影响结果。请结合题目所问的时间范围理解分数，不必用一次结果给自己贴标签。</p></li>
-          <li><strong>隐私保护</strong><p>答案、草稿和结果保存在当前浏览器的本地存储中，方便续答和回看。作答不会上传到群岛服务器。</p></li>
+          <li><strong>测评用途</strong><p>量表用于心理健康科普与自我评估，不作为医学诊断或治疗依据；如有相关需求，请寻求专业人员评估与协助。</p></li>
+          <li><strong>查看结果</strong><p>作答时的身心状态与所处环境会影响得分，解读时请结合量表规定的时间范围，避免以单次结果定义自身状况。</p></li>
+          <li><strong>隐私保护</strong><p>草稿、作答与结果仅保存在当前浏览器的本地存储中，便于继续作答或查阅，数据不会上传至任何服务器。</p></li>
         </ul>
         <form className="tc-psy-consent-form" onSubmit={(event) => {
           event.preventDefault()
@@ -366,19 +405,19 @@ export default function PsyRunner({ item }: { item: PsyCatalogueItem }) {
       <div ref={stageRef}>
       {phase === 'intro' && (
         <section className="tc-psy-intro">
-          <h1>{item.fullName}</h1>
+          <h1>{showFamilyOverview ? FAMILY_TITLES[item.id] ?? item.fullName : item.fullName}</h1>
           <p className="tc-psy-subtitle">{item.name}</p>
           <ul className="tc-doctor-disorders tc-psy-tags" aria-label="量表信息">
             <li>
-              <span>{item.category}</span>
+              <span>{psyCategoryLabel(item.category)}</span>
             </li>
-            <li>
+            {!showFamilyOverview && <li>
               <span>{item.questionCount} 题</span>
-            </li>
+            </li>}
           </ul>
-          <p className="tc-psy-lead">{item.description}</p>
+          <p className="tc-psy-lead">{showFamilyOverview ? FAMILY_DESCRIPTIONS[item.id] ?? item.description : item.description}</p>
 
-          <div className="tc-psy-instructions">
+          {!showFamilyOverview && <div className="tc-psy-instructions">
             <h2>作答说明</h2>
             <p>{item.instructions}</p>
             {item.timeframe && !item.instructions?.includes(item.timeframe) && (
@@ -388,11 +427,16 @@ export default function PsyRunner({ item }: { item: PsyCatalogueItem }) {
             )}
             {item.attribution && <p className="tc-psy-note"><a href={item.attribution.url}>{item.attribution.label}</a></p>}
             {item.validationStudy && <p className="tc-psy-note"><a href={item.validationStudy.url}>{item.validationStudy.label}</a></p>}
-          </div>
+            {formLinks?.map(({ label, url }) => (
+              <p className="tc-psy-note" key={url}>
+                {url.startsWith('/') ? <Link href={url}>{label}</Link> : <a href={url}>{label}</a>}
+              </p>
+            ))}
+          </div>}
 
-          {priorDraft && <p className="tc-psy-note">旧版草稿仍保存在此浏览器。题面已更新，当前版本需重新作答。</p>}
+          {priorDraft && !needsVersion && <p className="tc-psy-note">旧版草稿仍保存在此浏览器。题面已更新，当前版本需重新作答。</p>}
 
-          {item.requiresGender && (
+          {item.requiresGender && !needsVersion && (
             <fieldset className="tc-psy-gender">
               <legend>这份量表的常模按性别分组，需要先选一个</legend>
               <div className="tc-psy-gender-options">
@@ -418,9 +462,9 @@ export default function PsyRunner({ item }: { item: PsyCatalogueItem }) {
             </fieldset>
           )}
 
-          {draftNotice && (
+          {draftNotice && !needsVersion && (
             <div className="tc-psy-banner" role="status">
-              <p>上次作答没提交，已答 {Object.keys(draftNotice.selected ?? draftNotice.answers ?? {}).length} 题。</p>
+              <p>{draftAnsweredCount ? '上次作答没提交，已答 ' + draftAnsweredCount + ' 题。' : '有一份未提交的作答草稿。'}</p>
               <div className="tc-psy-banner-actions">
                 <button type="button" className="tc-button tc-button--active" disabled={loading || genderMissing} onClick={() => requestStart(draftNotice)}>
                   继续上次
@@ -450,15 +494,57 @@ export default function PsyRunner({ item }: { item: PsyCatalogueItem }) {
           )}
 
           <div className="tc-psy-intro-actions">
-            <button
-              type="button"
-              className="tc-button tc-button--active"
-              disabled={loading || genderMissing}
-              onClick={() => requestStart(draftNotice ?? undefined)}
-            >
-              {loading ? '加载中…' : '开始作答'}
-            </button>
-            {genderMissing && <span className="tc-psy-note">先选性别，才能对正常模</span>}
+            <div className={hasVersions ? 'tc-psy-version-picker' : undefined} ref={versionPickerRef}
+              onBlur={(event) => {
+                if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setVersionOpen(false)
+              }}
+              onKeyDown={(event) => {
+                if (event.key !== 'Escape' || !versionOpen) return
+                event.preventDefault()
+                versionButtonRef.current?.focus()
+                setVersionOpen(false)
+              }}>
+              {hasVersions && (
+                <>
+                  <button type="button" ref={versionButtonRef} className="tc-button tc-psy-version-trigger"
+                    aria-controls="psy-version-options" aria-expanded={versionOpen}
+                    aria-label={versionSelected ? '选择版本：' + VERSION_LABELS[item.id] : undefined}
+                    onClick={() => setVersionOpen(!versionOpen)}>
+                    <span>{versionSelected ? VERSION_LABELS[item.id] : '选择版本'}</span>
+                    <ChevronDown size={16} aria-hidden="true" />
+                  </button>
+                  <ul id="psy-version-options" className="tc-psy-versions" aria-label="可选版本"
+                    data-open={versionOpen} inert={!versionOpen}>
+                    {versions.map((version) => {
+                      const active = versionSelected && version.id === item.id
+                      return (
+                        <li key={version.id}>
+                          <button type="button" className="tc-psy-version" aria-pressed={active} onClick={() => {
+                            versionButtonRef.current?.focus({ preventScroll: true })
+                            setVersionOpen(false)
+                            onVersionChange(version)
+                          }}>
+                            <span className="tc-psy-version-name">{VERSION_LABELS[version.id]}</span>
+                            <span className="tc-psy-version-meta">{version.questionCount} 题{version.timeframe && ' · ' + version.timeframe}</span>
+                            {active && <Check size={16} aria-hidden="true" />}
+                          </button>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </>
+              )}
+              <button
+                type="button"
+                className="tc-button tc-button--active"
+                disabled={needsVersion || loading || genderMissing}
+                onFocus={() => setVersionOpen(false)}
+                onClick={() => requestStart(draftNotice ?? undefined)}
+              >
+                {loading ? '加载中…' : '开始作答'}
+              </button>
+            </div>
+            {genderMissing && !needsVersion && <span className="tc-psy-note">先选性别，才能对正常模</span>}
             {savedResult && (
               <button
                 type="button"
@@ -483,6 +569,15 @@ export default function PsyRunner({ item }: { item: PsyCatalogueItem }) {
             )}
           </div>
         </section>
+      )}
+
+      {phase === 'exposure' && item.exposure && (
+        <Pcl5Exposure mode={item.exposure} answers={exposureAnswers.current} onContinue={(answers) => {
+          exposureAnswers.current = answers
+          saveDraft(selected, page)
+          setPhase('questions')
+          scrollTop()
+        }} />
       )}
 
       {phase === 'questions' && (
@@ -545,9 +640,17 @@ export default function PsyRunner({ item }: { item: PsyCatalogueItem }) {
           )}
 
           <div className="tc-psy-quiz-actions">
-            <button type="button" className="tc-button tc-button--ghost" disabled={page === 0} onClick={() => goPage(-1)}>
-              上一页
-            </button>
+            {page === 0 && item.exposure ? (
+              <button type="button" className="tc-button tc-button--ghost" onClick={() => {
+                setPageError(null)
+                setPhase('exposure')
+                scrollTop()
+              }}>返回事件问题</button>
+            ) : (
+              <button type="button" className="tc-button tc-button--ghost" disabled={page === 0} onClick={() => goPage(-1)}>
+                上一页
+              </button>
+            )}
             {page < pageCount - 1 ? (
               <button type="button" className="tc-button tc-button--active" onClick={() => goPage(1)}>
                 下一页

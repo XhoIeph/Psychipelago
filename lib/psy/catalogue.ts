@@ -1,23 +1,9 @@
 import raw from '@/data/psy/catalogue.json'
+import type { PsyCatalogueItem } from './types'
 
-export type CatalogueItem = {
-  id: string
-  name: string
-  fullName: string
-  englishName: string
-  category: string
-  duration: number
-  timeframe: string
-  description: string
-  instructions: string
-  questionCount: number
-  requiresGender: boolean
-  crisis: boolean
-  formVersion?: string
-  attribution?: { label: string; url: string }
-  validationStudy?: { label: string; url: string }
-  references?: { original: string[]; chineseValidation: string[] }
-}
-
-export const CATALOGUE_ITEMS: CatalogueItem[] = (raw as { items: CatalogueItem[] }).items
+export const CATALOGUE_ITEMS: PsyCatalogueItem[] = raw.items.map(({ exposure, ...item }) => {
+  if (exposure === undefined) return item
+  if (exposure === 'criterion-a' || exposure === 'lec5') return { ...item, exposure }
+  throw new Error(`Unknown exposure form for ${item.id}: ${exposure}`)
+})
 export const CATALOGUE_BY_ID = new Map(CATALOGUE_ITEMS.map((item) => [item.id, item]))

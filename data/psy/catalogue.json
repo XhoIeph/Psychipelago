@@ -17,6 +17,35 @@
       "attribution": {
         "label": "简体中文版由 Grace W. K. Ho（2017）翻译",
         "url": "https://www.traumameasuresglobal.com/ptsd"
+      },
+      "relatedForms": [
+        {
+          "label": "ITQ-CA 儿童和青少年版（7–17 岁）",
+          "url": "/psy/itqca/"
+        }
+      ]
+    },
+    {
+      "id": "itqca",
+      "name": "ITQ-CA",
+      "fullName": "国际创伤问卷（儿童和青少年版）",
+      "englishName": "International Trauma Questionnaire — Child and Adolescent Version",
+      "category": "创伤与解离",
+      "duration": 4,
+      "timeframe": "过去一个月",
+      "description": "适用于 7–17 岁，了解过去一个月的创伤后应激、自我组织困难和生活影响。",
+      "instructions": "请想一件现在最困扰你的事，再按过去一个月的实际感受作答。你不需要在这里写出发生了什么。",
+      "questionCount": 22,
+      "requiresGender": false,
+      "crisis": false,
+      "formVersion": "itqca-zh-tmg-22",
+      "attribution": {
+        "label": "Trauma Measures Global 简体中文题本",
+        "url": "https://static.wixstatic.com/ugd/be25b4_473dc674b22e49d6a29e2f6e04b64cf2.pdf"
+      },
+      "validationStudy": {
+        "label": "中文版验证研究",
+        "url": "https://link.springer.com/article/10.1186/s13034-022-00497-4"
       }
     },
     {
@@ -35,7 +64,143 @@
       "attribution": {
         "label": "中文版沿用本站原有 PSYMETRA 题面。美国国家 PTSD 中心公布的原版与评分说明",
         "url": "https://www.ptsd.va.gov/professional/assessment/adult-sr/ptsd-checklist.asp"
-      }
+      },
+      "relatedForms": [
+        {
+          "label": "过去一周版",
+          "url": "/psy/pcl5week/"
+        },
+        {
+          "label": "过去一个月 · EPINET 简体中文版",
+          "url": "/psy/pcl5epinet/"
+        },
+        {
+          "label": "附 Criterion A",
+          "url": "/psy/pcl5criterion/"
+        },
+        {
+          "label": "附 LEC-5 与 Criterion A",
+          "url": "/psy/pcl5lec/"
+        },
+        {
+          "label": "洛杉矶县发布的简体和繁体中文题本",
+          "url": "https://dmh.lacounty.gov/outcomes/pcl-5/"
+        }
+      ]
+    },
+    {
+      "id": "pcl5epinet",
+      "name": "PCL-5",
+      "fullName": "创伤后应激障碍检查量表（EPINET 简体中文版）",
+      "englishName": "PTSD Checklist for DSM-5",
+      "category": "创伤与解离",
+      "duration": 5,
+      "timeframe": "过去一个月",
+      "description": "EPINET 简体中文题本，回顾过去一个月的创伤后应激症状。",
+      "instructions": "请回想过去一个月，选择每个问题给你带来的困扰程度。",
+      "questionCount": 20,
+      "requiresGender": false,
+      "crisis": false,
+      "formVersion": "pcl5-zh-epinet-2021",
+      "attribution": {
+        "label": "EPINET 数据协调中心简体译本（2021）",
+        "url": "https://nationalepinet.org/wp-content/uploads/2021/05/PCL-5-2-26-21-SC.pdf"
+      },
+      "relatedForms": [
+        {
+          "label": "过去一个月 · PSYMETRA 中文版",
+          "url": "/psy/pcl5/"
+        },
+        {
+          "label": "过去一周版",
+          "url": "/psy/pcl5week/"
+        }
+      ]
+    },
+    {
+      "id": "pcl5week",
+      "name": "PCL-5",
+      "fullName": "创伤后应激障碍检查量表（过去一周）",
+      "englishName": "PTSD Checklist for DSM-5",
+      "category": "创伤与解离",
+      "duration": 4,
+      "timeframe": "过去一周",
+      "description": "记录过去一周的创伤后应激症状，提供总分和各组症状得分。",
+      "instructions": "请回想同一件痛苦经历，按过去一周这些问题给你带来的困扰程度作答。",
+      "questionCount": 20,
+      "requiresGender": false,
+      "crisis": false,
+      "formVersion": "pcl5-zh-psymetra-week",
+      "attribution": {
+        "label": "中文题项沿用 PSYMETRA · 美国国家 PTSD 中心过去一周原表",
+        "url": "https://www.ptsd.va.gov/professional/assessment/documents/PCL5_Standard_form_week.PDF"
+      },
+      "relatedForms": [
+        {
+          "label": "过去一个月版",
+          "url": "/psy/pcl5/"
+        }
+      ]
+    },
+    {
+      "id": "pcl5criterion",
+      "name": "PCL-5",
+      "fullName": "创伤后应激障碍检查量表（附 Criterion A）",
+      "englishName": "PTSD Checklist for DSM-5",
+      "category": "创伤与解离",
+      "duration": 7,
+      "timeframe": "过去一个月",
+      "description": "先完成创伤事件问题，再回顾过去一个月的 20 项症状。",
+      "instructions": "可以跳过事件问题。答症状题时，请围绕同一件事回顾过去一个月。",
+      "questionCount": 20,
+      "requiresGender": false,
+      "crisis": false,
+      "formVersion": "pcl5criterion-zh-site-1",
+      "attribution": {
+        "label": "VA 英文原表 · 事件问题采用本站简体译本",
+        "url": "https://www.ptsd.va.gov/professional/assessment/documents/PCL5_criterionA_form.PDF"
+      },
+      "relatedForms": [
+        {
+          "label": "EPINET 简体中文症状题本",
+          "url": "https://nationalepinet.org/wp-content/uploads/2021/05/PCL-5-2-26-21-SC.pdf"
+        },
+        {
+          "label": "返回标准版",
+          "url": "/psy/pcl5/"
+        }
+      ],
+      "exposure": "criterion-a"
+    },
+    {
+      "id": "pcl5lec",
+      "name": "PCL-5",
+      "fullName": "创伤后应激障碍检查量表（附 LEC-5 与 Criterion A）",
+      "englishName": "PTSD Checklist for DSM-5",
+      "category": "创伤与解离",
+      "duration": 12,
+      "timeframe": "过去一个月",
+      "description": "先填写生活事件清单和创伤事件问题，再回顾过去一个月的 20 项症状。",
+      "instructions": "可以跳过事件问题。答症状题时，请围绕同一件事回顾过去一个月。",
+      "questionCount": 20,
+      "requiresGender": false,
+      "crisis": false,
+      "formVersion": "pcl5lec-zh-site-1",
+      "attribution": {
+        "label": "VA 英文原表 · 事件问题采用本站简体译本",
+        "url": "https://www.ptsd.va.gov/professional/assessment/documents/PCL-5_LEC_criterionA.pdf"
+      },
+      "relatedForms": [
+        {
+          "label": "EPINET 简体中文症状题本",
+          "url": "https://nationalepinet.org/wp-content/uploads/2021/05/PCL-5-2-26-21-SC.pdf"
+        },
+        {
+          "label": "返回标准版",
+          "url": "/psy/pcl5/"
+        }
+      ],
+      "exposure": "lec5"
     },
     {
       "id": "des2",
@@ -126,7 +291,129 @@
       "attribution": {
         "label": "中文题面来源：PSYMETRA",
         "url": "https://psymetra.underlined.ink/"
-      }
+      },
+      "relatedForms": [
+        {
+          "label": "LPFS-SR 完整自评版 · 80 题",
+          "url": "/psy/lpfssr/"
+        }
+      ]
+    },
+    {
+      "id": "lpfssr",
+      "name": "LPFS-SR",
+      "fullName": "人格功能水平量表（完整自评版）",
+      "englishName": "Level of Personality Functioning Scale — Self Report",
+      "category": "人格与情绪调节",
+      "duration": 14,
+      "timeframe": "",
+      "description": "80 题版，评估身份认同、自我导向、共情和亲密关系。",
+      "instructions": "请按每项陈述符合你实际情况的程度作答。",
+      "questionCount": 80,
+      "requiresGender": false,
+      "crisis": false,
+      "formVersion": "lpfssr-zh-site-80",
+      "attribution": {
+        "label": "本站简体译本所据的英文原表与计分键",
+        "url": "https://supp.apa.org/psycarticles/supplemental/pas0000450/LevelQuesForm.pdf"
+      },
+      "relatedForms": [
+        {
+          "label": "LPFS-BF 2.0 · 12 题",
+          "url": "/psy/lpfsbf/"
+        }
+      ]
+    },
+    {
+      "id": "dlopfqsf",
+      "name": "DLOPFQ-SF",
+      "fullName": "DSM-5 人格功能水平问卷（简版）",
+      "englishName": "DSM-5 Levels of Personality Functioning Questionnaire — Short Form",
+      "category": "人格与情绪调节",
+      "duration": 4,
+      "timeframe": "",
+      "description": "按人际关系、工作或学习两种情境分别评估人格功能。",
+      "instructions": "同一组 24 个陈述要回答两次。请先按你在人际关系中的情况作答，再按工作或学习中的情况作答。",
+      "questionCount": 48,
+      "requiresGender": false,
+      "crisis": false,
+      "formVersion": "dlopfqsf-zh-site-24x2",
+      "attribution": {
+        "label": "本站简体译本所据的英文题本（附录 A）",
+        "url": "https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=toledo1734100982776123&disposition=inline"
+      },
+      "validationStudy": {
+        "label": "简版编制与验证研究",
+        "url": "https://commons.emich.edu/fac_sch2020/74/"
+      },
+      "relatedForms": [
+        {
+          "label": "DLOPFQ 完整版 · 132 项原始研究",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29215901/"
+        }
+      ]
+    },
+    {
+      "id": "pid5",
+      "name": "PID-5",
+      "fullName": "DSM-5 人格量表（成人完整版）",
+      "englishName": "Personality Inventory for DSM-5 — Adult",
+      "category": "人格与情绪调节",
+      "duration": 37,
+      "timeframe": "",
+      "description": "评估成人的五个人格特质域和 25 项具体特质。",
+      "instructions": "请按每项陈述符合你平时情况的程度作答。",
+      "questionCount": 220,
+      "requiresGender": false,
+      "crisis": false,
+      "formVersion": "pid5-zh-dsm5-220",
+      "attribution": {
+        "label": "DSM-5 在线量表中文翻译小组",
+        "url": "https://www.mhealthu.com/index.php/list_liangbiao/120/267?page=2"
+      },
+      "validationStudy": {
+        "label": "中国样本研究（220 题）",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33841206/"
+      },
+      "relatedForms": [
+        {
+          "label": "PID-5-BF 成人简版 · 25 题",
+          "url": "/psy/pid5bf/"
+        },
+        {
+          "label": "下载中文完整版（Word）",
+          "url": "https://www.mhealthu.com/uploads/enclosure/201905/20190508124026701466463.docx"
+        }
+      ]
+    },
+    {
+      "id": "pid5bf",
+      "name": "PID-5-BF",
+      "fullName": "DSM-5 人格量表（成人简版）",
+      "englishName": "Personality Inventory for DSM-5 — Brief Form",
+      "category": "人格与情绪调节",
+      "duration": 5,
+      "timeframe": "",
+      "description": "25 题版，提供总分及五个人格特质域的平均分。",
+      "instructions": "请按每项陈述符合你平时情况的程度作答。",
+      "questionCount": 25,
+      "requiresGender": false,
+      "crisis": false,
+      "formVersion": "pid5bf-zh-dsm5-25",
+      "attribution": {
+        "label": "DSM-5 在线量表中文翻译小组译本 · 第 25 题按 APA 原题校订",
+        "url": "https://www.mhealthu.com/index.php/list_liangbiao/120/267?page=2"
+      },
+      "relatedForms": [
+        {
+          "label": "PID-5 成人完整版 · 220 题",
+          "url": "/psy/pid5/"
+        },
+        {
+          "label": "下载中文简版（Word）",
+          "url": "https://www.mhealthu.com/uploads/enclosure/201905/201905081240121062958534.docx"
+        }
+      ]
     },
     {
       "id": "pdq4plus",

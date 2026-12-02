@@ -87,6 +87,87 @@ function scoredWith(assessment, valueFor) {
   return engine.computeResult()
 }
 
+test('PID-5 adult full form reverse-codes individual items and averages the three facets per domain', async () => {
+  const assessment = await loadAssessment('pid5')
+  const result = scoredWith(assessment, ({ id }) => id === 18 || id === 79 || id === 12 ? 3 : 0)
+  assert.equal(result.answers.length, 220)
+  assert.equal(result.answers[6].scored, 3)
+  assert.equal(result.primaryScore, undefined)
+  assert.equal(result.secondaryMetrics.length, 25)
+  assert.equal(result.secondaryMetrics.find(({ label }) => label === '焦虑').value, 0.67)
+  assert.equal(result.dimensionScores[0].score, 0.51)
+})
+
+test('PID-5-BF uses the original item order and 0–3 domain means', async () => {
+  const assessment = await loadAssessment('pid5bf')
+  assert.match(assessment.questions[3].text, /不重要/)
+  const result = scoredWith(assessment, ({ id }) => id === 4 ? 3 : 0)
+  assert.equal(result.primaryScore, 3)
+  assert.deepEqual(result.dimensionScores.map(({ score, max }) => [score, max]), [[0, 3], [0.6, 3], [0, 3], [0, 3], [0, 3]])
+  assert.equal(result.level, '')
+})
+
+test('ITQ-CA tallies the symptom groups and binary functional impacts separately', async () => {
+  const assessment = await loadAssessment('itqca')
+  const only = (...ids) => scoredWith(assessment, ({ id, options }) => ids.includes(id) ? (options ? 1 : 2) : 0)
+  const ptsd = [1, 3, 5]
+  const dso = [12, 14, 16]
+  assert.equal(only(...ptsd, ...dso).classification, 'below-threshold')
+  assert.equal(only(...ptsd, ...dso, 7).classification, 'ptsd')
+  const result = only(...ptsd, ...dso, 7, 18)
+  assert.equal(result.classification, 'cptsd')
+  assert.equal(result.primaryScore, 12)
+  assert.deepEqual(result.secondaryMetrics.map(({ value, max }) => [value, max]), [[6, 24], [6, 24], [1, 5], [1, 5]])
+})
+
+test('past-week PCL-5 calculates symptom scores without applying the monthly reference cutoff', async () => {
+  const assessment = await loadAssessment('pcl5week')
+  const result = scoredWith(assessment, () => 4)
+  assert.equal(result.primaryScore, 80)
+  assert.equal(result.level, '')
+  assert.equal(result.scaleTimeframe, '过去一周')
+  assert.deepEqual(result.dimensionScores.map(({ score }) => score), [20, 8, 28, 24])
+})
+
+test('EPINET PCL-5 preserves the monthly score and uses a separate translated form', async () => {
+  const assessment = await loadAssessment('pcl5epinet')
+  assert.notEqual(assessment.questions[0].text, (await loadAssessment('pcl5')).questions[0].text)
+  const result = scoredWith(assessment, ({ id }) => id <= 8 ? 4 : Number(id === 20))
+  assert.equal(result.scaleTimeframe, '过去一个月')
+  assert.equal(result.primaryScore, 33)
+  assert.equal(result.level, '达到筛查参考值')
+})
+
+test('PCL-5 formats with exposure forms score the same 20 monthly symptom items', async () => {
+  const standard = await loadAssessment('pcl5epinet')
+  for (const id of ['pcl5criterion', 'pcl5lec']) {
+    const form = await loadAssessment(id)
+    assert.deepEqual(form.questions, standard.questions)
+    const result = scoredWith(form, () => 4)
+    assert.equal(result.primaryScore, 80)
+    assert.equal(result.scaleId, id)
+  }
+})
+
+test('LPFS-SR applies the signed original weights and sums the four subscales', async () => {
+  const assessment = await loadAssessment('lpfssr')
+  const baseline = scoredWith(assessment, () => 1)
+  const result = scoredWith(assessment, ({ id }) => id === 1 || id === 7 ? 4 : 1)
+  assert.deepEqual(baseline.dimensionScores.map(({ score }) => score), [42.5, 34.5, 25, 38])
+  assert.deepEqual(result.dimensionScores.map(({ score }) => score), [50, 33, 25, 38])
+  assert.equal(result.primaryScore, 146)
+  assert.ok(result.answers.every(({ scored }) => Number.isFinite(scored)))
+})
+
+test('DLOPFQ-SF keeps the same 24 prompts and scores the four domains by context', async () => {
+  const assessment = await loadAssessment('dlopfqsf')
+  assert.equal(assessment.questions.length, 48)
+  assert.deepEqual(assessment.questions.slice(0, 24).map(({ text }) => text), assessment.questions.slice(24).map(({ text }) => text))
+  const result = scoredWith(assessment, ({ id }) => id <= 24 ? 1 : 6)
+  assert.equal(result.primaryScore, 168)
+  assert.deepEqual(result.dimensionScores.map(({ score }) => score), [6, 6, 6, 6, 36, 36, 36, 36])
+})
+
 test('restored scales preserve the item counts and use the correct score ranges', async () => {
   const ranges = [
     ['des2', 28, 0, 100], ['cds', 29, 0, 116], ['ders16', 16, 16, 80],

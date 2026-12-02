@@ -4,11 +4,12 @@ import { readFileSync } from 'node:fs'
 import { mapHospitalInputs, wgs84ToGcj02, gcjCoordinateTree } from '../lib/map-coordinates.ts'
 import { gcj02ToWgs84 } from '../scripts/geocode-hospitals.ts'
 import { MAP_MAX_ZOOM, MapPoint, project, unproject, fitMapBounds } from '../lib/map-camera.ts'
-import { constrainChinaCenter } from '../lib/map-sidebar.ts'
+import { chinaViewportKeep, constrainChinaCenter } from '../lib/map-sidebar.ts'
 
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
 const hospitals = read('../data/curated/hospitals.json').items
-const reports = read('../data/curated/reports.json').items.filter(report => report.status === 'published')
+const allReports = read('../data/curated/reports.json').items
+const reports = allReports.filter(report => report.status === 'published')
 const saved = read('../data/generated/locations.json').results
 
 test('每个有坐标的机构在地图上恰好一个点，点的线索数总和等于库里的已发布关联数', () => {
@@ -76,18 +77,38 @@ test('全国构图装入桌面与窄屏，边界约束不产生反向区间', ()
   }
 })
 
+test('国内地图拖动边缘按视口比例保留中国范围', () => {
+  const bounds = [{ lat: 17.5, lng: 73 }, { lat: 53.8, lng: 135.5 }]
+  for (const [width, height] of [[320, 568], [390, 844], [1440, 960]]) {
+    const size = new MapPoint(width, height)
+    const frame = fitMapBounds(bounds, size, 0, [12, 12, 12, 12])
+    const keep = chinaViewportKeep(size)
+    const camera = { project, unproject, getSize: () => size, getZoom: () => frame.zoom }
+    const nw = project({ lat: bounds[1].lat, lng: bounds[0].lng }, frame.zoom)
+    const se = project({ lat: bounds[0].lat, lng: bounds[1].lng }, frame.zoom)
+    for (const target of [{ lat: 35, lng: 0 }, { lat: 35, lng: 180 }, { lat: 0, lng: 105 }, { lat: 70, lng: 105 }]) {
+      const center = project(constrainChinaCenter(camera, target, keep), frame.zoom)
+      const left = center.x - width / 2, top = center.y - height / 2
+      const visibleW = Math.min(width, se.x - left) - Math.max(0, nw.x - left)
+      const visibleH = Math.min(height, se.y - top) - Math.max(0, nw.y - top)
+      assert.ok(visibleW >= keep - .1 && visibleH >= keep - .1, width + '×' + height + ' 视口应保留至少 ' + keep + 'px 中国范围')
+    }
+  }
+})
+
 test('小范围构图不再被旧12级截断，仍遵守统一20级上限', () => {
   const frame=fitMapBounds([{lat:40.8168,lng:111.69},{lat:40.8168001,lng:111.6900001}],new MapPoint(1280,720),380,[0,0,0,0])
   assert.equal(frame.zoom,MAP_MAX_ZOOM)
   assert.equal(frame.zoom,20)
 })
 
-test('青岛市北与高新各有高德原始坐标，未注明院区的名录不挂到高新', () => {
+test('青岛只保留已定位机构点，未定位线索与无本轮线索的院区不挂点', () => {
   const points = mapHospitalInputs(hospitals, reports, saved)
-  const north = points.find(point => point.name === '青岛市精神卫生中心（市北院区）')
-  const tech = points.find(point => point.name === '青岛市精神卫生中心高新院区')
-  assert.match(north.address, /南京路299号/u)
-  assert.match(tech.address, /振和路10号/u)
-  assert.notDeepEqual([tech.lng, tech.lat], [north.lng, north.lat])
-  assert.equal(tech.leads, 0)
+  const qingdao = points.find(point => point.name === '青岛市精神卫生中心（市北院区）')
+  const cityNorth = allReports.find(report => report.hospital_name_raw === '青岛精神卫生中心（市北院区）')
+  assert.match(qingdao.address, /南京路299号/u)
+  assert.equal(qingdao.leads, 1)
+  assert.ok(cityNorth && cityNorth.status === 'unlinked' && !cityNorth.hospital_id)
+  assert.equal(points.filter(point => point.name.includes('青岛市精神卫生中心')).length, 1)
+  assert.equal(points.some(point => point.name.includes('高新院区')), false)
 })

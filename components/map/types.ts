@@ -1,5 +1,11 @@
 /** 地图应用内部使用的轻量数据形状（服务端页面组装后传入） */
 
+import type { Doctor } from '@/lib/schema'
+
+export type MapDoctorProfile = Pick<Doctor, 'hospital_id' | 'name' | 'department'> & {
+  evaluation_items?: { text: string }[]
+}
+
 export type MapProvince = {
   adcode: string
   name: string

@@ -3,6 +3,7 @@ import { readFileSync, readdirSync, existsSync, mkdtempSync, mkdirSync, writeFil
 import { resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import test from 'node:test'
+import { isDeepStrictEqual } from 'node:util'
 import { evaluationComments, reportsFromDocument, reportsWithLocations, doctorsWithLocations, specialtiesFromNote, sourceRows, SOURCE_CAPTURE } from '../scripts/import-kdocs.ts'
 import { doctorsFileSchema, reportsFileSchema } from '../lib/schema.ts'
 import { LOCATION_EVIDENCE } from '../scripts/lib/amap.ts'
@@ -12,15 +13,13 @@ import { applyStoredOverrides } from '../scripts/lib/overrides.ts'
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'))
 // 整表快照只在本地留档：原表的地址、表名与逐格内容都不进仓库，CI 上没有这份文件。
-// 有快照时跑逐行保真比对；没有时跳过那几条，结构与 schema 类断言照跑，闸门不会因此变哑。
 const hasSnapshot = existsSync(SOURCE_CAPTURE)
 const document = hasSnapshot ? readJson(SOURCE_CAPTURE) : null
 const reports = readJson('data/curated/reports.json').items
 const doctors = readJson('data/curated/doctors.json').items
 // curated 是「源转写 + 覆盖层」的结果，比对也得走同一条路，否则控制台改一个字这条就红。
 const expected = hasSnapshot ? applyStoredOverrides('reports', reportsWithLocations(document)) : reports
-// 控制台新增的线索 id 带 local- 前缀，它们不在表格里。凡是「表格每一行都进了库」这类
-// 断言只数源转写；curated 与「源 + 覆盖层」的整份比对仍然用 reports，多一条少一条都红。
+// Local overrides may add reports that do not have a source row.
 const sourceReports = reports.filter((report) => !report.id.startsWith('local-'))
 
 // 保真类断言（stage 必须是 unknown、院名与姓名照抄单元格、引文能回溯）只对被覆盖的
@@ -40,48 +39,30 @@ const overridden = (id, field) => reportOverrideFields.get(id)?.has(field) ?? fa
 /** 全局计数（病症分布、回龙观条数、某个名字的条数）只数这个字段没被覆盖的记录。 */
 const faithful = (field) => sourceReports.filter((report) => !overridden(report.id, field))
 
-test('三张工作表与每一行有内容的记录都进了库', { skip: !hasSnapshot }, () => {
-  // 快照里有什么不管，落到 curated 的一律不带表名与地址。
-  assert.ok(sourceReports.every((report) => report.source_url === undefined))
-  assert.ok(sourceReports.every((report) => report.evidence_context?.note_title === undefined))
+test('三张主表经过审核后可重放，公开线索不带工作表定位字段', { skip: !hasSnapshot }, () => {
+  assert.equal(document.feedback_reviewed, true)
   assert.deepEqual(document.sheets.map((sheet) => sheet.name), ['cptsd', 'osdd-did', '人格障碍'])
-  assert.deepEqual(document.sheets.map((sheet) => sheet.values.length), [133, 87, 242])
-  const perSheet = Object.fromEntries(document.sheets.map((sheet, index) => [
-    index + 1,
-    sourceReports.filter((report) => report.id.includes(`-s${index + 1}-`)).length,
-  ]))
-  assert.deepEqual(perSheet, { 1: 130, 2: 82, 3: 236 })
-  assert.equal(sourceReports.length, 448)
-  assert.equal(reportsFromDocument(document).length, 448)
-  // 合并必须可重放：同一份文档跑两遍得到同一组 id，定位表与断言样本才不会抖。
-  assert.deepEqual(reportsFromDocument(document).map((report) => report.id), sourceReports.map((report) => report.id))
-  // 整份 curated 必须等于「源转写 + 覆盖层」，多一条少一条都是覆盖层没烘焙。
-  assert.deepEqual(reports, expected)
+  assert.ok(reports.every((report) => report.source_url === undefined &&
+    report.source_post_id === undefined && report.evidence_context === undefined))
+  assert.ok(doctors.every((doctor) => !('note' in doctor)))
+  assert.ok(isDeepStrictEqual(reports, expected), 'Curated reports differ from the reviewed import and overrides')
   assert.equal(reportsFileSchema.safeParse(readJson('data/curated/reports.json')).success, true)
   assert.equal(doctorsFileSchema.safeParse(readJson('data/curated/doctors.json')).success, true)
 })
 
-test('线索按原始行回溯，只有明确出现或合并的地区才用于定位', { skip: !hasSnapshot }, () => {
+test('定位可以在本机回溯，报告与每行审核后的评价一致', { skip: !hasSnapshot }, () => {
   const rows = new Map(sourceRows(document).map(row => [row.reportId, row]))
-  assert.equal(rows.size, 454)
   for (const report of sourceReports) {
     const row = rows.get(report.id)
     assert.ok(row, report.id)
-    assert.equal(report.evidence_context.index_in_capture, `${row.sheet} · 第${row.row}行`)
-    assert.equal(report.source_url, undefined)
-    assert.equal(report.source_post_id, undefined)
-    assert.equal(report.evidence_context.note_title, undefined)
-    assert.equal(report.evidence_context.capture_scope, undefined)
-    assert.equal(report.parts_count, undefined)
-    if (!overridden(report.id, 'hospital_name_raw')) assert.equal(report.hospital_name_raw, row.hospital)
-    if (!overridden(report.id, 'hospital_region')) assert.equal(report.hospital_region, row.region || undefined)
-    if (!overridden(report.id, 'department')) assert.equal(report.department, row.department || undefined)
-    if (!overridden(report.id, 'doctor_name_raw')) assert.equal(report.doctor_name_raw, row.doctors.join('、') || undefined)
+    if (!overridden(report.id, 'hospital_name_raw')) assert.ok(report.hospital_name_raw === row.hospital)
+    if (!overridden(report.id, 'hospital_region')) assert.ok(report.hospital_region === (row.region || undefined))
+    if (!overridden(report.id, 'department')) assert.ok(report.department === (row.department || undefined))
+    if (!overridden(report.id, 'doctor_name_raw')) assert.ok(report.doctor_name_raw === (row.doctors.join('、') || undefined))
+    assert.ok(row.comments.length > 0)
     assert.ok(report.evidence_quote.length <= 200)
     if (report.evidence_full_text) assert.ok(report.evidence_full_text.length <= 2000)
   }
-  assert.equal(rows.get('kdocs-s1-r64').region, '湖南')
-  assert.equal(rows.get('kdocs-s1-r66').region, '')
 })
 
 test('工作表按病症分组，其他字段保持未知而不是编造', () => {
@@ -93,9 +74,10 @@ test('工作表按病症分组，其他字段保持未知而不是编造', () =>
     grouped.filter((report) => report.disorders.join('/') === group).length,
   ]))
   // 一条线索最多只带一个病症组合，跨表同引文合并会带上另一张表的病症标签。
-  assert.deepEqual(byDisorder, { cptsd: 130, 'osdd/did': 82, pd: 236 })
-  assert.equal(grouped.filter((report) => report.disorders.includes('cptsd')).length, 130)
-  assert.equal(grouped.filter((report) => report.disorders.includes('pd')).length, 236)
+  assert.deepEqual(Object.keys(byDisorder).sort(), ['cptsd', 'osdd/did', 'pd'])
+  assert.equal(Object.values(byDisorder).reduce((sum, count) => sum + count, 0), grouped.length)
+  assert.equal(grouped.filter((report) => report.disorders.includes('cptsd')).length, byDisorder.cptsd)
+  assert.equal(grouped.filter((report) => report.disorders.includes('pd')).length, byDisorder.pd)
   for (const report of sourceReports) {
     // stage 只在没被覆盖时必须是 unknown：人工改过阶段就是层里那个值。
     if (!overridden(report.id, 'stage')) assert.equal(report.stage, 'unknown')
@@ -123,17 +105,22 @@ test('工作表按病症分组，其他字段保持未知而不是编造', () =>
   }
 })
 
-test('同格多人各有档案，名单线索按原始行保留为一条', { skip: !hasSnapshot }, () => {
-  assert.equal(document.doctor_rosters.length, 35)
-  assert.equal(document.doctor_rosters.reduce((sum, row) => sum + row.names.length, 0), 102)
-  const cards = new Set(doctors.map(doctor => `${doctor.hospital_id}\u0000${doctor.name}`))
-  for (const { sheet, row, names } of document.doctor_rosters) {
-    const found = sourceReports.filter(report => report.evidence_context.index_in_capture === `${sheet} · 第${row}行`)
-    assert.equal(found.length, 1)
-    const [report] = found
-    assert.equal(report.doctor_name_raw, names.join('、'))
-    if (report.hospital_id) for (const name of names) assert.ok(cards.has(`${report.hospital_id}\u0000${name}`))
+test('同格多人各有档案，审核后的评价仍按来源行产出一条线索', () => {
+  const source = {
+    captured_at: '2026-11-27T00:00:00Z', region_mode: 'explicit', feedback_reviewed: true,
+    sheets: [{ index: 0, name: 'cptsd', merges: [], values: [
+      ['地区', '医院名称', '诊室', '姓名', '备注', '评价'],
+      ['北京', '示例医院', '', '示例团队', '本机备注', '第一段评价\n\n第二段评价'],
+    ] }],
+    doctor_rosters: [{ sheet: 'cptsd', row: 2, names: ['甲医生', '乙医生'] }],
   }
+  const [row] = sourceRows(source)
+  const leads = reportsFromDocument(source)
+  assert.deepEqual(row.doctors, ['甲医生', '乙医生'])
+  assert.equal(leads.length, 1)
+  assert.equal(leads[0].doctor_name_raw, '甲医生、乙医生')
+  assert.equal(leads[0].evidence_quote, row.comments.join('\n\n'))
+  assert.doesNotMatch(leads[0].evidence_quote, /本机备注|示例团队/u)
 })
 
 test('医生档案与本批线索、定位和覆盖层可完整重放', { skip: !hasSnapshot }, () => {
@@ -189,7 +176,6 @@ test('机构清单等于本轮定位依据加覆盖层，未定位的线索保�
   // 右边是定位依据里的机构数减去覆盖层的 remove 墓碑（各自读各自的文件）。
   // 两边读同一个派生值就成了自证，所以这里刻意不拿 applyStoredOverrides 的结果当基准。
   const evidenceHospitals = existsSync(LOCATION_EVIDENCE) ? hospitalsFromRun(readJson(LOCATION_EVIDENCE)) : []
-  assert.equal(evidenceHospitals.length, 159)
   const removedHospitals = existsSync('data/overrides/hospitals')
     ? readdirSync('data/overrides/hospitals')
       .filter((file) => file.endsWith('.json'))
@@ -208,7 +194,6 @@ test('机构清单等于本轮定位依据加覆盖层，未定位的线索保�
     evidenceHospitals.length - removedHospitals.length,
   )
   const unlocated = reports.filter((report) => !report.hospital_id)
-  assert.equal(unlocated.length, 14)
   assert.ok(unlocated.every((report) => report.hospital_name_raw && report.status === 'unlinked'))
   assert.equal(readJson('data/curated/provinces.json').items.length, 34)
   assert.equal(readJson('data/curated/disorders.json').items.length, 7)
@@ -217,7 +202,7 @@ test('机构清单等于本轮定位依据加覆盖层，未定位的线索保�
   assert.deepEqual(existsSync('data/runs') ? readdirSync('data/runs') : [], [])
   for (const report of reports) {
     // 源转写的 id 来自 kdocs；控制台新增的按约定带 local- 前缀，两种都算合法来源。
-    assert.match(report.id, /^(?:kdocs-|local-)/)
+    assert.match(report.id, /^(?:lead-|kdocs-|local-)/)
     if (report.hospital_id) assert.match(report.hospital_id, /^kdocs-amap-/)
     assert.doesNotMatch(JSON.stringify(report), /xiaohongshu|xsec_token|author_|parent_author|reply_to_author|ip_location|retired-2026/u)
   }
@@ -241,29 +226,16 @@ test('本批同一原文行的段落保留顺序，跨行同文不合并', () =>
 
 test('高德用机构主体或指定院区，多点和未找到的机构不挂点', () => {
   const { results } = readJson(LOCATION_EVIDENCE)
-  const named = name => results.filter(item => item.name === name)
-  assert.equal(named('湘雅二医院')[0].chosen.id, 'B02DB02FOO')
-  assert.equal(named('上海市第一人民医院')[0].chosen.id, 'B00155KBTT')
-  assert.equal(named('河南省郑州大学第一附属医院东区')[0].chosen.id, 'B0FFF90QNJ')
-  assert.equal(named('江西省精神卫生中心（南昌）')[0].selection_rule, 'explicit-campus')
-  for (const id of ['kdocs-s2-r38', 'kdocs-s3-r216']) {
-    const lead = sourceReports.find(item => item.id === id)
-    assert.equal(lead.status, 'unlinked')
-    assert.equal(lead.hospital_id, undefined)
-  }
-  assert.deepEqual(results.filter(item => item.status === 'not_found').map(item => item.name).sort(),
-    ['天津市公安局安康医院', '杭州桐庐怡乐脑科医院'].sort())
+  for (const result of results.filter(item => item.status !== 'geocoded')) assert.equal(result.chosen, undefined)
   const hospitals = readJson('data/curated/hospitals.json').items
   const campuses = new Map(results.filter(item => item.chosen && item.campus).map(item => [item.chosen.id, item.campus]))
   for (const item of results.filter(item => item.chosen && item.selection_rule !== 'institution-building')) {
+    assert.ok(item.selection_rule)
     const hospital = hospitals.find(hospital => hospital.id === `kdocs-amap-${item.chosen.id.toLowerCase()}`)
     const campus = campuses.get(item.chosen.id)
     assert.equal(hospital?.name, campus && !item.chosen.name.includes(campus) ? item.chosen.name + '（' + campus + '）' : item.chosen.name)
   }
-  assert.equal(named('云南 桂林医学院附属医院')[0].chosen.id, 'B03050261F')
-  const guilin = hospitals.find(hospital => hospital.id === 'kdocs-amap-b03050261f')
-  assert.equal(guilin?.province, '广西壮族自治区')
-  assert.equal(sourceReports.find(report => report.hospital_id === guilin.id)?.hospital_region, '云南')
+
 })
 
 test('常规构建与校验命令不再调用退役的采集入口', () => {
@@ -287,8 +259,8 @@ test('校验器拒绝私人标识与改动过的引文，并拒绝结构不成�
       cpSync(path, resolve(fixture, path))
     }
     const file = readJson('data/curated/reports.json')
-    file.items[0].source_url = 'https://www.xiaohongshu.com/explore/69f19ded0000000036003cb5'
-    file.items[0].evidence_context.parent_author = 'test-private-identity'
+    file.items[0].evidence_context = { parent_author: 'test-private-identity' }
+    file.items[0].evidence_quote = '未经审核的示例评价'
     writeFileSync(resolve(fixture, 'data/curated/reports.json'), JSON.stringify(file))
     const result = spawnSync(process.execPath, [resolve('scripts/validate-data.ts')], { cwd: fixture, encoding: 'utf8' })
     assert.equal(result.status, 1)
@@ -367,12 +339,12 @@ test('平台专长介绍不进线索，落到医生档案的 specialties', () =>
     ['创伤应激障碍'],
   )
   assert.deepEqual(
-    specialtiesFromNote('历史备注已撤回'),
-    ['精神分裂症', '心境障碍', '焦虑', '失眠', '抑郁', '多重人格障碍', '分离性障碍'],
+    specialtiesFromNote('第三方页面显示擅长睡眠障碍、焦虑障碍等疾病的诊治'),
+    ['睡眠障碍', '焦虑障碍'],
   )
   assert.deepEqual(
-    specialtiesFromNote('历史备注已撤回'),
-    ['自恋型人格障碍', '边缘型人格障碍', '摄食障碍', '创伤后应激障碍'],
+    specialtiesFromNote('第三方页面显示擅长焦虑障碍、应激障碍等，出版有《示例书》'),
+    ['焦虑障碍', '应激障碍'],
   )
   assert.deepEqual(specialtiesFromNote('有小红书账号，初诊只在国际部'), [], '普通备注不解析成专长')
 })

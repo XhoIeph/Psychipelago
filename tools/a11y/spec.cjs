@@ -845,15 +845,13 @@ async function runSpecial(page, checks) {
         } else {
           const painted = calls.filter((t) => t.fillOpacity != null && t.fillOpacity >= 0.5);
           const zero = calls.filter((t) => t.fillOpacity != null && t.fillOpacity <= 0.05);
-          // 0 条线索的省现在画成 transparent（lib/map-density.ts 的 densityColor 对 count 0 返回 transparent），
-          // 旧实现是白底，判据要同时认这两种「不着色」。
-          const zeroAllowed = zero.filter((t) => t.fillColor === '#ffffff' || t.fillColor === 'transparent').length;
+          const zeroAllowed = zero.filter((t) => t.fillColor === '#ffffff').length;
           const paintedMin = Number(c.paintedMin || 100);
           const colors = new Set(painted.map((t) => t.fillColor));
           const stillHit = calls.filter((t) => String(t.fillColor).toLowerCase() === hitFill && near(t.fillOpacity, 0.26));
           (painted.length >= paintedMin ? ok : bad).push(`恢复密度着色 ${painted.length} 次（需 ≥${paintedMin}，透明度 ≥.5）`);
           (colors.size >= Number(c.distinctColorsMin || 3) ? ok : bad).push(`密度色阶 ${colors.size} 种（需 ≥${Number(c.distinctColorsMin || 3)}）`);
-          (zero.length === zeroAllowed ? ok : bad).push(`近零透明仅留给 0 报告省（不着色 ${zeroAllowed} 次，其余 ${zero.length - zeroAllowed} 次）`);
+          (zero.length === zeroAllowed ? ok : bad).push(`近零透明仅留给 0 报告省（白底 ${zeroAllowed} 次，其余 ${zero.length - zeroAllowed} 次）`);
           (stillHit.length === 0 ? ok : bad).push(`不再有 ${hitFill}/.26 残留（${stillHit.length} 次）`);
         }
         (snap.pressed === wantPressed ? ok : bad).push(`aria-pressed=${snap.pressed}（需 ${wantPressed}）`);
@@ -1653,10 +1651,6 @@ async function applyPrecondition(page, steps) {
   return { ok: true, note: '', memo };
 }
 
-// 见下方 newContext：高德对 Linux UA 降级到 DomRender，CI 里地图因此画不出来。
-const DESKTOP_UA =
-  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36';
-
 (async () => {
   const dir = path.join(OUT, NAME);
   fs.mkdirSync(dir, { recursive: true });
@@ -1669,12 +1663,7 @@ const DESKTOP_UA =
   };
 
   for (const vp of VIEWPORTS) {
-    // 高德按 UA 判渲染后端：Linux 的 UA 会被降级成 DomRender，而 DomRender 在本站画不出底图，
-    // 于是地图断言在 CI 里全红、在本地全绿。runner 全是 Linux，所以这里固定报一个桌面 Windows 的 UA，
-    // 量的是站点本身，而不是「高德怎么对待 Linux 自动化浏览器」。
-    const ctx = await browser.newContext({
-      viewport: vp, deviceScaleFactor: 1, locale: 'zh-CN', userAgent: DESKTOP_UA,
-    });
+    const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, locale: 'zh-CN' });
     const page = await ctx.newPage();
     if (MAP_STATE === 'absent') {
       // 本地跑 --no-map 时把高德运行时真正拦掉：CI 上没 key 时 SDK 请求根本不会发，
@@ -1714,9 +1703,7 @@ const DESKTOP_UA =
     applicable.forEach((c, i) => {
       if (MAP_STATE === 'absent' && isMapDomain(c)) { skippedByMap.push(i); return; }
       const steps = Array.isArray(c.precondition) ? c.precondition : [];
-      // 无前置的断言也要各自成组：共用一张页面会让前一条点开的省/医院串到后一条，
-      // 把整批侧栏断言染成「选择器没有可见元素」的假红。
-      const key = steps.length ? JSON.stringify(steps) : `nopre:${i}`;
+      const key = steps.length ? JSON.stringify(steps) : '';
       if (!groups.has(key)) groups.set(key, { steps, idx: [] });
       groups.get(key).idx.push(i);
     });

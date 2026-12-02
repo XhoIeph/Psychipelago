@@ -7,9 +7,9 @@ export function MapSubmissions() {
     <ul className="tc-map-submissions">
       <li>
         <p>如果你也想为项目提供就诊线索或意见反馈，可以通过我们的邮箱进行投稿</p>
-        <a className="tc-button" href="mailto:psychipelago@163.com">
+        <a className="tc-button" href="mailto:psychipelago@outlook.com">
           <Mail size={20} aria-hidden="true" />
-          psychipelago@163.com
+          psychipelago@outlook.com
         </a>
       </li>
       <li>

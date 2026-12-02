@@ -19,11 +19,11 @@ import { readManualLocations } from './lib/locations.ts'
  * 主线批次标识。原表地址与表名都不进仓库：这串只用来判断「定位证据属于哪一轮转写」，
  * 不含分享 id，也不含表名，读者拿它拼不出原表。
  */
-export const SOURCE_BATCH = 'sheet-2026-11-21'
-export const SOURCE_CAPTURE = 'data/evidence/kdocs/2026-11-21/document.json'
+export const SOURCE_BATCH = 'sheet-2026-11-27'
+export const SOURCE_CAPTURE = 'data/evidence/kdocs/2026-11-27/document.json'
 
 export type SourceMerge = { r1: number; c1: number; r2: number; c2: number }
-export type SourceSheet = { index: number; name: string; rows: number; cols: number; values: string[][]; merges?: SourceMerge[] }
+export type SourceSheet = { index: number; name: string; rows: number; cols: number; values: string[][]; merges?: SourceMerge[]; source_row_offset?: number }
 export type SourceDocument = {
   title: string
   url: string
@@ -34,7 +34,16 @@ export type SourceDocument = {
   reading_method: string
   sheets: SourceSheet[]
   region_mode?: 'explicit'
+  feedback_reviewed?: true
   doctor_rosters?: { sheet: string; row: number; names: string[] }[]
+}
+
+export function readReviewedSourceDocument(): SourceDocument {
+  const document = readJson<SourceDocument>(SOURCE_CAPTURE)
+  if (document.feedback_reviewed !== true) {
+    throw new Error('请先在本机维护台完成评价脱敏审核，再运行数据管线')
+  }
+  return document
 }
 
 const SHEET_DISORDERS: Record<string, Report['disorders']> = {
@@ -124,6 +133,19 @@ function cleanCommentText(text: string): string {
     .trim()
 }
 
+function redactContactDetails(text: string): string {
+  return text
+    .replace(/\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b/giu, '〔联系方式已隐去〕')
+    .replace(/https?:\/\/\S+/giu, '〔链接已移除〕')
+    .replace(/(?<!\d)(?:\+?86[\s-]?)?1[3-9]\d{9}(?!\d)/gu, '〔联系方式已隐去〕')
+    .replace(/(?:微信(?:号)?|WeChat|QQ号?|手机号|电话|联系方式)\s*[：:=]?\s*[A-Za-z0-9_-]{4,}/giu, '〔联系方式已隐去〕')
+    .replace(/@[\p{L}\p{N}_-]{2,}/gu, '〔账号已隐去〕')
+}
+
+export function sanitizePublicFeedback(text: string): string {
+  return redactContactDetails(cleanCommentText(text))
+}
+
 /**
  * 按署名把一格评价切成一条条发言。
  *
@@ -142,7 +164,7 @@ export function evaluationComments(raw: string): string[] {
   if (!lines.length) return []
   const marked = lines.some(line => splitSpeaker(line) || ANNOTATION_LINE.test(line))
   // 没有署名的一格就是一条，保持原样（多行仍属同一条长评）
-  if (!marked) return [cleanCommentText(lines.join('\n'))].filter(Boolean)
+  if (!marked) return [sanitizePublicFeedback(lines.join('\n'))].filter(Boolean)
 
   type Block = { speaker: string | null; lines: string[] }
   const blocks: Block[] = []
@@ -181,7 +203,7 @@ export function evaluationComments(raw: string): string[] {
     if (!current) current = blockFor(null)
     current.lines.push(line)
   }
-  return blocks.map(block => cleanCommentText(block.lines.join('\n'))).filter(Boolean)
+  return blocks.map(block => sanitizePublicFeedback(block.lines.join('\n'))).filter(Boolean)
 }
 
 function splitName(cell: string): { name: string; annotations: string[] } {
@@ -255,6 +277,7 @@ function mergedValues(sheet: SourceSheet): Map<string, string> {
 export function sourceRows(document: SourceDocument): SourceRow[] {
   const rows: SourceRow[] = []
   const rosters = new Map(document.doctor_rosters?.map(({ sheet, row, names }) => [`${sheet}:${row}`, names]))
+  const reportIds = new Map<string, number>()
   for (const sheet of document.sheets) {
     let region = ''
     let hospital = ''
@@ -262,8 +285,10 @@ export function sourceRows(document: SourceDocument): SourceRow[] {
     for (let index = 1; index < sheet.values.length; index++) {
       const cells = sheet.values[index].map(cell => (cell ?? '').trim())
       if (!cells.some(Boolean)) continue
-      const excelRow = index + 1
-      const inherited = (col: number) => merged.get(`${excelRow},${col}`) ?? ''
+      if (cells[0] === '地区' && cells[1] === '医院名称' && (cells[2] === '' || cells[2] === '诊室') && cells[3]?.startsWith('姓名')) continue
+      const sheetRow = index + 1
+      const excelRow = sheetRow + (sheet.source_row_offset ?? 0)
+      const inherited = (col: number) => merged.get(`${sheetRow},${col}`) ?? ''
       if (cells[0]) region = cells[0]
       else if (inherited(1)) region = inherited(1)
       // In the November batch, a new hospital without a region cell starts an unlabelled group.
@@ -286,9 +311,11 @@ export function sourceRows(document: SourceDocument): SourceRow[] {
       // 要么是这一行的科室归属，写成「门诊」会让读者以为找到了能挂号的门诊。
       const department = isPerson ? departmentCell : ''
       const annotation = annotations.length ? `（${annotations.join('，')}）` : ''
-      // id 只标出位置：哪张表、第几行、这段是这一行的第几段发言。
-      // 分享 id 是原表链接的组成部分，不写进任何字段。
-      const reportId = `kdocs-s${sheet.index + 1}-r${index + 1}`
+      const comments = evaluationComments(cells[5] ?? '')
+      const baseId = createHash('sha256').update(JSON.stringify([region, hospital, department, nameCell, comments])).digest('hex').slice(0, 16)
+      const occurrence = (reportIds.get(baseId) ?? 0) + 1
+      reportIds.set(baseId, occurrence)
+      const reportId = 'lead-' + baseId + (occurrence > 1 ? '-d' + occurrence : '')
       rows.push({
         reportId,
         sheet: sheet.name,
@@ -302,7 +329,7 @@ export function sourceRows(document: SourceDocument): SourceRow[] {
         label: isPerson ? '' : name,
         annotation,
         note: (cells[4] ?? '').trim(),
-        comments: evaluationComments(cells[5] ?? ''),
+        comments,
         disorders: SHEET_DISORDERS[sheet.name] ?? ['other'],
       })
     }
@@ -349,32 +376,20 @@ export function specialtiesFromNote(note: string): string[] {
 }
 
 function rowLeads(row: SourceRow): string[] {
-  // 姓名格原文（团队名、专病门诊、整段科室介绍）就是这一行主体的名称，整段进线索。
+  // E 列备注只在本机用于维护，不进入公开线索或医生档案。
   const subject = [row.label, row.annotation].filter(Boolean).join('')
   const leads: string[] = []
-  const noteLines = row.note.split(/\r?\n/u).map(line => line.trim()).filter(Boolean)
-  // 平台专长介绍那几行不进口语；同一格后面若还有作者自己补的话，仍然算这一行的线索。
-  const noteBody = noteLines.filter(line => !THIRD_PARTY_NOTE.test(line)).join('\n')
-  if (noteBody) leads.push(noteBody)
   leads.push(...row.comments)
-  if (!leads.length) {
-    // 这一行原本写了东西（哪怕只是一句平台专长介绍）时不再兜底：
-    // 用「机构 · 诊室 · 医生」补一条，等于替表里没写的话造一条线索。
-    if (row.note) return leads
-    // 没有备注和评价时，行本身（机构、诊室、姓名）就是可核对的原文。
-    const fallback = [row.hospital, row.department, row.doctor].filter(Boolean).join(' · ')
-    const text = subject || fallback
-    if (text) leads.push(text)
-    return leads
-  }
-  if (subject) leads[0] = `${subject} ${leads[0]}`
+  if (!leads.length) return []
+  if (subject) leads[0] = subject + ' ' + leads[0]
   return leads
 }
 
 export function reportsFromDocument(document: SourceDocument): Report[] {
   const items: Report[] = []
   for (const row of sourceRows(document)) {
-    const leads = rowLeads(row)
+    // Public summaries must come exclusively from reviewed feedback, without source-cell notes.
+    const leads = document.feedback_reviewed ? row.comments : rowLeads(row)
     // A row in the explicit-region import is one lead; keep each source paragraph in its original order.
     const segments = document.region_mode === 'explicit' && leads.length ? [leads.join('\n\n')] : leads
     segments.forEach((segment, index) => {
@@ -395,15 +410,9 @@ export function reportsFromDocument(document: SourceDocument): Report[] {
         evidence_quote: quote,
         // 只有这一行比 200 字长时才单独存全文；与引文相同就不写，免得「展开原文」点了没变化。
         ...(segment.length > quote.length ? { evidence_full_text: clip(segment, 2000) } : {}),
-        evidence_context: {
-          // 只留工作表与行号：表名与本项目材料都不外流，来源标签只写「公开网页」。
-          // 不写 capture_scope：它指向本地快照路径，那份快照不进仓库，
-          // 写进载荷等于给读者一个打不开的地址，位置信息 index_in_capture 已经够用。
-          index_in_capture: `${row.sheet} · 第${row.row}行`,
-        },
         evidence_source: 'article',
         verification: { level: 'unverified' },
-        extraction: { tool: 'kdocs-sheet-transcription', captured_at: document.captured_at.slice(0, 10) },
+        extraction: { tool: 'maintainer-workbook-import', captured_at: document.captured_at.slice(0, 10) },
         flags: { contains_minor: false, contains_selfharm_detail: false, sensitive: false },
         // 姓名格写的是专病门诊、课题组、团队、专家会诊或整段科室介绍时，这一行照样是线索：
         // 姓名格那串原文就是它的名称，按原文上卡；诊室留空（界面显示「无」），
@@ -529,24 +538,18 @@ export function doctorsFromDocument(document: SourceDocument, reports: Report[],
       else textsByDoctor.set(doctorKey, [text])
     }
   }
-  const groups = new Map<string, { hospitalId: string; name: string; department: string; notes: string[]; specialties: string[]; evaluations: { text: string; source: string }[] }>()
+  const groups = new Map<string, { hospitalId: string; name: string; department: string; evaluations: { text: string; source: string }[] }>()
   for (const row of sourceRows(document).flatMap(row => row.doctors.map(doctor => ({ ...row, doctor })))) {
     const hospitalId = hospitalOf.get(row.reportId) ?? hospitalByName.get(`${row.hospital}\u0000${row.region}`)
     if (!row.doctor || !hospitalId) continue
     const key = `${hospitalId}\u0000${row.doctor}`
-    const group = groups.get(key) ?? { hospitalId, name: row.doctor, department: '', notes: [], specialties: [], evaluations: [] }
+    const group = groups.get(key) ?? { hospitalId, name: row.doctor, department: '', evaluations: [] }
     if (!group.department && row.department) group.department = row.department
-    if (row.note && !group.notes.includes(row.note)) group.notes.push(row.note)
-    // 平台专长介绍不进线索，落到档案的 specialties；出处就是 note 里那句原文，
-    // 所以这里不另造 URL——`official_sources` 只收能公开引用的链接，原表地址不外流。
-    for (const specialty of specialtiesFromNote(row.note)) {
-      if (!group.specialties.includes(specialty)) group.specialties.push(specialty)
-    }
     // 评价按来源逐条留：同一格里本来就有好几位用户各说一段，逐条记下才能数条数、回到各自出处。
     // 拼成一个长字符串会让「几条评价」无从回答，也把几个人的话糊成一个人的经历。
     for (const comment of row.comments) {
       if (group.evaluations.some(item => item.text === comment)) continue
-      group.evaluations.push({ text: comment, source: `${row.sheet} · 第${row.row}行` })
+      group.evaluations.push({ text: comment, source: 'maintainer-workbook' })
     }
     groups.set(key, group)
   }
@@ -562,9 +565,8 @@ export function doctorsFromDocument(document: SourceDocument, reports: Report[],
       title: '',
       credentials: [],
       profile_urls: [],
-      specialties: group.specialties,
+      specialties: [],
       official_sources: [],
-      ...(group.notes.length ? { note: group.notes.join('\n') } : {}),
       ...(evaluation ? { evaluation } : {}),
       ...(group.evaluations.length ? { evaluation_items: group.evaluations } : {}),
       // 只有真的重复时才写 true；没有评价、或评价有自己的内容，都不写这个键
@@ -662,7 +664,7 @@ export function removalConflicts(base: Hospital[], kept: Hospital[], reports: Re
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const document = readJson<SourceDocument>(resolve(SOURCE_CAPTURE))
+  const document = readReviewedSourceDocument()
   if (document.sheets.length === 0 || document.sheets.some(sheet => sheet.values.length < 2)) {
     throw new Error('工作表结构不符')
   }

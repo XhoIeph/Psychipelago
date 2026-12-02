@@ -5,7 +5,8 @@ import { ChevronRight } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
-import { PSY_FILTERS } from '@/lib/psy/categories'
+import { PSY_FILTERS, psyCategoryLabel } from '@/lib/psy/categories'
+import { FAMILY_DESCRIPTIONS, FAMILY_TITLES, versionFamily } from '@/lib/psy/versions'
 
 gsap.registerPlugin(useGSAP)
 
@@ -18,12 +19,27 @@ export type PsyScale = {
   description: string
 }
 
+function groupVersions(items: PsyScale[]) {
+  const grouped = new Map<string, { base: PsyScale; count: number }>()
+  for (const item of items) {
+    const key = versionFamily(item.id) ?? item.id
+    const row = grouped.get(key)
+    if (row) {
+      row.count++
+      if (item.id === key) row.base = item
+    } else {
+      grouped.set(key, { base: item, count: 1 })
+    }
+  }
+  return Array.from(grouped)
+}
+
 export function PsyCatalogue({ items }: { items: PsyScale[] }) {
   const [active, setActive] = useState('all')
   const rootRef = useRef<HTMLDivElement>(null)
   const gridRef = useRef<HTMLUListElement>(null)
   const filters = useMemo(() => PSY_FILTERS.filter((filter) =>
-    filter.id === 'all' || items.some((item) => item.category === filter.label),
+    filter.id === 'all' || items.some((item) => item.category === filter.category),
   ), [items])
 
   useEffect(() => {
@@ -34,9 +50,10 @@ export function PsyCatalogue({ items }: { items: PsyScale[] }) {
   const filter = filters.find((f) => f.id === active) ?? PSY_FILTERS[0]
 
   const visible = useMemo(
-    () => filter.id === 'all' ? items : items.filter((item) => item.category === filter.label),
+    () => filter.id === 'all' ? items : items.filter((item) => item.category === filter.category),
     [items, filter]
   )
+  const rows = useMemo(() => groupVersions(visible), [visible])
 
   useGSAP(
     () => {
@@ -87,29 +104,30 @@ export function PsyCatalogue({ items }: { items: PsyScale[] }) {
         ))}
       </div>
 
-      {visible.length === 0 ? (
+      {rows.length === 0 ? (
         <p className="tc-psy-empty">这个分类下还没有量表。</p>
       ) : (
         <ul className="tc-psy-grid" ref={gridRef}>
-          {visible.map((item) => (
-            <li key={item.id}>
-              <Link href={`/psy/${item.id}/`} className="tc-psy-card">
+          {rows.map(([key, { base, count }]) => (
+            <li key={key}>
+              <article className="tc-psy-card">
                 <h2 className="tc-psy-card-name">
-                  <span className="tc-psy-card-code" lang="en">{item.name}</span>
-                  <span className="tc-psy-card-full-name">{item.fullName}</span>
+                  <span className="tc-psy-card-code" lang="en">{base.name}</span>
+                  <span className="tc-psy-card-full-name">{FAMILY_TITLES[key] ?? base.fullName}</span>
                 </h2>
-                <p className="tc-psy-card-desc">{item.description}</p>
+                <p className="tc-psy-card-desc">{FAMILY_DESCRIPTIONS[key] ?? base.description}</p>
+
                 <div className="tc-psy-card-foot">
                   <span className="tc-psy-card-meta">
-                    <span className="tc-lead-tag">{item.category}</span>
-                    <span>{item.questionCount} 题</span>
+                    <span className="tc-lead-tag">{psyCategoryLabel(base.category)}</span>
+                    {count === 1 && <span>{base.questionCount} 题</span>}
                   </span>
-                  <span className="tc-psy-card-cta">
+                  <Link href={`/psy/${base.id}/`} className="tc-psy-card-cta">
                     查看量表
                     <ChevronRight size={16} aria-hidden="true" />
-                  </span>
+                  </Link>
                 </div>
-              </Link>
+              </article>
             </li>
           ))}
         </ul>

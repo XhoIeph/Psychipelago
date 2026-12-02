@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { locationTargets, selectPoi, searchAmap, linkLocationReports } from '../scripts/lib/amap.ts'
+import { locationTargets, reusableLocation, selectPoi, searchAmap, linkLocationReports } from '../scripts/lib/amap.ts'
 import { gcj02ToWgs84, hospitalsFromRun } from '../scripts/geocode-hospitals.ts'
 
 const target = { name: '北京回龙观医院', region: '', report_ids: ['kdocs-test-p1-l1'] }
@@ -14,6 +14,32 @@ test('source rows create targets even with no institution or coordinates', () =>
 test('an explicit region cannot match another province and absent adcode is not a missing position', () => {
   assert.equal(selectPoi({ ...target, region: '河南省' }, [poi]).status, 'not_found')
   assert.equal(selectPoi({ ...target, region: '北京市' }, [poi]).status, 'geocoded')
+})
+
+test('reuses prior Amap locations only for the same source region and a valid current match', () => {
+  const current = { ...target, region: '北京市', report_ids: ['current-report'] }
+  const previous = selectPoi(current, [poi])
+  const reused = reusableLocation(current, [previous])
+  assert.equal(reused.chosen.id, poi.id)
+  assert.deepEqual(reused.report_ids, current.report_ids)
+  assert.equal(reusableLocation({ ...current, region: '河南省' }, [previous]), undefined)
+  assert.equal(reusableLocation(current, [{ ...previous, chosen: { ...poi, pname: '河南省', cityname: '郑州市' } }]), undefined)
+  assert.equal(reusableLocation(current, [previous, { ...previous, chosen: { ...poi, id: 'B002' } }]), undefined)
+})
+
+test('reuses a prior approved POI for an explicitly named active campus with the same pin and province', () => {
+  const current = { ...target, name: '青岛精神卫生中心（市北院区）', region: '山东', report_ids: ['current-campus-report'] }
+  const priorTarget = { ...target, name: '青岛市精神卫生中心', region: '山东' }
+  const priorPoi = { ...poi, id: 'B02140828V', name: '青岛市精神卫生中心', pname: '山东省', cityname: '青岛市' }
+  const prior = selectPoi(priorTarget, [priorPoi])
+  const hospital = { id: 'kdocs-amap-b02140828v', name: '青岛市精神卫生中心（市北院区）', province: '山东省' }
+  const reused = reusableLocation(current, [], [hospital])
+  assert.equal(reused, undefined)
+  const fromPrior = reusableLocation(current, [prior], [hospital])
+  assert.equal(fromPrior.chosen.id, priorPoi.id)
+  assert.deepEqual(fromPrior.report_ids, current.report_ids)
+  assert.equal(reusableLocation(current, [prior], [{ ...hospital, province: '辽宁省' }]), undefined)
+  assert.equal(reusableLocation(current, [prior], [{ ...hospital, id: 'custom-hospital-id' }]), undefined)
 })
 
 test('an unspecified campus uses the institution representative; explicit campus never falls back', () => {

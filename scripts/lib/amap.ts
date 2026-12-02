@@ -1,4 +1,4 @@
-import type { Report } from '../../lib/schema.ts'
+import type { Hospital, Report } from '../../lib/schema.ts'
 
 export type Poi = {
   id: string
@@ -22,7 +22,7 @@ export type LocationResult = LocationTarget & {
   selection_rule?: 'base-name' | 'main-campus' | 'best-score' | 'explicit-campus' | 'visit-site' | 'medical-building' | 'institution-building'
 }
 
-export const LOCATION_EVIDENCE = 'data/evidence/locations/amap-2026-11-21.json'
+export const LOCATION_EVIDENCE = 'data/evidence/locations/amap-2026-11-27.json'
 
 export type LocationRun = {
   /** 这批定位属于哪一轮转写；不含原表地址与表名 */
@@ -100,6 +100,33 @@ export function searchName(raw: string): string {
 /** 查询与省界校验用的地区；原文地区写错的少数机构按实际所在地查，证据里仍保留原文地区。 */
 export function searchRegion(target: LocationTarget): string {
   return REGION_OVERRIDES[target.name] ?? target.region
+}
+
+export function reusableLocation(target: LocationTarget, previous: LocationResult[], hospitals: Pick<Hospital, 'id' | 'name' | 'province'>[] = []): LocationResult | undefined {
+  const matching = previous.filter(result =>
+    result.name === target.name && result.region === target.region && result.status === 'geocoded' && result.chosen,
+  )
+  const accepted = matching.filter(result => selectPoi(target, [result.chosen!]).chosen)
+  const choices = new Map(accepted.map(result => [result.chosen!.id, result]))
+  if (choices.size === 1) {
+    const result = choices.values().next().value as LocationResult
+    return { ...result, report_ids: target.report_ids, reason: '复用上一轮同机构、同地区且通过当前匹配规则的定位' }
+  }
+  if (choices.size > 1) return undefined
+
+  const regionName = (value: string) => value.replace(/省|市|壮族自治区|维吾尔自治区|回族自治区|自治区|特别行政区/gu, '')
+  const sameSite = hospitals.filter(hospital =>
+    normalizedName(hospital.name) === normalizedName(target.name) &&
+    regionName(hospital.province) === regionName(searchRegion(target)) &&
+    hospital.id.startsWith('kdocs-amap-'),
+  )
+  if (sameSite.length !== 1) return undefined
+  const poiId = sameSite[0].id.slice('kdocs-amap-'.length)
+  const approved = previous.filter(result => result.status === 'geocoded' && result.chosen?.id.toLowerCase() === poiId)
+  const approvedPois = new Map(approved.map(result => [result.chosen!.id, result]))
+  if (approvedPois.size !== 1) return undefined
+  const result = approvedPois.values().next().value as LocationResult
+  return { ...result, name: target.name, region: target.region, report_ids: target.report_ids, reason: '复用同名同地区院区已有的人工确认 POI 定位' }
 }
 
 const SOURCE_NAME_EXPANSIONS: Record<string, string> = {

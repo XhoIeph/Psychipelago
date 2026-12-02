@@ -102,7 +102,6 @@ export const doctorSchema = z.object({
   official_sources: z.array(httpUrl),
   /** 只写真正逐个核对过的日期；整批导入日不是核对日，没有依据就留空 */
   last_verified_at: isoDate.optional(),
-  note: z.string().optional(),
   /** 医生评价，留空时界面上写「无」，不隐藏这一行 */
   evaluation: z.string().optional(),
   /**
@@ -114,7 +113,7 @@ export const doctorSchema = z.object({
     .array(
       z.object({
         text: z.string().min(1),
-        /** 这条评价来自哪张表哪一行，例如「cptsd · 第10行」 */
+        /** 公开来源类别，不记录工作表、行号或评论者身份。 */
         source: z.string().min(1),
       }),
     )

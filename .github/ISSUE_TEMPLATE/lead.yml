@@ -1,30 +1,15 @@
-name: 核对主线线索
-description: 提交待核对的条目
-title: '[线索] '
-labels: ['lead']
+name: 项目建设建议
+description: 提交代码、文档或界面改进建议；此入口不接收就诊线索
+title: '[项目建设] '
 body:
   - type: markdown
     attributes:
       value: |
-        线索来自维护者持有的原始表格。
-        请提供表格中的位置与原文，不填写个人隐私。
-  - type: input
-    id: location
-    attributes:
-      label: 文档中的位置
-      description: 章节、页码或条目名称
-    validations:
-      required: true
+        Issue 公开可见。不要提交姓名、联系方式、病历、就诊经历、医生评价、原表链接或单元格内容。就诊线索只由维护者从本地原表维护；此模板用于项目代码、文档和界面。
   - type: textarea
-    id: quote
+    id: proposal
     attributes:
-      label: 原文摘录
-      description: 逐字复制相关条目，保留必要上下文
-    validations:
-      required: true
-  - type: textarea
-    id: request
-    attributes:
-      label: 需要核对的内容
+      label: 建设建议
+      description: 描述希望改进的代码、文档或界面，不需要填写个人信息。
     validations:
       required: true
