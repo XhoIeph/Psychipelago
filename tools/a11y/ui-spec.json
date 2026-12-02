@@ -7450,9 +7450,9 @@
       "id": "v3.m-nav-drawer-320",
       "type": "count",
       "at": 320,
-      "desc": "320 宽在量表页打开导航抽屉，显示四个入口。",
+      "desc": "320 宽在量表页打开导航抽屉，显示五个入口。",
       "selector": ".tc-nav[data-expanded='true'] a",
-      "expect": 4,
+      "expect": 5,
       "precondition": [
         { "action": "goto", "path": "/psy/", "settle": 500 },
         { "action": "click", "selector": ".tc-site-menu[aria-expanded='false']" },
@@ -7463,9 +7463,9 @@
       "id": "v3.m-nav-drawer-390",
       "type": "count",
       "at": 390,
-      "desc": "390 宽在量表页打开导航抽屉，显示四个入口。",
+      "desc": "390 宽在量表页打开导航抽屉，显示五个入口。",
       "selector": ".tc-nav[data-expanded='true'] a",
-      "expect": 4,
+      "expect": 5,
       "precondition": [
         { "action": "goto", "path": "/psy/", "settle": 500 },
         { "action": "click", "selector": ".tc-site-menu[aria-expanded='false']" },
