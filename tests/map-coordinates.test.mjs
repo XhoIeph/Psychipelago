@@ -102,13 +102,14 @@ test('小范围构图不再被旧12级截断，仍遵守统一20级上限', () =
   assert.equal(frame.zoom,20)
 })
 
-test('青岛只保留已定位机构点，未定位线索与无本轮线索的院区不挂点', () => {
+test('青岛只保留已定位机构点，本轮市北线索复用原点且高新院区不挂点', () => {
   const points = mapHospitalInputs(hospitals, reports, saved)
   const qingdao = points.find(point => point.name === '青岛市精神卫生中心（市北院区）')
   const cityNorth = allReports.find(report => report.hospital_name_raw === '青岛精神卫生中心（市北院区）')
   assert.match(qingdao.address, /南京路299号/u)
   assert.equal(qingdao.leads, 1)
-  assert.ok(cityNorth && cityNorth.status === 'unlinked' && !cityNorth.hospital_id)
+  assert.equal(cityNorth?.status, 'published')
+  assert.equal(cityNorth.hospital_id, qingdao.id)
   assert.equal(points.filter(point => point.name.includes('青岛市精神卫生中心')).length, 1)
   assert.equal(points.some(point => point.name.includes('高新院区')), false)
 })

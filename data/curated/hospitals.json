@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-01",
+  "updated_at": "2026-12-06",
   "items": [
     {
       "id": "kdocs-amap-b000a0989a",
@@ -30,36 +30,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "kdocs-amap-b000a9q0a3",
-      "name": "北京大学国际医院",
-      "aliases": [
-        "北大国际医院"
-      ],
-      "adcode": "110000",
-      "province": "北京市",
-      "city": "北京市",
-      "level": "未知",
-      "category": "其他",
-      "departments": [
-        "未录入"
-      ],
-      "trauma_service": {
-        "cptsd_assessment": "unknown",
-        "cptsd_bpd_diagnosis": "unknown",
-        "icd11_practice": "unknown",
-        "evidence": []
-      },
-      "address": "中关村生命科学园生命园路1号",
-      "coordinates": {
-        "lat": 40.099941,
-        "lng": 116.25746
-      },
-      "coordinates_source": "geocoded",
-      "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0fff90qnj",
@@ -89,18 +60,18 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
-      "id": "kdocs-amap-b03a3032b3",
-      "name": "兰州大学第二医院",
+      "id": "kdocs-amap-b02140828v",
+      "name": "青岛市精神卫生中心（市北院区）",
       "aliases": [
-        "兰州大学第二医院",
-        "甘肃 兰州大学第二医院"
+        "青岛精神卫生中心（市北院区）",
+        "青岛市精神卫生中心（第七人民医院）"
       ],
-      "adcode": "620000",
-      "province": "甘肃省",
-      "city": "兰州市",
+      "adcode": "370000",
+      "province": "山东省",
+      "city": "青岛市",
       "level": "未知",
       "category": "其他",
       "departments": [
@@ -112,44 +83,14 @@
         "icd11_practice": "unknown",
         "evidence": []
       },
-      "address": "萃英门82-176号(西关地铁站B口步行230米)",
+      "address": "南京路299号",
       "coordinates": {
-        "lat": 36.061389,
-        "lng": 103.810513
+        "lat": 36.102289,
+        "lng": 120.380403
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "kdocs-amap-b03df04gda",
-      "name": "新疆维吾尔自治区人民医院",
-      "aliases": [
-        "新疆维吾尔自治区人民医院",
-        "新疆维吾尔自治区人民医院"
-      ],
-      "adcode": "650000",
-      "province": "新疆维吾尔自治区",
-      "city": "乌鲁木齐市",
-      "level": "未知",
-      "category": "其他",
-      "departments": [
-        "未录入"
-      ],
-      "trauma_service": {
-        "cptsd_assessment": "unknown",
-        "cptsd_bpd_diagnosis": "unknown",
-        "icd11_practice": "unknown",
-        "evidence": []
-      },
-      "address": "天池路91号",
-      "coordinates": {
-        "lat": 43.782671,
-        "lng": 87.611118
-      },
-      "coordinates_source": "geocoded",
-      "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0ffgzngk5",
@@ -179,7 +120,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b00140hu1b",
@@ -210,7 +151,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b00140uerj",
@@ -239,7 +180,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0ffkc2ik8",
@@ -269,7 +210,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b025003yih",
@@ -299,7 +240,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0fff49imu",
@@ -329,7 +270,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b023b0by5o",
@@ -358,37 +299,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "kdocs-amap-b0ffi2en48",
-      "name": "泰康仙林鼓楼医院",
-      "aliases": [
-        "南京 泰康仙林鼓楼医院",
-        "泰康仙林鼓楼医院（南京）"
-      ],
-      "adcode": "320000",
-      "province": "江苏省",
-      "city": "南京市",
-      "level": "未知",
-      "category": "其他",
-      "departments": [
-        "未录入"
-      ],
-      "trauma_service": {
-        "cptsd_assessment": "unknown",
-        "cptsd_bpd_diagnosis": "unknown",
-        "icd11_practice": "unknown",
-        "evidence": []
-      },
-      "address": "仙林街道灵山北路188号",
-      "coordinates": {
-        "lat": 32.097087,
-        "lng": 118.93109
-      },
-      "coordinates_source": "geocoded",
-      "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b001c05yg2",
@@ -417,7 +328,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b00170becf",
@@ -448,7 +359,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0353007b8",
@@ -477,7 +388,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b02db02foo",
@@ -507,7 +418,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b000a80zrg",
@@ -537,7 +448,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b001d0208c",
@@ -567,7 +478,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b00180ahox",
@@ -597,7 +508,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b019b01ad1",
@@ -626,36 +537,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "kdocs-amap-b01cb00xzt",
-      "name": "大庆市第三医院",
-      "aliases": [
-        "黑龙江省大庆市第三医院精神科"
-      ],
-      "adcode": "230000",
-      "province": "黑龙江省",
-      "city": "大庆市",
-      "level": "未知",
-      "category": "其他",
-      "departments": [
-        "未录入"
-      ],
-      "trauma_service": {
-        "cptsd_assessment": "unknown",
-        "cptsd_bpd_diagnosis": "unknown",
-        "icd11_practice": "unknown",
-        "evidence": []
-      },
-      "address": "让杜路192号",
-      "coordinates": {
-        "lat": 46.672791,
-        "lng": 124.850164
-      },
-      "coordinates_source": "geocoded",
-      "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b03a30apul",
@@ -684,36 +566,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "kdocs-amap-b02140828v",
-      "name": "青岛市精神卫生中心（市北院区）",
-      "aliases": [
-        "青岛市精神卫生中心（第七人民医院）"
-      ],
-      "adcode": "370000",
-      "province": "山东省",
-      "city": "青岛市",
-      "level": "未知",
-      "category": "其他",
-      "departments": [
-        "未录入"
-      ],
-      "trauma_service": {
-        "cptsd_assessment": "unknown",
-        "cptsd_bpd_diagnosis": "unknown",
-        "icd11_practice": "unknown",
-        "evidence": []
-      },
-      "address": "南京路299号",
-      "coordinates": {
-        "lat": 36.102289,
-        "lng": 120.380403
-      },
-      "coordinates_source": "geocoded",
-      "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0ffliuheg",
@@ -743,7 +596,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0fffv30j7",
@@ -772,7 +625,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b023b0929x",
@@ -801,7 +654,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b023b02359",
@@ -831,7 +684,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b020400b9x",
@@ -861,7 +714,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0303054bl",
@@ -891,36 +744,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "kdocs-amap-b0ffm9idri",
-      "name": "江西省精神卫生中心-综合门诊楼",
-      "aliases": [
-        "江西省精神卫生中心（南昌）"
-      ],
-      "adcode": "360000",
-      "province": "江西省",
-      "city": "南昌市",
-      "level": "未知",
-      "category": "其他",
-      "departments": [
-        "未录入"
-      ],
-      "trauma_service": {
-        "cptsd_assessment": "unknown",
-        "cptsd_bpd_diagnosis": "unknown",
-        "icd11_practice": "unknown",
-        "evidence": []
-      },
-      "address": "上坊路43号(江西省心理康复中心西1门旁)",
-      "coordinates": {
-        "lat": 28.68105,
-        "lng": 115.926805
-      },
-      "coordinates_source": "geocoded",
-      "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b022702cdw",
@@ -950,7 +774,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b000a2ef2c",
@@ -979,7 +803,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0fflch87i",
@@ -1008,7 +832,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b00190b8c9",
@@ -1038,7 +862,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b024002a6u",
@@ -1067,7 +891,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0303005fe",
@@ -1096,7 +920,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b03070mw10",
@@ -1125,7 +949,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b033001020",
@@ -1155,7 +979,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b02db03s87",
@@ -1184,7 +1008,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0lamrcibh",
@@ -1214,36 +1038,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "kdocs-amap-b00160dw6j",
-      "name": "天津医科大学总医院",
-      "aliases": [
-        "天津医科大学总医院"
-      ],
-      "adcode": "120000",
-      "province": "天津市",
-      "city": "天津市",
-      "level": "未知",
-      "category": "其他",
-      "departments": [
-        "未录入"
-      ],
-      "trauma_service": {
-        "cptsd_assessment": "unknown",
-        "cptsd_bpd_diagnosis": "unknown",
-        "icd11_practice": "unknown",
-        "evidence": []
-      },
-      "address": "鞍山道154号",
-      "coordinates": {
-        "lat": 39.116318,
-        "lng": 117.178276
-      },
-      "coordinates_source": "geocoded",
-      "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0ffgyko1k",
@@ -1272,7 +1067,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0ffhyofx6",
@@ -1301,7 +1096,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b03950291n",
@@ -1330,7 +1125,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b03b700ee3",
@@ -1359,7 +1154,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b03e6002z0",
@@ -1388,7 +1183,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b03df060qx",
@@ -1418,7 +1213,37 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
+    },
+    {
+      "id": "kdocs-amap-b03df04gda",
+      "name": "新疆维吾尔自治区人民医院",
+      "aliases": [
+        "新疆维吾尔自治区人民医院",
+        "新疆维吾尔自治区人民医院"
+      ],
+      "adcode": "650000",
+      "province": "新疆维吾尔自治区",
+      "city": "乌鲁木齐市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "天池路91号",
+      "coordinates": {
+        "lat": 43.782671,
+        "lng": 87.611118
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b00155keix",
@@ -1447,7 +1272,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0ffhijdbc",
@@ -1476,7 +1301,37 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
+    },
+    {
+      "id": "kdocs-amap-b0ffi2en48",
+      "name": "泰康仙林鼓楼医院",
+      "aliases": [
+        "南京 泰康仙林鼓楼医院",
+        "泰康仙林鼓楼医院（南京）"
+      ],
+      "adcode": "320000",
+      "province": "江苏省",
+      "city": "南京市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "仙林街道灵山北路188号",
+      "coordinates": {
+        "lat": 32.097087,
+        "lng": 118.93109
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0ffg7aa3a",
@@ -1506,7 +1361,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b036702a3e",
@@ -1536,7 +1391,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b037b00887",
@@ -1565,7 +1420,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0k3sa8i7y",
@@ -1594,7 +1449,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0ffg7gj1u",
@@ -1623,7 +1478,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b017900l12",
@@ -1652,7 +1507,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b02190abbf",
@@ -1681,7 +1536,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0idlasvge",
@@ -1710,7 +1565,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b01380sgnm",
@@ -1739,7 +1594,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b00140uljc",
@@ -1768,7 +1623,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0fffe4ij0",
@@ -1798,7 +1653,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b035301ev4",
@@ -1828,7 +1683,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0ffgg4mze",
@@ -1858,7 +1713,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b001c8vg35",
@@ -1887,17 +1742,17 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
-      "id": "kdocs-amap-b015f0038d",
-      "name": "山西医科大学第一医院(解放路院区)",
+      "id": "kdocs-amap-b03a3032b3",
+      "name": "兰州大学第二医院",
       "aliases": [
-        "山西医科大学第一附属医院"
+        "甘肃 兰州大学第二医院"
       ],
-      "adcode": "140000",
-      "province": "山西省",
-      "city": "太原市",
+      "adcode": "620000",
+      "province": "甘肃省",
+      "city": "兰州市",
       "level": "未知",
       "category": "其他",
       "departments": [
@@ -1909,14 +1764,14 @@
         "icd11_practice": "unknown",
         "evidence": []
       },
-      "address": "解放南路85号",
+      "address": "萃英门82-176号(西关地铁站B口步行230米)",
       "coordinates": {
-        "lat": 37.852802,
-        "lng": 112.5491
+        "lat": 36.061389,
+        "lng": 103.810513
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b001702698",
@@ -1945,7 +1800,36 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
+    },
+    {
+      "id": "kdocs-amap-b00160dw6j",
+      "name": "天津医科大学总医院",
+      "aliases": [
+        "天津医科大学总医院"
+      ],
+      "adcode": "120000",
+      "province": "天津市",
+      "city": "天津市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "鞍山道154号",
+      "coordinates": {
+        "lat": 39.116318,
+        "lng": 117.178276
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b000a9dpj4",
@@ -1974,7 +1858,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b000a82z2n",
@@ -2003,7 +1887,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0172004tq",
@@ -2032,7 +1916,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0ffi99oq6",
@@ -2061,7 +1945,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0jb31htj6",
@@ -2090,7 +1974,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b03aa0mxxt",
@@ -2119,7 +2003,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b01d701pti",
@@ -2148,7 +2032,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b01d7023h7",
@@ -2177,7 +2061,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b01d70106b",
@@ -2206,7 +2090,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0ffg0gsog",
@@ -2235,7 +2119,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b03b7012b8",
@@ -2264,7 +2148,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b03e400drv",
@@ -2293,7 +2177,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b03df05bdu",
@@ -2322,7 +2206,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0ffidakp6",
@@ -2351,7 +2235,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b00155kt4w",
@@ -2380,7 +2264,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b00155ei82",
@@ -2409,7 +2293,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b00155ax6r",
@@ -2438,7 +2322,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b00140w7rp",
@@ -2467,7 +2351,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0fff5uy3v",
@@ -2496,7 +2380,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b00140226e",
@@ -2525,7 +2409,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b025002cf9",
@@ -2554,7 +2438,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0ffh0n5u4",
@@ -2583,7 +2467,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0ffgrgjro",
@@ -2612,7 +2496,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0h32r5hhj",
@@ -2641,7 +2525,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0ffiufvdh",
@@ -2670,7 +2554,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b035300vc0",
@@ -2699,7 +2583,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0ffk54jcv",
@@ -2728,7 +2612,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0ffftfcbu",
@@ -2757,7 +2641,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b036b00twx",
@@ -2786,7 +2670,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b03050261f",
@@ -2815,7 +2699,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0ib2l08gg",
@@ -2844,7 +2728,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b00170l57q",
@@ -2873,7 +2757,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b001791t1i",
@@ -2902,7 +2786,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b00170914b",
@@ -2931,7 +2815,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b031d00l7w",
@@ -2960,7 +2844,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0l3vrj70t",
@@ -2989,7 +2873,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b02db00b1e",
@@ -3018,7 +2902,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b02db03kph",
@@ -3047,7 +2931,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b03830ncek",
@@ -3076,7 +2960,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b03820oyol",
@@ -3105,7 +2989,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0fffglyoy",
@@ -3134,7 +3018,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b038202b8m",
@@ -3163,7 +3047,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0fffx8hqy",
@@ -3192,7 +3076,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b027b016c8",
@@ -3221,7 +3105,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b013702c16",
@@ -3250,7 +3134,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b00180bp9s",
@@ -3279,7 +3163,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0ffj82akl",
@@ -3308,7 +3192,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b02e30oce6",
@@ -3337,7 +3221,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0ffijsua0",
@@ -3366,7 +3250,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0ffla6wnx",
@@ -3395,7 +3279,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0fff53gfe",
@@ -3424,7 +3308,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b023e075r6",
@@ -3453,7 +3337,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b02290hzi5",
@@ -3482,7 +3366,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     },
     {
       "id": "kdocs-amap-b0grgcpuf3",
@@ -3511,7 +3395,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-06"
     }
   ]
 }

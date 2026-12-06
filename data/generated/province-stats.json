@@ -1,32 +1,32 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-02T16:03:23.251Z",
+  "generated_at": "2026-12-06T13:33:45.579Z",
   "totals": {
-    "reports": 70,
+    "reports": 63,
     "reports_unlocated": 0,
-    "hospitals": 120,
-    "doctors": 262,
-    "provinces_with_reports": 21,
-    "provinces_with_hospitals": 29
+    "hospitals": 116,
+    "doctors": 257,
+    "provinces_with_reports": 18,
+    "provinces_with_hospitals": 27
   },
   "items": [
     {
       "adcode": "110000",
-      "reports_total": 12,
+      "reports_total": 11,
       "reports_by_disorder": {
-        "cptsd": 7,
+        "cptsd": 6,
         "bpd": 0
       },
       "reports_by_platform": {
-        "web": 12
+        "web": 11
       },
-      "hospitals_total": 8,
+      "hospitals_total": 7,
       "hospitals_with_service_evidence": 0,
-      "doctors_total": 33,
+      "doctors_total": 32,
       "verification": {
         "official": 0,
         "corroborated": 0,
-        "unverified": 12
+        "unverified": 11
       }
     },
     {
@@ -71,9 +71,9 @@
         "bpd": 0
       },
       "reports_by_platform": {},
-      "hospitals_total": 1,
+      "hospitals_total": 0,
       "hospitals_with_service_evidence": 0,
-      "doctors_total": 1,
+      "doctors_total": 0,
       "verification": {
         "official": 0,
         "corroborated": 0,
@@ -99,13 +99,13 @@
     },
     {
       "adcode": "210000",
-      "reports_total": 2,
+      "reports_total": 3,
       "reports_by_disorder": {
         "cptsd": 0,
         "bpd": 0
       },
       "reports_by_platform": {
-        "web": 2
+        "web": 3
       },
       "hospitals_total": 3,
       "hospitals_with_service_evidence": 0,
@@ -113,7 +113,7 @@
       "verification": {
         "official": 0,
         "corroborated": 0,
-        "unverified": 2
+        "unverified": 3
       }
     },
     {
@@ -135,21 +135,19 @@
     },
     {
       "adcode": "230000",
-      "reports_total": 1,
+      "reports_total": 0,
       "reports_by_disorder": {
         "cptsd": 0,
         "bpd": 0
       },
-      "reports_by_platform": {
-        "web": 1
-      },
-      "hospitals_total": 1,
+      "reports_by_platform": {},
+      "hospitals_total": 0,
       "hospitals_with_service_evidence": 0,
-      "doctors_total": 1,
+      "doctors_total": 0,
       "verification": {
         "official": 0,
         "corroborated": 0,
-        "unverified": 1
+        "unverified": 0
       }
     },
     {
@@ -164,7 +162,7 @@
       },
       "hospitals_total": 6,
       "hospitals_with_service_evidence": 0,
-      "doctors_total": 23,
+      "doctors_total": 22,
       "verification": {
         "official": 0,
         "corroborated": 0,
@@ -173,13 +171,13 @@
     },
     {
       "adcode": "320000",
-      "reports_total": 5,
+      "reports_total": 4,
       "reports_by_disorder": {
-        "cptsd": 1,
+        "cptsd": 0,
         "bpd": 0
       },
       "reports_by_platform": {
-        "web": 5
+        "web": 4
       },
       "hospitals_total": 4,
       "hospitals_with_service_evidence": 0,
@@ -187,7 +185,7 @@
       "verification": {
         "official": 0,
         "corroborated": 0,
-        "unverified": 5
+        "unverified": 4
       }
     },
     {
@@ -230,13 +228,13 @@
     },
     {
       "adcode": "350000",
-      "reports_total": 6,
+      "reports_total": 5,
       "reports_by_disorder": {
         "cptsd": 1,
         "bpd": 0
       },
       "reports_by_platform": {
-        "web": 6
+        "web": 5
       },
       "hospitals_total": 4,
       "hospitals_with_service_evidence": 0,
@@ -244,33 +242,31 @@
       "verification": {
         "official": 0,
         "corroborated": 0,
-        "unverified": 6
+        "unverified": 5
       }
     },
     {
       "adcode": "360000",
-      "reports_total": 1,
+      "reports_total": 0,
       "reports_by_disorder": {
         "cptsd": 0,
         "bpd": 0
       },
-      "reports_by_platform": {
-        "web": 1
-      },
-      "hospitals_total": 3,
+      "reports_by_platform": {},
+      "hospitals_total": 2,
       "hospitals_with_service_evidence": 0,
-      "doctors_total": 7,
+      "doctors_total": 6,
       "verification": {
         "official": 0,
         "corroborated": 0,
-        "unverified": 1
+        "unverified": 0
       }
     },
     {
       "adcode": "370000",
       "reports_total": 1,
       "reports_by_disorder": {
-        "cptsd": 0,
+        "cptsd": 1,
         "bpd": 0
       },
       "reports_by_platform": {
@@ -509,13 +505,13 @@
     },
     {
       "adcode": "620000",
-      "reports_total": 3,
+      "reports_total": 1,
       "reports_by_disorder": {
-        "cptsd": 1,
+        "cptsd": 0,
         "bpd": 0
       },
       "reports_by_platform": {
-        "web": 3
+        "web": 1
       },
       "hospitals_total": 3,
       "hospitals_with_service_evidence": 0,
@@ -523,7 +519,7 @@
       "verification": {
         "official": 0,
         "corroborated": 0,
-        "unverified": 3
+        "unverified": 1
       }
     },
     {
@@ -562,21 +558,19 @@
     },
     {
       "adcode": "650000",
-      "reports_total": 1,
+      "reports_total": 0,
       "reports_by_disorder": {
-        "cptsd": 1,
+        "cptsd": 0,
         "bpd": 0
       },
-      "reports_by_platform": {
-        "web": 1
-      },
+      "reports_by_platform": {},
       "hospitals_total": 6,
       "hospitals_with_service_evidence": 0,
       "doctors_total": 9,
       "verification": {
         "official": 0,
         "corroborated": 0,
-        "unverified": 1
+        "unverified": 0
       }
     },
     {

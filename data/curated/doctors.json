@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-01",
+  "updated_at": "2026-12-06",
   "items": [
     {
       "id": "kdocs-doctor-0d6561982a9f",
@@ -12,10 +12,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "创伤相关就诊宜直接挂创伤应激门诊；普通门诊接诊量大，对症状较轻或功能尚可的情况可能判断较宽松。（反馈月份 2026-08）",
+      "evaluation": "有反馈提到，院内有两位主任医师可评估创伤相关问题。",
       "evaluation_items": [
         {
-          "text": "创伤相关就诊宜直接挂创伤应激门诊；普通门诊接诊量大，对症状较轻或功能尚可的情况可能判断较宽松。（反馈月份 2026-08）",
+          "text": "有反馈提到，院内有两位主任医师可评估创伤相关问题。",
           "source": "maintainer-workbook"
         }
       ],
@@ -31,10 +31,14 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "可作创伤相关诊断，解释较清晰；治疗以药物为主，也可安排研究性质的EMDR；会结合症状解释量表结果。（反馈月份 2026-06、2026-11）",
+      "evaluation": "有反馈认为医生了解复杂创伤相关困难。（反馈月份 2026-06）\n\n有反馈认为医生沟通温和耐心，能认可创伤经历。是否达到 PTSD 诊断标准因个案而异。（反馈月份 2026-11）",
       "evaluation_items": [
         {
-          "text": "可作创伤相关诊断，解释较清晰；治疗以药物为主，也可安排研究性质的EMDR；会结合症状解释量表结果。（反馈月份 2026-06、2026-11）",
+          "text": "有反馈认为医生了解复杂创伤相关困难。（反馈月份 2026-06）",
+          "source": "maintainer-workbook"
+        },
+        {
+          "text": "有反馈认为医生沟通温和耐心，能认可创伤经历。是否达到 PTSD 诊断标准因个案而异。（反馈月份 2026-11）",
           "source": "maintainer-workbook"
         }
       ],
@@ -50,10 +54,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈认为问诊时间短、沟通较急促，住院流程说明不清；接诊年龄有限制；也有反馈认为诊断表述保守。（反馈月份 2026-06、2026-07、2026-08）",
+      "evaluation": "多条反馈对沟通体验评价不一。有人认为沟通较急，尤其在是否用药上，也有人认可诊疗方向。有反馈称医生表示国内尚无 CPTSD 诊断。（反馈月份 2026-06、2026-07、2026-08）",
       "evaluation_items": [
         {
-          "text": "有反馈认为问诊时间短、沟通较急促，住院流程说明不清；接诊年龄有限制；也有反馈认为诊断表述保守。（反馈月份 2026-06、2026-07、2026-08）",
+          "text": "多条反馈对沟通体验评价不一。有人认为沟通较急，尤其在是否用药上，也有人认可诊疗方向。有反馈称医生表示国内尚无 CPTSD 诊断。（反馈月份 2026-06、2026-07、2026-08）",
           "source": "maintainer-workbook"
         }
       ],
@@ -88,10 +92,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "态度温和耐心，会结合实际情况；对CPTSD诊断较保守。院区周边配套少，报到后不便离开，实际叫号时间与建议时间有出入。（反馈月份 2026-08、2026-09）",
+      "evaluation": "有反馈建议将创伤相关问题挂到创伤应激门诊，普通门诊接诊较多。有反馈认为医生态度温和，对于需要进一步确诊的情况会建议挂主任医师号。（反馈月份 2026-08、2026-09）",
       "evaluation_items": [
         {
-          "text": "态度温和耐心，会结合实际情况；对CPTSD诊断较保守。院区周边配套少，报到后不便离开，实际叫号时间与建议时间有出入。（反馈月份 2026-08、2026-09）",
+          "text": "有反馈建议将创伤相关问题挂到创伤应激门诊，普通门诊接诊较多。有反馈认为医生态度温和，对于需要进一步确诊的情况会建议挂主任医师号。（反馈月份 2026-08、2026-09）",
           "source": "maintainer-workbook"
         }
       ],
@@ -107,33 +111,14 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "态度温和细致，会关注就诊时的紧张情绪。（反馈月份 2026-04）",
+      "evaluation": "有反馈称挂号加问卷约两百元出头。（反馈月份 2026-04）\n\n有反馈称医生耐心温和，如需进一步确诊会建议挂主任医师号。（反馈月份 2026-08）",
       "evaluation_items": [
         {
-          "text": "态度温和细致，会关注就诊时的紧张情绪。（反馈月份 2026-04）",
-          "source": "maintainer-workbook"
-        }
-      ],
-      "evaluation_echoes_report": true
-    },
-    {
-      "id": "kdocs-doctor-796270e9935f",
-      "name": "张艳萍",
-      "hospital_id": "kdocs-amap-b000a9q0a3",
-      "department": "心理科",
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": [],
-      "evaluation": "专业能力得到认可，但沟通中会质疑创伤史与自我判断，有反馈认为造成二次伤害；互动被形容为权力不对等。\n\n对解离体验较敏感，尊重就诊者的主观体验，不打断内部切换，处理较专业。（反馈月份 2026-09、2026-11）",
-      "evaluation_items": [
-        {
-          "text": "专业能力得到认可，但沟通中会质疑创伤史与自我判断，有反馈认为造成二次伤害；互动被形容为权力不对等。",
+          "text": "有反馈称挂号加问卷约两百元出头。（反馈月份 2026-04）",
           "source": "maintainer-workbook"
         },
         {
-          "text": "对解离体验较敏感，尊重就诊者的主观体验，不打断内部切换，处理较专业。（反馈月份 2026-09、2026-11）",
+          "text": "有反馈称医生耐心温和，如需进一步确诊会建议挂主任医师号。（反馈月份 2026-08）",
           "source": "maintainer-workbook"
         }
       ],
@@ -160,10 +145,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "反馈分歧较大：有反馈称被推荐高价检查与院外治疗，拒绝后沟通恶化；也有正面反馈。（反馈月份 2026-04、2026-05）\n\n有反馈可出书面多重人格障碍诊断。（反馈月份 2026-04）",
+      "evaluation": "有反馈称曾被建议到院外机构做脑循环相关治疗，对该建议和费用感受不佳。（反馈月份 2026-04）\n\n有反馈可出书面多重人格障碍诊断。（反馈月份 2026-04）",
       "evaluation_items": [
         {
-          "text": "反馈分歧较大：有反馈称被推荐高价检查与院外治疗，拒绝后沟通恶化；也有正面反馈。（反馈月份 2026-04、2026-05）",
+          "text": "有反馈称曾被建议到院外机构做脑循环相关治疗，对该建议和费用感受不佳。（反馈月份 2026-04）",
           "source": "maintainer-workbook"
         },
         {
@@ -196,6 +181,25 @@
       "official_sources": []
     },
     {
+      "id": "kdocs-doctor-0d93b95b2bae",
+      "name": "宋欣欣",
+      "hospital_id": "kdocs-amap-b02140828v",
+      "department": "心理医院",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称获得 CPTSD 口头诊断。（反馈月份 2026-04）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称获得 CPTSD 口头诊断。（反馈月份 2026-04）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
       "id": "kdocs-doctor-e8c1434af69a",
       "name": "李双",
       "hospital_id": "kdocs-amap-b019b01ad1",
@@ -205,29 +209,6 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-e190a4f6e394",
-      "name": "刘建斌",
-      "hospital_id": "kdocs-amap-b03a3032b3",
-      "department": "心理卫生科二病区",
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": [],
-      "evaluation": "有反馈对其诊断判断提出异议，认为不适合推荐；同科室有医生标注应激相关障碍方向。\n\n可出书面多重人格障碍诊断；有反馈对其诊断判断提出异议。（反馈月份 2026-09、2026-11）",
-      "evaluation_items": [
-        {
-          "text": "有反馈对其诊断判断提出异议，认为不适合推荐；同科室有医生标注应激相关障碍方向。",
-          "source": "maintainer-workbook"
-        },
-        {
-          "text": "可出书面多重人格障碍诊断；有反馈对其诊断判断提出异议。（反馈月份 2026-09、2026-11）",
-          "source": "maintainer-workbook"
-        }
-      ],
-      "evaluation_echoes_report": true
     },
     {
       "id": "kdocs-doctor-191ea01c5cfc",
@@ -271,15 +252,7 @@
       "credentials": [],
       "profile_urls": [],
       "specialties": [],
-      "official_sources": [],
-      "evaluation": "公开擅长介绍未直接列出创伤或应激障碍；同院有医生明确标注应激相关方向。",
-      "evaluation_items": [
-        {
-          "text": "公开擅长介绍未直接列出创伤或应激障碍；同院有医生明确标注应激相关方向。",
-          "source": "maintainer-workbook"
-        }
-      ],
-      "evaluation_echoes_report": true
+      "official_sources": []
     },
     {
       "id": "kdocs-doctor-d270e47de854",
@@ -323,17 +296,6 @@
       "evaluation_echoes_report": true
     },
     {
-      "id": "kdocs-doctor-c676f0dac4bd",
-      "name": "张晨",
-      "hospital_id": "kdocs-amap-b0ffgzngk5",
-      "department": "心理咨询门诊",
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
       "id": "kdocs-doctor-d2019cfce1a5",
       "name": "金金",
       "hospital_id": "kdocs-amap-b0ffgzngk5",
@@ -370,10 +332,14 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "态度平和、有经验，不会让就诊者有被标签化的感觉；可诊断CPTSD与BPD；就诊时可能有其他医生旁听。（反馈月份 2026-05）\n\n可接诊DID；书面诊断需长期观察。（反馈月份 2026-08、2026-09）\n\n可诊断CPTSD与BPD；有反馈仅凭量表开药，未做结构化访谈。（反馈月份 2026-05、2026-11）",
+      "evaluation": "有反馈称医生可评估 CPTSD 和 BPD，普通门诊号源紧张。（反馈月份 2026-05）\n\n有反馈认为医生沟通平和，用药建议专业；也有个案未得到 CPTSD 诊断，获建议尝试团体心理治疗。（反馈月份 2026-11）\n\n可接诊DID；书面诊断需长期观察。（反馈月份 2026-08、2026-09）\n\n可诊断CPTSD与BPD；有反馈仅凭量表开药，未做结构化访谈。（反馈月份 2026-05、2026-11）",
       "evaluation_items": [
         {
-          "text": "态度平和、有经验，不会让就诊者有被标签化的感觉；可诊断CPTSD与BPD；就诊时可能有其他医生旁听。（反馈月份 2026-05）",
+          "text": "有反馈称医生可评估 CPTSD 和 BPD，普通门诊号源紧张。（反馈月份 2026-05）",
+          "source": "maintainer-workbook"
+        },
+        {
+          "text": "有反馈认为医生沟通平和，用药建议专业；也有个案未得到 CPTSD 诊断，获建议尝试团体心理治疗。（反馈月份 2026-11）",
           "source": "maintainer-workbook"
         },
         {
@@ -435,14 +401,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "对创伤方向有一定了解，可结合问卷与访谈作口头诊断；治疗倾向CBT，提供院内与线上两种形式。（反馈月份 2026-04）\n\n可口头诊断转换障碍（FND）；对解离与多重人格的判断不确定。（反馈月份 2026-05）",
+      "evaluation": "有反馈称医生结合问诊和两份问卷评估，口头提到慢性创伤应激，治疗建议偏向认知行为训练。（反馈月份 2026-09）",
       "evaluation_items": [
         {
-          "text": "对创伤方向有一定了解，可结合问卷与访谈作口头诊断；治疗倾向CBT，提供院内与线上两种形式。（反馈月份 2026-04）",
-          "source": "maintainer-workbook"
-        },
-        {
-          "text": "可口头诊断转换障碍（FND）；对解离与多重人格的判断不确定。（反馈月份 2026-05）",
+          "text": "有反馈称医生结合问诊和两份问卷评估，口头提到慢性创伤应激，治疗建议偏向认知行为训练。（反馈月份 2026-09）",
           "source": "maintainer-workbook"
         }
       ],
@@ -551,10 +513,18 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "对PTSD与CPTSD经验较多，能较快抓住重点，会阅读就诊材料；治疗偏保守、以用药为主，对心理咨询较谨慎；对部分既有诊断持保留态度，可能提出质疑；缺少量表与结构化访谈。（反馈月份 2026-05、2026-07、2026-10、2026-11）",
+      "evaluation": "有反馈称医生会评估创伤相关问题，讨论药物、物理及心理治疗。（反馈月份 2026-05）\n\n有反馈认为医生愿意耐心倾听，评估中可口头说明 CPTSD，书面记录为 PTSD。也有反馈称未做量表或结构化访谈。（反馈月份 2026-10）\n\n有反馈称获得 CPTSD 口头诊断，并得到用药建议。（反馈月份 2026-11）",
       "evaluation_items": [
         {
-          "text": "对PTSD与CPTSD经验较多，能较快抓住重点，会阅读就诊材料；治疗偏保守、以用药为主，对心理咨询较谨慎；对部分既有诊断持保留态度，可能提出质疑；缺少量表与结构化访谈。（反馈月份 2026-05、2026-07、2026-10、2026-11）",
+          "text": "有反馈称医生会评估创伤相关问题，讨论药物、物理及心理治疗。（反馈月份 2026-05）",
+          "source": "maintainer-workbook"
+        },
+        {
+          "text": "有反馈认为医生愿意耐心倾听，评估中可口头说明 CPTSD，书面记录为 PTSD。也有反馈称未做量表或结构化访谈。（反馈月份 2026-10）",
+          "source": "maintainer-workbook"
+        },
+        {
+          "text": "有反馈称获得 CPTSD 口头诊断，并得到用药建议。（反馈月份 2026-11）",
           "source": "maintainer-workbook"
         }
       ],
@@ -569,15 +539,7 @@
       "credentials": [],
       "profile_urls": [],
       "specialties": [],
-      "official_sources": [],
-      "evaluation": "问诊较细致，空闲时愿意充分沟通。（反馈月份 2026-04）",
-      "evaluation_items": [
-        {
-          "text": "问诊较细致，空闲时愿意充分沟通。（反馈月份 2026-04）",
-          "source": "maintainer-workbook"
-        }
-      ],
-      "evaluation_echoes_report": true
+      "official_sources": []
     },
     {
       "id": "kdocs-doctor-093bdbef279d",
@@ -683,10 +645,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "创伤方向有课题组；普通门诊难以深入，需挂国际或心理咨询门诊，费用较高。（反馈月份 2026-11）",
+      "evaluation": "有反馈称普通门诊对创伤相关问题讨论较少，医生建议考虑心理咨询门诊。该医生也在国际门诊出诊。（反馈月份 2026-11）",
       "evaluation_items": [
         {
-          "text": "创伤方向有课题组；普通门诊难以深入，需挂国际或心理咨询门诊，费用较高。（反馈月份 2026-11）",
+          "text": "有反馈称普通门诊对创伤相关问题讨论较少，医生建议考虑心理咨询门诊。该医生也在国际门诊出诊。（反馈月份 2026-11）",
           "source": "maintainer-workbook"
         }
       ],
@@ -987,6 +949,25 @@
       "official_sources": []
     },
     {
+      "id": "kdocs-doctor-3f63d0dce6c6",
+      "name": "专家会诊",
+      "hospital_id": "kdocs-amap-b000a0989a",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有个案反馈称，住院期间经专家会诊获得 DID 书面诊断，并听到对治疗方向的说明。也有反馈认可会诊及后续治疗方案。",
+      "evaluation_items": [
+        {
+          "text": "有个案反馈称，住院期间经专家会诊获得 DID 书面诊断，并听到对治疗方向的说明。也有反馈认可会诊及后续治疗方案。",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
       "id": "kdocs-doctor-a9a46a590e1f",
       "name": "贾竑晓",
       "hospital_id": "kdocs-amap-b000a80zrg",
@@ -1028,17 +1009,6 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-0694619918b2",
-      "name": "曹晓华",
-      "hospital_id": "kdocs-amap-b015f0038d",
-      "department": "精神卫生科",
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
       "id": "kdocs-doctor-c73f5d1076eb",
       "name": "周平",
       "hospital_id": "kdocs-amap-b001d0208c",
@@ -1058,17 +1028,6 @@
       "evaluation_echoes_report": true
     },
     {
-      "id": "kdocs-doctor-695c60d9a6f5",
-      "name": "韩继阳",
-      "hospital_id": "kdocs-amap-b00180ahox",
-      "department": "心理门诊",
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
       "id": "kdocs-doctor-9f98081a5c3d",
       "name": "王澜",
       "hospital_id": "kdocs-amap-b00180ahox",
@@ -1082,6 +1041,25 @@
       "evaluation_items": [
         {
           "text": "可开疑似分离性转换障碍；不同医生写法不一，有医生仅在描述中写疑似多重人格。（反馈月份 2026-04）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-695c60d9a6f5",
+      "name": "韩继阳",
+      "hospital_id": "kdocs-amap-b00180ahox",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称获得多重人格障碍书面诊断。（反馈月份 2026-04）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称获得多重人格障碍书面诊断。（反馈月份 2026-04）",
           "source": "maintainer-workbook"
         }
       ],
@@ -1140,25 +1118,6 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-fb95513405d6",
-      "name": "马俊国",
-      "hospital_id": "kdocs-amap-b01cb00xzt",
-      "department": "精神四病区",
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": [],
-      "evaluation": "可开分离转换性障碍诊断，通常需全封闭住院观察；态度尚可，但非该领域专长；有反馈认为沟通较直接、问诊时间短。（反馈月份 2026-04、2026-09）",
-      "evaluation_items": [
-        {
-          "text": "可开分离转换性障碍诊断，通常需全封闭住院观察；态度尚可，但非该领域专长；有反馈认为沟通较直接、问诊时间短。（反馈月份 2026-04、2026-09）",
-          "source": "maintainer-workbook"
-        }
-      ],
-      "evaluation_echoes_report": true
-    },
-    {
       "id": "kdocs-doctor-fdeef33f78ee",
       "name": "陈琼琼",
       "hospital_id": "kdocs-amap-b03a30apul",
@@ -1178,23 +1137,15 @@
       "evaluation_echoes_report": true
     },
     {
-      "id": "kdocs-doctor-734a00de434c",
-      "name": "张永东",
-      "hospital_id": "kdocs-amap-b02140828v",
-      "department": "精神四科",
+      "id": "kdocs-doctor-e190a4f6e394",
+      "name": "刘建斌",
+      "hospital_id": "kdocs-amap-b03a3032b3",
+      "department": "心理卫生科二病区",
       "title": "",
       "credentials": [],
       "profile_urls": [],
       "specialties": [],
-      "official_sources": [],
-      "evaluation": "有反馈可出书面多重人格障碍诊断。（反馈月份 2026-05）",
-      "evaluation_items": [
-        {
-          "text": "有反馈可出书面多重人格障碍诊断。（反馈月份 2026-05）",
-          "source": "maintainer-workbook"
-        }
-      ],
-      "evaluation_echoes_report": true
+      "official_sources": []
     },
     {
       "id": "kdocs-doctor-06fe8d366cab",
@@ -1299,10 +1250,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "可口头诊断转换障碍（FND）；对解离与多重人格的判断不确定。（反馈月份 2026-05）\n\n有反馈可诊断BPD与NPD。\n\n有反馈可诊断BPD与NPD。（反馈月份 2026-05）",
+      "evaluation": "有反馈称医生可口头说明转换障碍。另有反馈称医生结合问诊和问卷评估，治疗建议偏向认知行为训练。（后者反馈月份 2026-09）\n\n有反馈可诊断BPD与NPD。\n\n有反馈可诊断BPD与NPD。（反馈月份 2026-05）",
       "evaluation_items": [
         {
-          "text": "可口头诊断转换障碍（FND）；对解离与多重人格的判断不确定。（反馈月份 2026-05）",
+          "text": "有反馈称医生可口头说明转换障碍。另有反馈称医生结合问诊和问卷评估，治疗建议偏向认知行为训练。（后者反馈月份 2026-09）",
           "source": "maintainer-workbook"
         },
         {
@@ -1442,25 +1393,6 @@
       "evaluation_echoes_report": true
     },
     {
-      "id": "kdocs-doctor-ce668f59135b",
-      "name": "吕品",
-      "hospital_id": "kdocs-amap-b0ffm9idri",
-      "department": "心理科",
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": [],
-      "evaluation": "可开分离转换性障碍诊断；另一院区是否可确诊不确定，有医生对解离方向较了解。（反馈月份 2026-06）",
-      "evaluation_items": [
-        {
-          "text": "可开分离转换性障碍诊断；另一院区是否可确诊不确定，有医生对解离方向较了解。（反馈月份 2026-06）",
-          "source": "maintainer-workbook"
-        }
-      ],
-      "evaluation_echoes_report": true
-    },
-    {
       "id": "kdocs-doctor-89ed341ce1a5",
       "name": "李文飞",
       "hospital_id": "kdocs-amap-b022702cdw",
@@ -1483,17 +1415,6 @@
       "id": "kdocs-doctor-b31aae72874f",
       "name": "曹玉萍",
       "hospital_id": "kdocs-amap-b02db02foo",
-      "department": "",
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-03adda1d7473",
-      "name": "张喜梅",
-      "hospital_id": "kdocs-amap-b000a80zrg",
       "department": "",
       "title": "",
       "credentials": [],

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-02T16:03:23.254Z",
+  "generated_at": "2026-12-06T13:33:45.583Z",
   "provider": "amap",
   "source_crs": "GCJ-02",
   "stored_crs": "GCJ-02",
@@ -83,22 +83,6 @@
         "cityname": "北京市",
         "adcode": "",
         "typecode": "090101"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b000a9q0a3",
-      "name": "北大国际医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B000A9Q0A3",
-        "name": "北京大学国际医院",
-        "address": "中关村生命科学园生命园路1号",
-        "location": "116.263513,40.101167",
-        "pname": "北京市",
-        "cityname": "北京市",
-        "adcode": "",
-        "typecode": "090100"
       }
     },
     {
@@ -470,22 +454,6 @@
       }
     },
     {
-      "hospital_id": "kdocs-amap-b015f0038d",
-      "name": "山西医科大学第一附属医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B015F0038D",
-        "name": "山西医科大学第一医院(解放路院区)",
-        "address": "解放南路85号",
-        "location": "112.555397,37.853330",
-        "pname": "山西省",
-        "cityname": "太原市",
-        "adcode": "",
-        "typecode": "090101"
-      }
-    },
-    {
       "hospital_id": "kdocs-amap-b0172004tq",
       "name": "河南商丘市第一人民医院",
       "status": "geocoded",
@@ -531,22 +499,6 @@
         "cityname": "大连市",
         "adcode": "",
         "typecode": "090200"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b01cb00xzt",
-      "name": "黑龙江省大庆市第三医院精神科",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B01CB00XZT",
-        "name": "大庆市第三医院",
-        "address": "让杜路192号",
-        "location": "124.856651,46.674593",
-        "pname": "黑龙江省",
-        "cityname": "大庆市",
-        "adcode": "",
-        "typecode": "090210"
       }
     },
     {
@@ -615,7 +567,7 @@
     },
     {
       "hospital_id": "kdocs-amap-b02140828v",
-      "name": "青岛市精神卫生中心（第七人民医院）",
+      "name": "青岛精神卫生中心（市北院区）",
       "status": "geocoded",
       "provenance": "evidence",
       "chosen": {
@@ -626,7 +578,8 @@
         "pname": "山东省",
         "cityname": "青岛市",
         "adcode": "",
-        "typecode": "090210|090100"
+        "typecode": "090210|090100",
+        "campus": "市北院区"
       }
     },
     {
@@ -1143,7 +1096,7 @@
     },
     {
       "hospital_id": "kdocs-amap-b03a3032b3",
-      "name": "兰州大学第二医院",
+      "name": "甘肃 兰州大学第二医院",
       "status": "geocoded",
       "provenance": "evidence",
       "chosen": {
@@ -1779,22 +1732,6 @@
         "cityname": "厦门市",
         "adcode": "",
         "typecode": "090100"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b0ffm9idri",
-      "name": "江西省精神卫生中心（南昌）",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B0FFM9IDRI",
-        "name": "江西省精神卫生中心-综合门诊楼",
-        "address": "上坊路43号(江西省心理康复中心西1门旁)",
-        "location": "115.931649,28.677696",
-        "pname": "江西省",
-        "cityname": "南昌市",
-        "adcode": "",
-        "typecode": "090000"
       }
     },
     {
