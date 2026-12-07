@@ -45,7 +45,8 @@ test('reuses a prior approved POI for an explicitly named active campus with the
 test('an unspecified campus uses the institution representative; explicit campus never falls back', () => {
   assert.equal(selectPoi(target, [poi, { ...poi, id: 'B002' }]).selection_rule, 'base-name')
   const campuses = [{ ...poi, name: '北京大学第六医院海淀院区' }, { ...poi, id: 'B002', name: '北京大学第六医院昌平院区' }]
-  assert.equal(selectPoi({ ...target, name: '北京大学第六医院' }, campuses).chosen.id, 'B001')
+  assert.equal(selectPoi({ ...target, name: '北京大学第六医院' }, campuses).status, 'ambiguous')
+  assert.equal(selectPoi({ ...target, name: '北大六院' }, [campuses[1]]).status, 'ambiguous')
   assert.equal(selectPoi({ ...target, name: '北京大学第六医院（海淀院区）' }, campuses).chosen.id, 'B001')
   assert.equal(selectPoi({ ...target, chosen: poi }, []).chosen, undefined)
   assert.equal(selectPoi({ ...target, name: '北京大学第六医院（昌平院区）' }, [campuses[0]]).chosen, undefined)
@@ -156,4 +157,18 @@ test('a Qingdao hospital name without a campus is not assigned to a campus from 
   const source = { ...target, name: '山东省精卫（青岛）', region: '山东' }
   const gaoxin = { ...poi, name: '青岛市精神卫生中心高新院区', pname: '山东省', cityname: '青岛市' }
   assert.equal(selectPoi(source, [gaoxin]).status, 'ambiguous')
+})
+
+test('campus-specific departments are matched independently of the parent hospital', () => {
+  const reports = [
+    { id: 'ward', hospital_name_raw: '北京大学第六医院', department: '临床心理病房' },
+    { id: 'mixed', hospital_name_raw: '北京大学第六医院', department: '综合二科/特需门诊' },
+    { id: 'general', hospital_name_raw: '北京大学第六医院', department: '精神科' },
+    { id: 'clinic', hospital_name_raw: '广州医科大学附属脑科医院', department: '普通精神科门诊(江村)' },
+  ]
+  assert.deepEqual(locationTargets(reports).map(t => [t.name, t.report_ids]), [
+    ['北京大学第六医院（昌平院区）', ['ward']],
+    ['北京大学第六医院', ['mixed', 'general']],
+    ['广州医科大学附属脑科医院（江村院区）', ['clinic']],
+  ])
 })

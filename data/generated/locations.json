@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-06T13:33:45.583Z",
+  "generated_at": "2026-12-07T10:24:46.838Z",
   "provider": "amap",
   "source_crs": "GCJ-02",
   "stored_crs": "GCJ-02",
@@ -19,22 +19,6 @@
         "cityname": "北京市",
         "adcode": "",
         "typecode": "090210"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b000a2ef2c",
-      "name": "北京大学第六医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B000A2EF2C",
-        "name": "北京大学第六医院海淀院区",
-        "address": "花园北路51号",
-        "location": "116.357522,39.982328",
-        "pname": "北京市",
-        "cityname": "北京市",
-        "adcode": "",
-        "typecode": "090101"
       }
     },
     {
@@ -111,6 +95,22 @@
         "name": "广州医科大学附属脑科医院(芳村总院)",
         "address": "花地街道明心路社区明心路36号",
         "location": "113.240369,23.098548",
+        "pname": "广东省",
+        "cityname": "广州市",
+        "adcode": "",
+        "typecode": "090208"
+      }
+    },
+    {
+      "hospital_id": "kdocs-amap-b00140hu1c",
+      "name": "广州医科大学附属脑科医院（江村院区）",
+      "status": "geocoded",
+      "provenance": "evidence",
+      "chosen": {
+        "id": "B00140HU1C",
+        "name": "广州医科大学附属脑科医院(江村院区)",
+        "address": "广花二路800号",
+        "location": "113.246206,23.275059",
         "pname": "广东省",
         "cityname": "广州市",
         "adcode": "",
@@ -1735,8 +1735,24 @@
       }
     },
     {
+      "hospital_id": "kdocs-amap-b0ffm9idri",
+      "name": "江西省精神病院（青山湖院区）",
+      "status": "geocoded",
+      "provenance": "evidence",
+      "chosen": {
+        "id": "B0FFM9IDRI",
+        "name": "江西省精神卫生中心-综合门诊楼",
+        "address": "上坊路43号(江西省心理康复中心西1门旁)",
+        "location": "115.931649,28.677696",
+        "pname": "江西省",
+        "cityname": "南昌市",
+        "adcode": "",
+        "typecode": "090000"
+      }
+    },
+    {
       "hospital_id": "kdocs-amap-b0grgcpuf3",
-      "name": "北大六院",
+      "name": "北京大学第六医院（昌平院区）",
       "status": "geocoded",
       "provenance": "evidence",
       "chosen": {

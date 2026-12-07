@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-07",
   "items": [
     {
       "id": "kdocs-doctor-0d6561982a9f",
@@ -119,6 +119,25 @@
         },
         {
           "text": "有反馈称医生耐心温和，如需进一步确诊会建议挂主任医师号。（反馈月份 2026-08）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-1b997bdf83f9",
+      "name": "西英俊",
+      "hospital_id": "kdocs-amap-b0grgcpuf3",
+      "department": "临床心理病房",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "用药调整后症状有改善；有反馈认为其更关注药物治疗，对创伤经历与心理咨询关注较少。（反馈月份 2026-04、2026-06）",
+      "evaluation_items": [
+        {
+          "text": "用药调整后症状有改善；有反馈认为其更关注药物治疗，对创伤经历与心理咨询关注较少。（反馈月份 2026-04、2026-06）",
           "source": "maintainer-workbook"
         }
       ],
@@ -348,6 +367,25 @@
         },
         {
           "text": "可诊断CPTSD与BPD；有反馈仅凭量表开药，未做结构化访谈。（反馈月份 2026-05、2026-11）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-c036f6b2614d",
+      "name": "李爱凤",
+      "hospital_id": "kdocs-amap-b00140hu1c",
+      "department": "普通精神科门诊(江村)",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "可作BPD确诊与CPTSD口头诊断；该院C-PTSD无法出纸质诊断；相关检查费用约数百元。有反馈初诊医生不倾向作BPD诊断。（反馈月份 2026-05）",
+      "evaluation_items": [
+        {
+          "text": "可作BPD确诊与CPTSD口头诊断；该院C-PTSD无法出纸质诊断；相关检查费用约数百元。有反馈初诊医生不倾向作BPD诊断。（反馈月份 2026-05）",
           "source": "maintainer-workbook"
         }
       ],
@@ -1374,6 +1412,17 @@
       "evaluation_echoes_report": true
     },
     {
+      "id": "kdocs-doctor-395bae084d4e",
+      "name": "钱富强",
+      "hospital_id": "kdocs-amap-b0ffh0n5u4",
+      "department": "精神科",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
       "id": "kdocs-doctor-75cbfcde3ab3",
       "name": "庄二阳",
       "hospital_id": "kdocs-amap-b020400b9x",
@@ -1387,6 +1436,25 @@
       "evaluation_items": [
         {
           "text": "反馈不一：有反馈首诊给出疑诊分离转换性障碍并安排检查，未开药；也有反馈认为评估简略、直接沿用既往结论。（反馈月份 2026-05）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-ce668f59135b",
+      "name": "吕品",
+      "hospital_id": "kdocs-amap-b0ffm9idri",
+      "department": "心理科",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称在江西省精神卫生中心青山湖院区获得分离转换性障碍诊断。青云谱院区的诊断情况未获确认。（反馈月份 2026-06）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称在江西省精神卫生中心青山湖院区获得分离转换性障碍诊断。青云谱院区的诊断情况未获确认。（反馈月份 2026-06）",
           "source": "maintainer-workbook"
         }
       ],
@@ -1484,69 +1552,6 @@
         }
       ],
       "evaluation_echoes_report": true
-    },
-    {
-      "id": "kdocs-doctor-539982389eb2",
-      "name": "西英俊",
-      "hospital_id": "kdocs-amap-b000a2ef2c",
-      "department": "",
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": [],
-      "evaluation": "用药调整后症状有改善；有反馈认为其更关注药物治疗，对创伤经历与心理咨询关注较少。（反馈月份 2026-04、2026-06）",
-      "evaluation_items": [
-        {
-          "text": "用药调整后症状有改善；有反馈认为其更关注药物治疗，对创伤经历与心理咨询关注较少。（反馈月份 2026-04、2026-06）",
-          "source": "maintainer-workbook"
-        }
-      ],
-      "evaluation_echoes_report": true
-    },
-    {
-      "id": "kdocs-doctor-7897e34b4751",
-      "name": "刘靖",
-      "hospital_id": "kdocs-amap-b000a2ef2c",
-      "department": "",
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-3e112fef2030",
-      "name": "王向群",
-      "hospital_id": "kdocs-amap-b000a2ef2c",
-      "department": "",
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-6784e7fa3899",
-      "name": "唐宏宇",
-      "hospital_id": "kdocs-amap-b000a2ef2c",
-      "department": "",
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-634d1d52e1e4",
-      "name": "于欣",
-      "hospital_id": "kdocs-amap-b000a2ef2c",
-      "department": "",
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
     },
     {
       "id": "kdocs-doctor-18f2b660c911",
@@ -3241,28 +3246,6 @@
       "id": "kdocs-doctor-6987141065dd",
       "name": "郑洪波",
       "hospital_id": "kdocs-amap-b00140uljc",
-      "department": "",
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-99a7ffe5453e",
-      "name": "乔宏",
-      "hospital_id": "kdocs-amap-b0grgcpuf3",
-      "department": "",
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-b76aa989eafa",
-      "name": "赵祖安",
-      "hospital_id": "kdocs-amap-b0grgcpuf3",
       "department": "",
       "title": "",
       "credentials": [],

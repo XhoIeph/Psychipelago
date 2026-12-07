@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto'
 import type { Doctor, Hospital, Report } from '../lib/schema.ts'
 import { doctorsFileSchema, hospitalsFileSchema, reportsFileSchema } from '../lib/schema.ts'
 import { CURATED_FILES, readJson, writeJson } from './lib/paths.ts'
-import { LOCATION_EVIDENCE, linkLocationReports } from './lib/amap.ts'
+import { LOCATION_EVIDENCE, linkLocationReports, locationName } from './lib/amap.ts'
 import type { LocationRun } from './lib/amap.ts'
 import { hospitalsFromRun, withManualCoordinates } from './lib/hospitals.ts'
 import { applyStoredOverrides } from './lib/overrides.ts'
@@ -528,7 +528,7 @@ export function doctorsFromDocument(document: SourceDocument, reports: Report[],
   const textsByDoctor = new Map<string, string[]>()
   for (const report of reports) {
     if (!report.hospital_id) continue
-    const key = `${report.hospital_name_raw}\u0000${report.hospital_region ?? ''}`
+    const key = `${locationName(report.hospital_name_raw!, report.department, report.evidence_full_text ?? report.evidence_quote)}\u0000${report.hospital_region ?? ''}`
     if (!hospitalByName.has(key)) hospitalByName.set(key, report.hospital_id)
     const text = [report.evidence_quote, report.evidence_full_text ?? ''].join('\n')
     for (const name of (report.doctor_name_raw ?? '').split('、').map(part => part.trim()).filter(Boolean)) {
@@ -540,7 +540,7 @@ export function doctorsFromDocument(document: SourceDocument, reports: Report[],
   }
   const groups = new Map<string, { hospitalId: string; name: string; department: string; evaluations: { text: string; source: string }[] }>()
   for (const row of sourceRows(document).flatMap(row => row.doctors.map(doctor => ({ ...row, doctor })))) {
-    const hospitalId = hospitalOf.get(row.reportId) ?? hospitalByName.get(`${row.hospital}\u0000${row.region}`)
+    const hospitalId = hospitalOf.get(row.reportId) ?? hospitalByName.get(`${locationName(row.hospital, row.department, row.comments.join('\n'))}\u0000${row.region}`)
     if (!row.doctor || !hospitalId) continue
     const key = `${hospitalId}\u0000${row.doctor}`
     const group = groups.get(key) ?? { hospitalId, name: row.doctor, department: '', evaluations: [] }
@@ -583,7 +583,7 @@ export function doctorsFromDocument(document: SourceDocument, reports: Report[],
 export function markUnlinked(reports: Report[], run: LocationRun): Report[] {
   return reports.map(report => {
     if (report.hospital_id) return report
-    const result = run.results.find(item => item.name === report.hospital_name_raw && item.region === (report.hospital_region ?? ''))
+    const result = run.results.find(item => item.name === locationName(report.hospital_name_raw!, report.department, report.evidence_full_text ?? report.evidence_quote) && item.region === (report.hospital_region ?? ''))
     return {
       ...report,
       status: 'unlinked' as const,
@@ -597,8 +597,9 @@ export function sourceHospitalNames(document: SourceDocument): { name: string; r
   const seen = new Map<string, { name: string; region: string }>()
   for (const row of sourceRows(document)) {
     if (!row.hospital) continue
-    const key = `${row.hospital}\u0000${row.region}`
-    if (!seen.has(key)) seen.set(key, { name: row.hospital, region: row.region })
+    const name = locationName(row.hospital, row.department, row.comments.join('\n'))
+    const key = `${name}\u0000${row.region}`
+    if (!seen.has(key)) seen.set(key, { name, region: row.region })
   }
   return [...seen.values()]
 }

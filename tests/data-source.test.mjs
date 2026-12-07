@@ -227,7 +227,7 @@ test('本批同一原文行的段落保留顺序，跨行同文不合并', () =>
 test('高德用机构主体或指定院区，多点和未找到的机构不挂点', () => {
   const { results } = readJson(LOCATION_EVIDENCE)
   for (const result of results.filter(item => item.status !== 'geocoded')) assert.equal(result.chosen, undefined)
-  const hospitals = readJson('data/curated/hospitals.json').items
+  const hospitals = hospitalsFromRun(readJson(LOCATION_EVIDENCE))
   const campuses = new Map(results.filter(item => item.chosen && item.campus).map(item => [item.chosen.id, item.campus]))
   for (const item of results.filter(item => item.chosen && item.selection_rule !== 'institution-building')) {
     assert.ok(item.selection_rule)

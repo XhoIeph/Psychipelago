@@ -33,6 +33,21 @@ export type LocationRun = {
   results: LocationResult[]
 }
 
+export function locationName(name: string, department = '', feedback = ''): string {
+  // The hospital lists these inpatient wards at its Changping campus.
+  if (/^(北京大学第六医院|北大六院)$/u.test(name) && /^(临床心理病房|综合二科)$/u.test(department)) {
+    return '北京大学第六医院（昌平院区）'
+  }
+  if (name === '广州医科大学附属脑科医院' && /[（(]江村[）)]/u.test(department)) {
+    return '广州医科大学附属脑科医院（江村院区）'
+  }
+
+  if (name === '江西省精神卫生中心/江西省精神病院' && feedback.includes('青山湖院区')) {
+    return '江西省精神病院（青山湖院区）'
+  }
+  return name
+}
+
 /**
  * 同名机构可能分属不同地区（来源表里「重庆精神卫生中心」既标四川也标重庆），
  * 分组必须带上地区，否则两处线索会被合成一个机构、并按错误的省份查询。
@@ -59,7 +74,7 @@ export function baseReportId(id: string): string {
 export function locationTargets(reports: Report[], extra: { name: string; region: string }[] = []): LocationTarget[] {
   const groups = new Map<string, LocationTarget>()
   for (const report of reports) {
-    const name = report.hospital_name_raw!
+    const name = locationName(report.hospital_name_raw!, report.department, report.evidence_full_text ?? report.evidence_quote)
     const region = report.hospital_region ?? ''
     const key = targetKey(name, region)
     const target = groups.get(key) ?? { name, report_ids: [], region }
@@ -265,6 +280,9 @@ export function normalizedName(name: string): string {
 export function selectPoi(target: LocationTarget, pois: Poi[], requireUniqueWithoutRegion = false): LocationResult {
   const matchedName = searchName(target.name)
   const base: LocationResult = { name: target.name, report_ids: target.report_ids, region: target.region, matched_name: matchedName, status: 'not_found', reason: '高德候选尚未匹配到机构名称', candidates: pois }
+  if (/^(北京大学第六医院|北大六院)$/u.test(target.name)) {
+    return { ...base, status: 'ambiguous', reason: '北大六院设海淀、昌平院区，来源未指明院区' }
+  }
   if (target.name === '山东省精卫（青岛）' || target.name === '山东省青岛精神卫生中心') {
     return { ...base, status: 'ambiguous', reason: '已确认青岛市精神卫生中心有市北和高新院区，原文未指明出诊院区' }
   }

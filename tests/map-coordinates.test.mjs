@@ -113,3 +113,28 @@ test('青岛只保留已定位机构点，本轮市北线索复用原点且高�
   assert.equal(points.filter(point => point.name.includes('青岛市精神卫生中心')).length, 1)
   assert.equal(points.some(point => point.name.includes('高新院区')), false)
 })
+
+test('江村和青山湖的线索归到各自院区', () => {
+  const points = mapHospitalInputs(hospitals, reports, saved)
+  for (const [campus, address, poi] of [
+    ['江村院区', '广花二路800号', 'b00140hu1c'],
+    ['青山湖院区', '上坊路43号', 'b0ffm9idri'],
+  ]) {
+    const point = points.find(item => item.id === 'kdocs-amap-' + poi)
+    assert.ok(point.name.includes(campus))
+    assert.ok(point.address.includes(address))
+    assert.equal(point.leads, 1)
+  }
+})
+
+test('北大六院仅在有来源依据的院区挂线索', () => {
+  const points = mapHospitalInputs(hospitals, reports, saved)
+  const changping = points.filter(point => /北大六院|北京大学第六医院/u.test(point.name))
+  assert.deepEqual(changping.map(point => [point.name, point.address, point.leads]), [
+    ['北京大学第六医院（昌平院区）', '科学园路2号', 1],
+  ])
+  const sourceLeads = allReports.filter(report => report.hospital_name_raw === '北京大学第六医院')
+  assert.equal(sourceLeads.length, 5)
+  assert.equal(sourceLeads.filter(report => report.status === 'unlinked' && !report.hospital_id).length, 4)
+  assert.ok(sourceLeads.filter(report => report.status === 'published').every(report => report.hospital_id === changping[0].id))
+})

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-07",
   "items": [
     {
       "id": "lead-d8115534903cc80b",
@@ -187,6 +187,7 @@
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b0grgcpuf3",
       "hospital_name_raw": "北京大学第六医院",
       "department": "临床心理病房",
       "doctor_name_raw": "西英俊",
@@ -209,8 +210,7 @@
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "status": "published"
     },
     {
       "id": "lead-b15cabde6715c4ae",
@@ -240,7 +240,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "unlinked_reason": "机构未定位：北大六院设海淀、昌平院区，来源未指明院区"
     },
     {
       "id": "lead-37a9e86dc59595eb",
@@ -269,7 +269,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "unlinked_reason": "机构未定位：北大六院设海淀、昌平院区，来源未指明院区"
     },
     {
       "id": "lead-e2eda1e73c6bdd32",
@@ -299,7 +299,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
     },
     {
       "id": "lead-1fc8878efd42ca08",
@@ -392,7 +392,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "unlinked_reason": "机构未定位：高德候选尚未匹配到机构名称"
     },
     {
       "id": "lead-09de52eaec62d21b",
@@ -422,7 +422,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
     },
     {
       "id": "lead-c038a3b661570351",
@@ -512,7 +512,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
     },
     {
       "id": "lead-8034ca603af54a66",
@@ -550,6 +550,7 @@
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b00140hu1c",
       "hospital_name_raw": "广州医科大学附属脑科医院",
       "department": "普通精神科门诊(江村)",
       "doctor_name_raw": "李爱凤",
@@ -572,8 +573,7 @@
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "status": "published"
     },
     {
       "id": "lead-14e631967fdc008c",
@@ -603,7 +603,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
     },
     {
       "id": "lead-21c071747c5fcfd8",
@@ -633,7 +633,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
     },
     {
       "id": "lead-43ab63cf3c36e6ce",
@@ -693,7 +693,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
     },
     {
       "id": "lead-4ff2355b8791646c",
@@ -844,7 +844,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
     },
     {
       "id": "lead-395f3f8b7658fc67",
@@ -873,7 +873,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
     },
     {
       "id": "lead-f4197b2727f3f98e",
@@ -934,7 +934,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
     },
     {
       "id": "lead-f627fafe90aa6061",
@@ -963,7 +963,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
     },
     {
       "id": "lead-97e5145af4cd9210",
@@ -993,7 +993,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
     },
     {
       "id": "lead-c7c3b122fe2df794",
@@ -1177,7 +1177,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
     },
     {
       "id": "lead-f1d54e5352ba424e",
@@ -1239,7 +1239,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "unlinked_reason": "机构未定位：北大六院设海淀、昌平院区，来源未指明院区"
     },
     {
       "id": "lead-189c6b99b47d3b39",
@@ -1269,7 +1269,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
     },
     {
       "id": "lead-832f772450139a6c",
@@ -1424,7 +1424,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
     },
     {
       "id": "lead-30b3f039a8e3c7bb",
@@ -1612,7 +1612,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
     },
     {
       "id": "lead-ccb202f375742555",
@@ -1642,7 +1642,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
     },
     {
       "id": "lead-8288b1e6cb3aa22a",
@@ -1767,7 +1767,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
     },
     {
       "id": "lead-6395064af480250c",
@@ -1829,7 +1829,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
     },
     {
       "id": "lead-d648b9839c80c297",
@@ -1860,7 +1860,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
     },
     {
       "id": "lead-851041be2916b5da",
@@ -2025,6 +2025,7 @@
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
       "hospital_region": "江西",
+      "hospital_id": "kdocs-amap-b0ffm9idri",
       "hospital_name_raw": "江西省精神卫生中心/江西省精神病院",
       "department": "心理科",
       "doctor_name_raw": "吕品",
@@ -2048,8 +2049,7 @@
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "status": "published"
     },
     {
       "id": "lead-ebcfa45eabd37b0f",
@@ -2111,7 +2111,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "unlinked_reason": "机构未定位：原文并列多个名称，须确认是同一机构或指明出诊地点"
     },
     {
       "id": "lead-b844b3dafc5e29ee",
@@ -2152,7 +2152,6 @@
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
       "hospital_region": "北京",
-      "hospital_id": "kdocs-amap-b000a2ef2c",
       "hospital_name_raw": "北京大学第六医院",
       "doctor_name_raw": "西英俊",
       "disorders": [
@@ -2177,7 +2176,8 @@
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "published"
+      "status": "unlinked",
+      "unlinked_reason": "机构未定位：北大六院设海淀、昌平院区，来源未指明院区"
     },
     {
       "id": "lead-b4fba9386625ae83",
@@ -2739,7 +2739,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：尚无可复用的唯一有效定位依据"
+      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
     },
     {
       "id": "lead-237f821e8c031488",
