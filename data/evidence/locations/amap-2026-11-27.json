@@ -117,7 +117,8 @@
       "report_ids": [
         "lead-917872eff15dbfb5",
         "lead-2a27414e8a0af5f9",
-        "lead-00082276b8da8ca5"
+        "lead-00082276b8da8ca5",
+        "lead-6510aa61bcd2fbfa"
       ],
       "matched_name": "北京大学第六医院海淀院区",
       "status": "geocoded",
@@ -285,9 +286,7 @@
     {
       "name": "上海市同济大学附属同济医院（能出具书面cptsd诊断）",
       "report_ids": [
-        "lead-423b94a15049c03d",
-        "lead-7fd68fa85977a597",
-        "lead-4735670ddab69e58"
+        "lead-423b94a15049c03d"
       ],
       "region": "",
       "matched_name": "同济大学附属同济医院",
@@ -321,8 +320,12 @@
       "name": "上海市精神卫生中心",
       "report_ids": [
         "lead-fbd0a12d725fe498",
-        "lead-0b0b58b92c46d806",
-        "lead-c267da23d6394e83"
+        "lead-f9a17d81cea31681",
+        "lead-c267da23d6394e83",
+        "lead-9c102a446f2311c7",
+        "lead-34d006bbb6c3327c",
+        "lead-352d926846a66212",
+        "lead-ad9160f659abb4ac"
       ],
       "region": "",
       "matched_name": "上海交通大学医学院附属精神卫生中心(徐汇院区)",
@@ -354,7 +357,8 @@
       "name": "上海和睦家医院（私立）",
       "region": "",
       "report_ids": [
-        "lead-952ec39088de606f"
+        "lead-952ec39088de606f",
+        "lead-7a1b49850a70faea"
       ],
       "matched_name": "上海和睦家医院(长宁院区)",
       "status": "geocoded",
@@ -420,7 +424,7 @@
     {
       "name": "广州医科大学附属脑科医院（江村院区）",
       "report_ids": [
-        "lead-03d781b8c9853f31"
+        "lead-4ea547d1b441d7cd"
       ],
       "region": "",
       "matched_name": "广州医科大学附属脑科医院江村院区",
@@ -453,8 +457,12 @@
     {
       "name": "广州医科大学附属脑科医院",
       "report_ids": [
+        "lead-9d0fce3904272324",
+        "lead-bce14d2714d10070",
         "lead-3682fac267cb2256",
-        "lead-52bb23c7fc7ebf61"
+        "lead-52bb23c7fc7ebf61",
+        "lead-e6d75ae631446df1",
+        "lead-6b797463ee29f057"
       ],
       "region": "",
       "matched_name": "广州医科大学附属脑科医院",
@@ -465,7 +473,8 @@
     {
       "name": "广东省人民医院",
       "report_ids": [
-        "lead-dd3ccfb8735e826c"
+        "lead-dd3ccfb8735e826c",
+        "lead-81e1ea4ac4d03a5d"
       ],
       "region": "",
       "matched_name": "广东省人民医院",
@@ -708,9 +717,7 @@
     {
       "name": "四川大学华西医院",
       "report_ids": [
-        "lead-ba348e2fc4a5b3f3",
-        "lead-cc02a9f443a4f4fe",
-        "lead-92353f8588a3a7f5"
+        "lead-ba348e2fc4a5b3f3"
       ],
       "region": "四川",
       "matched_name": "四川大学华西医院",
@@ -952,9 +959,7 @@
     },
     {
       "name": "郑大一附院东区",
-      "report_ids": [
-        "lead-0a4f7a5b3e371dd7"
-      ],
+      "report_ids": [],
       "region": "河南",
       "matched_name": "郑大一附院东区",
       "status": "geocoded",
@@ -1051,9 +1056,7 @@
     },
     {
       "name": "辽宁省中国医科大学附属盛京医院",
-      "report_ids": [
-        "lead-5f9346139a40bfff"
-      ],
+      "report_ids": [],
       "region": "",
       "matched_name": "中国医科大学附属盛京医院南湖院区",
       "status": "geocoded",
@@ -1084,9 +1087,7 @@
     },
     {
       "name": "辽宁省肿瘤医院",
-      "report_ids": [
-        "lead-aab8cb2381d6af19"
-      ],
+      "report_ids": [],
       "region": "",
       "matched_name": "辽宁省肿瘤医院",
       "status": "geocoded",
@@ -1118,7 +1119,11 @@
     {
       "name": "大连市第七人民医院",
       "report_ids": [
-        "lead-3bbc6ca610304d12"
+        "lead-b54d83aa83faa3f6",
+        "lead-3bbc6ca610304d12",
+        "lead-d36ad7d0c9b2cc3c",
+        "lead-08dfb7b55ade4318",
+        "lead-41674dd7f9ddf335"
       ],
       "region": "",
       "matched_name": "大连市第七人民医院",
@@ -1315,9 +1320,7 @@
     },
     {
       "name": "四川大学华西厦门医院",
-      "report_ids": [
-        "lead-65d907976757dc14"
-      ],
+      "report_ids": [],
       "region": "",
       "matched_name": "四川大学华西厦门医院",
       "status": "geocoded",
@@ -1381,9 +1384,7 @@
     },
     {
       "name": "成都军大医院",
-      "report_ids": [
-        "lead-863a918f92c76437"
-      ],
+      "report_ids": [],
       "region": "",
       "matched_name": "成都军大医院",
       "status": "geocoded",
@@ -1547,6 +1548,7 @@
     {
       "name": "广西南宁第五医院",
       "report_ids": [
+        "lead-578f1ba3c3c69387",
         "lead-4ba80c1ba1f5354a"
       ],
       "region": "广西",
@@ -1650,31 +1652,9 @@
         "lead-8ed8eec82be9ad5d"
       ],
       "matched_name": "贵州省人民医院",
-      "status": "geocoded",
-      "reason": "一行并列两家，取首位并已有图钉的贵州省人民医院",
-      "candidates": [
-        {
-          "id": "B035300VC0",
-          "name": "贵州省人民医院",
-          "address": "中山东路83号",
-          "location": "106.722864,26.576794",
-          "pname": "贵州省",
-          "cityname": "贵阳市",
-          "adcode": "",
-          "typecode": "090101"
-        }
-      ],
-      "selection_rule": "base-name",
-      "chosen": {
-        "id": "B035300VC0",
-        "name": "贵州省人民医院",
-        "address": "中山东路83号",
-        "location": "106.722864,26.576794",
-        "pname": "贵州省",
-        "cityname": "贵阳市",
-        "adcode": "",
-        "typecode": "090101"
-      }
+      "status": "ambiguous",
+      "reason": "原文并列贵阳与毕节两家机构，反馈地点未指明",
+      "candidates": []
     },
     {
       "name": "北京大学第六医院",
@@ -1711,9 +1691,7 @@
     },
     {
       "name": "上海和睦家医院",
-      "report_ids": [
-        "lead-04e372c9330c6c3d"
-      ],
+      "report_ids": [],
       "region": "上海",
       "matched_name": "上海和睦家医院",
       "status": "geocoded",
@@ -1944,9 +1922,7 @@
     },
     {
       "name": "台州市中心医院",
-      "report_ids": [
-        "lead-e9d7b971e0955e69"
-      ],
+      "report_ids": [],
       "region": "",
       "matched_name": "台州市中心医院",
       "status": "geocoded",
@@ -2144,9 +2120,7 @@
     },
     {
       "name": "武汉市精神卫生中心",
-      "report_ids": [
-        "lead-0614ffb8831e7587"
-      ],
+      "report_ids": [],
       "region": "",
       "matched_name": "武汉市精神卫生中心",
       "status": "geocoded",
@@ -2177,7 +2151,9 @@
     },
     {
       "name": "北京莱佛士医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-a902430ced53443e"
+      ],
       "region": "",
       "matched_name": "北京莱佛士医院",
       "status": "geocoded",
@@ -2208,7 +2184,9 @@
     },
     {
       "name": "河南省精神卫生中心/新乡医学院第二附属医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-42e02893d7f97df7"
+      ],
       "region": "",
       "matched_name": "河南医药大学第二附属医院",
       "status": "geocoded",
@@ -2239,7 +2217,9 @@
     },
     {
       "name": "陕西省宝鸡市康复医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-ed44cb9ba06bbd92"
+      ],
       "region": "陕西",
       "matched_name": "宝鸡市康复医院",
       "status": "geocoded",
@@ -2301,7 +2281,9 @@
     },
     {
       "name": "辽宁省精神卫生中心",
-      "report_ids": [],
+      "report_ids": [
+        "lead-459d602d136b6654"
+      ],
       "region": "",
       "matched_name": "辽宁省精神卫生中心",
       "status": "geocoded",
@@ -2330,7 +2312,10 @@
     },
     {
       "name": "银川市第一人民医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-980c65656f0f4ea2",
+        "lead-980c65656f0f4ea2-d2"
+      ],
       "region": "宁夏",
       "matched_name": "银川市第一人民医院",
       "status": "geocoded",
@@ -2392,7 +2377,9 @@
     },
     {
       "name": "新疆医科大学第一附属医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-3693ca23315bad74"
+      ],
       "region": "",
       "matched_name": "新疆医科大学第一附属医院",
       "status": "geocoded",
@@ -2423,7 +2410,10 @@
     },
     {
       "name": "新疆维吾尔自治区人民医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-f940b00ab3e76305",
+        "lead-99e22e1c6a795fce"
+      ],
       "region": "",
       "matched_name": "新疆维吾尔自治区人民医院",
       "status": "geocoded",
@@ -2454,7 +2444,9 @@
     },
     {
       "name": "上海新华医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-c4fc38b473496539"
+      ],
       "region": "",
       "matched_name": "上海交通大学医学院附属新华医院",
       "status": "geocoded",
@@ -2485,7 +2477,9 @@
     },
     {
       "name": "厦门弘爱医院（私立）",
-      "report_ids": [],
+      "report_ids": [
+        "lead-7617ea14af835aed"
+      ],
       "region": "",
       "matched_name": "厦门弘爱医院",
       "status": "geocoded",
@@ -2547,7 +2541,12 @@
     },
     {
       "name": "武汉市精神卫生中心（二七院区）",
-      "report_ids": [],
+      "report_ids": [
+        "lead-709f4db6fc774818",
+        "lead-370dafe4c954b90e",
+        "lead-68c66e50497d706f",
+        "lead-54305397dc031d8c"
+      ],
       "region": "",
       "matched_name": "武汉市精神卫生中心二七院区",
       "status": "geocoded",
@@ -2578,7 +2577,9 @@
     },
     {
       "name": "贵州医科大学附属医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-bb555fcf2ec5ac67"
+      ],
       "region": "贵州",
       "matched_name": "贵州医科大学附属医院",
       "status": "geocoded",
@@ -2609,7 +2610,9 @@
     },
     {
       "name": "昆明医科大学第一附属医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-f0e5e7a7ae33068d"
+      ],
       "region": "云南",
       "matched_name": "昆明医科大学第一附属医院",
       "status": "geocoded",
@@ -2640,7 +2643,9 @@
     },
     {
       "name": "拉萨市人民医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-799d6c83fe5a520d"
+      ],
       "region": "西藏",
       "matched_name": "拉萨市人民医院",
       "status": "geocoded",
@@ -2671,7 +2676,9 @@
     },
     {
       "name": "潍坊市荣军优抚医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-b4b893fb27b7f7aa"
+      ],
       "region": "",
       "matched_name": "潍坊市荣军优抚医院",
       "status": "geocoded",
@@ -2702,7 +2709,11 @@
     },
     {
       "name": "西安市精神卫生中心",
-      "report_ids": [],
+      "report_ids": [
+        "lead-bc5ef79175ce6da9",
+        "lead-7230ed12cea7f5e4",
+        "lead-c94b0ff8962b680f"
+      ],
       "region": "",
       "matched_name": "西安市精神卫生中心",
       "status": "geocoded",
@@ -2733,7 +2744,9 @@
     },
     {
       "name": "南阳第二人民医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-a49d203e51af0004"
+      ],
       "region": "",
       "matched_name": "南阳第二人民医院",
       "status": "geocoded",
@@ -2764,7 +2777,10 @@
     },
     {
       "name": "新乡医学院第二附属医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-20a504ffc5d6e74c",
+        "lead-51bc0c913209f738"
+      ],
       "region": "",
       "matched_name": "河南医药大学第二附属医院",
       "status": "geocoded",
@@ -2795,7 +2811,10 @@
     },
     {
       "name": "郑州大学第一附属医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-9147c8d2ae14a6f0",
+        "lead-4c140ccf193ef7d1"
+      ],
       "region": "",
       "matched_name": "郑州大学第一附属医院(河医院区)",
       "status": "geocoded",
@@ -2824,7 +2843,9 @@
     },
     {
       "name": "临沂市第四人民医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-66c5ba14cb437f63"
+      ],
       "region": "",
       "matched_name": "临沂市第四人民医院总院区",
       "status": "geocoded",
@@ -2853,7 +2874,9 @@
     },
     {
       "name": "山东省立医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-12ae8200b91e53c8"
+      ],
       "region": "",
       "matched_name": "山东第一医科大学附属省立医院(中心院区)",
       "status": "geocoded",
@@ -2882,7 +2905,9 @@
     },
     {
       "name": "山东省戴庄医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-140426f4f3f5817c"
+      ],
       "region": "",
       "matched_name": "戴庄医院",
       "status": "geocoded",
@@ -2913,7 +2938,10 @@
     },
     {
       "name": "山东省精神卫生中心",
-      "report_ids": [],
+      "report_ids": [
+        "lead-f74b12569f96cbea",
+        "lead-a8c1e47da4e3b55d"
+      ],
       "region": "",
       "matched_name": "山东大学附属精神卫生中心",
       "status": "geocoded",
@@ -2944,7 +2972,10 @@
     },
     {
       "name": "河北省精神卫生中心",
-      "report_ids": [],
+      "report_ids": [
+        "lead-9838214fbdc18761",
+        "lead-75116b9ba2d4ba07"
+      ],
       "region": "",
       "matched_name": "河北省精神卫生中心",
       "status": "geocoded",
@@ -2975,7 +3006,9 @@
     },
     {
       "name": "陕西省人民医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-d9f9b7efc655722a"
+      ],
       "region": "",
       "matched_name": "陕西省人民医院主院区",
       "status": "geocoded",
@@ -3004,7 +3037,10 @@
     },
     {
       "name": "空军军医大学西京医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-34ad036974023ee9",
+        "lead-4c4146989840c1cb"
+      ],
       "region": "",
       "matched_name": "西京医院",
       "status": "geocoded",
@@ -3128,7 +3164,10 @@
     },
     {
       "name": "天津市安定医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-0f861cbc40c34711",
+        "lead-4e07dddcdfe045b7"
+      ],
       "region": "",
       "matched_name": "天津市安定医院",
       "status": "geocoded",
@@ -3250,7 +3289,9 @@
     },
     {
       "name": "南京医科大学附属脑科医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-e69381606df054c9"
+      ],
       "region": "",
       "matched_name": "南京脑科医院",
       "status": "geocoded",
@@ -3654,7 +3695,9 @@
     },
     {
       "name": "南宁市第五人民医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-53744598572deafe"
+      ],
       "region": "",
       "matched_name": "南宁市第五人民医院",
       "status": "geocoded",
@@ -3694,7 +3737,9 @@
     },
     {
       "name": "天津市安定医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-9bedb743cb6ded30"
+      ],
       "region": "天津",
       "matched_name": "天津市安定医院",
       "status": "geocoded",
@@ -3725,7 +3770,9 @@
     },
     {
       "name": "大庆市第三医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-01264c9f99240180"
+      ],
       "region": "",
       "matched_name": "大庆市第三医院",
       "status": "geocoded",
@@ -3756,7 +3803,10 @@
     },
     {
       "name": "新疆维吾尔自治区人民医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-3cc2df480ee6603f",
+        "lead-f67cf8cc5c7f4516"
+      ],
       "region": "新疆",
       "matched_name": "新疆维吾尔自治区人民医院",
       "status": "geocoded",
@@ -3786,39 +3836,10 @@
       }
     },
     {
-      "name": "暨南大学附属第一医院东圃院区（广州华侨医院）/江门市中心医院",
-      "region": "",
-      "report_ids": [],
-      "matched_name": "暨南大学附属第一医院(东圃院区)",
-      "status": "geocoded",
-      "reason": "一行并列两家，取首位暨大东圃院区",
-      "candidates": [
-        {
-          "id": "B0FFGSRR97",
-          "name": "暨南大学附属第一医院(东圃院区)",
-          "address": "车陂北街22-1号附近",
-          "location": "113.400540,23.124984",
-          "pname": "广东省",
-          "cityname": "广州市",
-          "adcode": "",
-          "typecode": ""
-        }
-      ],
-      "selection_rule": "base-name",
-      "chosen": {
-        "id": "B0FFGSRR97",
-        "name": "暨南大学附属第一医院(东圃院区)",
-        "address": "车陂北街22-1号附近",
-        "location": "113.400540,23.124984",
-        "pname": "广东省",
-        "cityname": "广州市",
-        "adcode": "",
-        "typecode": ""
-      }
-    },
-    {
       "name": "陆军军医大学第二附属医院（新桥医院）",
-      "report_ids": [],
+      "report_ids": [
+        "lead-ff9243472ebf9103"
+      ],
       "region": "",
       "matched_name": "陆军军医大学第二附属医院",
       "status": "geocoded",
@@ -3849,7 +3870,9 @@
     },
     {
       "name": "无锡市精神卫生中心",
-      "report_ids": [],
+      "report_ids": [
+        "lead-3db8a90b469cce76"
+      ],
       "region": "",
       "matched_name": "无锡市精神卫生中心",
       "status": "geocoded",
@@ -6535,11 +6558,150 @@
         "adcode": "",
         "typecode": "090101"
       }
+    },
+    {
+      "name": "暨南大学附属第一医院(东圃院区)",
+      "region": "",
+      "report_ids": [],
+      "matched_name": "暨南大学附属第一医院(东圃院区)",
+      "status": "geocoded",
+      "reason": "复用已核实的东圃院区 POI",
+      "candidates": [
+        {
+          "id": "B0FFGSRR97",
+          "name": "暨南大学附属第一医院(东圃院区)",
+          "address": "车陂北街22-1号附近",
+          "location": "113.400540,23.124984",
+          "pname": "广东省",
+          "cityname": "广州市",
+          "adcode": "",
+          "typecode": ""
+        }
+      ],
+      "selection_rule": "explicit-campus",
+      "chosen": {
+        "id": "B0FFGSRR97",
+        "name": "暨南大学附属第一医院(东圃院区)",
+        "address": "车陂北街22-1号附近",
+        "location": "113.400540,23.124984",
+        "pname": "广东省",
+        "cityname": "广州市",
+        "adcode": "",
+        "typecode": ""
+      }
+    },
+    {
+      "name": "江门市中心医院",
+      "report_ids": [],
+      "region": "",
+      "matched_name": "江门市中心医院",
+      "status": "geocoded",
+      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "candidates": [
+        {
+          "id": "B02EE017E5",
+          "name": "江门市中心医院",
+          "address": "海傍街23号",
+          "location": "113.114497,22.605921",
+          "pname": "广东省",
+          "cityname": "江门市",
+          "adcode": "",
+          "typecode": "090101"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B02EE017E5",
+        "name": "江门市中心医院",
+        "address": "海傍街23号",
+        "location": "113.114497,22.605921",
+        "pname": "广东省",
+        "cityname": "江门市",
+        "adcode": "",
+        "typecode": "090101"
+      }
+    },
+    {
+      "name": "赫章县人民医院",
+      "report_ids": [],
+      "region": "",
+      "matched_name": "赫章县人民医院",
+      "status": "geocoded",
+      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "candidates": [
+        {
+          "id": "B03590P4LB",
+          "name": "赫章县人民医院",
+          "address": "小康一路与福田路交叉口东150米",
+          "location": "104.729418,27.118529",
+          "pname": "贵州省",
+          "cityname": "毕节市",
+          "adcode": "",
+          "typecode": "090100"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B03590P4LB",
+        "name": "赫章县人民医院",
+        "address": "小康一路与福田路交叉口东150米",
+        "location": "104.729418,27.118529",
+        "pname": "贵州省",
+        "cityname": "毕节市",
+        "adcode": "",
+        "typecode": "090100"
+      }
+    },
+    {
+      "name": "暨南大学附属第一医院东圃院区（广州华侨医院）/江门市中心医院",
+      "region": "",
+      "report_ids": [
+        "lead-247a19e472053dd2"
+      ],
+      "status": "ambiguous",
+      "reason": "同一行列出多家已确认院址，关联两处既有院址，不指定单一院区",
+      "candidates": []
     }
   ],
   "provider": "amap",
   "endpoint": "https://restapi.amap.com/v3/place/text",
   "source_crs": "GCJ-02",
   "stored_crs": "WGS84",
-  "conversion": "three-iteration approximate inverse"
+  "conversion": "three-iteration approximate inverse",
+  "multi_site_doctors": [
+    {
+      "source_name": "暨南大学附属第一医院东圃院区（广州华侨医院）/江门市中心医院",
+      "source_region": "",
+      "target_name": "江门市中心医院",
+      "locations": [
+        {
+          "name": "暨南大学附属第一医院(东圃院区)",
+          "region": "",
+          "hospital_id": "kdocs-amap-b0ffgsrr97"
+        },
+        {
+          "name": "江门市中心医院",
+          "region": "",
+          "hospital_id": "kdocs-amap-b02ee017e5"
+        }
+      ]
+    },
+    {
+      "source_name": "贵州省人民医院/赫章县人民医院",
+      "source_region": "",
+      "target_name": "赫章县人民医院",
+      "locations": [
+        {
+          "name": "贵州省人民医院",
+          "region": "贵州",
+          "hospital_id": "kdocs-amap-b035300vc0"
+        },
+        {
+          "name": "赫章县人民医院",
+          "region": "",
+          "hospital_id": "kdocs-amap-b03590p4lb"
+        }
+      ]
+    }
+  ]
 }

@@ -1,22 +1,27 @@
 'use client'
 
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import type { Hospital } from '@/lib/schema'
+import type { Hospital, Report } from '@/lib/schema'
+import { MapLeadSections } from './MapLeadSections'
 import type { MapDoctorProfile } from './types'
 
-export type DoctorDisorderStat = { id: string; label: string; count?: number }
+export type DoctorDisorderStat = { id: string; label: string }
 
 export function DoctorDetail({
   name,
   hospital,
   disorders,
   profile,
+  reports,
+  hasTypedLeads,
   onBackToHospital,
 }: {
   name: string
   hospital: Hospital
   disorders: DoctorDisorderStat[]
   profile: MapDoctorProfile | null
+  reports: Report[]
+  hasTypedLeads: boolean
   onBackToHospital: () => void
 }) {
   // 没有收录的字段写「无」并压成次一级颜色，不能留空行。
@@ -43,11 +48,10 @@ export function DoctorDetail({
       </header>
 
       {disorders.length > 0 && (
-        <ul className="tc-doctor-disorders" aria-label="关联病症">
+        <ul className="tc-doctor-disorders" aria-label="收录分类">
           {disorders.map((disorder) => (
             <li key={disorder.id}>
               <span>{disorder.label}</span>
-              {disorder.count != null && disorder.count > 0 && <span>{disorder.count} 条</span>}
             </li>
           ))}
         </ul>
@@ -67,7 +71,7 @@ export function DoctorDetail({
         </p>
       </div>
 
-      <section className="tc-detail-section tc-doctor-rating">
+      {hasTypedLeads ? <MapLeadSections reports={reports} /> : <section className="tc-detail-section tc-doctor-rating">
         <h3>评价<span className="tc-detail-count">{ratingItems.length} 条</span></h3>
         {ratingItems.length === 0 ? (
           <p className="tc-quote tc-doctor-rating-empty">无</p>
@@ -78,7 +82,7 @@ export function DoctorDetail({
             </article>
           ))
         )}
-      </section>
+      </section>}
     </div>
   )
 }

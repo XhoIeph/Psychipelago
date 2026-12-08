@@ -1,6 +1,6 @@
 /**
  * 主线来源转写：KDocs 电子表格（工作表逐行，一名医生一行）。
- * 地区与医院名以合并单元格的形式只在段首填写，其余行留空继承，因此必须先向下填充。
+ * 地区与医院只继承合并单元格；经人工核对为名单续行的空白机构另由本机审核映射补足。
  */
 import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
@@ -35,12 +35,14 @@ export type SourceDocument = {
   sheets: SourceSheet[]
   region_mode?: 'explicit'
   feedback_reviewed?: true
+  public_messages_reviewed?: true
   doctor_rosters?: { sheet: string; row: number; names: string[] }[]
+  hospital_continuations?: { sheet: string; row: number; anchor_row: number; evidence: string[] }[]
 }
 export function readReviewedSourceDocument(): SourceDocument {
   const document = readJson<SourceDocument>(SOURCE_CAPTURE)
-  if (document.feedback_reviewed !== true) {
-    throw new Error('请先在本机维护台完成评价脱敏审核，再运行数据管线')
+  if (document.feedback_reviewed !== true || document.public_messages_reviewed !== true) {
+    throw new Error('请先在本机维护台完成公开消息和患者反馈审核，再运行数据管线')
   }
   return document
 }
@@ -150,7 +152,7 @@ export function sanitizePublicFeedback(text: string): string {
  * 表格里一格常挤着好几个人：cptsd 第 4 行（梁红）里有劳拉、可颂可颂🥐、小红薯674205EE、神盾局星际巡察员，
  * 第 6 行（王晓莹）里有五个人。并成一条会让读者以为是一个人的完整经历，也看不出是几条评价。
  *
- * 同一署名在同一格里的多段合成一条（同一个人分几次补充自己的经历）。
+ * 每次出现署名都开始一条独立反馈；该反馈后续未署名的换行仍属于这一条。
  * 署名本身只用于切分，不入库；公开数据不保留作者标识。
  */
 export function evaluationComments(raw: string): string[] {
@@ -168,11 +170,6 @@ export function evaluationComments(raw: string): string[] {
   const blocks: Block[] = []
   let current: Block | null = null
   const blockFor = (speaker: string | null): Block => {
-    if (speaker) {
-      // 同一署名再次出现时并回他那一块，读者看到的是一位用户的一条评价
-      const same = blocks.find(block => block.speaker === speaker)
-      if (same) return same
-    }
     const block: Block = { speaker, lines: [] }
     blocks.push(block)
     return block
@@ -248,7 +245,9 @@ export type SourceRow = {
   annotation: string
   /** 备注：官方简介、挂号方式这类对整行的说明，不是某一位用户的发言 */
   note: string
-  /** 评价按署名切出来的发言，一条一位用户（同一位用户的多段已并成一条） */
+  /** 表头明确标为公开消息的原文；与评价分列，按原行单独发布。 */
+  publicMessage: string
+  /** 评价按署名切出的独立发言；署名不进入公开数据，续行留在对应发言里。 */
   comments: string[]
   disorders: Report['disorders']
 }
@@ -273,20 +272,18 @@ function mergedValues(sheet: SourceSheet): Map<string, string> {
 }
 
 /**
- * 把合并单元格留空的地区与医院名向下填充，并逐行分出姓名、备注与评价。
- * 报告与医生档案都由这一层推导，保证两者对同一张表的理解一致。
- *
- * 诊室只认合并单元格的继承，不按「上一行有值就沿用」推断：cptsd 表 C2:C7 是合并的六个行共用一个诊室，
- * 其余空的格子是真的没写。按上一行沿用会把上一个医生的诊室安到下一个医生头上。
+ * Split source rows into leads and clinician records. Unmerged locations inherit only through a reviewed roster-continuation map.
  */
 export function sourceRows(document: SourceDocument): SourceRow[] {
   const rows: SourceRow[] = []
+  const continuations = new Map(document.hospital_continuations?.map(item => [item.sheet + ':' + item.row, item]))
   const rosters = new Map(document.doctor_rosters?.map(({ sheet, row, names }) => [`${sheet}:${row}`, names]))
   const reportIds = new Map<string, number>()
   for (const sheet of document.sheets) {
-    let region = ''
-    let hospital = ''
     const merged = mergedValues(sheet)
+    const headers = (sheet.values[0] ?? []).map(cell => (cell ?? '').trim())
+    const publicMessageColumn = headers.indexOf('公开消息')
+    const noteColumn = headers.indexOf('备注')
     for (let index = 1; index < sheet.values.length; index++) {
       const cells = sheet.values[index].map(cell => (cell ?? '').trim())
       if (!cells.some(Boolean)) continue
@@ -294,12 +291,20 @@ export function sourceRows(document: SourceDocument): SourceRow[] {
       const sheetRow = index + 1
       const excelRow = sheetRow + (sheet.source_row_offset ?? 0)
       const inherited = (col: number) => merged.get(`${sheetRow},${col}`) ?? ''
-      if (cells[0]) region = cells[0].replace(/\p{Cf}/gu, '').trim()
-      else if (inherited(1)) region = inherited(1).replace(/\p{Cf}/gu, '').trim()
-      // In the November batch, a new hospital without a region cell starts an unlabelled group.
-      else if (document.region_mode === 'explicit' && (cells[1] || inherited(2))) region = ''
-      if (cells[1]) hospital = cells[1].replace(/\p{Cf}/gu, '').trim()
-      else if (inherited(2)) hospital = inherited(2).replace(/\p{Cf}/gu, '').trim()
+      const continuation = continuations.get(sheet.name + ':' + excelRow)
+      let continuationRegion = ''
+      let continuationHospital = ''
+      if (continuation) {
+        const anchorSheetRow = continuation.anchor_row - (sheet.source_row_offset ?? 0)
+        const anchorCells = sheet.values[anchorSheetRow - 1]?.map(cell => (cell ?? '').trim()) ?? []
+        continuationRegion = anchorCells[0] || merged.get(String(anchorSheetRow) + ',1') || ''
+        continuationHospital = anchorCells[1] || merged.get(String(anchorSheetRow) + ',2') || ''
+        if (!continuationHospital || cells[1] || !continuation.evidence.length) {
+          throw new Error('名录续行审核映射无效：' + sheet.name + ' 第 ' + excelRow + ' 行')
+        }
+      }
+      const region = (cells[0] || inherited(1) || continuationRegion).replace(/\p{Cf}/gu, '').trim()
+      const hospital = (cells[1] || inherited(2) || continuationHospital).replace(/\p{Cf}/gu, '').trim()
       const departmentCell = cells[2] || inherited(3)
       const nameCell = (cells[3] ?? '').replace(/\p{Cf}/gu, '').trim().replace(/^[、，,]+|[、，,]+$/gu, '').trim()
       const { name, annotations } = splitName(nameCell)
@@ -333,7 +338,8 @@ export function sourceRows(document: SourceDocument): SourceRow[] {
         // 姓名格原文：整段科室介绍被截成名称后，原文仍留在这一行的线索里。
         label: isPerson ? '' : name,
         annotation,
-        note: (cells[4] ?? '').trim(),
+        note: noteColumn >= 0 ? (cells[noteColumn] ?? '').trim() : publicMessageColumn < 0 ? (cells[4] ?? '').trim() : '',
+        publicMessage: publicMessageColumn >= 0 ? redactContactDetails((cells[publicMessageColumn] ?? '').trim()) : '',
         comments,
         disorders: SHEET_DISORDERS[sheet.name] ?? ['other'],
       })
@@ -380,29 +386,26 @@ export function specialtiesFromNote(note: string): string[] {
     .filter(part => part.length > 0 && part.length <= 24)
 }
 
-function rowLeads(row: SourceRow): string[] {
-  // E 列备注只在本机用于维护，不进入公开线索或医生档案。
-  const subject = [row.label, row.annotation].filter(Boolean).join('')
-  const leads: string[] = []
-  leads.push(...row.comments)
-  if (!leads.length) return []
-  if (subject) leads[0] = subject + ' ' + leads[0]
-  return leads
-}
-
 export function reportsFromDocument(document: SourceDocument): Report[] {
   const items: Report[] = []
   for (const row of sourceRows(document)) {
-    // Public summaries must come exclusively from reviewed feedback, without source-cell notes.
-    const leads = document.feedback_reviewed ? row.comments : rowLeads(row)
-    // A row in the explicit-region import is one lead; keep each source paragraph in its original order.
-    const segments = document.region_mode === 'explicit' && leads.length ? [leads.join('\n\n')] : leads
-    segments.forEach((segment, index) => {
+    const contents: { text: string; type: 'public_message' | 'patient_feedback'; id: string }[] = [
+      ...(document.public_messages_reviewed && row.publicMessage
+        ? [{ text: row.publicMessage, type: 'public_message' as const, id: `${row.reportId}-m1` }]
+        : []),
+      ...row.comments.map((text, index) => ({
+        text,
+        type: 'patient_feedback' as const,
+        id: index === 0 ? row.reportId : `${row.reportId}-p${index + 1}`,
+      })),
+    ]
+    contents.forEach(({ text: segment, type, id }) => {
       const quote = clip(segment, 200)
       items.push({
-        id: index === 0 ? row.reportId : `${row.reportId}-p${index + 1}`,
+        id,
+        lead_type: type,
         platform: 'web',
-        source_channel: 'browser_session',
+        source_channel: type === 'public_message' ? 'public_web' : 'browser_session',
         published_at_precision: 'unknown',
         ...(row.region ? { hospital_region: row.region } : {}),
         hospital_name_raw: row.hospital,
@@ -426,41 +429,11 @@ export function reportsFromDocument(document: SourceDocument): Report[] {
       })
     })
   }
-  return document.region_mode === 'explicit' ? items : mergeDuplicateQuotes(items)
+  return items
 }
 
 /** 病症标签的展示顺序：合并后取并集时按源文档的排列（cptsd → osdd/did → 人格障碍）。 */
 const DISORDER_ORDER: Report['disorders'] = ['cptsd', 'bpd', 'osdd', 'did', 'ptsd', 'pd', 'other']
-
-/**
- * 同一家医院里两位医生共用同一段评价时只留一条。
- *
- * 表格里出现「同一个人写下一句『有反馈书面得到多重人格障碍诊断』，同时挂给同一科室的两位医生」，
- * 拆段与按医生合并都拦不住它：合并后医院页会并排出现两张一字不差的卡。
- * 姓名栏按原表顺序写成「曹晓华、王祎坤」，界面本来就按分隔符拆成两个医生按钮，
- * 两位医生都还点得进去，只是不再重复同一段文字。
- */
-function mergeDuplicateQuotes(reports: Report[]): Report[] {
-  const normalize = (text: string) => text.replace(/\s+/gu, '')
-  const merged: Report[] = []
-  const byQuote = new Map<string, Report>()
-  for (const report of reports) {
-    const key = `${report.hospital_name_raw}\u0000${report.hospital_region ?? ''}\u0000${normalize(report.evidence_quote)}\u0000${normalize(report.evidence_full_text ?? '')}`
-    const target = byQuote.get(key)
-    if (!target) {
-      byQuote.set(key, report)
-      merged.push(report)
-      continue
-    }
-    const names = [target.doctor_name_raw, report.doctor_name_raw].filter((name): name is string => Boolean(name))
-    if (names.length) target.doctor_name_raw = [...new Set(names.flatMap((name) => name.split('、')))].join('、')
-    target.disorders = DISORDER_ORDER.filter(id => target.disorders.includes(id) || report.disorders.includes(id))
-    target.parts_count = (target.parts_count ?? 1) + (report.parts_count ?? 1)
-    const topics = [...(target.source_topics ?? []), ...(report.source_topics ?? [])]
-    if (topics.length) target.source_topics = [...new Set(topics)]
-  }
-  return merged
-}
 
 /** 判为重复所需的最短连续共享片段：短于此长度的重合只是「态度好」这类常见短语撞车。 */
 const ECHO_MIN_SHARED = 20
@@ -511,14 +484,15 @@ function evaluationEchoesReport(evaluation: string, texts: string[]): boolean {
 }
 
 /**
- * 医生档案只承载与个人绑定的字段：诊室取首次出现的非空值，备注与评价按线索合并。
- * 同一医生可能出现在多张表里且备注、评价各不相同，因此合并而不是覆盖。
+ * 医生档案只承载与个人绑定的字段：诊室取首次出现的非空值，评价逐条保留。
+ * 同一医生可能有多条独立反馈，即使文本完全相同也不能去重。
  * 表里没写的字段一律留空，界面按「无」呈现；不写「未录入」这类录入过程用语。
  * 人工补上的姓名叫（DOCTOR_NAME_FIXES）只进线索，不在这里新建档案：
  * 被提到的人不该继承别人那一行的评价。
  */
 export function doctorsFromDocument(document: SourceDocument, reports: Report[], run?: LocationRun): Doctor[] {
   const hospitalOf = new Map(reports.map(report => [report.id, report.hospital_id]))
+  const hospitalsOf = new Map(reports.map(report => [report.id, report.hospital_ids ?? []]))
   // 跨表合并会把后面那行的线索并进前一行，后一行的 id 就不再出现在 reports 里。
   // 那一行的医生仍然存在（他确实在这家机构出诊），所以按机构名与地区兜底找同一家机构。
   const hospitalByName = new Map<string, string>()
@@ -555,37 +529,47 @@ export function doctorsFromDocument(document: SourceDocument, reports: Report[],
       else textsByDoctor.set(doctorKey, [text])
     }
   }
-  const groups = new Map<string, { hospitalId: string; name: string; department: string; evaluations: { text: string; source: string }[] }>()
+  const groups = new Map<string, { hospitalId: string; name: string; department: string; disorders: Report['disorders']; evaluations: { text: string; source: string }[] }>()
   for (const row of sourceRows(document).flatMap(row => row.doctors.map(doctor => ({ ...row, doctor })))) {
-    const hospitalId = hospitalOf.get(row.reportId) ?? hospitalIdFor(locationName(row.hospital, row.department, row.comments.join('\n')), row.region)
     if (!row.doctor) continue
-    const resolvedHospitalId = hospitalId ?? pendingHospitalId(locationName(row.hospital, row.department, row.comments.join('\n')), row.region)
-    const key = `${resolvedHospitalId}\u0000${row.doctor}`
-    const group = groups.get(key) ?? { hospitalId: resolvedHospitalId, name: row.doctor, department: '', evaluations: [] }
-    if (!group.department && row.department) group.department = row.department
-    // 评价按来源逐条留：同一格里本来就有好几位用户各说一段，逐条记下才能数条数、回到各自出处。
-    // 拼成一个长字符串会让「几条评价」无从回答，也把几个人的话糊成一个人的经历。
-    for (const comment of row.comments) {
-      if (group.evaluations.some(item => item.text === comment)) continue
-      group.evaluations.push({ text: comment, source: 'maintainer-workbook' })
+    const multiSite = run?.multi_site_doctors?.find(item => item.source_name === row.hospital && item.source_region === row.region)
+    const reportHospitalId = hospitalOf.get(row.reportId)
+    const reportHospitalIds = hospitalsOf.get(row.reportId) ?? []
+    const fallbackId = reportHospitalId ?? hospitalIdFor(locationName(row.hospital, row.department, row.comments.join('\n')), row.region)
+    const locations = multiSite?.locations.length
+      ? multiSite.locations.map(location => location.hospital_id)
+      : [fallbackId ?? pendingHospitalId(locationName(row.hospital, row.department, row.comments.join('\n')), row.region)]
+    for (const hospitalId of new Set(locations)) {
+      const key = `${hospitalId}\u0000${row.doctor}`
+      const group = groups.get(key) ?? { hospitalId, name: row.doctor, department: '', disorders: [], evaluations: [] }
+      if (!group.department && row.department) group.department = row.department
+      group.disorders = DISORDER_ORDER.filter(id => group.disorders.includes(id) || row.disorders.includes(id))
+      // A multi-site row identifies the clinician at each facility, but does not identify where the visit occurred.
+      if (!multiSite || reportHospitalId === hospitalId || reportHospitalIds.includes(hospitalId)) {
+        for (const comment of row.comments) {
+          group.evaluations.push({ text: comment, source: 'maintainer-workbook' })
+        }
+      }
+      groups.set(key, group)
     }
-    groups.set(key, group)
   }
   return [...groups.values()].map(group => {
-    const evaluation = group.evaluations.length ? group.evaluations.map(item => item.text).join('\n\n') : undefined
-    const echoes = evaluation ? evaluationEchoesReport(evaluation, textsByDoctor.get(`${group.hospitalId}\u0000${group.name}`) ?? []) : false
+    const echoes = group.evaluations.some(item => evaluationEchoesReport(
+      item.text,
+      textsByDoctor.get(`${group.hospitalId}\u0000${group.name}`) ?? [],
+    ))
     return {
       id: `kdocs-doctor-${createHash('sha1').update(`${group.hospitalId}\u0000${group.name}`).digest('hex').slice(0, 12)}`,
       name: group.name,
       hospital_id: group.hospitalId,
       department: group.department,
+      disorders: group.disorders,
       // 职称表里没有，留空让界面走「无」，不写占位词
       title: '',
       credentials: [],
       profile_urls: [],
       specialties: [],
       official_sources: [],
-      ...(evaluation ? { evaluation } : {}),
       ...(group.evaluations.length ? { evaluation_items: group.evaluations } : {}),
       // 只有真的重复时才写 true；没有评价、或评价有自己的内容，都不写这个键
       ...(echoes ? { evaluation_echoes_report: true } : {}),
@@ -605,20 +589,30 @@ export function markUnlinked(reports: Report[], run: LocationRun): Report[] {
     return {
       ...report,
       status: 'unlinked' as const,
-      unlinked_reason: result ? `机构未定位：${result.reason}` : '机构未定位：定位依据里没有这家机构',
+      unlinked_reason: result?.status === 'ambiguous'
+        ? `机构归属待核对：${result.reason}`
+        : result ? `机构未定位：${result.reason}` : '机构未定位：定位依据里没有这家机构',
     }
   })
 }
 
 /** 源表里出现过的机构（名称 + 地区），含那些没能产出线索的行。 */
-export function sourceHospitalNames(document: SourceDocument): { name: string; region: string }[] {
+export function sourceHospitalNames(document: SourceDocument, run?: LocationRun): { name: string; region: string }[] {
   const seen = new Map<string, { name: string; region: string }>()
+  const multiSiteRows = new Set((run?.multi_site_doctors ?? []).map(item => `${item.source_name}\u0000${item.source_region}`))
   for (const row of sourceRows(document)) {
     if (!row.hospital) continue
-    if (!row.doctors.length && !row.comments.length && !row.note) continue
+    if (!row.doctors.length && !row.comments.length && !(document.public_messages_reviewed && row.publicMessage)) continue
+    if (multiSiteRows.has(`${row.hospital}\u0000${row.region}`)) continue
     const name = locationName(row.hospital, row.department, row.comments.join('\n'))
     const key = `${name}\u0000${row.region}`
     if (!seen.has(key)) seen.set(key, { name, region: row.region })
+  }
+  for (const site of run?.multi_site_doctors ?? []) {
+    for (const location of site.locations) {
+      const key = `${location.name}\u0000${location.region}`
+      if (!seen.has(key)) seen.set(key, { name: location.name, region: location.region })
+    }
   }
   return [...seen.values()]
 }
@@ -627,18 +621,40 @@ function pendingLocationTargets(targets: Array<{ name: string; region: string }>
   return targets.filter(target => !locatedHospitalId(target, run))
 }
 
-export function reportsWithLocations(document: SourceDocument): Report[] {
-  const reports = reportsFromDocument(document)
-  if (!existsSync(LOCATION_EVIDENCE)) return reports
-  const run = readJson<LocationRun>(LOCATION_EVIDENCE)
+export function reportsWithLocations(
+  document: SourceDocument,
+  runOverride?: LocationRun,
+  reportsOverride?: Report[],
+): Report[] {
+  const reports = reportsOverride ?? reportsFromDocument(document)
+  const run = runOverride ?? (existsSync(LOCATION_EVIDENCE) ? readJson<LocationRun>(LOCATION_EVIDENCE) : undefined)
+  if (!run) return reports
   if (run.source_batch !== SOURCE_BATCH) throw new Error('定位依据必须对应当前主线批次')
-  const linked = markUnlinked(linkLocationReports(reports, run, sourceHospitalNames(document)), run)
-  const pendingIds = new Set(pendingHospitals(pendingLocationTargets(sourceHospitalNames(document), run)).map(hospital => hospital.id))
-  return linked.map(report => {
+  const associated = reports.map(report => {
+    if (!report.doctor_name_raw) return report
+    const multiSite = run.multi_site_doctors?.find(item =>
+      item.source_name === report.hospital_name_raw && item.source_region === (report.hospital_region ?? ''),
+    )
+    const hospitalIds = [...new Set(multiSite?.locations.map(location => location.hospital_id) ?? [])]
+    return hospitalIds.length > 1 ? { ...report, hospital_ids: hospitalIds } : report
+  })
+  const targets = sourceHospitalNames(document, run)
+  const linked = markUnlinked(linkLocationReports(associated, run, targets), run)
+  const pendingIds = new Set(pendingHospitals(pendingLocationTargets(targets, run)).map(hospital => hospital.id))
+  const located = linked.map(report => {
     if (report.hospital_id) return report
     const name = locationName(report.hospital_name_raw!, report.department, report.evidence_full_text ?? report.evidence_quote)
     const id = pendingHospitalId(name, report.hospital_region ?? '')
     return pendingIds.has(id) ? { ...report, hospital_id: id } : report
+  })
+  const locatedById = new Map(located.map(report => [report.id, report]))
+  return associated.map(report => {
+    const result = locatedById.get(report.id) ?? report
+    if (!report.hospital_ids?.length) return result
+    const linkedReport = { ...result, hospital_ids: report.hospital_ids, status: 'published' as const }
+    delete linkedReport.hospital_id
+    delete linkedReport.unlinked_reason
+    return linkedReport
   })
 }
 
@@ -664,7 +680,7 @@ export function hospitalsWithOverrides(
   // `apply` 可替换是为了让 `validate` 走同一条合成路径、但把它自己的错误收集留着
   // （那边出错要连同其它数据问题一起报，不能就地抛断）。
   const located = hospitalsFromRun(run)
-  const pending = pendingHospitals(pendingLocationTargets(sourceHospitalNames(readReviewedSourceDocument()), run))
+  const pending = pendingHospitals(pendingLocationTargets(sourceHospitalNames(readReviewedSourceDocument(), run), run))
   return withManualCoordinates(apply([...located, ...pending]), readManualLocations(root))
 }
 
@@ -685,7 +701,7 @@ export function removalConflicts(base: Hospital[], kept: Hospital[], reports: Re
   const messages: string[] = []
   for (const hospital of base) {
     if (keptIds.has(hospital.id)) continue
-    const leads = reports.filter(report => report.hospital_id === hospital.id).length
+    const leads = reports.filter(report => report.hospital_id === hospital.id || report.hospital_ids?.includes(hospital.id)).length
     const cards = doctors.filter(doctor => doctor.hospital_id === hospital.id).length
     if (!leads && !cards) continue
     messages.push(
@@ -731,5 +747,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   }
   writeJson(CURATED_FILES.reports, reportFile)
   writeJson(CURATED_FILES.doctors, doctorFile)
-  console.log(`✓ 新源表格入库：${document.sheets.length} 张工作表，${reportFile.items.length} 条线索，${doctorFile.items.length} 位医生，保留 ${items.filter(report => report.hospital_id).length} 条定位关联`)
+  console.log(`✓ 新源表格入库：${document.sheets.length} 张工作表，${reportFile.items.length} 条线索，${doctorFile.items.length} 位医生，保留 ${items.filter(report => report.hospital_id || report.hospital_ids?.length).length} 条定位关联`)
 }

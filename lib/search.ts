@@ -1,3 +1,4 @@
+import { reportHospitalIds } from './map-lead-records.ts'
 import type { Hospital, Report } from './schema'
 
 const wordSegmenter = new Intl.Segmenter('zh-CN', { granularity: 'word' })
@@ -84,7 +85,7 @@ export function searchTier(query: string, tiers: readonly string[]): number {
 
 /** 医院检索文本按相关性分层，供搜索结果排序。 */
 export function hospitalSearchTiers(hospital: Hospital, reports: Report[]): string[] {
-  const related = reports.filter(report => report.hospital_id === hospital.id)
+  const related = reports.filter(report => reportHospitalIds(report).includes(hospital.id))
   return [
     [hospital.name, ...hospital.aliases].join(' '),
     [hospital.province, hospital.city].join(' '),

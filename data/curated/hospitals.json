@@ -6,7 +6,6 @@
       "id": "kdocs-amap-b000a0989a",
       "name": "首都医科大学附属北京回龙观医院",
       "aliases": [
-        "北京回龙观医院",
         "北京回龙观医院"
       ],
       "adcode": "110000",
@@ -66,8 +65,6 @@
       "name": "北京大学第六医院海淀院区",
       "aliases": [
         "北京大学第六医院",
-        "北京大学第六医院",
-        "北大六院、北京心邻医学中心、北京医大中西医结合医院等多点执业。",
         "北大六院"
       ],
       "adcode": "110000",
@@ -187,8 +184,7 @@
       "id": "kdocs-amap-b00155kaoc",
       "name": "同济大学附属同济医院",
       "aliases": [
-        "上海市同济大学附属同济医院（能出具书面cptsd诊断）",
-        "上海市同济大学附属同济医院（能出具书面cptsd诊断）"
+        "上海市同济大学附属同济医院"
       ],
       "adcode": "310000",
       "province": "上海市",
@@ -217,7 +213,6 @@
       "id": "kdocs-amap-b001536893",
       "name": "上海交通大学医学院附属精神卫生中心(徐汇院区)",
       "aliases": [
-        "上海市精神卫生中心",
         "上海市精神卫生中心",
         "上海市精神卫生中心特宵门诊"
       ],
@@ -248,7 +243,6 @@
       "id": "kdocs-amap-b0fflch87i",
       "name": "上海和睦家医院(长宁院区)",
       "aliases": [
-        "上海和睦家医院（私立）",
         "上海和睦家医院"
       ],
       "adcode": "310000",
@@ -367,7 +361,7 @@
       "id": "kdocs-amap-b0j6ahvpfw",
       "name": "卓正医疗",
       "aliases": [
-        "广州卓正医院（私立）"
+        "广州卓正医院"
       ],
       "adcode": "440000",
       "province": "广东省",
@@ -396,7 +390,8 @@
       "id": "kdocs-amap-b0ffkc2ik8",
       "name": "深圳市康宁医院(坪山院区)",
       "aliases": [
-        "深圳精神卫生中心/康宁医院（坪山院区）",
+        "深圳精神卫生中心",
+        "康宁医院（坪山院区）",
         "深圳市康宁医院"
       ],
       "adcode": "440000",
@@ -427,7 +422,6 @@
       "name": "厦门市仙岳医院",
       "aliases": [
         "厦门仙岳医院",
-        "厦门市仙岳医院",
         "厦门市仙岳医院"
       ],
       "adcode": "350000",
@@ -457,7 +451,6 @@
       "id": "kdocs-amap-b0fff49imu",
       "name": "武汉市精神卫生中心二七院区",
       "aliases": [
-        "武汉市精神卫生中心（二七院区）",
         "武汉市精神卫生中心（二七院区）"
       ],
       "adcode": "420000",
@@ -518,7 +511,7 @@
       "name": "泰康仙林鼓楼医院",
       "aliases": [
         "南京 泰康仙林鼓楼医院",
-        "泰康仙林鼓楼医院（南京）"
+        "泰康仙林鼓楼医院"
       ],
       "adcode": "320000",
       "province": "江苏省",
@@ -635,7 +628,6 @@
       "name": "重庆市精神卫生中心",
       "aliases": [
         "重庆精神卫生中心",
-        "重庆精神卫生中心",
         "重庆市精神卫生中心"
       ],
       "adcode": "500000",
@@ -665,7 +657,7 @@
       "id": "kdocs-amap-b0353007b8",
       "name": "贵阳正宇铁路医院",
       "aliases": [
-        "贵州省贵阳正宇铁路医院（私立）"
+        "贵州省贵阳正宇铁路医院"
       ],
       "adcode": "520000",
       "province": "贵州省",
@@ -785,7 +777,6 @@
       "id": "kdocs-amap-b00180ahox",
       "name": "中国医科大学附属盛京医院南湖院区",
       "aliases": [
-        "辽宁省中国医科大学附属盛京医院",
         "辽宁省中国医科大学附属盛京医院"
       ],
       "adcode": "210000",
@@ -873,7 +864,7 @@
       "id": "kdocs-amap-b03a30apul",
       "name": "甘肃省第二人民医院",
       "aliases": [
-        "甘肃省第二人民医院（西北民族大学附属医院）"
+        "甘肃省第二人民医院"
       ],
       "adcode": "620000",
       "province": "甘肃省",
@@ -960,7 +951,6 @@
       "id": "kdocs-amap-b0ffliuheg",
       "name": "四川大学华西厦门医院",
       "aliases": [
-        "四川大学华西厦门医院",
         "四川大学华西厦门医院"
       ],
       "adcode": "350000",
@@ -1108,7 +1098,6 @@
       "id": "kdocs-amap-b020400b9x",
       "name": "徐州市东方人民医院",
       "aliases": [
-        "江苏徐州东方医院",
         "江苏徐州东方医院"
       ],
       "adcode": "320000",
@@ -1168,8 +1157,8 @@
       "id": "kdocs-amap-b0ffm9idri",
       "name": "江西省精神卫生中心-综合门诊楼",
       "aliases": [
-        "江西省精神卫生中心/江西省精神病院",
-        "江西省精神卫生中心"
+        "江西省精神卫生中心",
+        "江西省精神病院"
       ],
       "adcode": "360000",
       "province": "江西省",
@@ -1225,40 +1214,9 @@
       "last_verified_at": "2026-12-08"
     },
     {
-      "id": "kdocs-amap-b035300vc0",
-      "name": "贵州省人民医院",
-      "aliases": [
-        "贵州省人民医院/赫章县人民医院",
-        "贵州省人民医院"
-      ],
-      "adcode": "520000",
-      "province": "贵州省",
-      "city": "贵阳市",
-      "level": "未知",
-      "category": "其他",
-      "departments": [
-        "未录入"
-      ],
-      "trauma_service": {
-        "cptsd_assessment": "unknown",
-        "cptsd_bpd_diagnosis": "unknown",
-        "icd11_practice": "unknown",
-        "evidence": []
-      },
-      "address": "中山东路83号",
-      "coordinates": {
-        "lat": 26.58031,
-        "lng": 106.719081
-      },
-      "coordinates_source": "geocoded",
-      "official_sources": [],
-      "last_verified_at": "2026-12-08"
-    },
-    {
       "id": "kdocs-amap-b00190b8c9",
       "name": "南京脑科医院",
       "aliases": [
-        "南京脑科医院",
         "南京脑科医院",
         "南京医科大学附属脑科医院"
       ],
@@ -1376,8 +1334,7 @@
       "id": "kdocs-amap-b033001020",
       "name": "绵阳市第三人民医院",
       "aliases": [
-        "四川省精神卫生中心（绵阳三医院）",
-        "四川省精神卫生中心（绵阳三医院）"
+        "四川省精神卫生中心"
       ],
       "adcode": "510000",
       "province": "四川省",
@@ -1406,7 +1363,8 @@
       "id": "kdocs-amap-b02db03s87",
       "name": "湖南省脑科医院",
       "aliases": [
-        "湖南省立第二人民医院/脑科医院",
+        "湖南省立第二人民医院",
+        "脑科医院",
         "湖南省第二人民医院"
       ],
       "adcode": "430000",
@@ -1436,7 +1394,6 @@
       "id": "kdocs-amap-b0lamrcibh",
       "name": "武汉市精神卫生中心",
       "aliases": [
-        "武汉市精神卫生中心",
         "武汉市精神卫生中心"
       ],
       "adcode": "420000",
@@ -1495,7 +1452,7 @@
       "id": "kdocs-amap-b0ffhyofx6",
       "name": "河南医药大学第二附属医院",
       "aliases": [
-        "河南省精神卫生中心/新乡医学院第二附属医院",
+        "河南省精神卫生中心",
         "新乡医学院第二附属医院"
       ],
       "adcode": "410000",
@@ -1670,7 +1627,6 @@
       "id": "kdocs-amap-b03df060qx",
       "name": "新疆医科大学第一附属医院",
       "aliases": [
-        "新疆医科大学第一附属医院",
         "新疆医科大学第一附属医院"
       ],
       "adcode": "650000",
@@ -1700,7 +1656,6 @@
       "id": "kdocs-amap-b03df04gda",
       "name": "新疆维吾尔自治区人民医院",
       "aliases": [
-        "新疆维吾尔自治区人民医院",
         "新疆维吾尔自治区人民医院"
       ],
       "adcode": "650000",
@@ -1759,7 +1714,7 @@
       "id": "kdocs-amap-b0ffhijdbc",
       "name": "厦门弘爱医院",
       "aliases": [
-        "厦门弘爱医院（私立）"
+        "厦门弘爱医院"
       ],
       "adcode": "350000",
       "province": "福建省",
@@ -1788,7 +1743,8 @@
       "id": "kdocs-amap-b024f05ejn",
       "name": "福州市第二总医院神经精神病防治院福州院区",
       "aliases": [
-        "福州第四医院/福州市第二总医院神经精神病防治院"
+        "福州第四医院",
+        "福州市第二总医院神经精神病防治院"
       ],
       "adcode": "350000",
       "province": "福建省",
@@ -1817,7 +1773,6 @@
       "id": "kdocs-amap-b0ffg7aa3a",
       "name": "贵州医科大学附属医院",
       "aliases": [
-        "贵州医科大学附属医院",
         "贵州医科大学附属医院"
       ],
       "adcode": "520000",
@@ -2284,7 +2239,6 @@
       "id": "kdocs-amap-b0fffe4ij0",
       "name": "天津市安定医院",
       "aliases": [
-        "天津市安定医院",
         "天津市安定医院"
       ],
       "adcode": "120000",
@@ -2459,7 +2413,6 @@
       "id": "kdocs-amap-b035301ev4",
       "name": "贵州省第二人民医院",
       "aliases": [
-        "贵州省第二人民医院",
         "贵州省第二人民医院"
       ],
       "adcode": "520000",
@@ -2661,39 +2614,10 @@
       "last_verified_at": "2026-12-08"
     },
     {
-      "id": "kdocs-amap-b0ffgsrr97",
-      "name": "暨南大学附属第一医院(东圃院区)",
-      "aliases": [
-        "暨南大学附属第一医院东圃院区（广州华侨医院）/江门市中心医院"
-      ],
-      "adcode": "440000",
-      "province": "广东省",
-      "city": "广州市",
-      "level": "未知",
-      "category": "其他",
-      "departments": [
-        "未录入"
-      ],
-      "trauma_service": {
-        "cptsd_assessment": "unknown",
-        "cptsd_bpd_diagnosis": "unknown",
-        "icd11_practice": "unknown",
-        "evidence": []
-      },
-      "address": "车陂北街22-1号附近",
-      "coordinates": {
-        "lat": 23.12748,
-        "lng": 113.395016
-      },
-      "coordinates_source": "geocoded",
-      "official_sources": [],
-      "last_verified_at": "2026-12-08"
-    },
-    {
       "id": "kdocs-amap-b001702698",
       "name": "陆军军医大学第二附属医院",
       "aliases": [
-        "陆军军医大学第二附属医院（新桥医院）"
+        "陆军军医大学第二附属医院"
       ],
       "adcode": "500000",
       "province": "重庆市",
@@ -2722,7 +2646,6 @@
       "id": "kdocs-amap-b0ffh0n5u4",
       "name": "无锡市精神卫生中心",
       "aliases": [
-        "无锡市精神卫生中心",
         "无锡市精神卫生中心"
       ],
       "adcode": "320000",
@@ -3449,7 +3372,7 @@
       "id": "kdocs-amap-b0h32r5hhj",
       "name": "北海冉升医院",
       "aliases": [
-        "北海冉生精神病医院（私立）"
+        "北海冉生精神病医院"
       ],
       "adcode": "450000",
       "province": "广西壮族自治区",
@@ -3498,6 +3421,35 @@
       "coordinates": {
         "lat": 21.433575,
         "lng": 109.105349
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b035300vc0",
+      "name": "贵州省人民医院",
+      "aliases": [
+        "贵州省人民医院"
+      ],
+      "adcode": "520000",
+      "province": "贵州省",
+      "city": "贵阳市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "中山东路83号",
+      "coordinates": {
+        "lat": 26.58031,
+        "lng": 106.719081
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
@@ -4406,7 +4358,7 @@
       "id": "kdocs-amap-b001b06qsc",
       "name": "武汉钢铁(集团)公司第二职工医院",
       "aliases": [
-        "武汉钢铁(集团)公司第二职工医院"
+        "武汉钢铁公司第二职工医院"
       ],
       "adcode": "420000",
       "province": "湖北省",
@@ -4542,6 +4494,93 @@
       "coordinates": {
         "lat": 31.887087,
         "lng": 117.408971
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b0ffgsrr97",
+      "name": "暨南大学附属第一医院(东圃院区)",
+      "aliases": [
+        "暨南大学附属第一医院（东圃院区）"
+      ],
+      "adcode": "440000",
+      "province": "广东省",
+      "city": "广州市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "车陂北街22-1号附近",
+      "coordinates": {
+        "lat": 23.12748,
+        "lng": 113.395016
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b02ee017e5",
+      "name": "江门市中心医院",
+      "aliases": [
+        "江门市中心医院"
+      ],
+      "adcode": "440000",
+      "province": "广东省",
+      "city": "江门市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "海傍街23号",
+      "coordinates": {
+        "lat": 22.608605,
+        "lng": 113.109035
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b03590p4lb",
+      "name": "赫章县人民医院",
+      "aliases": [
+        "赫章县人民医院"
+      ],
+      "adcode": "520000",
+      "province": "贵州省",
+      "city": "毕节市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "小康一路与福田路交叉口东150米",
+      "coordinates": {
+        "lat": 27.121985,
+        "lng": 104.72687
       },
       "coordinates_source": "geocoded",
       "official_sources": [],

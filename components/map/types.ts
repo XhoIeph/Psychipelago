@@ -1,8 +1,11 @@
 /** 地图应用内部使用的轻量数据形状（服务端页面组装后传入） */
+import type { MapLeadType } from '@/lib/map-lead-records'
 
-import type { Doctor } from '@/lib/schema'
-
-export type MapDoctorProfile = Pick<Doctor, 'hospital_id' | 'name' | 'department'> & {
+export type MapDoctorProfile = {
+  hospital_id: string
+  name: string
+  department: string
+  disorders?: readonly string[]
   evaluation_items?: { text: string }[]
 }
 
@@ -31,6 +34,7 @@ export type MapHospital = {
 
 export type MapLead = {
   id: string
+  leadType?: MapLeadType
   quote: string
   contextNote?: string
   stage: string

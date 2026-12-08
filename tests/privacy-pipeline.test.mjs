@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { evaluationComments, reportsFromDocument } from '../scripts/import-kdocs.ts'
+import { doctorsFromDocument, evaluationComments, reportsFromDocument } from '../scripts/import-kdocs.ts'
 
 function document(note, evaluation) {
   return {
@@ -30,6 +30,37 @@ test('public lead export excludes the local-only doctor note and source row loca
 
 test('doctor notes alone do not create a public lead', () => {
   assert.deepEqual(reportsFromDocument(document('LOCAL_ONLY_NOTE', '')), [])
+})
+
+test('public messages stay separate from each patient feedback', () => {
+  const source = document('公开介绍，电话 13812345678', '作者甲：FIRST_FEEDBACK\n作者乙：SECOND_FEEDBACK')
+  source.feedback_reviewed = true
+  source.public_messages_reviewed = true
+  source.sheets[0].values[0] = ['地区', '医院名称', '诊室', '姓名', '公开消息', '患者反馈']
+  const reports = reportsFromDocument(source)
+  assert.deepEqual(reports.map(item => [item.lead_type, item.evidence_quote]), [
+    ['public_message', '公开介绍，电话 〔联系方式已隐去〕'],
+    ['patient_feedback', 'FIRST_FEEDBACK'],
+    ['patient_feedback', 'SECOND_FEEDBACK'],
+  ])
+  assert.equal(reports[0].source_channel, 'public_web')
+  assert.equal(reports[1].source_channel, 'browser_session')
+  assert.equal(reports[0].id.endsWith('-m1'), true)
+  assert.equal(reports[0].id.replace(/-m1$/u, ''), reports[1].id)
+  assert.equal(reports[1].id, reports[2].id.replace(/-p2$/u, ''))
+  const [doctor] = doctorsFromDocument(source, reports)
+  assert.deepEqual(doctor.evaluation_items.map(item => item.text), ['FIRST_FEEDBACK', 'SECOND_FEEDBACK'])
+  assert.equal(JSON.stringify(reports).includes('13812345678'), false)
+})
+
+test('a cell headed 备注 remains local and is not published as a public message', () => {
+  const source = document('LOCAL_ONLY_NOTE', 'PATIENT_FEEDBACK')
+  source.feedback_reviewed = true
+  source.public_messages_reviewed = true
+  const reports = reportsFromDocument(source)
+  assert.deepEqual(reports.map(item => [item.lead_type, item.evidence_quote]), [
+    ['patient_feedback', 'PATIENT_FEEDBACK'],
+  ])
 })
 
 test('feedback export removes direct contact and account identifiers', () => {

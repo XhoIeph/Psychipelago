@@ -976,6 +976,17 @@ body.tc-sidebar-resizing { cursor:col-resize; user-select:none; }
    卡名用 .tc-rating-card 而不是 .tc-report：后者被各处按「线索卡」计数。 */
 .tc-doctor-rating .tc-rating-card { display:grid; gap:8px; margin:0 0 12px; padding:14px 16px 12px; border:1px solid var(--tc-v3-card-line); border-radius:var(--tc-radius); background:var(--tc-surface); box-shadow:var(--tc-shadow-sm); }
 .tc-doctor-rating .tc-rating-card:last-child { margin-bottom:0; }
+.tc-map-lead-section summary { display:flex; align-items:center; min-height:44px; cursor:pointer; list-style:none; font-size:14px; font-weight:650; color:var(--tc-text); border-bottom:1px solid var(--tc-v3-line); }
+.tc-map-lead-section summary::-webkit-details-marker { display:none; }
+.tc-map-lead-section summary svg { margin-inline-start:auto; color:var(--tc-text-muted); }
+.tc-map-lead-section details[open] summary svg { transform:rotate(90deg); }
+.tc-map-lead-section details[open] .tc-map-lead-records { margin-top:12px; }
+.tc-map-lead-record + .tc-map-lead-record { margin-top:12px; padding-top:12px; border-top:1px solid var(--tc-v3-line); }
+.tc-map-lead-record .tc-quote { overflow-wrap:anywhere; }
+.tc-map-lead-byline { margin:0 0 4px; color:var(--tc-text-muted); font-size:13px; font-weight:650; }
+.tc-map-lead-filter { display:flex; flex-wrap:wrap; gap:4px; margin:0 0 12px; }
+.tc-map-lead-filter .tc-button { min-height:44px; padding:6px 9px; font-size:13px; }
+.sheet .tc-map-lead-filter { margin:0 var(--pad, 16px) 8px; }
 .tc-doctor-rating .tc-rating-card > * { margin:0; }
 .tc-doctor-rating-empty { font-size:15px; line-height:1.5; font-weight:400; color:var(--tc-text-faint); }
 .tc-lead-tag { display:inline-flex; align-items:center; height:22px; margin-left:8px; padding:0 8px; border-radius:6px; background:var(--tc-accent-soft); color:var(--tc-accent-strong); font-size:12px; font-weight:600; line-height:1; vertical-align:2px; }
@@ -984,7 +995,7 @@ body.tc-sidebar-resizing { cursor:col-resize; user-select:none; }
 .tc-doctor-card:last-child { margin-bottom:0; }
 /* 卡头是 nowrap 的流内文本：网格列必须允许收缩，名字自己吃省略号，标签完整留在名字后。 */
 .tc-doctor-card { grid-template-columns: minmax(0, 1fr); }
-.tc-doctor-card > .tc-lead-doctor { display:flex; align-items:baseline; gap:8px; min-width:0; margin-bottom:3px; white-space:nowrap; }
+.tc-doctor-card > .tc-lead-doctor { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px; min-width:0; margin-bottom:3px; white-space:nowrap; }
 .tc-lead-doctor > .tc-doctor-link { flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 /* 名字是 span 里包着 button：省略号必须落在 button 自己身上，否则字被硬切、末尾没有「…」。 */
 .tc-lead-doctor > span { display:flex; min-width:0; }

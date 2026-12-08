@@ -6,6 +6,7 @@ import type { Hospital } from '../../lib/schema.ts'
 import { createHash } from 'node:crypto'
 import { CURATED_FILES, readJson } from './paths.ts'
 import type { LocationRun } from './amap.ts'
+import { sourceNameAliases } from './amap.ts'
 import type { ManualLocation } from './locations.ts'
 
 const GCJ_A = 6378245
@@ -113,7 +114,7 @@ export function hospitalsFromRun(run: LocationRun): Hospital[] {
     const poi = result.chosen
     const id = `kdocs-amap-${poi.id.toLowerCase()}`
     if (hospitals.has(id)) {
-      hospitals.get(id)!.aliases.push(result.name)
+      hospitals.get(id)!.aliases = [...new Set([...hospitals.get(id)!.aliases, ...sourceNameAliases(result.name)])]
       continue
     }
     const values = poi.location.split(',').map(Number)
@@ -128,7 +129,7 @@ export function hospitalsFromRun(run: LocationRun): Hospital[] {
     hospitals.set(id, {
       id,
       name: campus && !name.includes(campus) ? name + '（' + campus + '）' : name,
-      aliases: [result.name],
+      aliases: sourceNameAliases(result.name),
       adcode: province.adcode,
       province: province.name,
       city: macauManaged ? province.name : poi.cityname || poi.pname,

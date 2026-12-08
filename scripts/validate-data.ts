@@ -82,7 +82,7 @@ const doctors = parseOrReport('doctors.json', doctorsFileSchema, doctorsRaw) as
   | { items: Array<Record<string, unknown>> }
   | null
 const reports = parseOrReport('reports.json', reportsFileSchema, reportsRaw) as
-  | { items: Array<Record<string, unknown>> }
+  | { items: Report[] }
   | null
 const provinces = parseOrReport('provinces.json', provincesFileSchema, provincesRaw) as
   | { items: Array<Record<string, unknown>> }
@@ -186,6 +186,14 @@ if (disorders && hospitals && doctors && reports && provinces) {
     if (report.hospital_id && !hospitalIds.has(String(report.hospital_id))) {
       errors.push(`reports.json → ${id}: hospital_id ${String(report.hospital_id)} 不存在`)
     }
+    for (const hospitalId of report.hospital_ids ?? []) {
+      if (!hospitalIds.has(String(hospitalId))) {
+        errors.push(`reports.json → ${id}: hospital_ids 包含不存在的机构 ${String(hospitalId)}`)
+      }
+    }
+    if (report.hospital_id && report.hospital_ids?.length) {
+      errors.push(`reports.json → ${id}: hospital_id 与 hospital_ids 不能同时使用`)
+    }
     if (report.doctor_id && !doctorIds.has(String(report.doctor_id))) {
       errors.push(`reports.json → ${id}: doctor_id ${String(report.doctor_id)} 不存在`)
     }
@@ -215,7 +223,7 @@ if (disorders && hospitals && doctors && reports && provinces) {
     }
 
     const verification = report.verification as { level?: string } | undefined
-    if (verification?.level === 'official' && !report.hospital_id) {
+    if (verification?.level === 'official' && !report.hospital_id && !report.hospital_ids?.length) {
       warnings.push(`reports.json → ${id}: 标记 official 但没有关联医院，建议补充 hospital_id`)
     }
 
@@ -235,7 +243,7 @@ if (disorders && hospitals && doctors && reports && provinces) {
     // 占位名不得建立机构关联（2026-09-11 曾把「全国DBT基地名单」当成一家机构登记）
     const PLACEHOLDER_NAME = /未点名|名单|线索|待核实|某精神|某脑科|某顶级/
     const rawName = typeof report.hospital_name_raw === 'string' ? report.hospital_name_raw : ''
-    if (rawName && PLACEHOLDER_NAME.test(rawName) && report.hospital_id) {
+    if (rawName && PLACEHOLDER_NAME.test(rawName) && (report.hospital_id || report.hospital_ids?.length)) {
       errors.push(`reports.json → ${id}: hospital_name_raw 为占位名（${rawName}）却关联了 hospital_id`)
     }
 
@@ -269,6 +277,7 @@ if (disorders && hospitals && doctors && reports && provinces) {
   // Validate the actual references instead of assuming every institution needs a report.
   const referencedHospitalIds = new Set([
     ...reports.items.map((report) => report.hospital_id).filter(Boolean),
+    ...reports.items.flatMap((report) => report.hospital_ids ?? []),
     ...doctors.items.map((doctor) => doctor.hospital_id).filter(Boolean),
   ])
   for (const hospital of hospitals.items) {
@@ -279,7 +288,7 @@ if (disorders && hospitals && doctors && reports && provinces) {
   // id 是位置的坐标，只有表序号、行号与段号；分享 id 与表名都不许出现在这里。
   const oddIds = reports.items
     .map((item) => String(item.id))
-    .filter((id) => !/^(?:lead-[a-f0-9]{16}(?:-d\d+)?(?:-p\d+)?|local-[a-z0-9-]+)$/u.test(id))
+    .filter((id) => !/^(?:lead-[a-f0-9]{16}(?:-d\d+)?(?:-(?:p|m)\d+)?|local-[a-z0-9-]+)$/u.test(id))
   for (const id of oddIds.slice(0, 5)) {
     errors.push(`reports.json → ${id}: 线索 id 必须使用不含来源位置的标识`)
   }

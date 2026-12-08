@@ -79,11 +79,11 @@ function targetKey(name: string, region: string): string {
 }
 
 /**
- * 同一行里的多条发言拆成的线索共用原始行 id（`-p2` 起是拆出来的段落）。
+ * 同一行里的公开消息和多条反馈共用原始行 id；后缀只区分独立内容。
  * 机构定位是机构级事实，拆段不会多出机构，所以归集时回到原始行 id。
  */
 export function baseReportId(id: string): string {
-  return id.replace(/-p\d+$/u, '')
+  return id.replace(/-(?:p\d+|m\d+)$/u, '')
 }
 
 /**
@@ -95,12 +95,22 @@ export function baseReportId(id: string): string {
  */
 export function locationTargets(reports: Report[], extra: { name: string; region: string }[] = []): LocationTarget[] {
   const groups = new Map<string, LocationTarget>()
+  const feedbackByRow = new Map<string, string>()
   for (const report of reports) {
-    const name = locationName(report.hospital_name_raw!, report.department, report.evidence_full_text ?? report.evidence_quote)
+    if (report.lead_type !== 'public_message') {
+      const base = baseReportId(report.id)
+      if (!feedbackByRow.has(base)) {
+        feedbackByRow.set(base, report.evidence_full_text ?? report.evidence_quote)
+      }
+    }
+  }
+  for (const report of reports) {
+    const base = baseReportId(report.id)
+    const context = feedbackByRow.get(base) ?? (report.lead_type === 'public_message' ? '' : report.evidence_full_text ?? report.evidence_quote)
+    const name = locationName(report.hospital_name_raw!, report.department, context)
     const region = report.hospital_region ?? ''
     const key = targetKey(name, region)
     const target = groups.get(key) ?? { name, report_ids: [], region }
-    const base = baseReportId(report.id)
     if (!target.report_ids.includes(base)) target.report_ids.push(base)
     groups.set(key, target)
   }
@@ -132,6 +142,17 @@ export function nameVariants(raw: string): string[] {
   return parts.map((part, index) => index < parts.length - 1 && !/医院|卫生院|中心|诊所/u.test(part) ? `${part}医院` : part)
 }
 
+function isLocationNote(note: string): boolean {
+  return (note.length <= 12 && note.endsWith('院区')) || /^(?:芳村|保定|青岛|南昌|海南)$/u.test(note)
+}
+
+export function sourceNameAliases(raw: string): string[] {
+  return [...new Set(nameVariants(raw).map(name => name
+    .replace(/[（(]([^）)]*)[）)]/gu, (_, note: string) => isLocationNote(note) ? `（${note}）` : '')
+    .trim()
+  ).filter(name => name.length > 0 && name.length <= 40 && !/[。；！？!?]/u.test(name)))]
+}
+
 /** 原文地区写错、机构本身明确的几家：按机构实际所在地定位，原文地名仍原样留在 hospital_region 里备查。 */
 const REGION_OVERRIDES: Record<string, string> = {
   // 桂林医学院附属医院在广西桂林，来源把它记在云南。
@@ -141,9 +162,9 @@ const REGION_OVERRIDES: Record<string, string> = {
 export function searchName(raw: string): string {
   // 来源在跨省就诊的机构名前写了地区（「云南 大理州第二人民医院」），高德不接受这种前缀。
   const bare = nameVariants(raw)[0].replace(/^[^\s]{2,6}\s+/u, '')
-  const withoutNonLocationNote = bare.replace(/[（(]([^）)]*)[）)]/gu, (_, note: string) => /院区|芳村|^(?:保定|青岛|南昌|海南)$/u.test(note) ? note : '')
+  const withoutNonLocationNote = bare.replace(/[（(]([^）)]*)[）)]/gu, (_, note: string) => isLocationNote(note) ? note : '')
   return (SOURCE_NAME_EXPANSIONS[raw] ?? SOURCE_NAME_EXPANSIONS[bare] ?? SOURCE_NAME_EXPANSIONS[withoutNonLocationNote] ?? bare)
-    .replace(/[（(]([^）)]*)[）)]/gu, (_, note: string) => /院区|芳村|^(?:保定|青岛|南昌|海南)$/u.test(note) ? note : '')
+    .replace(/[（(]([^）)]*)[）)]/gu, (_, note: string) => isLocationNote(note) ? note : '')
 }
 
 /** 查询与省界校验用的地区；原文地区写错的少数机构按实际所在地查，证据里仍保留原文地区。 */

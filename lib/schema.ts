@@ -97,6 +97,8 @@ export const doctorSchema = z.object({
   hospital_id: z.string().min(1),
   /** 来源表格没写诊室时留空，界面按「无」呈现；不要在数据里写占位词 */
   department: z.string(),
+  /** 来源表所属病种段落；医生名录行也保留分类，不依赖是否有评价线索。 */
+  disorders: z.array(disorderIdSchema).default([]),
   title: z.string(),
   credentials: z.array(z.string()),
   profile_urls: z.array(httpUrl),
@@ -106,11 +108,7 @@ export const doctorSchema = z.object({
   last_verified_at: isoDate.optional(),
   /** 医生评价，留空时界面上写「无」，不隐藏这一行 */
   evaluation: z.string().optional(),
-  /**
-   * 评价按来源逐条拆开：同一位医生在不同表各有一行时，每行是一段独立的评价，
-   * 合并成一个长字符串后没法数「几条」，也没法回到各自出处。
-   * evaluation 仍是各条的拼接，供只读一处的界面用；要显示条数与逐条出处时读这里。
-   */
+  /** 新导入按反馈逐条保存；旧记录可能仍有拼接字段 evaluation。 */
   evaluation_items: z
     .array(
       z.object({
@@ -132,6 +130,8 @@ export const doctorSchema = z.object({
 
 export const reportSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
+  /** Workbook public messages and patient feedback are independent map entries. */
+  lead_type: z.enum(['public_message', 'patient_feedback']).optional(),
   platform: platformSchema,
   source_channel: sourceChannelSchema,
   /**
@@ -152,6 +152,8 @@ export const reportSchema = z.object({
   /** 医院所在地区（由 hospital_id 关联或原文明确写出） */
   hospital_region: z.string().optional(),
   hospital_id: z.string().optional(),
+  /** One public message may describe a clinician rostered at several confirmed sites. */
+  hospital_ids: z.array(z.string().min(1)).min(2).optional(),
   hospital_name_raw: z.string().optional(),
   department: z.string().optional(),
   doctor_id: z.string().optional(),

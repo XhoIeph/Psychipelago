@@ -5,44 +5,694 @@
   "stored_crs": "GCJ-02",
   "entries": [
     {
-      "hospital_id": "local-qingdao-mental-health-gaoxin",
-      "name": "青岛市精神卫生中心高新院区",
+      "hospital_id": "pending-5945135e441a",
+      "name": "赫章县人民医院",
       "status": "geocoded",
-      "queried_at": "2026-11-25",
+      "queried_at": "2026-12-08T11:00:37.233Z",
       "query": {
-        "keywords": "青岛市精神卫生中心高新院区",
-        "city": "青岛市"
+        "keywords": "赫章县人民医院",
+        "city": "毕节市"
       },
       "candidates": [
         {
-          "id": "B0K0YYE61D",
-          "name": "青岛市精神卫生中心高新院区",
-          "address": "河套街道振和路10号",
-          "location": "120.201693,36.227874",
-          "pname": "山东省",
-          "cityname": "青岛市",
+          "id": "B03590P4LB",
+          "name": "赫章县人民医院",
+          "address": "小康一路与福田路交叉口东150米",
+          "location": "104.729418,27.118529",
+          "pname": "贵州省",
+          "cityname": "毕节市",
           "adcode": "",
-          "typecode": "090210"
+          "typecode": "090100"
         }
       ],
       "shortlist": [
-        "B0K0YYE61D"
+        "B03590P4LB"
       ],
       "chosen": {
-        "id": "B0K0YYE61D",
-        "name": "青岛市精神卫生中心高新院区",
-        "address": "河套街道振和路10号",
-        "location": "120.201693,36.227874",
-        "pname": "山东省",
-        "cityname": "青岛市",
+        "id": "B03590P4LB",
+        "name": "赫章县人民医院",
+        "address": "小康一路与福田路交叉口东150米",
+        "location": "104.729418,27.118529",
+        "pname": "贵州省",
+        "cityname": "毕节市",
         "adcode": "",
-        "typecode": "090210"
+        "typecode": "090100"
       },
       "picked": {
         "by": "manual",
-        "at": "2026-11-26",
-        "reason": "青岛市精神卫生中心高新院区有独立的高德点位。原文名录未注明出诊院区。"
+        "at": "2026-12-08"
       }
+    },
+    {
+      "hospital_id": "pending-63ac9bde6773",
+      "name": "江门市中心医院",
+      "status": "geocoded",
+      "queried_at": "2026-12-08T11:00:11.190Z",
+      "query": {
+        "keywords": "江门市中心医院",
+        "city": "江门市"
+      },
+      "candidates": [
+        {
+          "id": "B02EE017E5",
+          "name": "江门市中心医院",
+          "address": "海傍街23号",
+          "location": "113.114497,22.605921",
+          "pname": "广东省",
+          "cityname": "江门市",
+          "adcode": "",
+          "typecode": "090101"
+        }
+      ],
+      "shortlist": [
+        "B02EE017E5"
+      ],
+      "chosen": {
+        "id": "B02EE017E5",
+        "name": "江门市中心医院",
+        "address": "海傍街23号",
+        "location": "113.114497,22.605921",
+        "pname": "广东省",
+        "cityname": "江门市",
+        "adcode": "",
+        "typecode": "090101"
+      },
+      "picked": {
+        "by": "manual",
+        "at": "2026-12-08"
+      }
+    },
+    {
+      "hospital_id": "pending-f71d006f4386",
+      "name": "天津市公安局安康医院",
+      "status": "queried",
+      "queried_at": "2026-12-08T15:37:36.978Z",
+      "query": {
+        "keywords": "天津市公安局安康医院",
+        "city": "天津市"
+      },
+      "candidates": [
+        {
+          "id": "B001607SE4",
+          "name": "公安医院(新华路院区)",
+          "address": "新华路162号",
+          "location": "117.205879,39.120254",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "090100"
+        },
+        {
+          "id": "B0FFI8AVNS",
+          "name": "天津市公安局",
+          "address": "新科道2号",
+          "location": "117.094998,39.107406",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B001617WGA",
+          "name": "公安医院(南京路院区)",
+          "address": "南京路78号(小白楼地铁站A口步行250米)",
+          "location": "117.212735,39.116440",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "090100"
+        },
+        {
+          "id": "B00160CFJD",
+          "name": "天津市公安医院住院部(新华路)",
+          "address": "新华路162号",
+          "location": "117.205932,39.120151",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "090100"
+        },
+        {
+          "id": "B0016035B5",
+          "name": "天津市公安局南开分局",
+          "address": "南开二纬路34号(二纬路地铁站D口步行340米)",
+          "location": "117.176983,39.130982",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B0FFGJ20W6",
+          "name": "天津市公安局河西分局",
+          "address": "前进道33号",
+          "location": "117.208527,39.094668",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B00161124Y",
+          "name": "天津市公安局河北分局",
+          "address": "金钟河大街208号",
+          "location": "117.228323,39.161538",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B00160DJUG",
+          "name": "天津市公安局居民身份证制作中心",
+          "address": "卫国道148号",
+          "location": "117.262519,39.143349",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B0016064FI",
+          "name": "天津市公安局和平分局",
+          "address": "福安大街152号",
+          "location": "117.184861,39.130283",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B0GKRDA15U",
+          "name": "天津市公安局滨海分局",
+          "address": "新村街道营口道734号新型警务大厦",
+          "location": "117.655713,39.021747",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B0FFM4572F",
+          "name": "天津市公安局津南分局",
+          "address": "北闸口镇二八公路55号",
+          "location": "117.371098,38.970670",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B0FFLMIQZ7",
+          "name": "天津市公安局蓟州区分局",
+          "address": "渔阳镇迎宾大街88号",
+          "location": "117.431756,40.053263",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B0HU7MXAMN",
+          "name": "天津市公安局出入境管理局",
+          "address": "梅苑路6号海泰大厦",
+          "location": "117.124304,39.095372",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130102|130501|120201"
+        },
+        {
+          "id": "B00161BKL0",
+          "name": "天津市公安局河东分局",
+          "address": "东兴路111号",
+          "location": "117.254468,39.108003",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B001617G2C",
+          "name": "天津市公安局幼儿园",
+          "address": "新华南路249号",
+          "location": "117.209913,39.113383",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "141204"
+        },
+        {
+          "id": "B0HUXAJ6F7",
+          "name": "天津市公安局公共交通治安分局",
+          "address": "红星路107号(津塘路地铁站A口步行180米)",
+          "location": "117.242835,39.116823",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B00160F1KD",
+          "name": "天津市公安局红桥分局",
+          "address": "邵公庄大街2号(复兴路地铁站D口步行410米)",
+          "location": "117.158170,39.153337",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B00160203A",
+          "name": "天津市公安局北辰分局",
+          "address": "北辰道11号(北辰道地铁站B口步行300米)",
+          "location": "117.171078,39.239584",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B0FFIWM6XO",
+          "name": "天津市公安局经济犯罪举报中心",
+          "address": "环湖西路22号",
+          "location": "117.185149,39.077725",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B00160A2MQ",
+          "name": "天津市公安局东丽分局",
+          "address": "先锋东路15号",
+          "location": "117.332630,39.080549",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B00160EYIY",
+          "name": "天津市公安局物证鉴定中心",
+          "address": "外环线9号桥",
+          "location": "117.108344,39.087775",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130505"
+        },
+        {
+          "id": "B00160B7B4",
+          "name": "天津市公安局宁河分局举报中心",
+          "address": "芦台街道新华道9号",
+          "location": "117.823688,39.329122",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B0FFIS1VM0",
+          "name": "天津市公安局宝坻分局",
+          "address": "建设路18号",
+          "location": "117.302015,39.717587",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B0FFGHBWQ7",
+          "name": "天津市公安局南开分局物证鉴定所",
+          "address": "华苑中孚路3号(华苑地铁站C口步行320米)",
+          "location": "117.126912,39.085359",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130505"
+        },
+        {
+          "id": "B0FFI1NI2U",
+          "name": "天津市公安局西青分局",
+          "address": "柳口路119号",
+          "location": "117.019732,39.109524",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130500"
+        },
+        {
+          "id": "B0FFFVG2KK",
+          "name": "天津市公安局户口办公室",
+          "address": "卫国道148号(翠阜新村地铁站B口步行410米)",
+          "location": "117.262459,39.143519",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130100"
+        },
+        {
+          "id": "B0JBY7Q4K7",
+          "name": "天津市公安局河西分局内部地面停车场",
+          "address": "前进道33号天津市公安局河西分局",
+          "location": "117.208662,39.093942",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "150905"
+        },
+        {
+          "id": "B0G1ZO5BE2",
+          "name": "天津市公安局(大沙河检查站)",
+          "address": "京塘线",
+          "location": "116.910396,39.681224",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B0FFLMIR5V",
+          "name": "天津市公安局静海分局",
+          "address": "静文路28号",
+          "location": "116.919433,38.940939",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B0FFMA15YA",
+          "name": "天津市公安局交通管理局特勤支队",
+          "address": "津滨大道149号(沙柳南路地铁站B3口步行370米)",
+          "location": "117.285319,39.119235",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130601"
+        },
+        {
+          "id": "B0FFICWJA8",
+          "name": "天津市公安局停车场",
+          "address": "新飞道与东兴路交叉口东南120米",
+          "location": "117.097916,39.108911",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "150904"
+        },
+        {
+          "id": "B0FFHUAAWP",
+          "name": "天津市公安局沿海安全保卫总队",
+          "address": "中新天津生态城新一街899号",
+          "location": "117.776301,39.141497",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501|130100"
+        },
+        {
+          "id": "B00160EZOP",
+          "name": "天津市公安局宝坻分局交通管理支队",
+          "address": "津围公路12号",
+          "location": "117.322589,39.725442",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130601|130104"
+        },
+        {
+          "id": "B0FFHD5E20",
+          "name": "天津市公安局河西分局文化中心综合警务站",
+          "address": "越秀路市民广场(文化中心地铁站K口旁)",
+          "location": "117.210157,39.089076",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130500"
+        },
+        {
+          "id": "B00160EYSI",
+          "name": "天津市公安局武清分局",
+          "address": "东蒲洼街道泉发路2号",
+          "location": "117.039762,39.382915",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B0FFG99ZC9",
+          "name": "天津市公安局人口服务管理中心",
+          "address": "卫国道148号",
+          "location": "117.262732,39.143501",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B0H33KNP8S",
+          "name": "天津市公安局行政复议办公室",
+          "address": "新科道与碧祥路交叉口东260米",
+          "location": "117.098051,39.106113",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130500"
+        },
+        {
+          "id": "B0FFHBUTSG",
+          "name": "天津市公安局宁河分局经侦大队",
+          "address": "天津市宁河区宁河贸易开发区长阳路16号",
+          "location": "117.811024,39.349701",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B001611VKU",
+          "name": "天津市滨海新区公安局开发分局",
+          "address": "新城路10号",
+          "location": "117.705742,39.022165",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B0FFG8RMQ3",
+          "name": "天津市公安局特警总队",
+          "address": "中心大道595号附近",
+          "location": "117.430518,39.119564",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B0G1F5M2FN",
+          "name": "天津市公安局宁河分局",
+          "address": "芦台街道新华道9号",
+          "location": "117.823936,39.329033",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B001610S57",
+          "name": "天津市公安局武清分局交通警察支队",
+          "address": "武宁路与京津塘高速交汇处东1500米",
+          "location": "117.091515,39.396150",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130601"
+        },
+        {
+          "id": "B0FFGWIIGW",
+          "name": "天津市公安局津南分局保安业监管科",
+          "address": "津歧公路与大件路交叉口南300米",
+          "location": "117.378544,38.992458",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B0FFFWBZE7",
+          "name": "天津市公安局北辰分局交警支队双口大队",
+          "address": "青光镇韩家墅津霸公路14公里处",
+          "location": "117.075758,39.193217",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130601"
+        },
+        {
+          "id": "B0H01UOM6E",
+          "name": "天津市公安局内部地面停车场",
+          "address": "新科道2号天津市公安局",
+          "location": "117.092135,39.106735",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "150904"
+        },
+        {
+          "id": "B0FFH8DQF0",
+          "name": "天津市公安局巡警总队",
+          "address": "空港经济区中心大道595号",
+          "location": "117.428673,39.119210",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B00160A2Q5",
+          "name": "天津市公安局治安检查站",
+          "address": "津涞公路1子牙派出所附近",
+          "location": "116.781687,38.820886",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B001611PKM",
+          "name": "天津市公安交通管理局西站大队",
+          "address": "芥园街道红旗路34号增6号(人民医院地铁站D口步行240米)",
+          "location": "117.149358,39.149157",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130601"
+        },
+        {
+          "id": "B0GR0RY3VZ",
+          "name": "天津市公安交通管理局新开河大队",
+          "address": "南口路与胜景道交叉口南100米东侧(公共厕所旁)",
+          "location": "117.191035,39.178074",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130601"
+        },
+        {
+          "id": "B0JBOZJDLH",
+          "name": "天津市公安局综合警务站",
+          "address": "金河道与融义路交叉口西南120米",
+          "location": "117.682494,39.002396",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130506"
+        },
+        {
+          "id": "B0LKKZNGG0",
+          "name": "天津市公安局武清分局人口服务管理中心",
+          "address": "武清区政务服务中心(区行政中心D楼)",
+          "location": "117.043065,39.385131",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B0GR6DYAHS",
+          "name": "天津市滨海新区公安局天津港分局",
+          "address": "开发区二大街69号",
+          "location": "117.716241,39.022557",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B0L105DYK2",
+          "name": "天津市公安局武清分局执法办案管理中心",
+          "address": "武宁公路1号",
+          "location": "117.095809,39.394422",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        },
+        {
+          "id": "B0L27LL9B1",
+          "name": "天津市公安局蓟州分局驻中医医院警务室",
+          "address": "蓟州区中医医院东门旁",
+          "location": "117.406923,40.042705",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130500"
+        },
+        {
+          "id": "B01360NUSX",
+          "name": "天津市公安局铁城分局",
+          "address": "更乐镇天津铁厂",
+          "location": "113.753034,36.580288",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "130501"
+        }
+      ],
+      "shortlist": [
+        "B001607SE4",
+        "B0FFI8AVNS",
+        "B001617WGA",
+        "B0016035B5",
+        "B0FFGJ20W6",
+        "B00161124Y",
+        "B00160DJUG",
+        "B0016064FI",
+        "B0GKRDA15U",
+        "B0FFM4572F",
+        "B0FFLMIQZ7",
+        "B0HU7MXAMN",
+        "B00161BKL0",
+        "B001617G2C",
+        "B0HUXAJ6F7",
+        "B00160F1KD",
+        "B00160203A",
+        "B0FFIWM6XO",
+        "B00160A2MQ",
+        "B00160EYIY",
+        "B00160B7B4",
+        "B0FFIS1VM0",
+        "B0FFGHBWQ7",
+        "B0FFI1NI2U",
+        "B0G1ZO5BE2",
+        "B0FFLMIR5V",
+        "B0FFMA15YA",
+        "B0FFHUAAWP",
+        "B00160EZOP",
+        "B0FFHD5E20",
+        "B00160EYSI",
+        "B0FFG99ZC9",
+        "B0FFHBUTSG",
+        "B001611VKU",
+        "B0FFG8RMQ3",
+        "B0G1F5M2FN",
+        "B001610S57",
+        "B0FFFWBZE7",
+        "B0FFH8DQF0",
+        "B00160A2Q5",
+        "B001611PKM",
+        "B0GR0RY3VZ",
+        "B0JBOZJDLH",
+        "B0LKKZNGG0",
+        "B0GR6DYAHS",
+        "B0L105DYK2",
+        "B0L27LL9B1",
+        "B01360NUSX"
+      ]
     }
   ]
 }

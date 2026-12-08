@@ -1,3 +1,4 @@
+import { reportHospitalIds } from './map-lead-records.ts'
 import type { Hospital, Report } from './schema.ts'
 import type { MapHospital } from '../components/map/types.ts'
 
@@ -18,7 +19,7 @@ export function mapHospitalInputs(hospitals: Hospital[], reports: Report[], loca
       province: hospital.province, city: hospital.city, address: hospital.address,
       category: hospital.category, level: hospital.level,
       lng: coordinate[0], lat: coordinate[1], coordinateSource: hospital.coordinates_source,
-      leads: reports.filter(report => report.hospital_id === hospital.id).length,
+      leads: reports.filter(report => reportHospitalIds(report).includes(hospital.id)).length,
     }
   })
 }

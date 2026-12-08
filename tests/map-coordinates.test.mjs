@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { mapHospitalInputs, wgs84ToGcj02, gcjCoordinateTree } from '../lib/map-coordinates.ts'
+import { indexMapLeads, reportHospitalIds } from '../lib/map-lead-records.ts'
 import { gcj02ToWgs84 } from '../scripts/geocode-hospitals.ts'
 import { MAP_MAX_ZOOM, MapPoint, project, unproject, fitMapBounds } from '../lib/map-camera.ts'
 import { chinaViewportKeep, constrainChinaCenter } from '../lib/map-sidebar.ts'
@@ -11,15 +12,20 @@ const hospitals = read('../data/curated/hospitals.json').items
 const allReports = read('../data/curated/reports.json').items
 const reports = allReports.filter(report => report.status === 'published')
 const saved = read('../data/generated/locations.json').results
+const leadTypeCounts = items => ({
+  public_message: items.filter(report => report.lead_type === 'public_message').length,
+  patient_feedback: items.filter(report => report.lead_type === 'patient_feedback').length,
+})
 
-test('每个有坐标的机构在地图上恰好一个点，点的线索数总和等于库里的已发布关联数', () => {
+test('每个有坐标的机构恰好一个点，点数等于已定位的逐机构关联数', () => {
   const before = structuredClone(hospitals)
   const points = mapHospitalInputs(hospitals, reports, saved)
   const located = hospitals.filter(hospital => hospital.coordinates).map(hospital => hospital.id).sort()
   assert.deepEqual(points.map(point => point.id).sort(), located, '有坐标的机构与地图点必须一一对应')
-  // 不写死数字：控制台撤下一条线索会让已发布数从 326 变 325，常数一定过期。
-  const publishedWithHospital = reports.filter(report => report.hospital_id).length
-  assert.equal(points.reduce((sum, point) => sum + point.leads, 0), publishedWithHospital)
+  const locatedIds = new Set(located)
+  const publishedAssociations = reports.reduce((sum, report) =>
+    sum + reportHospitalIds(report).filter(id => locatedIds.has(id)).length, 0)
+  assert.equal(points.reduce((sum, point) => sum + point.leads, 0), publishedAssociations)
   for (const point of points) {
     const source = saved.find(result => result.status === 'geocoded' && result.hospital_id === point.id)
     assert.deepEqual([point.lng, point.lat], source.chosen.location.split(',').map(Number))
@@ -28,7 +34,7 @@ test('每个有坐标的机构在地图上恰好一个点，点的线索数总�
   // 成对回归：同一份数据少一条线索，断言必须变红。少了这一条，上面两行就可能两边一起自动
   // 跟着变、等于没断言。
   const dropped = mapHospitalInputs(hospitals, reports.slice(1), saved).reduce((sum, point) => sum + point.leads, 0)
-  assert.notEqual(dropped, publishedWithHospital, '少一条线索时线索总数必须对不上')
+  assert.notEqual(dropped, publishedAssociations, '少一条已发布关联时点位关联总数必须变化')
 })
 
 test('省界只在地图适配层转 GCJ-02，与已有逆转换相符', () => {
@@ -105,11 +111,11 @@ test('小范围构图不再被旧12级截断，仍遵守统一20级上限', () =
 test('青岛只保留已定位机构点，本轮市北线索复用原点且高新院区不挂点', () => {
   const points = mapHospitalInputs(hospitals, reports, saved)
   const qingdao = points.find(point => point.name === '青岛市精神卫生中心（市北院区）')
-  const cityNorth = allReports.find(report => report.hospital_name_raw === '青岛精神卫生中心（市北院区）')
+  const cityNorth = allReports.filter(report => report.hospital_name_raw === '青岛精神卫生中心（市北院区）')
   assert.match(qingdao.address, /南京路299号/u)
-  assert.equal(qingdao.leads, 1)
-  assert.equal(cityNorth?.status, 'published')
-  assert.equal(cityNorth.hospital_id, qingdao.id)
+  assert.equal(qingdao.leads, 2)
+  assert.deepEqual(leadTypeCounts(cityNorth), { public_message: 1, patient_feedback: 1 })
+  assert.ok(cityNorth.every(report => report.status === 'published' && reportHospitalIds(report).includes(qingdao.id)))
   assert.equal(points.filter(point => point.name.includes('青岛市精神卫生中心')).length, 1)
   assert.equal(points.some(point => point.name.includes('高新院区')), false)
 })
@@ -117,9 +123,11 @@ test('青岛只保留已定位机构点，本轮市北线索复用原点且高�
 test('保留本轮明确出现的江村院区，移除本轮没有来源的青山湖独立点', () => {
   const points = mapHospitalInputs(hospitals, reports, saved)
   const jiangcun = points.find(item => item.id === 'kdocs-amap-b00140hu1c')
+  const jiangcunLeads = reports.filter(report => reportHospitalIds(report).includes(jiangcun.id))
   assert.ok(jiangcun.name.includes('江村院区'))
   assert.ok(jiangcun.address.includes('广花二路800号'))
   assert.equal(jiangcun.leads, 1)
+  assert.deepEqual(leadTypeCounts(jiangcunLeads), { public_message: 1, patient_feedback: 0 })
   assert.equal(points.some(item => item.name.includes('青山湖院区')), false)
   assert.equal(hospitals.some(item => item.name.includes('青山湖院区')), false)
 })
@@ -127,13 +135,44 @@ test('保留本轮明确出现的江村院区，移除本轮没有来源的青�
 test('北大六院按院区分挂线索', () => {
   const points = mapHospitalInputs(hospitals, reports, saved)
   const campuses = points.filter(point => /北大六院|北京大学第六医院/u.test(point.name))
+  const byCampus = Object.fromEntries(campuses.map(point => [
+    point.name,
+    reports.filter(report => reportHospitalIds(report).includes(point.id)),
+  ]))
   assert.deepEqual(campuses.map(point => [point.name, point.address, point.leads]), [
-    ['北京大学第六医院（昌平院区）', '科学园路2号', 1],
-    ['北京大学第六医院海淀院区', '花园北路51号', 4],
+    ['北京大学第六医院（昌平院区）', '科学园路2号', 2],
+    ['北京大学第六医院海淀院区', '花园北路51号', 6],
   ])
   const sourceLeads = allReports.filter(report => report.hospital_name_raw === '北京大学第六医院')
-  assert.equal(sourceLeads.length, 5)
+  assert.equal(sourceLeads.length, 8)
   assert.ok(sourceLeads.every(report => report.status === 'published'))
-  const byCampus = Object.fromEntries(campuses.map(point => [point.name, point.leads]))
-  assert.equal(byCampus['北京大学第六医院海淀院区'] + byCampus['北京大学第六医院（昌平院区）'], sourceLeads.length)
+  assert.deepEqual(leadTypeCounts(byCampus['北京大学第六医院（昌平院区）']), { public_message: 1, patient_feedback: 1 })
+  assert.deepEqual(leadTypeCounts(byCampus['北京大学第六医院海淀院区']), { public_message: 2, patient_feedback: 4 })
+  assert.equal(byCampus['北京大学第六医院海淀院区'].length + byCampus['北京大学第六医院（昌平院区）'].length, sourceLeads.length)
+})
+
+test('两条多地点来源仍各是一条记录，并各关联两处已确认机构', () => {
+  const expectedSites = new Map([
+    ['暨南大学附属第一医院东圃院区（广州华侨医院）/江门市中心医院', ['暨南大学附属第一医院(东圃院区)', '江门市中心医院']],
+    ['贵州省人民医院/赫章县人民医院', ['贵州省人民医院', '赫章县人民医院']],
+  ])
+  const multiSiteReports = reports.filter(report => report.hospital_ids?.length)
+  assert.equal(multiSiteReports.length, expectedSites.size)
+
+  const points = mapHospitalInputs(hospitals, reports, saved)
+  const leadsByHospital = indexMapLeads(reports)
+  for (const [sourceName, expectedNames] of expectedSites) {
+    const matches = multiSiteReports.filter(report => report.hospital_name_raw === sourceName)
+    assert.equal(matches.length, 1, sourceName + ' 必须保持为一条公开记录')
+    const [report] = matches
+    const siteIds = reportHospitalIds(report)
+    const siteNames = siteIds.map(id => hospitals.find(hospital => hospital.id === id)?.name)
+    assert.deepEqual(siteNames, expectedNames)
+    assert.equal(siteIds.length, 2)
+    for (const id of siteIds) {
+      assert.ok(points.some(point => point.id === id), sourceName + ' 的已确认机构必须有对应图钉')
+      assert.equal(leadsByHospital.get(id)?.filter(lead => lead.id === report.id).length, 1)
+    }
+    assert.equal(allReports.filter(item => item.id === report.id).length, 1)
+  }
 })

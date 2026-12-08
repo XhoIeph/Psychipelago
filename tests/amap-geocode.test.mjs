@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { locationTargets, reusableLocation, resumeLocationRun, searchName, selectPoi, searchAmap, linkLocationReports } from '../scripts/lib/amap.ts'
+import { locationTargets, reusableLocation, resumeLocationRun, searchName, selectPoi, searchAmap, linkLocationReports, sourceNameAliases } from '../scripts/lib/amap.ts'
 import { gcj02ToWgs84, hospitalsFromRun } from '../scripts/geocode-hospitals.ts'
 
 const target = { name: '北京回龙观医院', region: '', report_ids: ['kdocs-test-p1-l1'] }
@@ -34,6 +34,19 @@ test('non-location institution notes do not block an approved Amap name expansio
     '同济大学附属同济医院',
   )
   assert.match(searchName('广州医科大学附属脑科医院（江村院区）'), /江村院区/u)
+})
+
+test('hospital aliases keep institution names, split same-site aliases, and discard prose', () => {
+  assert.deepEqual(sourceNameAliases('河南省精神卫生中心/新乡医学院第二附属医院'), [
+    '河南省精神卫生中心',
+    '新乡医学院第二附属医院',
+  ])
+  assert.deepEqual(sourceNameAliases('上海市同济大学附属同济医院（可出具书面诊断意见）'), [
+    '上海市同济大学附属同济医院',
+  ])
+  assert.deepEqual(sourceNameAliases('北大六院（多点执业说明：两地均可接诊，请先电话确认）'), [
+    '北大六院',
+  ])
 })
 
 test('source rows create targets even with no institution or coordinates', () => {

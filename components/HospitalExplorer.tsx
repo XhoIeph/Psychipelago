@@ -105,7 +105,8 @@ export function HospitalExplorer({
       .filter((group) => group.rows.length > 0)
   }, [provinceRows])
 
-  const unassignedHospitals = matched ? [] : hospitals.filter(hospital => hospital.adcode === '000000' && hospital.location_status === 'pending')
+  const unassignedHospitals = hospitals.filter(hospital =>
+    hospital.adcode === '000000' && hospital.location_status === 'pending' && (!matched || matched.has(hospital.id)))
 
   // 搜索命中话题时仍按命中集合列机构；病症不换页面。
   const searchList = selectedDisorders.length === 0 && resultFilter
