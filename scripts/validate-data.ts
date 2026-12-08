@@ -114,8 +114,12 @@ if (sourceDocument && sourceStructureValid && reports && !isDeepStrictEqual(repo
 }
 // 机构清单与烘焙走同一个函数：覆盖层之后还要补人工选定的坐标，
 // 两边各拼一次迟早会漂，漂出来的差异会伪装成「有人手改数据」。
-const expectedHospitals = hospitalsWithOverrides(items => withOverrides('hospitals', items)) ?? []
-if (hospitals && !isDeepStrictEqual(hospitals.items, expectedHospitals)) errors.push('hospitals.json 与本轮高德定位依据不一致，不能恢复退役机构或手改坐标')
+// 机构重放同样依赖本地审核快照；CI 没有快照时只能跳过这一项，
+// 但结构、引用和坐标出处检查仍会继续。
+if (sourceDocument && sourceStructureValid) {
+  const expectedHospitals = hospitalsWithOverrides(items => withOverrides('hospitals', items)) ?? []
+  if (hospitals && !isDeepStrictEqual(hospitals.items, expectedHospitals)) errors.push('hospitals.json 与本轮高德定位依据不一致，不能恢复退役机构或手改坐标')
+}
 // 坐标的出处只有两个：那轮高德定位的证据，和 amap-manual.json 里人工选定的点。
 // hospitals.json 里有坐标、两处却都查不到出处，说明这条坐标是凭空长出来的。
 // 以前这种记录要等到 build-aggregates 合成页面坐标表才炸，离保存已经过了八分钟；这里提前到几秒。
