@@ -435,6 +435,51 @@ export function reportsFromDocument(document: SourceDocument): Report[] {
 /** 病症标签的展示顺序：合并后取并集时按源文档的排列（cptsd → osdd/did → 人格障碍）。 */
 const DISORDER_ORDER: Report['disorders'] = ['cptsd', 'bpd', 'osdd', 'did', 'ptsd', 'pd', 'other']
 
+const normalizedReportText = (report: Report) => (report.evidence_full_text ?? report.evidence_quote ?? '').replace(/\s+/gu, '')
+
+/**
+ * 同一段反馈可能被维护者复制到两张工作表，两张表的病症标签不同，正文完全一致。
+ * 只合并「同一机构、同一医生、同一类型、正文完全相同」的记录，并取病症标签的并集；
+ * 同一医生的不同反馈即使来自同一行，也继续各占一条。
+ */
+export function mergeExactDuplicateReports(
+  reports: Report[],
+  hospitalKey: (report: Report) => string = report => report.hospital_name_raw ?? '',
+): Report[] {
+  const merged: Report[] = []
+  const indexByKey = new Map<string, number>()
+  for (const report of reports) {
+    const key = [
+      report.lead_type ?? '',
+      hospitalKey(report),
+      report.doctor_name_raw ?? '',
+      normalizedReportText(report),
+    ].join('\u0000')
+    const index = indexByKey.get(key)
+    if (index === undefined) {
+      indexByKey.set(key, merged.length)
+      merged.push(report)
+      continue
+    }
+    const existing = merged[index]
+    // 同一张表里两条文字相同的短评可能是两位患者分别写的，不合并；
+    // 跨表复制则一定带着不同的病症标签（cptsd / osdd-did / 人格障碍）。
+    if (existing.disorders.length === report.disorders.length &&
+      existing.disorders.every((id, i) => id === report.disorders[i])) {
+      merged.push(report)
+      continue
+    }
+    merged[index] = {
+      ...existing,
+      disorders: DISORDER_ORDER.filter(id => existing.disorders.includes(id) || report.disorders.includes(id)),
+      ...(existing.source_topics || report.source_topics
+        ? { source_topics: [...new Set([...(existing.source_topics ?? []), ...(report.source_topics ?? [])])] }
+        : {}),
+    }
+  }
+  return merged
+}
+
 /** 判为重复所需的最短连续共享片段：短于此长度的重合只是「态度好」这类常见短语撞车。 */
 const ECHO_MIN_SHARED = 20
 
@@ -485,7 +530,7 @@ function evaluationEchoesReport(evaluation: string, texts: string[]): boolean {
 
 /**
  * 医生档案只承载与个人绑定的字段：诊室取首次出现的非空值，评价逐条保留。
- * 同一医生可能有多条独立反馈，即使文本完全相同也不能去重。
+ * 同一医生可能有多条独立反馈；只合并正文完全相同的重复，不同正文一律保留。
  * 表里没写的字段一律留空，界面按「无」呈现；不写「未录入」这类录入过程用语。
  * 人工补上的姓名叫（DOCTOR_NAME_FIXES）只进线索，不在这里新建档案：
  * 被提到的人不该继承别人那一行的评价。
@@ -493,6 +538,8 @@ function evaluationEchoesReport(evaluation: string, texts: string[]): boolean {
 export function doctorsFromDocument(document: SourceDocument, reports: Report[], run?: LocationRun): Doctor[] {
   const hospitalOf = new Map(reports.map(report => [report.id, report.hospital_id]))
   const hospitalsOf = new Map(reports.map(report => [report.id, report.hospital_ids ?? []]))
+  const survivingReportIds = new Set(reports.map(report => report.id))
+  const generatedReportIds = new Set(reportsFromDocument(document).map(report => report.id))
   // 跨表合并会把后面那行的线索并进前一行，后一行的 id 就不再出现在 reports 里。
   // 那一行的医生仍然存在（他确实在这家机构出诊），所以按机构名与地区兜底找同一家机构。
   const hospitalByName = new Map<string, string>()
@@ -529,7 +576,13 @@ export function doctorsFromDocument(document: SourceDocument, reports: Report[],
       else textsByDoctor.set(doctorKey, [text])
     }
   }
-  const groups = new Map<string, { hospitalId: string; name: string; department: string; disorders: Report['disorders']; evaluations: { text: string; source: string }[] }>()
+  const groups = new Map<string, {
+    hospitalId: string
+    name: string
+    department: string
+    disorders: Report['disorders']
+    evaluations: { text: string; source: string }[]
+  }>()
   for (const row of sourceRows(document).flatMap(row => row.doctors.map(doctor => ({ ...row, doctor })))) {
     if (!row.doctor) continue
     const multiSite = run?.multi_site_doctors?.find(item => item.source_name === row.hospital && item.source_region === row.region)
@@ -541,12 +594,21 @@ export function doctorsFromDocument(document: SourceDocument, reports: Report[],
       : [fallbackId ?? pendingHospitalId(locationName(row.hospital, row.department, row.comments.join('\n')), row.region)]
     for (const hospitalId of new Set(locations)) {
       const key = `${hospitalId}\u0000${row.doctor}`
-      const group = groups.get(key) ?? { hospitalId, name: row.doctor, department: '', disorders: [], evaluations: [] }
+      const group = groups.get(key) ?? {
+        hospitalId,
+        name: row.doctor,
+        department: '',
+        disorders: [],
+        evaluations: [],
+      }
       if (!group.department && row.department) group.department = row.department
       group.disorders = DISORDER_ORDER.filter(id => group.disorders.includes(id) || row.disorders.includes(id))
       // A multi-site row identifies the clinician at each facility, but does not identify where the visit occurred.
       if (!multiSite || reportHospitalId === hospitalId || reportHospitalIds.includes(hospitalId)) {
-        for (const comment of row.comments) {
+        for (const [index, comment] of row.comments.entries()) {
+          const commentReportId = index === 0 ? row.reportId : `${row.reportId}-p${index + 1}`
+          // 已合并或已撤下的线索不再贡献评价；同一医生其他行里的同文评价仍然保留。
+          if (generatedReportIds.has(commentReportId) && !survivingReportIds.has(commentReportId)) continue
           group.evaluations.push({ text: comment, source: 'maintainer-workbook' })
         }
       }
@@ -628,7 +690,7 @@ export function reportsWithLocations(
 ): Report[] {
   const reports = reportsOverride ?? reportsFromDocument(document)
   const run = runOverride ?? (existsSync(LOCATION_EVIDENCE) ? readJson<LocationRun>(LOCATION_EVIDENCE) : undefined)
-  if (!run) return reports
+  if (!run) return mergeExactDuplicateReports(reports)
   if (run.source_batch !== SOURCE_BATCH) throw new Error('定位依据必须对应当前主线批次')
   const associated = reports.map(report => {
     if (!report.doctor_name_raw) return report
@@ -648,7 +710,7 @@ export function reportsWithLocations(
     return pendingIds.has(id) ? { ...report, hospital_id: id } : report
   })
   const locatedById = new Map(located.map(report => [report.id, report]))
-  return associated.map(report => {
+  const resolved = associated.map(report => {
     const result = locatedById.get(report.id) ?? report
     if (!report.hospital_ids?.length) return result
     const linkedReport = { ...result, hospital_ids: report.hospital_ids, status: 'published' as const }
@@ -656,6 +718,13 @@ export function reportsWithLocations(
     delete linkedReport.unlinked_reason
     return linkedReport
   })
+  return mergeExactDuplicateReports(resolved, report => (
+    report.hospital_id
+      ? report.hospital_id
+      : report.hospital_ids?.length
+        ? [...report.hospital_ids].sort().join(',')
+        : `unlinked:${report.hospital_name_raw ?? ''}\u0000${report.hospital_region ?? ''}`
+  ))
 }
 
 export function doctorsWithLocations(document: SourceDocument, reports: Report[]): Doctor[] {
