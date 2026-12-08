@@ -337,7 +337,7 @@ test('已发布线索点到的每个名称，在那家医院都有卡可点开',
   assert.deepEqual(missing, [])
 })
 
-test('机构清单等于本轮定位依据加覆盖层，未定位的线索保留院名而不编造坐标', () => {
+test('机构清单等于本轮定位依据加覆盖层，未定位的线索保留院名而不编造坐标', { skip: !hasSnapshot }, () => {
   // 控制台新增的医院只存在覆盖层里，所以比对基准是「定位依据 + 覆盖层」，与 validate-data 一致。
   assert.deepEqual(
     readJson('data/curated/hospitals.json').items,
