@@ -4,7 +4,7 @@ import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, use
 import { hospitalSearchTiers, matchesSearch, searchRelevance, searchTier } from '@/lib/search'
 import { isDirectoryOnlyReport } from '@/lib/report-directory'
 import { knownText } from '@/lib/hospital-row'
-import { aggregateDoctorLeads, splitDoctorNames } from '@/lib/doctor-leads'
+import { buildDoctorLeadIndex, matchesDoctorLead, splitDoctorNames } from '@/lib/doctor-leads'
 import { displayDisorderLabels, disorderDisplayLabel, disorderDisplayRank, DISORDER_FILTER_GROUPS } from '@/lib/disorder-labels'
 import { loadAmap } from '@/lib/amap-loader'
 import { createAmapRuntime } from '@/lib/amap-runtime'
@@ -52,7 +52,7 @@ const PROVINCE_SHEET_ANCHOR = 410
 // 省简称：卡片返回行、医院 meta 与搜索结果副标题都用它。模块级别放，
 // 免得放在组件体后半段被 useMemo 的闭包提前调用（const 的 TDZ 只在生产包里炸）。
 function provinceShortName(provinces: readonly Province[], adcode: string): string {
-  return provinces.find((province) => province.adcode === adcode)?.short_name ?? ''
+  return provinces.find((province) => province.adcode === adcode)?.short_name ?? (adcode === '000000' ? '待定位' : '')
 }
 gsap.registerPlugin(useGSAP)
 // 掉帧时不拉长动画时间：dock 入场 0.68 秒在节流或卡顿的机器上不该拖成二十秒。
@@ -296,6 +296,7 @@ export function MapApp(props: Props) {
   const provinceRef = useRef<string | null>(null)
   provinceRef.current = selectedProvinceAdcode
   const activeIdsRef = useRef<Set<string> | null>(null)
+  const matchingLeadIdsRef = useRef<Set<string> | null>(null)
 
   useEffect(() => {
     runtimeRef.current?.camera.endMove()
@@ -457,8 +458,9 @@ export function MapApp(props: Props) {
   }, [])
 
   const selectHospital = (id: string, fromPin?: { y: number }) => {
-    const hospital = propsRef.current.mapHospitals.find(item => item.id === id)
+    const hospital = propsRef.current.hospitals.find(item => item.id === id)
     if (!hospital) return
+    const mapHospital = propsRef.current.mapHospitals.find(item => item.id === id)
     setCluster(null)
     setSelectedDoctor(null)
     setSelectedHospitalId(id)
@@ -466,9 +468,10 @@ export function MapApp(props: Props) {
     setPinFocusY(fromPin?.y ?? null)
     navigationInsetRef.current = desktopRef.current ? 380 : 0
     if (desktopRef.current) setSidebarOpen(true)
+    if (!mapHospital) return
     // 点钉进详情只让位、不移动镜头：钉就是用户点的那个点，再居中会把人带走。
     if (fromPin && !desktopRef.current) return
-    runtimeRef.current?.moveTo(hospital, Math.max(mapRef.current?.getZoom() ?? 0, HOSPITAL_ZOOM), desktopRef.current ? 380 : 0)
+    runtimeRef.current?.moveTo(mapHospital, Math.max(mapRef.current?.getZoom() ?? 0, HOSPITAL_ZOOM), desktopRef.current ? 380 : 0)
   }
 
   // 再点一次已选中的钉＝取消选中：回该省列表，但不动镜头——人还在原地看着这枚钉。
@@ -573,7 +576,13 @@ export function MapApp(props: Props) {
           inset: () => dockRef.current.inset, selected: () => selectedRef.current,
           province: () => provinceRef.current,
           activeIds: () => activeIdsRef.current,
+          pinLeadCount: id => {
+            const hits = matchingLeadIdsRef.current
+            return hits ? (propsRef.current.leadsByHospital[id] ?? []).filter(lead => hits.has(lead.id)).length
+              : propsRef.current.reportCounts[id] ?? 0
+          },
           pinKeywords: id => [...new Set((propsRef.current.leadsByHospital[id] ?? [])
+            .filter(lead => !matchingLeadIdsRef.current || matchingLeadIdsRef.current.has(lead.id))
             .flatMap(lead => displayDisorderLabels(lead.disorders)))]
             .filter(label => label !== disorderDisplayLabel('other'))
             .sort((a, b) => disorderDisplayRank(a) - disorderDisplayRank(b)).slice(0, 3),
@@ -685,6 +694,7 @@ export function MapApp(props: Props) {
       .filter((report) => report.disorders.some((id) => activeDisorderIds.has(id)))
       .map((report) => report.id))
   }, [props.reports, activeDisorderIds])
+  matchingLeadIdsRef.current = matchingLeadIds
 
   // 任何进入筛选的入口都走这里：不先回全国列表，筛选结果会挂在旧详情下面（面包屑还在）。
   const enterFilter = (filter: ResultFilter | null, disorderIds: string[]) => {
@@ -745,11 +755,7 @@ export function MapApp(props: Props) {
     }
     // 筛选态下搜索层也要用命中集合：结果行的「线索 N 条」必须等于点进去详情的 N 条。
     const reports = propsRef.current.reports
-    const hitLeadIds = activeDisorderIds
-      ? new Set(reports
-        .filter((report) => report.disorders.some((id) => activeDisorderIds.has(id)))
-        .map((report) => report.id))
-      : null
+    const hitLeadIds = matchingLeadIds
     const leadCountOf = (hospitalId: string) => hitLeadIds
       ? reports.filter((report) => report.hospital_id === hospitalId && hitLeadIds.has(report.id)).length
       : propsRef.current.reportCounts[hospitalId] ?? 0
@@ -760,14 +766,16 @@ export function MapApp(props: Props) {
       const tier = searchTier(q, tiers)
       if (tier >= 4) continue
       const count = leadCountOf(hospital.id)
+      const doctorCount = propsRef.current.doctorProfiles.filter(profile => profile.hospital_id === hospital.id).length
       // 命中 0 条的机构在筛选态下不出现在结果里，与省份列表同一规则。
       if (hitLeadIds && count === 0) continue
+      const pending = hospital.location_status === 'pending'
       hospitals.push({
         result: {
           key: `hospital-${hospital.id}`,
           group: '医院',
           label: hospital.name,
-          sub: `${provinceShortName(propsRef.current.provinces, hospital.adcode)} · 线索 ${count} 条`,
+          sub: pending ? `待定位 · 医生名录 ${doctorCount} 人` : `${provinceShortName(propsRef.current.provinces, hospital.adcode)} · 医生 ${doctorCount} 人 · 线索 ${count} 条`,
           run: () => {
             resultFocusRef.current = RESULT_FOCUS_TITLE
             selectHospital(hospital.id)
@@ -786,52 +794,70 @@ export function MapApp(props: Props) {
     const doctorKeys = new Set<string>()
     const doctorReportById = new Map(reports.map((report) => [report.id, report]))
     const hospitalById = new Map(propsRef.current.hospitals.map((hospital) => [hospital.id, hospital]))
-    for (const group of aggregateDoctorLeads(propsRef.current.hospitals, propsRef.current.reports, q)) {
-      for (const entry of group.entries) {
-        const hitReportIds = hitLeadIds
-          ? entry.reportIds.filter((id) => hitLeadIds.has(id))
-          : entry.reportIds
-        if (!hitReportIds.length) continue
-        const key = `doctor-${entry.hospitalId ?? entry.hospitalName}-${entry.name}`
-        if (doctorKeys.has(key)) continue
-        const hospital = entry.hospitalId ? hospitalById.get(entry.hospitalId) : undefined
-        // 医生同样按相关性排：姓名 > 所属医院/城市 > 只有线索原文。
-        const doctorTiers = [
-          entry.name,
-          [entry.hospitalName, hospital?.city ?? '', hospital?.province ?? ''].join(' '),
-          entry.disorders.join(' '),
-          entry.reportIds.flatMap((id) => {
-            const report = doctorReportById.get(id)
-            return report ? [report.evidence_quote, report.evidence_full_text ?? '', ...(report.source_topics ?? [])] : []
-          }).join(' '),
-        ]
-        const tier = searchTier(q, doctorTiers)
-        doctorKeys.add(key)
-        doctors.push({
-          result: {
-            key,
-            group: '医生',
-            label: entry.name,
-            sub: `${entry.hospitalName} · ${group.label} · 线索 ${hitReportIds.length} 条`,
-            run: () => {
-              if (entry.hospitalId) {
-                resultFocusRef.current = RESULT_FOCUS_TITLE
-                selectHospital(entry.hospitalId)
-                setSelectedDoctor({ hospitalId: entry.hospitalId, name: entry.name })
-                return
-              }
-              // A lead without a linked record resolves to the institutions that carry its name.
-              const hospitalIds = propsRef.current.hospitals
-                .filter((hospital) => hospital.name === entry.hospitalName)
-                .map((hospital) => hospital.id)
-              enterFilter({ hospitalIds }, [])
-            },
+    const matchingReports = hitLeadIds ? reports.filter(report => hitLeadIds.has(report.id)) : reports
+    const { leads: doctorLeadIndex } = buildDoctorLeadIndex(propsRef.current.hospitals, matchingReports)
+    for (const entry of doctorLeadIndex.values()) {
+      if (!matchesDoctorLead(entry, q, matchingReports)) continue
+      const label = displayDisorderLabels(entry.disorders).join(' / ')
+      const key = `doctor-${entry.hospitalId ?? entry.hospitalName}-${entry.name}`
+      if (doctorKeys.has(key)) continue
+      const hospital = entry.hospitalId ? hospitalById.get(entry.hospitalId) : undefined
+      // 医生同样按相关性排：姓名 > 所属医院/城市 > 只有线索原文。
+      const doctorTiers = [
+        entry.name,
+        [entry.hospitalName, hospital?.city ?? '', hospital?.province ?? ''].join(' '),
+        entry.disorders.join(' '),
+        entry.reportIds.flatMap((id) => {
+          const report = doctorReportById.get(id)
+          return report ? [report.evidence_quote, report.evidence_full_text ?? '', ...(report.source_topics ?? [])] : []
+        }).join(' '),
+      ]
+      const tier = searchTier(q, doctorTiers)
+      doctorKeys.add(key)
+      doctors.push({
+        result: {
+          key,
+          group: '医生',
+          label: entry.name,
+          sub: `${entry.hospitalName}${label ? ` · ${label}` : ''} · 线索 ${entry.leadCount} 条`,
+          run: () => {
+            if (entry.hospitalId) {
+              resultFocusRef.current = RESULT_FOCUS_TITLE
+              selectHospital(entry.hospitalId)
+              setSelectedDoctor({ hospitalId: entry.hospitalId, name: entry.name })
+              return
+            }
+            // A lead without a linked record resolves to the institutions that carry its name.
+            const hospitalIds = propsRef.current.hospitals
+              .filter((hospital) => hospital.name === entry.hospitalName)
+              .map((hospital) => hospital.id)
+            enterFilter({ hospitalIds }, [])
           },
-          tier,
-          count: hitReportIds.length,
-          relevance: searchRelevance(q, doctorTiers),
-        })
-      }
+        },
+        tier,
+        count: entry.leadCount,
+        relevance: searchRelevance(q, doctorTiers),
+      })
+    }
+    for (const profile of hitLeadIds ? [] : propsRef.current.doctorProfiles) {
+      const hospital = hospitalById.get(profile.hospital_id)
+      if (!hospital || !matchesSearch([profile.name, hospital.name, hospital.province, hospital.city].join(' '), q)) continue
+      const key = `doctor-${profile.hospital_id}-${profile.name}`
+      if (doctorKeys.has(key)) continue
+      const tiers = [profile.name, [hospital.name, hospital.city, hospital.province].join(' ')]
+      doctorKeys.add(key)
+      doctors.push({
+        result: {
+          key, group: '医生', label: profile.name,
+          sub: `${hospital.name} · 医生名录${hospital.location_status === 'pending' ? ' · 待定位' : ''}`,
+          run: () => {
+            resultFocusRef.current = RESULT_FOCUS_TITLE
+            selectHospital(hospital.id)
+            setSelectedDoctor({ hospitalId: hospital.id, name: profile.name })
+          },
+        },
+        tier: searchTier(q, tiers), count: 0, relevance: searchRelevance(q, tiers),
+      })
     }
     doctors.sort((a, b) => a.tier - b.tier || a.relevance - b.relevance || b.count - a.count || a.result.label.localeCompare(b.result.label, 'zh-Hans-CN'))
 
@@ -901,7 +927,7 @@ export function MapApp(props: Props) {
     groups.sort((a, b) => a.items[0].relevance - b.items[0].relevance || groupOrder.indexOf(a.group) - groupOrder.indexOf(b.group))
     return groups.flatMap((group) => group.items.map((item) => item.result))
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [query, activeDisorderIds])
+  }, [query, matchingLeadIds])
 
   const grouped = useMemo(() => {
     const order = [...new Set(searchResults.map((item) => item.group))]
@@ -919,7 +945,7 @@ export function MapApp(props: Props) {
     setResultFocusTicket((ticket) => ticket + 1)
   }
 
-  const selectedHospital = props.mapHospitals.find((item) => item.id === selectedHospitalId) ?? null
+  const selectedHospital = props.hospitals.find((item) => item.id === selectedHospitalId) ?? null
   const selectedProvince = props.provinces.find((item) => item.adcode === selectedProvinceAdcode) ?? null
   const selectedLeadsAll = selectedHospital ? (props.leadsByHospital[selectedHospital.id] ?? []) : []
   const selectedLeads = matchingLeadIds
@@ -927,7 +953,7 @@ export function MapApp(props: Props) {
     : selectedLeadsAll
 
   const doctorHospital = selectedDoctor
-    ? props.mapHospitals.find((item) => item.id === selectedDoctor.hospitalId) ?? null
+    ? props.hospitals.find((item) => item.id === selectedDoctor.hospitalId) ?? null
     : null
 
   const doctorLeadsAll = useMemo(() => {
@@ -938,7 +964,9 @@ export function MapApp(props: Props) {
 
   const doctorDisorders = useMemo<DoctorDisorderStat[]>(() => {
     if (!selectedDoctor) return []
-    const reportIds = new Set(doctorLeadsAll.map((lead) => lead.id))
+    const reportIds = new Set(doctorLeadsAll
+      .filter(lead => !matchingLeadIds || matchingLeadIds.has(lead.id))
+      .map(lead => lead.id))
     // 按显示标签计数：osdd 与 did 合成一条，同一条线索不会在两个标签下各记一次。
     const counts = new Map<string, number>()
     for (const report of props.reports) {
@@ -951,7 +979,7 @@ export function MapApp(props: Props) {
     return [...counts.entries()]
       .sort((a, b) => disorderDisplayRank(a[0]) - disorderDisplayRank(b[0]))
       .map(([label, count]) => ({ id: label, label, count: count || undefined }))
-  }, [selectedDoctor, doctorLeadsAll, props.reports])
+  }, [selectedDoctor, doctorLeadsAll, matchingLeadIds, props.reports])
 
   // The record section only exists when doctors.json actually holds this person.
   const doctorProfile = selectedDoctor
@@ -975,6 +1003,9 @@ export function MapApp(props: Props) {
     ? props.mapHospitals
       .filter((item) => item.adcode === selectedProvince.adcode && (!activeHospitalIds || activeHospitalIds.has(item.id)))
     : []
+  const provincePendingHospitals = selectedProvince && selectedDisorders.length === 0
+    ? props.hospitals.filter(item => item.adcode === selectedProvince.adcode && item.location_status === 'pending')
+    : []
 
   // 该省本来有没有收录：决定「筛选筛空了」和「本来就没有」两句文案用哪句。
   const provinceHasRecords = selectedProvince
@@ -982,6 +1013,8 @@ export function MapApp(props: Props) {
       || props.mapHospitals.some((item) => item.adcode === selectedProvince.adcode)
     : false
   const clearDisorderFilter = () => setSelectedDisorders([])
+  const hospitalProvince = props.provinces.find(province => province.adcode === selectedHospital?.adcode)
+  const backFromHospital = () => hospitalProvince ? backToProvince(hospitalProvince.adcode) : backToCountryFromDetail()
 
   // 手机底卡与桌面侧栏共用详情组件；卡头的返回行只写上一层名字。
   const renderDetail = (mobile: boolean) => selectedDoctor && doctorHospital ? (
@@ -996,9 +1029,10 @@ export function MapApp(props: Props) {
     <HospitalDetail
       hospital={selectedHospital}
       leads={selectedLeads}
-      provinceName={provinceShortName(props.provinces, selectedHospital.adcode)}
+      provinceName={hospitalProvince?.short_name ?? '全国'}
       doctorProfiles={props.doctorProfiles}
-      onBackToProvince={() => backToProvince(selectedHospital.adcode)}
+      showRoster={!matchingLeadIds}
+      onBackToProvince={backFromHospital}
       onLocate={() => selectHospital(selectedHospital.id)}
       onSelectDoctor={(name) => openDoctor(name, selectedHospital.id)}
     />
@@ -1008,13 +1042,14 @@ export function MapApp(props: Props) {
       provinceFullName={selectedProvince.name}
       stat={props.provinceStats[selectedProvince.adcode]}
       hospitals={provinceHospitals}
+      pendingHospitals={provincePendingHospitals}
       onBackToCountry={backToCountryFromDetail}
       onZoomToProvince={() => selectProvince(selectedProvince.adcode)}
       onSelectHospital={openHospital}
       disorderGroups={disorderGroups}
       selectedDisorders={selectedDisorders}
       onToggleDisorder={toggleDisorder}
-      filteredEmpty={mobile && selectedDisorders.length > 0 && provinceHasRecords && provinceHospitals.length === 0}
+      filteredEmpty={selectedDisorders.length > 0 && provinceHasRecords && provinceHospitals.length === 0}
       onClearFilter={clearDisorderFilter}
       variant={mobile ? 'sheet' : 'sidebar'}
     />
@@ -1089,7 +1124,7 @@ export function MapApp(props: Props) {
   // 搜索时 v3.css 把 sheet-head 整块隐藏，这一行只影响读屏读到的区块名。
   const sheetTitle = selectedDoctor?.name ?? selectedHospital?.name ?? selectedProvince?.short_name ?? '全国'
   const sheetMeta = sheetLevel === 'hospital' && selectedHospital
-    ? [
+    ? selectedHospital.location_status === 'pending' ? '位置待核实' : [
       knownText(selectedHospital.city) || provinceShortName(props.provinces, selectedHospital.adcode),
       knownText(selectedHospital.address),
     ].filter(Boolean).join(' · ')
@@ -1199,16 +1234,16 @@ export function MapApp(props: Props) {
   }, [isDesktop, sheetLevel])
 
   const sheetBackLabel = selectedDoctor
-    ? props.mapHospitals.find((item) => item.id === selectedDoctor.hospitalId)?.name
+    ? doctorHospital?.name
     : selectedHospital
-      ? provinceShortName(props.provinces, selectedHospital.adcode)
+      ? hospitalProvince?.short_name ?? '全国'
       : selectedProvince
         ? '全国'
         : undefined
   const sheetBack = selectedDoctor
     ? backToHospital
     : selectedHospital
-      ? () => backToProvince(selectedHospital.adcode)
+      ? backFromHospital
       : selectedProvince
         ? backToCountry
         : undefined
@@ -1242,7 +1277,7 @@ export function MapApp(props: Props) {
       if (detailSheet) {
         if (sheetStop === 'large') applySheetStop('medium')
         else if (selectedDoctor) backToHospital()
-        else if (selectedHospital) backToProvince(selectedHospital.adcode)
+        else if (selectedHospital) backFromHospital()
         return
       }
       // 列表层一次收一档；全国 peek 不动，省层 peek 退回全国，别停在没出口的地方。
@@ -1252,7 +1287,7 @@ export function MapApp(props: Props) {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [openCard, applySheetStop, backToCountry, backToHospital, backToProvince, closeCardById, detailSheet, isDesktop, query, selectedDoctor, selectedHospital, sheetLevel, sheetStop])
+  }, [openCard, applySheetStop, backToCountry, backToHospital, backFromHospital, closeCardById, detailSheet, isDesktop, query, selectedDoctor, selectedHospital, sheetLevel, sheetStop])
 
   return (
     <div ref={shellRef} className="tc-mapapp">

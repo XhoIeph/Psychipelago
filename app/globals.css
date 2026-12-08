@@ -830,6 +830,7 @@ input[type='checkbox'] { width:17px; height:17px; accent-color:var(--tc-accent);
 
 /* V3-05 region groups. */
 .tc-region + .tc-region { margin-top:18px; }
+.tc-pending-directory > summary { min-block-size:44px; align-content:center; cursor:pointer; }
 .tc-region-label { margin:4px 0 6px; font-size:13px; font-weight:600; line-height:1.5; color:var(--tc-text-faint); }
 
 /* V3-06 disorder chips (replace the collapsible filter and the mobile filter panel). */

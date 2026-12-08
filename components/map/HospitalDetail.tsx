@@ -4,7 +4,8 @@ import { ChevronLeft, MapPin } from 'lucide-react'
 import { knownText } from '@/lib/hospital-row'
 import { splitDoctorNames } from '@/lib/doctor-leads'
 import { displayDisorderLabels } from '@/lib/disorder-labels'
-import type { MapDoctorProfile, MapHospital, MapLead } from './types'
+import type { Hospital } from '@/lib/schema'
+import type { MapDoctorProfile, MapLead } from './types'
 
 /** 没有 disorders 字段的旧线索不出标签，避免整站冒出一堆「其他」 */
 function disorderLabelsOf(lead: MapLead): string[] {
@@ -56,27 +57,31 @@ export function HospitalDetail({
   leads,
   provinceName,
   doctorProfiles,
+  showRoster,
   onBackToProvince,
   onLocate,
   onSelectDoctor,
 }: {
-  hospital: MapHospital
+  hospital: Hospital
   leads: MapLead[]
   /** 省份简称：返回按钮和没有城市时的兜底都写它。 */
   provinceName: string
   doctorProfiles?: MapDoctorProfile[]
+  showRoster: boolean
   onBackToProvince: () => void
   onLocate: () => void
   onSelectDoctor: (name: string) => void
 }) {
-  const meta = [knownText(hospital.city) || provinceName, knownText(hospital.address)]
-    .filter(Boolean)
-    .join(' · ')
+  const meta = hospital.location_status === 'pending'
+    ? '位置待核实'
+    : [knownText(hospital.city) || provinceName, knownText(hospital.address)].filter(Boolean).join(' · ')
   const profiles = new Map(
     (doctorProfiles ?? [])
       .filter((item) => item.hospital_id === hospital.id)
       .map((item) => [item.name, item] as const),
   )
+  const leadDoctorNames = new Set(leads.flatMap(lead => splitDoctorNames(lead.doctorName ?? '')))
+  const rosterOnly = showRoster ? [...profiles.values()].filter(item => !leadDoctorNames.has(item.name)) : []
   const profileFor = (names: string[]) => names.map((name) => profiles.get(name)).find(Boolean)
   return (
     <div className="tc-detail">
@@ -88,12 +93,14 @@ export function HospitalDetail({
         <h2 className="tc-detail-title" tabIndex={-1}>{hospital.name}</h2>
         <p className="tc-level-meta">{meta}</p>
       </header>
-      <div className="tc-hospital-actions">
-        <button type="button" className="tc-button tc-button--active" onClick={onLocate}>
-          <MapPin size={16} aria-hidden="true" />在地图上定位
-        </button>
-      </div>
-      <section className="tc-detail-section">
+      {hospital.location_status !== 'pending' && (
+        <div className="tc-hospital-actions">
+          <button type="button" className="tc-button tc-button--active" onClick={onLocate}>
+            <MapPin size={16} aria-hidden="true" />在地图上定位
+          </button>
+        </div>
+      )}
+      {(leads.length > 0 || rosterOnly.length === 0) && <section className="tc-detail-section">
       <h3>医生线索</h3>
       {leads.length === 0 ? (
         <p className="tc-small tc-muted">暂无关联线索。</p>
@@ -121,7 +128,18 @@ export function HospitalDetail({
           )
         })
       )}
-      </section>
+      </section>}
+      {rosterOnly.length > 0 && (
+        <section className="tc-detail-section">
+          <h3>医生名录</h3>
+          {rosterOnly.map((doctor) => (
+            <section className="tc-doctor-card" key={doctor.name}>
+              <p className="tc-lead-doctor"><button type="button" className="tc-doctor-link" data-doctor-name={doctor.name} onClick={() => onSelectDoctor(doctor.name)}>{doctor.name}</button></p>
+              <p className="tc-doctor-card-dept">{knownText(doctor.department) || '暂无门诊收录'}</p>
+            </section>
+          ))}
+        </section>
+      )}
     </div>
   )
 }

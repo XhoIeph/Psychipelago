@@ -23,7 +23,7 @@ export default function MapPage() {
   const mapHospitals = mapHospitalInputs(hospitals, publicReports, mapLocations.results)
 
   const mapLeads = Object.fromEntries(
-    mapHospitals.map((hospital) => [
+    hospitals.map((hospital) => [
       hospital.id,
       publicReports
         .filter((report) => report.hospital_id === hospital.id)

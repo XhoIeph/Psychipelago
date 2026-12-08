@@ -105,6 +105,8 @@ export function HospitalExplorer({
       .filter((group) => group.rows.length > 0)
   }, [provinceRows])
 
+  const unassignedHospitals = matched ? [] : hospitals.filter(hospital => hospital.adcode === '000000' && hospital.location_status === 'pending')
+
   // 搜索命中话题时仍按命中集合列机构；病症不换页面。
   const searchList = selectedDisorders.length === 0 && resultFilter
     ? hospitals.filter((hospital) => resultFilter.hospitalIds.includes(hospital.id))
@@ -131,7 +133,7 @@ export function HospitalExplorer({
           >
             <span className="tc-row-text">
               <span className="tc-hospital-row-name">{hospital.name}</span>
-              <span className="tc-hospital-row-meta">{hospitalRowMeta(hospital.city, reportCounts[hospital.id] ?? 0)}</span>
+              <span className="tc-hospital-row-meta">{hospital.location_status === 'pending' ? '位置待核实' : hospitalRowMeta(hospital.city, reportCounts[hospital.id] ?? 0)}</span>
             </span>
             <ChevronRight className="tc-row-chev" size={16} aria-hidden="true" />
           </button>
@@ -201,6 +203,12 @@ export function HospitalExplorer({
               </ul>
             </section>
           ))}
+          {unassignedHospitals.length > 0 && (
+            <details className="tc-pending-directory">
+              <summary className="tc-region-label">待定位机构 · {unassignedHospitals.length} 家</summary>
+              {rows(unassignedHospitals)}
+            </details>
+          )}
         </div>
       )}
     </div>

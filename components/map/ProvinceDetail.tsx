@@ -3,6 +3,7 @@
 import { ChevronLeft, ChevronRight, MapPin } from 'lucide-react'
 import { DisorderChips } from '@/components/DisorderChips'
 import { knownText } from '@/lib/hospital-row'
+import type { Hospital } from '@/lib/schema'
 import type { DisorderGroup } from '@/components/HospitalExplorer'
 import type { MapHospital } from './types'
 
@@ -13,6 +14,7 @@ type Props = {
   provinceFullName?: string
   stat?: { reports: number }
   hospitals: MapHospital[]
+  pendingHospitals: Hospital[]
   onBackToCountry: () => void
   onZoomToProvince: () => void
   onSelectHospital: (id: string) => void
@@ -32,6 +34,7 @@ export function ProvinceDetail({
   provinceFullName,
   stat,
   hospitals,
+  pendingHospitals,
   onBackToCountry,
   onZoomToProvince,
   onSelectHospital,
@@ -43,7 +46,7 @@ export function ProvinceDetail({
   variant,
 }: Props) {
   // 筛选把列表筛空时，省本身的收录数还在，不能据此当成「有数据」。
-  const hasData = !filteredEmpty && ((stat?.reports ?? 0) > 0 || hospitals.length > 0)
+  const hasData = !filteredEmpty && ((stat?.reports ?? 0) > 0 || hospitals.length > 0 || pendingHospitals.length > 0)
 
   return (
     <div className="tc-detail">
@@ -91,6 +94,21 @@ export function ProvinceDetail({
                     </li>
                   )
                 })}
+              </ul>
+            </section>
+          )}
+          {pendingHospitals.length > 0 && (
+            <section className="tc-detail-section">
+              <h3>待定位机构</h3>
+              <ul className="tc-hospital-list">
+                {pendingHospitals.map((hospital) => (
+                  <li key={hospital.id}>
+                    <button type="button" className="tc-hospital-row" data-hospital-id={hospital.id} onClick={() => onSelectHospital(hospital.id)}>
+                      <span className="tc-row-text"><span className="tc-hospital-row-name">{hospital.name}</span><span className="tc-hospital-row-meta">位置待核实</span></span>
+                      <ChevronRight className="tc-row-chev" size={16} aria-hidden="true" />
+                    </button>
+                  </li>
+                ))}
               </ul>
             </section>
           )}
