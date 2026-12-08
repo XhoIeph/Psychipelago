@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import test from 'node:test'
 import { isDeepStrictEqual } from 'node:util'
-import { evaluationComments, reportsFromDocument, reportsWithLocations, doctorsFromDocument, doctorsWithLocations, specialtiesFromNote, sourceRows, sourceHospitalNames, markUnlinked, SOURCE_BATCH, SOURCE_CAPTURE } from '../scripts/import-kdocs.ts'
+import { evaluationComments, reportsFromDocument, mergeExactDuplicateReports, reportsWithLocations, doctorsFromDocument, doctorsWithLocations, specialtiesFromNote, sourceRows, sourceHospitalNames, markUnlinked, SOURCE_BATCH, SOURCE_CAPTURE } from '../scripts/import-kdocs.ts'
 import { doctorsFileSchema, hospitalSchema, reportsFileSchema } from '../lib/schema.ts'
 import { LOCATION_EVIDENCE, baseReportId, locatedHospitalId, locationTargets } from '../scripts/lib/amap.ts'
 import { hospitalsFromRun, pendingHospitals, withManualCoordinates } from '../scripts/lib/hospitals.ts'
@@ -213,15 +213,22 @@ test('工作表按病症分组，其他字段保持未知而不是编造', () =>
   // 病症分布说的是表格本身，控制台新增的线索不参与计数；被覆盖过病症的少数几条也不参与，
   // 否则人工改一条就把整组数字带偏。
   const grouped = faithful('disorders')
-  const byDisorder = Object.fromEntries(['cptsd', 'osdd/did', 'pd'].map((group) => [
+  const byDisorder = Object.fromEntries([...new Set(grouped.map((report) => report.disorders.join('/')))].sort().map((group) => [
     group,
     grouped.filter((report) => report.disorders.join('/') === group).length,
   ]))
-  // 一条线索最多只带一个病症组合，跨表同引文合并会带上另一张表的病症标签。
-  assert.deepEqual(Object.keys(byDisorder).sort(), ['cptsd', 'osdd/did', 'pd'])
+  // 一条线索最多只带一个病症组合；跨表同引文合并会带上另一张表的病症标签，
+  // 所以这里同时接受单表和合并后的组合，但拒绝来源表之外的标签。
+  assert.deepEqual(Object.keys(byDisorder), ['cptsd', 'cptsd/osdd/did', 'osdd/did', 'osdd/did/pd', 'pd'])
   assert.equal(Object.values(byDisorder).reduce((sum, count) => sum + count, 0), grouped.length)
-  assert.equal(grouped.filter((report) => report.disorders.includes('cptsd')).length, byDisorder.cptsd)
-  assert.equal(grouped.filter((report) => report.disorders.includes('pd')).length, byDisorder.pd)
+  assert.equal(
+    grouped.filter((report) => report.disorders.includes('cptsd')).length,
+    byDisorder.cptsd + byDisorder['cptsd/osdd/did'],
+  )
+  assert.equal(
+    grouped.filter((report) => report.disorders.includes('pd')).length,
+    byDisorder.pd + byDisorder['osdd/did/pd'],
+  )
   for (const report of sourceReports) {
     // stage 只在没被覆盖时必须是 unknown：人工改过阶段就是层里那个值。
     if (!overridden(report.id, 'stage')) assert.equal(report.stage, 'unknown')
@@ -402,23 +409,56 @@ test('机构清单等于本轮定位依据加覆盖层，未定位的线索保�
   }
 })
 
-test('同一医生的重复原文仍作为两条独立线索和两条评价保存', () => {
-  const sample = ['北京', '甲医院', '', '张三', '', 'alice：第一段\nbob：第二段']
-  const mini = { captured_at: '2026-11-21T00:00:00Z', region_mode: 'explicit', sheets: [{index: 0, name: 'cptsd', merges: [], values: [
-    ['地区', '医院名称', '诊室', '姓名', '备注', '评价'], sample, sample,
-  ]}] }
+test('同一医生的不同反馈保留，完全相同的跨表重复合并', () => {
+  const header = ['地区', '医院名称', '诊室', '姓名', '备注', '评价']
+  const first = ['北京', '甲医院', '', '张三', '', 'alice：第一段\nbob：第二段']
+  const second = ['北京', '甲医院', '', '张三', '', 'carol：第三段']
   const duplicated = ['北京', '甲医院', '', '张三', '', '相同的独立反馈']
-  mini.sheets[0].values.push(duplicated, duplicated)
-  const items = reportsFromDocument(mini)
-  const sameFeedback = items.slice(-2)
-  assert.equal(items.length, 6)
-  assert.notEqual(sameFeedback[0].id, sameFeedback[1].id)
-  assert.deepEqual(sameFeedback.map(item => item.evidence_quote), ['相同的独立反馈', '相同的独立反馈'])
+  const mini = { captured_at: '2026-11-21T00:00:00Z', region_mode: 'explicit', sheets: [
+    {index: 0, name: 'cptsd', merges: [], values: [header, first, second, duplicated]},
+    {index: 1, name: 'osdd-did', merges: [], values: [header, duplicated]},
+  ] }
+  const items = mergeExactDuplicateReports(reportsFromDocument(mini))
+  assert.equal(items.length, 4)
+  const sameFeedback = items.filter(item => item.evidence_quote === '相同的独立反馈')
+  assert.equal(sameFeedback.length, 1)
+  assert.deepEqual(sameFeedback[0].disorders, ['cptsd', 'osdd', 'did'])
   const [doctor] = doctorsFromDocument(mini, items)
   assert.equal(doctor.evaluation, undefined)
   assert.deepEqual(doctor.evaluation_items.map(item => item.text), [
-    '第一段', '第二段', '第一段', '第二段', '相同的独立反馈', '相同的独立反馈',
+    '第一段', '第二段', '第三段', '相同的独立反馈',
   ])
+})
+
+test('正文相同但医生或机构不同不合并', () => {
+  const header = ['地区', '医院名称', '诊室', '姓名', '备注', '评价']
+  const mini = { captured_at: '2026-11-21T00:00:00Z', region_mode: 'explicit', sheets: [{
+    index: 0,
+    name: 'cptsd',
+    merges: [],
+    values: [
+      header,
+      ['北京', '甲医院', '', '张三', '', '同一段反馈'],
+      ['北京', '甲医院', '', '李四', '', '同一段反馈'],
+      ['北京', '乙医院', '', '张三', '', '同一段反馈'],
+    ],
+  }] }
+  assert.equal(mergeExactDuplicateReports(reportsFromDocument(mini)).length, 3)
+})
+
+test('同一张表里两条同文短评仍各自保留', () => {
+  const header = ['地区', '医院名称', '诊室', '姓名', '备注', '评价']
+  const mini = { captured_at: '2026-11-21T00:00:00Z', region_mode: 'explicit', sheets: [{
+    index: 0,
+    name: 'cptsd',
+    merges: [],
+    values: [
+      header,
+      ['北京', '甲医院', '', '张三', '', '很好'],
+      ['北京', '甲医院', '', '张三', '', '很好'],
+    ],
+  }] }
+  assert.equal(mergeExactDuplicateReports(reportsFromDocument(mini)).length, 2)
 })
 
 test('高德用机构主体或指定院区，多点和未找到的机构不挂点', () => {
