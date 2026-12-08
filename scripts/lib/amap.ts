@@ -31,6 +31,28 @@ export type LocationRun = {
   requests: number
   requests_total?: number
   results: LocationResult[]
+  /** Verified facilities for roster-only rows that name several practice sites. */
+  multi_site_doctors?: {
+    source_name: string
+    source_region: string
+    target_name: string
+    locations: { name: string; region: string; hospital_id: string }[]
+  }[]
+}
+
+export function resumeLocationRun(targets: LocationTarget[], previous: LocationRun): LocationRun {
+  const prior = new Map(previous.results.map(result => [targetKey(result.name, result.region), result]))
+  return {
+    ...previous,
+    requests: 0,
+    requests_total: previous.requests_total ?? previous.requests,
+    results: targets.map(target => {
+      const result = prior.get(targetKey(target.name, target.region))
+      return result
+        ? { ...result, report_ids: target.report_ids }
+        : { ...target, status: 'not_queried', reason: '尚未查询', candidates: [] }
+    }),
+  }
 }
 
 export function locationName(name: string, department = '', feedback = ''): string {
@@ -90,6 +112,16 @@ export function locationTargets(reports: Report[], extra: { name: string; region
   return [...groups.values()]
 }
 
+export function locatedHospitalId(target: Pick<LocationTarget, 'name' | 'region'>, run: LocationRun): string | undefined {
+  const exact = run.results.find(result => result.name === target.name && result.region === target.region)
+  if (exact?.status === 'geocoded' && exact.chosen) return `kdocs-amap-${exact.chosen.id.toLowerCase()}`
+  if (target.region) return undefined
+  const ids = new Set(run.results
+    .filter(result => result.name === target.name && result.status === 'geocoded' && result.chosen)
+    .map(result => result.chosen!.id.toLowerCase()))
+  return ids.size === 1 ? `kdocs-amap-${[...ids][0]}` : undefined
+}
+
 /**
  * 同一个机构在来源里用「/」并列两个名号（「河南省精神卫生中心/新乡医学院第二附属医院」）。
  * 这是两个名字指向一家医院，不是机构全名：查询与匹配都应接受其中任意一个。
@@ -109,7 +141,9 @@ const REGION_OVERRIDES: Record<string, string> = {
 export function searchName(raw: string): string {
   // 来源在跨省就诊的机构名前写了地区（「云南 大理州第二人民医院」），高德不接受这种前缀。
   const bare = nameVariants(raw)[0].replace(/^[^\s]{2,6}\s+/u, '')
-  return (SOURCE_NAME_EXPANSIONS[raw] ?? SOURCE_NAME_EXPANSIONS[bare] ?? bare).replace(/[（(]([^）)]*)[）)]/gu, (_, note: string) => /院区|芳村|^(?:保定|青岛|南昌|海南)$/u.test(note) ? note : '')
+  const withoutNonLocationNote = bare.replace(/[（(]([^）)]*)[）)]/gu, (_, note: string) => /院区|芳村|^(?:保定|青岛|南昌|海南)$/u.test(note) ? note : '')
+  return (SOURCE_NAME_EXPANSIONS[raw] ?? SOURCE_NAME_EXPANSIONS[bare] ?? SOURCE_NAME_EXPANSIONS[withoutNonLocationNote] ?? bare)
+    .replace(/[（(]([^）)]*)[）)]/gu, (_, note: string) => /院区|芳村|^(?:保定|青岛|南昌|海南)$/u.test(note) ? note : '')
 }
 
 /** 查询与省界校验用的地区；原文地区写错的少数机构按实际所在地查，证据里仍保留原文地区。 */
@@ -377,8 +411,9 @@ export function linkLocationReports(reports: Report[], run: LocationRun, extra: 
     }
     if (result.status === 'geocoded') {
       if (!result.chosen || !result.selection_rule || !result.candidates.some(poi => JSON.stringify(poi) === JSON.stringify(result.chosen))) throw new Error(`定位缺少候选依据或选点规则：${target.name}`)
-      for (const id of result.report_ids) links.set(id, `kdocs-amap-${result.chosen.id.toLowerCase()}`)
     } else if (result.chosen) throw new Error(`未确定机构不能关联坐标：${target.name}`)
+    const hospitalId = locatedHospitalId(target, run)
+    if (hospitalId) for (const id of target.report_ids) links.set(id, hospitalId)
   }
   return reports.map(report => {
     const hospitalId = links.get(baseReportId(report.id))

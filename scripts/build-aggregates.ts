@@ -58,6 +58,7 @@ for (const report of publishedReports) {
 }
 
 for (const hospital of hospitals) {
+  if (!hospital.coordinates) continue
   const item = items.get(hospital.adcode)
   if (!item) continue
   item.hospitals_total += 1
@@ -84,7 +85,7 @@ const output = {
   totals: {
     reports: publishedReports.length,
     reports_unlocated: unlocated,
-    hospitals: hospitals.length,
+    hospitals: hospitals.filter(hospital => hospital.coordinates).length,
     doctors: doctors.length,
     provinces_with_reports: statsItems.filter((item) => item.reports_total > 0).length,
     provinces_with_hospitals: statsItems.filter((item) => item.hospitals_total > 0).length,

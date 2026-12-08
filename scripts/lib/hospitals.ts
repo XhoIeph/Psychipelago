@@ -3,6 +3,7 @@
  * 重建 `hospitals.json`：入库与校验必须用同一条推导路径，`source_value` 的比对才有意义。
  */
 import type { Hospital } from '../../lib/schema.ts'
+import { createHash } from 'node:crypto'
 import { CURATED_FILES, readJson } from './paths.ts'
 import type { LocationRun } from './amap.ts'
 import type { ManualLocation } from './locations.ts'
@@ -143,4 +144,33 @@ export function hospitalsFromRun(run: LocationRun): Hospital[] {
     })
   }
   return [...hospitals.values()]
+}
+
+/**
+ * Keep unresolved source institutions in the directory without inventing a pin.
+ * The source region supplies an administrative bucket only; it is not a coordinate.
+ */
+export function pendingHospitals(targets: Array<{ name: string; region: string }>): Hospital[] {
+  const provinces = readJson<{ items: Array<{ name: string; adcode: string }> }>(CURATED_FILES.provinces).items
+  const seen = new Set<string>()
+  const output: Hospital[] = []
+  for (const target of targets) {
+    const key = `${target.name}\u0000${target.region}`
+    if (!target.name || seen.has(key)) continue
+    const province = provinces.find(item => target.region && (item.name === target.region || item.name.replace(/省|市|自治区|特别行政区/gu, '') === target.region.replace(/省|市|自治区|特别行政区/gu, '')))
+    const id = pendingHospitalId(target.name, target.region)
+    if (output.some(hospital => hospital.id === id)) continue
+    output.push({
+      id, name: target.name, aliases: [], adcode: province?.adcode ?? '000000',
+      province: province?.name ?? (target.region || '待定位'), city: target.region || '待定位', level: '未知', category: '其他',
+      departments: ['未录入'], trauma_service: { cptsd_assessment: 'unknown', cptsd_bpd_diagnosis: 'unknown', icd11_practice: 'unknown', evidence: [] },
+      coordinates: null, location_status: 'pending', official_sources: [],
+    })
+    seen.add(key)
+  }
+  return output
+}
+
+export function pendingHospitalId(name: string, region: string): string {
+  return `pending-${createHash('sha1').update(`${name}\u0000${region}`).digest('hex').slice(0, 12)}`
 }

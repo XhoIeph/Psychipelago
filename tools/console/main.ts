@@ -280,7 +280,8 @@ const server = createServer(async (req, res) => {
     ) : []
     let document: SourceDocument
     try {
-      document = applyWorkbookDecisions(pendingImport.document, pendingImport.entries, decisions, deletions)
+      // The active source contract excludes the two reference sheets from import; deletion-sheet rows are reference-only too.
+      document = applyWorkbookDecisions(pendingImport.document, pendingImport.entries, decisions, deletions, { ignoreDeletions: true })
     } catch (error) {
       json(res, 400, { error: error instanceof Error ? error.message : '审核数据无效' })
       return

@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-08",
   "items": [
     {
-      "id": "lead-d8115534903cc80b",
+      "id": "lead-e61f7d0df46b08ab",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -16,14 +16,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈提到，院内有两位主任医师可评估创伤相关问题。",
+      "evidence_quote": "有反馈称该院只有两位主任医师可给出诊断。",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -33,7 +33,7 @@
       "status": "published"
     },
     {
-      "id": "lead-24e60241b8ded98b",
+      "id": "lead-f1481b565422c8ca",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -46,14 +46,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈认为医生了解复杂创伤相关困难。（反馈月份 2026-06）\n\n有反馈认为医生沟通温和耐心，能认可创伤经历。是否达到 PTSD 诊断标准因个案而异。（反馈月份 2026-11）",
+      "evidence_quote": "有反馈认为医生温和耐心，了解复杂创伤相关的人格组织困难；即使未达到 PTSD 诊断标准，也认可创伤史并在病历中记录。（反馈日期：2026年6月、2026年11月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -63,7 +63,7 @@
       "status": "published"
     },
     {
-      "id": "lead-c81972b5d09603f8",
+      "id": "lead-93afa794a7cd056d",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -76,14 +76,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "多条反馈对沟通体验评价不一。有人认为沟通较急，尤其在是否用药上，也有人认可诊疗方向。有反馈称医生表示国内尚无 CPTSD 诊断。（反馈月份 2026-06、2026-07、2026-08）",
+      "evidence_quote": "反馈分歧较大：有反馈认为该医生沟通方式生硬、对不开药的就诊者态度明显转差，带教学生在场时让就诊者感到二次伤害；也有反馈称其表示国内不能下 CPTSD 诊断，只能记录抑郁状态与创伤史。另有反馈提到其不接诊低龄患者。（反馈日期：2026年6月、2026年7月、2026年8月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -93,7 +93,7 @@
       "status": "published"
     },
     {
-      "id": "lead-9d39af80e0751547",
+      "id": "lead-5b40eb144e2dbe08",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -106,14 +106,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "对创伤相关诊断较谨慎，倾向沿用PTSD框架；EMDR仅以研究项目形式提供。（反馈月份 2026-07）",
+      "evidence_quote": "有反馈称医生仅按 PTSD 处理，认为创伤严重但不能下精神诊断，并称相关诊断多见于军人；眼动脱敏仅以科研项目形式提供，需等待安排。（反馈日期：2026年7月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -123,7 +123,7 @@
       "status": "published"
     },
     {
-      "id": "lead-ee90be95b9e297c6",
+      "id": "lead-56792a45a22c6e11",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -136,14 +136,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈建议将创伤相关问题挂到创伤应激门诊，普通门诊接诊较多。有反馈认为医生态度温和，对于需要进一步确诊的情况会建议挂主任医师号。（反馈月份 2026-08、2026-09）",
+      "evidence_quote": "有反馈建议创伤相关就诊直接挂创伤应激门诊，普通门诊接诊量大；并称该医生问诊耐心，但会建议先由主任医师确诊。另有反馈称用药后躯体反应明显减轻、情绪较平稳。（反馈日期：2026年8月、2026年9月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -153,7 +153,7 @@
       "status": "published"
     },
     {
-      "id": "lead-5c94132e5cbc34a5",
+      "id": "lead-e1418e495f9a93fe",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -166,14 +166,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈称挂号加问卷约两百元出头。（反馈月份 2026-04）\n\n有反馈称医生耐心温和，如需进一步确诊会建议挂主任医师号。（反馈月份 2026-08）",
+      "evidence_quote": "有反馈称医生温和耐心，会关注就诊时的紧张情绪，挂号费加问卷约 200 元；也有反馈提到其会建议先由主任医师确诊。（反馈日期：2026年4月、2026年8月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -183,7 +183,7 @@
       "status": "published"
     },
     {
-      "id": "lead-0c9c43e419eac72b",
+      "id": "lead-bdd133b55b62ac01",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -196,14 +196,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "用药调整后症状有改善；有反馈认为其更关注药物治疗，对创伤经历与心理咨询关注较少。（反馈月份 2026-04、2026-06）",
+      "evidence_quote": "有反馈称其用药一个多月后症状好转；也有反馈认为其不处理创伤经历、只按双相治疗，不提供心理咨询。（反馈日期：2026年4月、2026年6月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -213,10 +213,11 @@
       "status": "published"
     },
     {
-      "id": "lead-b15cabde6715c4ae",
+      "id": "lead-917872eff15dbfb5",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b000a2ef2c",
       "hospital_name_raw": "北京大学第六医院",
       "department": "精神科",
       "doctor_name_raw": "马弘",
@@ -225,28 +226,28 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈称获得 CPTSD 口头诊断，书面记录为 PTSD。（反馈月份 2026-11）",
+      "evidence_quote": "有反馈称可口头诊断 CPTSD，书面记录为 PTSD。（反馈日期：2026年11月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：北大六院设海淀、昌平院区，来源未指明院区"
+      "status": "published"
     },
     {
-      "id": "lead-37a9e86dc59595eb",
+      "id": "lead-2a27414e8a0af5f9",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b000a2ef2c",
       "hospital_name_raw": "北京大学第六医院",
       "doctor_name_raw": "马燕桃",
       "disorders": [
@@ -254,28 +255,28 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈认为医生耐心，药物建议有帮助，但号源紧张。也有个案反馈在住院评估后获得书面 CPTSD 诊断。（反馈月份 2026-11）",
+      "evidence_quote": "有反馈称医生能力较强、态度耐心、用药较对症，但号源紧张；住院观察并由团队评估后，可出具书面 CPTSD 诊断。（反馈日期：2026年11月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：北大六院设海淀、昌平院区，来源未指明院区"
+      "status": "published"
     },
     {
-      "id": "lead-e2eda1e73c6bdd32",
+      "id": "lead-d0110d25ff4f58f9",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b000a5d5ae",
       "hospital_name_raw": "北京积水潭医院",
       "department": "心理行为医学科",
       "doctor_name_raw": "张艳萍",
@@ -284,25 +285,24 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "几条反馈对专业性评价不一。有反馈认可医生的耐心以及处理创伤、解离问题的方式。（反馈月份 2026-09、2026-11）",
+      "evidence_quote": "反馈分歧较大：有反馈认为其质疑创伤史、认为就诊者自行诊断并夸大问题，沟通方式造成二次伤害；也有反馈称其温和耐心，能识别内部切换与内部交流而不打断，对创伤解离较友好。（反馈日期：2026年9月、2026年11月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
+      "status": "published"
     },
     {
-      "id": "lead-1fc8878efd42ca08",
+      "id": "lead-c3be3d51cbc1c2d7",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -316,14 +316,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈称曾被建议到院外机构做脑循环相关治疗，对该建议和费用感受不佳。（反馈月份 2026-04）",
+      "evidence_quote": "有反馈认为其推荐高价药物基因检测与院外治疗，拒绝后沟通明显恶化；也有反馈对其表示认可。（反馈日期：2026年4月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -333,7 +333,7 @@
       "status": "published"
     },
     {
-      "id": "lead-286c3580bd346b09",
+      "id": "lead-54343468c99f3f0f",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -347,14 +347,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈称获得 CPTSD 口头诊断。（反馈月份 2026-04）",
+      "evidence_quote": "有反馈称可获口头 CPTSD 诊断；该医生目前在外进修，研究方向涉及 CPTSD。（反馈日期：2026年4月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -364,11 +364,12 @@
       "status": "published"
     },
     {
-      "id": "lead-6261293b7104cdfe",
+      "id": "lead-44da13568cfad157",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
       "hospital_region": "上海",
+      "hospital_id": "kdocs-amap-b00155kaoc",
       "hospital_name_raw": "上海市同济大学附属同济医院（能出具书面cptsd诊断）",
       "department": "心身医学科 / 精神医学科",
       "doctor_name_raw": "刘飞",
@@ -377,28 +378,29 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈认为医生耐心、愿意倾听，能够讨论创伤和解离，相关门诊挂号费用较高。（反馈月份 2026-08）\n\n有反馈称线上视频问诊前有预评估，问诊约半小时；线上费用约 680 元。（反馈月份 2026-10）",
+      "evidence_quote": "有反馈称在国际部获得确诊并写入病历，医生对 CPTSD 有研究，会耐心询问成长经历与症状、倾听时有共情，问诊约半小时；方案以药物控制情绪与解离为主，每两周到本部复查，国际部初诊挂号费约 1000 元，也可挂本部特需门诊。（反馈日期：2026年8月）\n\n有反馈称线上问诊含诊前预评估、5 份专业量表、1 份病史问卷和约 30 分钟一对一视频问诊，时间与线下接近，费用约 680 元；因排在晚间末位，实…",
+      "evidence_full_text": "有反馈称在国际部获得确诊并写入病历，医生对 CPTSD 有研究，会耐心询问成长经历与症状、倾听时有共情，问诊约半小时；方案以药物控制情绪与解离为主，每两周到本部复查，国际部初诊挂号费约 1000 元，也可挂本部特需门诊。（反馈日期：2026年8月）\n\n有反馈称线上问诊含诊前预评估、5 份专业量表、1 份病史问卷和约 30 分钟一对一视频问诊，时间与线下接近，费用约 680 元；因排在晚间末位，实际问诊接近 40 分钟。（反馈日期：2026年10月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：高德候选尚未匹配到机构名称"
+      "status": "published"
     },
     {
-      "id": "lead-09de52eaec62d21b",
+      "id": "lead-423b94a15049c03d",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b00155kaoc",
       "hospital_name_raw": "上海市同济大学附属同济医院（能出具书面cptsd诊断）",
       "department": "心身科",
       "doctor_name_raw": "姚军",
@@ -407,29 +409,88 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈认为医生态度温和，愿意讨论治疗方案，曾在线上问诊后转线下进一步评估。（反馈月份 2026-11）",
+      "evidence_quote": "有反馈称可通过医生助理安排就诊；医生温和、会讨论方案，不直接下诊断。线上问诊约 680 元，随后安排线下加号，合计交流约一个半小时。（反馈日期：2026年11月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
+      "status": "published"
     },
     {
-      "id": "lead-c038a3b661570351",
+      "id": "lead-7fd68fa85977a597",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
-      "hospital_id": "kdocs-amap-b0ffgzngk5",
+      "hospital_id": "kdocs-amap-b00155kaoc",
+      "hospital_name_raw": "上海市同济大学附属同济医院（能出具书面cptsd诊断）",
+      "department": "心身医学科/精神医学科",
+      "doctor_name_raw": "申远",
+      "disorders": [
+        "cptsd"
+      ],
+      "stage": "unknown",
+      "experience": null,
+      "evidence_quote": "有反馈称由医生助理推荐就诊。（反馈日期：2026年11月）",
+      "evidence_source": "article",
+      "verification": {
+        "level": "unverified"
+      },
+      "extraction": {
+        "tool": "maintainer-workbook-import",
+        "captured_at": "2026-12-07"
+      },
+      "flags": {
+        "contains_minor": false,
+        "contains_selfharm_detail": false,
+        "sensitive": false
+      },
+      "status": "published"
+    },
+    {
+      "id": "lead-4735670ddab69e58",
+      "platform": "web",
+      "source_channel": "browser_session",
+      "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b00155kaoc",
+      "hospital_name_raw": "上海市同济大学附属同济医院（能出具书面cptsd诊断）",
+      "department": "心身科",
+      "doctor_name_raw": "陆峥",
+      "disorders": [
+        "cptsd"
+      ],
+      "stage": "unknown",
+      "experience": null,
+      "evidence_quote": "有反馈称由医生助理推荐就诊。（反馈日期：2026年11月）",
+      "evidence_source": "article",
+      "verification": {
+        "level": "unverified"
+      },
+      "extraction": {
+        "tool": "maintainer-workbook-import",
+        "captured_at": "2026-12-07"
+      },
+      "flags": {
+        "contains_minor": false,
+        "contains_selfharm_detail": false,
+        "sensitive": false
+      },
+      "status": "published"
+    },
+    {
+      "id": "lead-fbd0a12d725fe498",
+      "platform": "web",
+      "source_channel": "browser_session",
+      "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b001536893",
       "hospital_name_raw": "上海市精神卫生中心",
       "department": "心理咨询门诊",
       "doctor_name_raw": "王振",
@@ -438,14 +499,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "公开资料显示其专注强迫、焦虑与创伤领域；有反馈该院诊断应激障碍需两位主任医师。（反馈月份 2026-09、2026-11）",
+      "evidence_quote": "有反馈称该院需两位主任医师共同诊断应激障碍；另有资料介绍该医生为强迫症、焦虑障碍与 PTSD 方向专家。（反馈日期：2026年9月、2026年11月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -455,11 +516,11 @@
       "status": "published"
     },
     {
-      "id": "lead-e2ad322716c63e2a",
+      "id": "lead-0b0b58b92c46d806",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
-      "hospital_id": "kdocs-amap-b0ffgzngk5",
+      "hospital_id": "kdocs-amap-b001536893",
       "hospital_name_raw": "上海市精神卫生中心",
       "department": "心理咨询科",
       "doctor_name_raw": "金金",
@@ -468,14 +529,15 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "态度温和；可在其他就诊议题中识别并口头提示CPTSD。（反馈月份 2026-04）\n\n可口头诊断CPTSD，但医院系统无对应诊断目录，无法出书面报告；建议长程心理动力学咨询并辅以躯体治疗。有反馈遇到临时停诊、沟通不佳。（反馈月份 2026-07）\n\n沟通专业简洁，会阅读就诊材料并给出用药或咨询建议；表示国内暂无法作出CPTSD诊断，单次就诊时间不长。",
+      "evidence_quote": "有反馈称因 ADHD 就诊时，医生查看发育史后指出 CPTSD 特征明显，并口头确诊 CPTSD，态度温和。（反馈日期：2026年4月）\n\n有反馈称在该院确诊 CPTSD，但医院系统没有该诊断目录，无法出具纸质报告，建议长程心理动力学咨询并辅以躯体治疗。另有反馈称外地就诊预约周期长，曾遇临时停诊改期，到院后再次改期，影响行程与状态；改挂另一医生后感觉一般，仅面诊开药，问诊中对其因情绪应激无法工作…",
+      "evidence_full_text": "有反馈称因 ADHD 就诊时，医生查看发育史后指出 CPTSD 特征明显，并口头确诊 CPTSD，态度温和。（反馈日期：2026年4月）\n\n有反馈称在该院确诊 CPTSD，但医院系统没有该诊断目录，无法出具纸质报告，建议长程心理动力学咨询并辅以躯体治疗。另有反馈称外地就诊预约周期长，曾遇临时停诊改期，到院后再次改期，影响行程与状态；改挂另一医生后感觉一般，仅面诊开药，问诊中对其因情绪应激无法工作提出质疑。（反馈日期：2026年7月、2026年9月）\n\n有反馈称就诊专业简洁，医生会查看就诊信息，给出服药或心理咨询建议并倾听提问；但表示国内目前无法下 CPTSD 诊断，就诊时间不长。该反馈同时推荐两位医生。（反馈日期：2026年9月、2026年10月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -485,10 +547,11 @@
       "status": "published"
     },
     {
-      "id": "lead-5ebd5fba9ca1ccd4",
+      "id": "lead-952ec39088de606f",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b0fflch87i",
       "hospital_name_raw": "上海和睦家医院（私立）",
       "department": "精神科 / 心理健康服务",
       "doctor_name_raw": "Herda",
@@ -497,25 +560,24 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "首诊与复诊时间较长，可诊断创伤及相关共病；方案含调药、心理治疗与艾司氯胺酮；仅英语和德语接诊，私立机构费用较高。（反馈月份 2026-05）",
+      "evidence_quote": "有反馈称首诊约 90 分钟、复诊约 60 分钟并结合量表，首次诊断 CPTSD、BPD 与 ASD，后续进行调药、心理治疗及艾司氯胺酮治疗；该医生仅使用英语和德语，私立医院收费较高，特需专家号约每分钟 50 元。（反馈日期：2026年5月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
+      "status": "published"
     },
     {
-      "id": "lead-8034ca603af54a66",
+      "id": "lead-047941b966f0ce20",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -529,14 +591,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈称医生可评估 CPTSD 和 BPD，普通门诊号源紧张。（反馈月份 2026-05）\n\n有反馈认为医生沟通平和，用药建议专业；也有个案未得到 CPTSD 诊断，获建议尝试团体心理治疗。（反馈月份 2026-11）",
+      "evidence_quote": "有反馈称挂号约 50 元并确诊 CPTSD 与 BPD；医生态度平和、问诊直接简短、开药较专业，但留给就诊者思考的时间较少。另有反馈认为其态度正常、有耐心；因条件未满足全部诊断条目，建议团体心理治疗。（反馈日期：2026年5月、2026年11月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -546,7 +608,7 @@
       "status": "published"
     },
     {
-      "id": "lead-8b6b7a97ee93261b",
+      "id": "lead-03d781b8c9853f31",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -559,14 +621,15 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "可作BPD确诊与CPTSD口头诊断；该院C-PTSD无法出纸质诊断；相关检查费用约数百元。有反馈初诊医生不倾向作BPD诊断。（反馈月份 2026-05）",
+      "evidence_quote": "有反馈称在该院获得诊断；另一反馈称在其他医生停诊后改挂该医生，获得 BPD 确诊与 CPTSD 口头诊断，医院无法出具纸质 CPTSD 诊断，BPD 可与 CPTSD 同时检查诊断，相关检查无医保约 500 元。其初诊医生不倾向开 BPD 诊断，也未安排检查，只建议自行了解相关知识。（反馈日期：2026年5月）\n\n有反馈补充费用前提：此前在该院做过的检查可以沿用，本次只检查 CPTSD 与 BP…",
+      "evidence_full_text": "有反馈称在该院获得诊断；另一反馈称在其他医生停诊后改挂该医生，获得 BPD 确诊与 CPTSD 口头诊断，医院无法出具纸质 CPTSD 诊断，BPD 可与 CPTSD 同时检查诊断，相关检查无医保约 500 元。其初诊医生不倾向开 BPD 诊断，也未安排检查，只建议自行了解相关知识。（反馈日期：2026年5月）\n\n有反馈补充费用前提：此前在该院做过的检查可以沿用，本次只检查 CPTSD 与 BPD 相关，费用约 500 元；初诊费用不确定。（反馈日期：2026年5月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -576,10 +639,11 @@
       "status": "published"
     },
     {
-      "id": "lead-14e631967fdc008c",
+      "id": "lead-3682fac267cb2256",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b00140hu1b",
       "hospital_name_raw": "广州医科大学附属脑科医院",
       "department": "儿少科",
       "doctor_name_raw": "李苏义",
@@ -588,28 +652,28 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈称获得 CPTSD 口头诊断。（反馈月份 2026-04）",
+      "evidence_quote": "有反馈称获得口头 CPTSD 诊断。（反馈日期：2026年4月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
+      "status": "published"
     },
     {
-      "id": "lead-21c071747c5fcfd8",
+      "id": "lead-52bb23c7fc7ebf61",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b00140hu1b",
       "hospital_name_raw": "广州医科大学附属脑科医院",
       "department": "情感障碍科",
       "doctor_name_raw": "阳琼",
@@ -618,25 +682,24 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈认为可评估CPTSD但需多次面诊；也有反馈认为其不熟悉CPTSD，建议转诊。（反馈月份 2026-04、2026-05）",
+      "evidence_quote": "有反馈称可评估 CPTSD，但需多次面诊；也有反馈认为其不熟悉 CPTSD，建议改挂其他医生。（反馈日期：2026年4月、2026年5月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
+      "status": "published"
     },
     {
-      "id": "lead-43ab63cf3c36e6ce",
+      "id": "lead-dd3ccfb8735e826c",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -649,14 +712,15 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有创伤相关诊断与研究经验，态度温和、愿意倾听，会制定药物与非药物治疗计划，经济困难可协商；以口头诊断为主，系统暂无法录入CPTSD；号源紧张，费用区间较大；可参与院内的创伤聚焦治疗研究。（反馈月份 2026-08）",
+      "evidence_quote": "有反馈推荐该医生：有 PTSD/CPTSD 诊断经验及相关研究，态度温和、愿意倾听，会根据情况制定药物与非药物治疗计划，经济困难可协商。诊断以口头为主，医疗系统暂无法确诊 CPTSD，主要依靠自述、医患问答与量表。费用方面，普通号约 50 元，专家号 500–1280 元，首诊检查约 150–200 元，量表 70–90 元；普通号出诊时间少、较难挂。另可通过其门诊加入团队的 TF-CBT 研究…",
+      "evidence_full_text": "有反馈推荐该医生：有 PTSD/CPTSD 诊断经验及相关研究，态度温和、愿意倾听，会根据情况制定药物与非药物治疗计划，经济困难可协商。诊断以口头为主，医疗系统暂无法确诊 CPTSD，主要依靠自述、医患问答与量表。费用方面，普通号约 50 元，专家号 500–1280 元，首诊检查约 150–200 元，量表 70–90 元；普通号出诊时间少、较难挂。另可通过其门诊加入团队的 TF-CBT 研究。（反馈日期：2026年8月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -666,10 +730,11 @@
       "status": "published"
     },
     {
-      "id": "lead-268acdfeceea9cbf",
+      "id": "lead-13d57d86807321e7",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b0j6ahvpfw",
       "hospital_name_raw": "广州卓正医院（私立）",
       "department": "精神科",
       "doctor_name_raw": "谢韫诗",
@@ -678,25 +743,24 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "可确诊CPTSD与DPDR，可开具ICD-11诊断证明；私立机构收费较高。（反馈月份 2026-11）",
+      "evidence_quote": "有反馈称可确诊 CPTSD、DPDR，并可开具 ICD-11 诊断证明；私立机构收费较高。（反馈日期：2026年11月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
+      "status": "published"
     },
     {
-      "id": "lead-4ff2355b8791646c",
+      "id": "lead-50a23a9543b5d0f6",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -709,14 +773,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "态度耐心和善；因行政职务号源很少。（反馈月份 2026-05、2026-10）",
+      "evidence_quote": "有反馈称该医生可接诊，态度耐心；另有反馈称其行政事务较多，两周仅接诊三人。（反馈日期：2026年5月、2026年10月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -726,7 +790,7 @@
       "status": "published"
     },
     {
-      "id": "lead-0a7a8f6b64e3c4fd",
+      "id": "lead-fea3259801fb3f76",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -740,14 +804,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈称医生结合问诊和两份问卷评估，口头提到慢性创伤应激，治疗建议偏向认知行为训练。（反馈月份 2026-09）",
+      "evidence_quote": "有反馈称医生对创伤方向有一定了解，可做两份问卷（约 100 元）并给出慢性创伤应激的口头诊断；治疗倾向 CBT 认知训练，院内单次约 400 元，网络课程五个月约 2000 元。（反馈日期：2026年9月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -757,7 +821,7 @@
       "status": "published"
     },
     {
-      "id": "lead-05ab14ccfdabd0ab",
+      "id": "lead-b4b8046cf3fb1fc2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -770,14 +834,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "创伤科可口头诊断CPTSD。（反馈月份 2026-10）",
+      "evidence_quote": "有反馈称在该院创伤科获得口头 CPTSD 诊断。（反馈日期：2026年10月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -787,7 +851,7 @@
       "status": "published"
     },
     {
-      "id": "lead-d7e52399928c19db",
+      "id": "lead-2b6f2a0a54eafa0b",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -801,14 +865,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈称医生会评估创伤相关问题，讨论药物、物理及心理治疗。（反馈月份 2026-05）\n\n有反馈认为医生愿意耐心倾听，评估中可口头说明 CPTSD，书面记录为 PTSD。也有反馈称未做量表或结构化访谈。（反馈月份 2026-10）\n\n有反馈称获得 CPTSD 口头诊断，并得到用药建议。（反馈月份 2026-11）",
+      "evidence_quote": "反馈较集中：有反馈称该医生熟悉 PTSD/CPTSD，可确诊 CPTSD、书面记录为 PTSD，用药与物理治疗结合，态度随和、能理解情绪；也有反馈认为其治疗偏保守、不建议心理咨询，且没有量表与结构化访谈，对神经多样性就诊者的诊断持质疑态度。挂号约 50 元，一个月药费约 208 元。（反馈日期：2026年5月、2026年10月、2026年11月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -818,10 +882,42 @@
       "status": "published"
     },
     {
-      "id": "lead-cfd1bdee44673968",
+      "id": "lead-5ddeffda0329ec43",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_region": "江苏",
+      "hospital_id": "kdocs-amap-b0ffi2en48",
+      "hospital_name_raw": "南京 泰康仙林鼓楼医院",
+      "department": "医学心理科",
+      "doctor_name_raw": "刘斌",
+      "disorders": [
+        "cptsd"
+      ],
+      "stage": "unknown",
+      "experience": null,
+      "evidence_quote": "有反馈称该医生不忙时会与就诊者详细交流，对创伤后应激有经验，是较早告知相关诊断的医生。（反馈日期：2026年4月）",
+      "evidence_source": "article",
+      "verification": {
+        "level": "unverified"
+      },
+      "extraction": {
+        "tool": "maintainer-workbook-import",
+        "captured_at": "2026-12-07"
+      },
+      "flags": {
+        "contains_minor": false,
+        "contains_selfharm_detail": false,
+        "sensitive": false
+      },
+      "status": "published"
+    },
+    {
+      "id": "lead-d85a7e265d61dd5f",
+      "platform": "web",
+      "source_channel": "browser_session",
+      "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b0ffi2en48",
       "hospital_name_raw": "南京 泰康仙林鼓楼医院",
       "doctor_name_raw": "罗国帅",
       "disorders": [
@@ -829,28 +925,28 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "对CPTSD较了解，可给口头诊断。（反馈月份 2026-08）",
+      "evidence_quote": "有反馈称该医生了解 CPTSD，并给出相关口头诊断。（反馈日期：2026年8月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
+      "status": "published"
     },
     {
-      "id": "lead-395f3f8b7658fc67",
+      "id": "lead-f422b4ed16f33f21",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b0ffi2en48",
       "hospital_name_raw": "南京 泰康仙林鼓楼医院",
       "doctor_name_raw": "刘斌",
       "disorders": [
@@ -858,25 +954,24 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈得到CPTSD口头诊断。",
+      "evidence_quote": "有反馈称获得 CPTSD 口头诊断。",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
+      "status": "published"
     },
     {
-      "id": "lead-f4197b2727f3f98e",
+      "id": "lead-ba348e2fc4a5b3f3",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -890,14 +985,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "门诊暂不能作出CPTSD诊断，也做不了PTSD量表；可通过院内课题组完成创伤量表并获得内部诊断。（反馈月份 2026-04、2026-08）",
+      "evidence_quote": "有反馈称住院期间由其课题组给出诊断；也有反馈称该医生无法下 CPTSD 诊断、PTSD 量表也无法完成。另有反馈称该院可做创伤量表，但只能内部诊断。（反馈日期：2026年4月、2026年8月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -907,10 +1002,11 @@
       "status": "published"
     },
     {
-      "id": "lead-447c9863e51b39d3",
+      "id": "lead-abcd8180393edc6b",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b0ffjaykfh",
       "hospital_name_raw": "四川省精神医学中心",
       "department": "心身医学",
       "doctor_name_raw": "黄雨兰",
@@ -919,28 +1015,28 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈称住院期间获得分离转换性障碍书面诊断，对医生态度的评价不一。（反馈月份 2026-09、2026-10）",
+      "evidence_quote": "有反馈称获得分离转换性障碍的书面诊断，医生态度好，需住院；也有反馈认为其态度不佳、会质疑就诊者。（反馈日期：2026年9月、2026年10月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
+      "status": "published"
     },
     {
-      "id": "lead-f627fafe90aa6061",
+      "id": "lead-a3c80466ae6047ee",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b0346003sj",
       "hospital_name_raw": "四川德阳市医院",
       "doctor_name_raw": "刘彬彬",
       "disorders": [
@@ -948,28 +1044,28 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "可做ICD-11评估并诊断CPTSD，对该方向较熟悉；对BPD方向经验较少；院内提供心理治疗与心身科用药。（反馈月份 2026-11）",
+      "evidence_quote": "有反馈称该院可做 ICD-11 评估，医生熟悉 CPTSD 并能给出诊断，同时开展心理治疗与心身科开药；但该医生对 BPD 方向兴趣不大，心理治疗体验一般。（反馈日期：2026年11月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
+      "status": "published"
     },
     {
-      "id": "lead-97e5145af4cd9210",
+      "id": "lead-f5f9a9016b65602c",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b0ffjaykfh",
       "hospital_name_raw": "四川省精神医学中心",
       "department": "心身医学",
       "doctor_name_raw": "蒋富贵",
@@ -978,25 +1074,24 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "态度好，查房较频繁。（反馈月份 2026-11）",
+      "evidence_quote": "有反馈称医生态度好，查房较频繁。（反馈日期：2026年11月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
+      "status": "published"
     },
     {
-      "id": "lead-c7c3b122fe2df794",
+      "id": "lead-7a663c8fca144f90",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1009,14 +1104,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "儿童青少年门诊可确诊，并建议转创伤门诊。（反馈月份 2026-04）",
+      "evidence_quote": "有反馈称在该院儿童青少年门诊获得确诊，医生建议后续转创伤门诊。（反馈日期：2026年4月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -1026,7 +1121,7 @@
       "status": "published"
     },
     {
-      "id": "lead-7c5d844fb6dc107d",
+      "id": "lead-14e771b0005fa845",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1040,14 +1135,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈认为该院诊断与用药方案同三甲医院差异较大、费用更高。（反馈月份 2026-05）",
+      "evidence_quote": "有反馈不建议该私立医院：诊断与用药方案和三甲医院差异较大，花费明显更高。（反馈日期：2026年5月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -1057,7 +1152,7 @@
       "status": "published"
     },
     {
-      "id": "lead-a023313b7a729067",
+      "id": "lead-5d9f662e094980b6",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1070,14 +1165,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈称普通门诊对创伤相关问题讨论较少，医生建议考虑心理咨询门诊。该医生也在国际门诊出诊。（反馈月份 2026-11）",
+      "evidence_quote": "有反馈称该医生可看 CPTSD，但号源紧张，普通门诊难以深入，需挂国际门诊或心理咨询门诊；国际门诊约 1560 元，合作诊所初诊约 1000 元、含 6 次。（反馈日期：2026年11月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -1087,7 +1182,7 @@
       "status": "published"
     },
     {
-      "id": "lead-f93d19b18c5d3c4e",
+      "id": "lead-e241abcfbee2e098",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1102,14 +1197,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈可出书面分离转换性障碍诊断。（反馈月份 2026-11）",
+      "evidence_quote": "有反馈称获得分离转换性障碍的书面诊断。（反馈日期：2026年11月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -1119,7 +1214,7 @@
       "status": "published"
     },
     {
-      "id": "lead-e5e69d306bd6ebc9",
+      "id": "lead-bdbcba05bdfd5e52",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1132,14 +1227,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有个案反馈称，住院期间经专家会诊获得 DID 书面诊断，并听到对治疗方向的说明。也有反馈认可会诊及后续治疗方案。",
+      "evidence_quote": "有反馈称住院期间经两次专家会诊获得 DID 书面诊断，医生口头说明具体病情、治疗方向，并称症状都与创伤反应有关；临床工作者专业负责，治疗方案制定较好，能诊断也能治疗。（反馈日期：2026年10月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -1149,10 +1244,11 @@
       "status": "published"
     },
     {
-      "id": "lead-e2eda1e73c6bdd32-d2",
+      "id": "lead-d0110d25ff4f58f9-d2",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b000a5d5ae",
       "hospital_name_raw": "北京积水潭医院",
       "department": "心理行为医学科",
       "doctor_name_raw": "张艳萍",
@@ -1162,25 +1258,24 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "几条反馈对专业性评价不一。有反馈认可医生的耐心以及处理创伤、解离问题的方式。（反馈月份 2026-09、2026-11）",
+      "evidence_quote": "反馈分歧较大：有反馈认为其质疑创伤史、认为就诊者自行诊断并夸大问题，沟通方式造成二次伤害；也有反馈称其温和耐心，能识别内部切换与内部交流而不打断，对创伤解离较友好。（反馈日期：2026年9月、2026年11月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
+      "status": "published"
     },
     {
-      "id": "lead-f1d54e5352ba424e",
+      "id": "lead-5befb7ec082a5cb5",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1194,14 +1289,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "以口头诊断为主；有反馈可给手写分离转换性障碍诊断。（反馈月份 2026-09）",
+      "evidence_quote": "有反馈称获得口头诊断，并拿到手写的分离转换性障碍诊断。（反馈日期：2026年9月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -1211,10 +1306,11 @@
       "status": "published"
     },
     {
-      "id": "lead-f1d4d87681a7ffe7",
+      "id": "lead-00082276b8da8ca5",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b000a2ef2c",
       "hospital_name_raw": "北京大学第六医院",
       "department": "综合二科/特需门诊",
       "doctor_name_raw": "李茜",
@@ -1224,28 +1320,28 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "住院期间可确诊多重人格障碍。（反馈月份 2026-11）",
+      "evidence_quote": "有反馈称住院时确诊多重人格障碍。（反馈日期：2026年11月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：北大六院设海淀、昌平院区，来源未指明院区"
+      "status": "published"
     },
     {
-      "id": "lead-189c6b99b47d3b39",
+      "id": "lead-62193c32e23b7b2e",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_id": "pending-f71d006f4386",
       "hospital_name_raw": "天津市公安局安康医院",
       "doctor_name_raw": "周珍",
       "disorders": [
@@ -1254,14 +1350,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈称医生用「癔症」描述解离和应激相关问题，对沟通的耐心程度评价较低。（反馈月份 2026-11）",
+      "evidence_quote": "有反馈称三位就诊者中有一位反映该医生倾向把 DID 与应激障碍称为癔症、耐心不足，另外两位未提及此情况。（反馈日期：2026年11月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -1272,7 +1368,7 @@
       "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
     },
     {
-      "id": "lead-832f772450139a6c",
+      "id": "lead-0a4f7a5b3e371dd7",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1287,14 +1383,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈可出书面多重人格障碍诊断。（反馈月份 2026-04）",
+      "evidence_quote": "有反馈称获得多重人格障碍的书面诊断。（反馈日期：2026年4月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -1304,7 +1400,7 @@
       "status": "published"
     },
     {
-      "id": "lead-d402fbe828a589bb",
+      "id": "lead-b55f079a9cb1c236",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1319,14 +1415,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "可出书面分离转换障碍诊断；门诊不诊断多重人格障碍，需住院。（反馈月份 2026-04、2026-10）",
+      "evidence_quote": "有反馈称获得分离转换障碍的书面诊断；门诊不能下多重人格障碍诊断，需住院。（反馈日期：2026年4月、2026年10月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -1336,7 +1432,7 @@
       "status": "published"
     },
     {
-      "id": "lead-8fc63f3b265ede85",
+      "id": "lead-1c0b8a33bec38f21",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1350,14 +1446,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "可开疑似分离性转换障碍；不同医生写法不一，有医生仅在描述中写疑似多重人格。（反馈月份 2026-04）",
+      "evidence_quote": "有反馈称该院可开具疑似分离性转换障碍的诊断，不同医生写法不一，部分仅在描述中写疑似多重人格。（反馈日期：2026年4月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -1367,7 +1463,7 @@
       "status": "published"
     },
     {
-      "id": "lead-695be10ad351a4f1",
+      "id": "lead-5f9346139a40bfff",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1380,14 +1476,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈称获得多重人格障碍书面诊断。（反馈月份 2026-04）",
+      "evidence_quote": "有反馈称获得多重人格障碍的书面诊断。（反馈日期：2026年4月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -1397,10 +1493,11 @@
       "status": "published"
     },
     {
-      "id": "lead-b5974e84059d0069",
+      "id": "lead-aab8cb2381d6af19",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b001802fb0",
       "hospital_name_raw": "辽宁省肿瘤医院",
       "doctor_name_raw": "姜爽",
       "disorders": [
@@ -1409,25 +1506,24 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈称获得多重人格障碍书面诊断。（反馈月份 2026-04）",
+      "evidence_quote": "有反馈称获得多重人格障碍的书面诊断。（反馈日期：2026年4月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
+      "status": "published"
     },
     {
-      "id": "lead-30b3f039a8e3c7bb",
+      "id": "lead-3bbc6ca610304d12",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1441,14 +1537,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "可诊断多重人格障碍，但需住院。（反馈月份 2026-11）",
+      "evidence_quote": "有反馈称可诊断多重人格障碍，但需住院。（反馈日期：2026年11月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -1458,7 +1554,7 @@
       "status": "published"
     },
     {
-      "id": "lead-c0afee662506feef",
+      "id": "lead-7c1a938dfd533016",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1473,14 +1569,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "态度好，可给出多重人格障碍诊断；未成年患者初诊可独自就诊、复诊需家长陪同；对跨性别就诊者友好，会协助与家长沟通；需挂特需门诊。（反馈月份 2026-08、2026-09）",
+      "evidence_quote": "有反馈称该医生开具多重人格障碍诊断，未成年人初诊可自行就诊、复诊需监护人陪同；无需观察到人格转换即可诊断，对跨性别就诊者友好，会协助沟通；需挂特需号，约 200 元。也有反馈认为其面对就诊者提及其他医生时态度不佳，且不接诊 ADHD 与 ASD。（反馈日期：2026年8月、2026年9月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -1490,12 +1586,43 @@
       "status": "published"
     },
     {
-      "id": "lead-bbe609166901f55a",
+      "id": "lead-1b34973833ffe9e7",
+      "platform": "web",
+      "source_channel": "browser_session",
+      "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b03a3032b3",
+      "hospital_name_raw": "甘肃 兰州大学第二医院",
+      "department": "心理卫生科二病区",
+      "doctor_name_raw": "刘建斌",
+      "disorders": [
+        "osdd",
+        "did"
+      ],
+      "stage": "unknown",
+      "experience": null,
+      "evidence_quote": "有反馈称可开具多重人格障碍的书面诊断。（反馈日期：2026年9月）",
+      "evidence_source": "article",
+      "verification": {
+        "level": "unverified"
+      },
+      "extraction": {
+        "tool": "maintainer-workbook-import",
+        "captured_at": "2026-12-07"
+      },
+      "flags": {
+        "contains_minor": false,
+        "contains_selfharm_detail": false,
+        "sensitive": false
+      },
+      "status": "published"
+    },
+    {
+      "id": "lead-36c535abb1472e78",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
       "hospital_region": "上海",
-      "hospital_id": "kdocs-amap-b0ffgzngk5",
+      "hospital_id": "kdocs-amap-b001536893",
       "hospital_name_raw": "上海市精神卫生中心",
       "department": "心理咨询特需门诊1",
       "doctor_name_raw": "仇剑崟",
@@ -1505,14 +1632,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "多人反馈可出书面分离转换性障碍诊断；可能倾向保护性诊断，即使多次复诊仍沿用初诊结论。（反馈月份 2026-11）",
+      "evidence_quote": "多人反馈获得分离转换性障碍的书面诊断；有反馈称该医生可能倾向开具保护性诊断，DID 就诊者多次复诊仍维持该诊断。（反馈日期：2026年11月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -1522,11 +1649,11 @@
       "status": "published"
     },
     {
-      "id": "lead-217f32d4bfded7c4",
+      "id": "lead-c267da23d6394e83",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
-      "hospital_id": "kdocs-amap-b0ffgzngk5",
+      "hospital_id": "kdocs-amap-b001536893",
       "hospital_name_raw": "上海市精神卫生中心",
       "department": "心理咨询门诊、睡眠障碍门诊",
       "doctor_name_raw": "马华舰",
@@ -1536,14 +1663,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "对多重人格的判断标准较严格；从事解离相关研究，态度耐心，会承认症状但以调药、量表和检查为主，并转介其他医生；可口头诊断分离性转换障碍。（反馈月份 2026-09、2026-11）",
+      "evidence_quote": "有反馈称该医生认为「多重人格不会知晓其他人格存在」，据此否定诊断；也有反馈称其耐心、正在做 DID 相关研究，会承认症状，但解离障碍只能加药、做量表和脑电图，随后转介其他医生，并口头诊断分离性转换障碍。（反馈日期：2026年9月、2026年11月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -1553,7 +1680,7 @@
       "status": "published"
     },
     {
-      "id": "lead-b12f279fda252ac9",
+      "id": "lead-2f22e1553933e0d7",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1568,14 +1695,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "可接诊DID；书面诊断需长期观察。（反馈月份 2026-08、2026-09）",
+      "evidence_quote": "有反馈称该医生可看 DID，书面诊断需长期观察；也有反馈称可开具多重人格障碍的书面诊断。（反馈日期：2026年8月、2026年9月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -1585,10 +1712,11 @@
       "status": "published"
     },
     {
-      "id": "lead-4b1c570c0be42067",
+      "id": "lead-dc4ae17811e9ad7a",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b0fffgtr83",
       "hospital_name_raw": "广州妇女儿童医院",
       "doctor_name_raw": "王春理",
       "disorders": [
@@ -1597,28 +1725,28 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "态度温柔耐心，问诊时间较长，可出书面多重人格障碍诊断；不同院区号源紧张程度不一，可请医生协助预约。（反馈月份 2026-11）",
+      "evidence_quote": "有反馈称该医生温和耐心，经过较长时间评估并观察到人格切换后，开具多重人格障碍的书面诊断；儿童就诊者较多，增城院区号源较好挂，珠江新城院区需提前约两周。（反馈日期：2026年11月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
+      "status": "published"
     },
     {
-      "id": "lead-ccb202f375742555",
+      "id": "lead-8269be35ea1207fa",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b025003yih",
       "hospital_name_raw": "厦门市仙岳医院",
       "doctor_name_raw": "张晓阳",
       "disorders": [
@@ -1627,25 +1755,24 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈称该医生接诊 DID 相关问题，并涉及心理方面的讨论。（反馈月份 2026-10）",
+      "evidence_quote": "有反馈称该医生只看 DID，除院内门诊外还有私人心理咨询；态度好，会根据反馈调整沟通方式。也有反馈对其可靠性持否定态度。（反馈日期：2026年10月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
+      "status": "published"
     },
     {
-      "id": "lead-8288b1e6cb3aa22a",
+      "id": "lead-65d907976757dc14",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1658,14 +1785,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈称医生可口头说明转换障碍。另有反馈称医生结合问诊和问卷评估，治疗建议偏向认知行为训练。（后者反馈月份 2026-09）",
+      "evidence_quote": "有反馈称另一家医院的医生可口头确诊转换障碍（FND）；在该院则被判断为解离症，多重人格不确定。（反馈日期：2026年5月）\n\n有反馈称该医生对创伤方向有一定了解，可做两份问卷（约 100 元），根据表现与量表给出慢性创伤应激的口头诊断；治疗倾向 CBT 认知训练，院内单次约 400 元，网络课程五个月约 2000 元。（反馈日期：2026年9月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -1675,7 +1802,7 @@
       "status": "published"
     },
     {
-      "id": "lead-1f92e11bbf625f17",
+      "id": "lead-cc02a9f443a4f4fe",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1690,14 +1817,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈可出书面多重人格障碍诊断。（反馈月份 2026-04）",
+      "evidence_quote": "有反馈称获得多重人格障碍的书面诊断。（反馈日期：2026年4月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -1707,7 +1834,7 @@
       "status": "published"
     },
     {
-      "id": "lead-e817e765c1ccc598",
+      "id": "lead-92353f8588a3a7f5",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1722,14 +1849,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈可出书面多重人格障碍诊断。（反馈月份 2026-04）",
+      "evidence_quote": "有反馈称获得多重人格障碍的书面诊断。（反馈日期：2026年4月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -1739,10 +1866,11 @@
       "status": "published"
     },
     {
-      "id": "lead-866a460290fd13b1",
+      "id": "lead-1655c62a5dc178bf",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b001c7v2mo",
       "hospital_name_raw": "四川省成都第四人民医院",
       "department": "临床心理科／心身医学门诊",
       "doctor_name_raw": "李云歌",
@@ -1752,25 +1880,24 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈可出书面分离转换性障碍诊断。（反馈月份 2026-04）",
+      "evidence_quote": "有反馈称获得分离转换性障碍的书面诊断。（反馈日期：2026年4月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
+      "status": "published"
     },
     {
-      "id": "lead-6395064af480250c",
+      "id": "lead-863a918f92c76437",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1784,14 +1911,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "已变更执业机构；有反馈认为沟通以开检查为主、较少回应情绪，就诊体验不佳。（反馈月份 2026-08）",
+      "evidence_quote": "有反馈称该医生已被其他医院聘走；就诊时未充分回应情绪、持续自述并安排检查，导致症状发作；接诊医院精神科管理混乱、体验较差。（反馈日期：2026年8月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -1801,10 +1928,11 @@
       "status": "published"
     },
     {
-      "id": "lead-489cee7f5f5fd4ea",
+      "id": "lead-d9993d20aeabea06",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b0ffjaykfh",
       "hospital_name_raw": "四川省精神医学中心",
       "department": "心身医学门诊",
       "doctor_name_raw": "蒋富贵",
@@ -1814,28 +1942,28 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "态度好、负责，可开分离转换性障碍诊断，通常需住院。（反馈月份 2026-08）",
+      "evidence_quote": "有反馈称医生负责，可开分离转换性障碍诊断，需住院。（反馈日期：2026年8月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
+      "status": "published"
     },
     {
-      "id": "lead-d648b9839c80c297",
+      "id": "lead-68856779c6da56b6",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b0ffjaykfh",
       "hospital_name_raw": "四川省精神医学中心",
       "department": "心身医学门诊",
       "doctor_name_raw": "黄雨兰",
@@ -1845,25 +1973,24 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈称住院期间获得分离转换性障碍书面诊断，对医生态度的评价不一。（反馈月份 2026-09、2026-10）",
+      "evidence_quote": "有反馈称获得分离转换性障碍的书面诊断，医生态度好，需住院；也有反馈认为其态度不佳、会质疑就诊者。（反馈日期：2026年9月、2026年10月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
+      "status": "published"
     },
     {
-      "id": "lead-851041be2916b5da",
+      "id": "lead-fa1f754eb8fe4f21",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1878,14 +2005,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "可经远程咨询给出转换障碍的口头考虑。（反馈月份 2026-06）",
+      "evidence_quote": "有反馈称远程咨询可获得转换障碍的口头考虑。（反馈日期：2026年6月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -1895,7 +2022,7 @@
       "status": "published"
     },
     {
-      "id": "lead-d87657d7a456bc9f",
+      "id": "lead-23f56e5c75c5d0dd",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1910,14 +2037,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "多人反馈可出书面现实解体-人格解体诊断。",
+      "evidence_quote": "多人反馈获得现实解体-人格解体诊断的书面诊断。",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -1927,7 +2054,7 @@
       "status": "published"
     },
     {
-      "id": "lead-02964e5dc8a286de",
+      "id": "lead-22d7141cb57f9101",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1940,14 +2067,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈可出书面人格解体-现实解体综合征诊断。",
+      "evidence_quote": "有反馈称获得人格解体-现实解体综合征的书面诊断。",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -1957,7 +2084,7 @@
       "status": "published"
     },
     {
-      "id": "lead-4177099849af2d10",
+      "id": "lead-056c26424131e331",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -1971,14 +2098,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "反馈不一：有反馈首诊给出疑诊分离转换性障碍并安排检查，未开药；也有反馈认为评估简略、直接沿用既往结论。（反馈月份 2026-05）",
+      "evidence_quote": "有反馈称初诊获得疑诊分离转换性障碍的诊断，完成三项检查共约 600 元；因状态较好未开药，医生建议有变化再复诊。也有反馈认为其问诊敷衍，未做检查即排除 DID 与 PTSD，仅按既有双相病历处理。（反馈日期：2026年5月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -1988,7 +2115,7 @@
       "status": "published"
     },
     {
-      "id": "lead-5daf60911e9e5bc6",
+      "id": "lead-4ba80c1ba1f5354a",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2003,14 +2130,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "可作相关诊断，但在校学生仅给口头结论；有医生可诊断多重人格与人格障碍。（反馈月份 2026-05）",
+      "evidence_quote": "有反馈称该院可确诊，但在校学生只给口头诊断；该医生能诊断多重人格与人格障碍。（反馈日期：2026年5月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -2020,7 +2147,7 @@
       "status": "published"
     },
     {
-      "id": "lead-f6889aa70f755181",
+      "id": "lead-18078ef0aaeee83a",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2035,14 +2162,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈称在江西省精神卫生中心青山湖院区获得分离转换性障碍诊断。青云谱院区的诊断情况未获确认。（反馈月份 2026-06）",
+      "evidence_quote": "有反馈称该院区可开分离转换性障碍诊断，复诊时获得；另一院区能否确诊不确定，但有主任对解离方向较了解。（反馈日期：2026年6月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -2052,7 +2179,7 @@
       "status": "published"
     },
     {
-      "id": "lead-ebcfa45eabd37b0f",
+      "id": "lead-f1eee4bed7b8e8f8",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2066,14 +2193,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈可开分离转换性障碍书面诊断。（反馈月份 2026-11）",
+      "evidence_quote": "有反馈称可开分离转换性障碍的书面诊断。（反馈日期：2026年11月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -2083,10 +2210,11 @@
       "status": "published"
     },
     {
-      "id": "lead-2c3f0121f20080ce",
+      "id": "lead-8ed8eec82be9ad5d",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b035300vc0",
       "hospital_name_raw": "贵州省人民医院/赫章县人民医院",
       "department": "心理科",
       "doctor_name_raw": "覃青",
@@ -2096,25 +2224,24 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈称获得分离转换障碍书面诊断。（反馈月份 2026-04）",
+      "evidence_quote": "有反馈称获得分离转换障碍的书面诊断。（反馈日期：2026年4月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：原文并列多个名称，须确认是同一机构或指明出诊地点"
+      "status": "published"
     },
     {
-      "id": "lead-b844b3dafc5e29ee",
+      "id": "lead-fe01bdf040e79cfd",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2130,14 +2257,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈认为其回避解离话题、未听完病史即判断创伤程度不足，并复述就诊者自评。",
+      "evidence_quote": "有反馈称该医生回避解离相关问题，未听完病史即断言创伤不够严重，仅复述就诊者自评。",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -2147,11 +2274,12 @@
       "status": "published"
     },
     {
-      "id": "lead-f52b7bd7def7a6a9",
+      "id": "lead-bc961911ad12fd6c",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
       "hospital_region": "北京",
+      "hospital_id": "kdocs-amap-b000a2ef2c",
       "hospital_name_raw": "北京大学第六医院",
       "doctor_name_raw": "西英俊",
       "disorders": [
@@ -2162,30 +2290,29 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "用药调整后症状有改善；有反馈认为其更关注药物治疗，对创伤经历与心理咨询关注较少。（反馈月份 2026-04、2026-06）",
+      "evidence_quote": "有反馈称其用药一个多月后症状好转；也有反馈认为其不处理创伤经历、只按双相治疗，不提供心理咨询。（反馈日期：2026年4月、2026年6月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：北大六院设海淀、昌平院区，来源未指明院区"
+      "status": "published"
     },
     {
-      "id": "lead-b4fba9386625ae83",
+      "id": "lead-9d73180318e18b7c",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
       "hospital_region": "上海",
-      "hospital_id": "kdocs-amap-b0ffgzngk5",
+      "hospital_id": "kdocs-amap-b001536893",
       "hospital_name_raw": "上海市精神卫生中心",
       "doctor_name_raw": "专家会诊",
       "disorders": [
@@ -2196,14 +2323,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈可诊断BPD、NPD与ASPD。",
+      "evidence_quote": "有反馈称获得 BPD/NPD/ASPD 诊断。",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -2213,12 +2340,12 @@
       "status": "published"
     },
     {
-      "id": "lead-b4a2ab694b841ea3",
+      "id": "lead-2eb47cab8419c9fe",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
       "hospital_region": "上海",
-      "hospital_id": "kdocs-amap-b0ffgzngk5",
+      "hospital_id": "kdocs-amap-b001536893",
       "hospital_name_raw": "上海市精神卫生中心",
       "doctor_name_raw": "黄佳团队",
       "disorders": [
@@ -2229,14 +2356,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈住院期间可诊断BPD。",
+      "evidence_quote": "有反馈称住院期间获得 BPD 诊断。",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -2246,7 +2373,7 @@
       "status": "published"
     },
     {
-      "id": "lead-ab6221cb4b054b49",
+      "id": "lead-04e372c9330c6c3d",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2262,14 +2389,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈可诊断BPD。",
+      "evidence_quote": "有反馈称获得 BPD 诊断。",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -2279,7 +2406,7 @@
       "status": "published"
     },
     {
-      "id": "lead-cf27f036f2e943cd",
+      "id": "lead-4f563ae147917620",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2296,14 +2423,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "可诊断CPTSD与BPD；有反馈仅凭量表开药，未做结构化访谈。（反馈月份 2026-05、2026-11）",
+      "evidence_quote": "有反馈称挂号约 50 元并确诊 CPTSD 与 BPD；也有反馈认为其只看量表就开药，未做结构化访谈。（反馈日期：2026年5月、2026年11月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -2313,7 +2440,7 @@
       "status": "published"
     },
     {
-      "id": "lead-295959f815bc34ba",
+      "id": "lead-914d0a39f35faab7",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2330,14 +2457,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈认为其倾向按焦虑抑郁处理躯体症状，用药后症状加重。",
+      "evidence_quote": "有反馈认为其把躯体症状按焦虑抑郁处理，用药后症状发作。",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -2347,7 +2474,7 @@
       "status": "published"
     },
     {
-      "id": "lead-9a91f8c52e7668fb",
+      "id": "lead-9a118dcfff06bf58",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2364,14 +2491,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈态度好、有耐心。（反馈月份 2026-05）",
+      "evidence_quote": "有反馈称医生态度好、有耐心。（反馈日期：2026年5月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -2381,7 +2508,7 @@
       "status": "published"
     },
     {
-      "id": "lead-410a99ece803c2e5",
+      "id": "lead-f35710e1a8559a0c",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2397,14 +2524,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈可诊断BPD与NPD。",
+      "evidence_quote": "有反馈称获得 BPD/NPD 诊断。",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -2414,7 +2541,7 @@
       "status": "published"
     },
     {
-      "id": "lead-62fbb9815ce3ee4e",
+      "id": "lead-793d7a8bc3db4afb",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2430,14 +2557,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "可诊断BPD；心理咨询费用较高。（反馈月份 2026-04）",
+      "evidence_quote": "有反馈称获得 BPD 诊断，挂号约 1000 元的心理咨询。（反馈日期：2026年4月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -2447,7 +2574,7 @@
       "status": "published"
     },
     {
-      "id": "lead-9b7f5a1f78391073",
+      "id": "lead-8f8d9318ae65b238",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2463,14 +2590,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "可诊断BPD；院内非药物治疗中心提供DBT团体技能项目。（反馈月份 2026-04）",
+      "evidence_quote": "有反馈称该医生可确诊 BPD，医院非药物治疗中心提供 DBT 团体技能项目。（反馈日期：2026年4月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -2480,7 +2607,7 @@
       "status": "published"
     },
     {
-      "id": "lead-57ad0f9ffc9ce3d0",
+      "id": "lead-6e19e2b694aeb2cf",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2496,14 +2623,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "反馈不一：有反馈首诊给出疑诊分离转换性障碍并安排检查，未开药；也有反馈认为评估简略、直接沿用既往结论。（反馈月份 2026-05）",
+      "evidence_quote": "有反馈称初诊获得疑诊分离转换性障碍的诊断，完成三项检查共约 600 元；因状态较好未开药，医生建议有变化再复诊。也有反馈认为其问诊敷衍，未做检查即排除 DID 与 PTSD，仅按既有双相病历处理。（反馈日期：2026年5月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -2513,7 +2640,7 @@
       "status": "published"
     },
     {
-      "id": "lead-a8c63e9d9aa5ba0c",
+      "id": "lead-e9d7b971e0955e69",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2528,14 +2655,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈可诊断BPD。",
+      "evidence_quote": "有反馈称获得 BPD 诊断。",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -2545,7 +2672,7 @@
       "status": "published"
     },
     {
-      "id": "lead-859ad6f75db1bca2",
+      "id": "lead-da0fd9f1a8acdc5d",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2562,14 +2689,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "人格障碍方向经验较多，诊断较直接；沟通简短，有反馈认为回应含糊、后续追问未获回复。（反馈月份 2026-09、2026-10）",
+      "evidence_quote": "有反馈称获得 NPD/ASPD/PPD 诊断；该医生在人格障碍方向经验较多，能给诊断时会直接给出，口音较重。也有反馈认为其回应含糊，反问后未再回复。（反馈日期：2026年9月、2026年10月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -2579,7 +2706,7 @@
       "status": "published"
     },
     {
-      "id": "lead-fd11060c0fe93263",
+      "id": "lead-99b4ca5410ef0501",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2596,14 +2723,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "可口头诊断边缘型人格障碍，药物调整效果较好；心理治疗费用较高。（反馈月份 2026-10）",
+      "evidence_quote": "有反馈称心理治疗约 400 元一次，可口头诊断边缘型人格障碍，药物调整有效。（反馈日期：2026年10月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -2613,7 +2740,7 @@
       "status": "published"
     },
     {
-      "id": "lead-f88abc158cff6b43",
+      "id": "lead-c6fc87cb8fe1e28f",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2629,14 +2756,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈可诊断BPD与NPD。（反馈月份 2026-05）",
+      "evidence_quote": "有反馈称获得 BPD/NPD 诊断。（反馈日期：2026年5月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -2646,7 +2773,7 @@
       "status": "published"
     },
     {
-      "id": "lead-2cefdf16023aece5",
+      "id": "lead-efd6f266dcbef611",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2661,14 +2788,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈可诊断BPD。（反馈月份 2026-04）",
+      "evidence_quote": "有反馈称获得 BPD 诊断。（反馈日期：2026年4月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -2678,7 +2805,7 @@
       "status": "published"
     },
     {
-      "id": "lead-f0df4e4538dc2604",
+      "id": "lead-c08bcd467201e08c",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2693,14 +2820,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "可口头提示BPD特征，但不提供书面诊断，建议以心理治疗为主。",
+      "evidence_quote": "有反馈称获得 BPD 诊断；该医生会口头提示符合 BPD 特征，但不给书面诊断，建议以心理治疗为主。",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -2710,10 +2837,11 @@
       "status": "published"
     },
     {
-      "id": "lead-74f222f9bd681312",
+      "id": "lead-dbc9ceff91ad6702",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b001c7v2mo",
       "hospital_name_raw": "成都市第四人民医院",
       "doctor_name_raw": "胡玉凤",
       "disorders": [
@@ -2724,25 +2852,24 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "已离职；有反馈曾在该院确诊BPD。（反馈月份 2026-05）",
+      "evidence_quote": "有反馈称数年前在该医生处确诊 BPD。（反馈日期：2026年5月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
         "contains_selfharm_detail": false,
         "sensitive": false
       },
-      "status": "unlinked",
-      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
+      "status": "published"
     },
     {
-      "id": "lead-237f821e8c031488",
+      "id": "lead-4881c094f576ef6c",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2758,14 +2885,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "以药物治疗为主，对创伤相关鉴定持保留态度；有反馈认为问诊时间有限、更关注躯体症状，会转介其他医生。（反馈月份 2026-05、2026-09）",
+      "evidence_quote": "有反馈认为该医生主要处理开药、不处理创伤，即使国际门诊问诊也约 30 分钟，只问躯体症状后安排检查取药，不适合需要时间建立信任的 CPTSD 就诊。另有反馈称其明确表示不能鉴定 CPTSD，倾向按边缘型人格障碍处理，不开药并转介其他专家评估。（反馈日期：2026年5月、2026年9月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -2775,7 +2902,7 @@
       "status": "published"
     },
     {
-      "id": "lead-06a1cfa0430f7889",
+      "id": "lead-e41497d90926bc70",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2791,14 +2918,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈首诊即可诊断BPD。（反馈月份 2026-10）",
+      "evidence_quote": "有反馈称首诊即获得 BPD 诊断。（反馈日期：2026年10月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,
@@ -2808,7 +2935,7 @@
       "status": "published"
     },
     {
-      "id": "lead-d5ed81a8b36917fb",
+      "id": "lead-0614ffb8831e7587",
       "platform": "web",
       "source_channel": "browser_session",
       "published_at_precision": "unknown",
@@ -2823,14 +2950,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "院内多位医生标注人格障碍、情绪障碍、摄食障碍与应激相关障碍等方向。",
+      "evidence_quote": "该院多位专家擅长人格障碍，方向涵盖神经症、心身疾病、情绪障碍、摄食障碍、应激相关障碍、边缘型人格障碍及青少年心理发育等。",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-06"
+        "captured_at": "2026-12-07"
       },
       "flags": {
         "contains_minor": false,

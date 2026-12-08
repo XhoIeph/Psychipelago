@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-08",
   "items": [
     {
       "id": "kdocs-amap-b000a0989a",
@@ -30,13 +30,12 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0grgcpuf3",
       "name": "北京大学第六医院（昌平院区）",
       "aliases": [
-        "北大六院",
         "北大六院（昌平院区）"
       ],
       "adcode": "110000",
@@ -60,7 +59,68 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b000a2ef2c",
+      "name": "北京大学第六医院海淀院区",
+      "aliases": [
+        "北京大学第六医院",
+        "北京大学第六医院",
+        "北大六院、北京心邻医学中心、北京医大中西医结合医院等多点执业。",
+        "北大六院"
+      ],
+      "adcode": "110000",
+      "province": "北京市",
+      "city": "北京市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "花园北路51号",
+      "coordinates": {
+        "lat": 39.980971,
+        "lng": 116.351327
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b000a5d5ae",
+      "name": "北京积水潭医院(新街口院区)",
+      "aliases": [
+        "北京积水潭医院"
+      ],
+      "adcode": "110000",
+      "province": "北京市",
+      "city": "北京市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "新街口东街31号",
+      "coordinates": {
+        "lat": 39.942887,
+        "lng": 116.368598
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0fff90qnj",
@@ -90,13 +150,14 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b02140828v",
       "name": "青岛市精神卫生中心（市北院区）",
       "aliases": [
         "青岛精神卫生中心（市北院区）",
+        "山东省精卫（青岛）",
         "青岛市精神卫生中心（第七人民医院）"
       ],
       "adcode": "370000",
@@ -120,14 +181,14 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
-      "id": "kdocs-amap-b0ffgzngk5",
-      "name": "上海市精神卫生中心",
+      "id": "kdocs-amap-b00155kaoc",
+      "name": "同济大学附属同济医院",
       "aliases": [
-        "上海市精神卫生中心",
-        "上海市精神卫生中心"
+        "上海市同济大学附属同济医院（能出具书面cptsd诊断）",
+        "上海市同济大学附属同济医院（能出具书面cptsd诊断）"
       ],
       "adcode": "310000",
       "province": "上海市",
@@ -143,14 +204,75 @@
         "icd11_practice": "unknown",
         "evidence": []
       },
-      "address": "沪闵公路与瓶北路交叉口西北120米",
+      "address": "新村路389号",
       "coordinates": {
-        "lat": 31.057468,
-        "lng": 121.401229
+        "lat": 31.268636,
+        "lng": 121.426677
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b001536893",
+      "name": "上海交通大学医学院附属精神卫生中心(徐汇院区)",
+      "aliases": [
+        "上海市精神卫生中心",
+        "上海市精神卫生中心",
+        "上海市精神卫生中心特宵门诊"
+      ],
+      "adcode": "310000",
+      "province": "上海市",
+      "city": "上海市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "宛平南路600号",
+      "coordinates": {
+        "lat": 31.189166,
+        "lng": 121.443433
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b0fflch87i",
+      "name": "上海和睦家医院(长宁院区)",
+      "aliases": [
+        "上海和睦家医院（私立）",
+        "上海和睦家医院"
+      ],
+      "adcode": "310000",
+      "province": "上海市",
+      "city": "上海市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "平塘路699号",
+      "coordinates": {
+        "lat": 31.20847,
+        "lng": 121.360312
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b00140hu1b",
@@ -181,7 +303,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b00140hu1c",
@@ -210,7 +332,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b00140uerj",
@@ -239,7 +361,36 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b0j6ahvpfw",
+      "name": "卓正医疗",
+      "aliases": [
+        "广州卓正医院（私立）"
+      ],
+      "adcode": "440000",
+      "province": "广东省",
+      "city": "广州市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "金穗路10号",
+      "coordinates": {
+        "lat": 23.126455,
+        "lng": 113.310994
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0ffkc2ik8",
@@ -269,13 +420,14 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b025003yih",
       "name": "厦门市仙岳医院",
       "aliases": [
         "厦门仙岳医院",
+        "厦门市仙岳医院",
         "厦门市仙岳医院"
       ],
       "adcode": "350000",
@@ -299,7 +451,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0fff49imu",
@@ -329,13 +481,14 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b023b0by5o",
       "name": "浙江省立同德医院翠苑院区",
       "aliases": [
-        "浙江省立同德医院（翠苑院区）"
+        "浙江省立同德医院（翠苑院区）",
+        "浙江省立同德医院"
       ],
       "adcode": "330000",
       "province": "浙江省",
@@ -358,7 +511,37 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b0ffi2en48",
+      "name": "泰康仙林鼓楼医院",
+      "aliases": [
+        "南京 泰康仙林鼓楼医院",
+        "泰康仙林鼓楼医院（南京）"
+      ],
+      "adcode": "320000",
+      "province": "江苏省",
+      "city": "南京市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "仙林街道灵山北路188号",
+      "coordinates": {
+        "lat": 32.097087,
+        "lng": 118.93109
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b001c05yg2",
@@ -387,7 +570,65 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b0ffjaykfh",
+      "name": "四川省精神医学中心(四川省人民医院温江院区)",
+      "aliases": [
+        "四川省精神医学中心"
+      ],
+      "adcode": "510000",
+      "province": "四川省",
+      "city": "成都市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "芙蓉大道二段33号",
+      "coordinates": {
+        "lat": 30.71615,
+        "lng": 103.896293
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b0346003sj",
+      "name": "德阳市人民医院旌湖院区",
+      "aliases": [
+        "四川德阳市医院"
+      ],
+      "adcode": "510000",
+      "province": "四川省",
+      "city": "德阳市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "泰山北路一段173号",
+      "coordinates": {
+        "lat": 31.133117,
+        "lng": 104.393695
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b00170becf",
@@ -418,7 +659,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0353007b8",
@@ -447,7 +688,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b02db02foo",
@@ -477,14 +718,15 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b000a80zrg",
       "name": "首都医科大学附属北京安定医院",
       "aliases": [
         "北京安定医院",
-        "首都医科大学附属北京安定医院"
+        "首都医科大学附属北京安定医院",
+        "北京安定医院国际医疗部"
       ],
       "adcode": "110000",
       "province": "北京市",
@@ -507,7 +749,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b001d0208c",
@@ -537,7 +779,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b00180ahox",
@@ -567,7 +809,36 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b001802fb0",
+      "name": "辽宁省肿瘤医院",
+      "aliases": [
+        "辽宁省肿瘤医院"
+      ],
+      "adcode": "210000",
+      "province": "辽宁省",
+      "city": "沈阳市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "万泉街道小河沿路44号",
+      "coordinates": {
+        "lat": 41.791715,
+        "lng": 123.466812
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b019b01ad1",
@@ -596,7 +867,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b03a30apul",
@@ -625,7 +896,65 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b03a3032b3",
+      "name": "兰州大学第二医院",
+      "aliases": [
+        "甘肃 兰州大学第二医院"
+      ],
+      "adcode": "620000",
+      "province": "甘肃省",
+      "city": "兰州市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "萃英门82-176号(西关地铁站B口步行230米)",
+      "coordinates": {
+        "lat": 36.061389,
+        "lng": 103.810513
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b0fffgtr83",
+      "name": "广州市妇女儿童医疗中心(珠江新城院区)",
+      "aliases": [
+        "广州妇女儿童医院"
+      ],
+      "adcode": "440000",
+      "province": "广东省",
+      "city": "广州市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "金穗路9号",
+      "coordinates": {
+        "lat": 23.127485,
+        "lng": 113.31485
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0ffliuheg",
@@ -655,7 +984,37 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b001c7v2mo",
+      "name": "成都市第四人民医院营门口院区",
+      "aliases": [
+        "四川省成都第四人民医院",
+        "成都市第四人民医院"
+      ],
+      "adcode": "510000",
+      "province": "四川省",
+      "city": "成都市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "互利西一巷8号",
+      "coordinates": {
+        "lat": 30.694016,
+        "lng": 104.036604
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0fffv30j7",
@@ -684,7 +1043,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b023b0929x",
@@ -713,7 +1072,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b023b02359",
@@ -743,7 +1102,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b020400b9x",
@@ -773,7 +1132,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0303054bl",
@@ -803,14 +1162,14 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0ffm9idri",
-      "name": "江西省精神病院（青山湖院区）",
+      "name": "江西省精神卫生中心-综合门诊楼",
       "aliases": [
-        "江西省精神卫生中心",
-        "江西省精神卫生中心（青山湖院区）"
+        "江西省精神卫生中心/江西省精神病院",
+        "江西省精神卫生中心"
       ],
       "adcode": "360000",
       "province": "江西省",
@@ -833,7 +1192,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b022702cdw",
@@ -863,17 +1222,18 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
-      "id": "kdocs-amap-b0fflch87i",
-      "name": "上海和睦家医院(长宁院区)",
+      "id": "kdocs-amap-b035300vc0",
+      "name": "贵州省人民医院",
       "aliases": [
-        "上海和睦家医院"
+        "贵州省人民医院/赫章县人民医院",
+        "贵州省人民医院"
       ],
-      "adcode": "310000",
-      "province": "上海市",
-      "city": "上海市",
+      "adcode": "520000",
+      "province": "贵州省",
+      "city": "贵阳市",
       "level": "未知",
       "category": "其他",
       "departments": [
@@ -885,21 +1245,22 @@
         "icd11_practice": "unknown",
         "evidence": []
       },
-      "address": "平塘路699号",
+      "address": "中山东路83号",
       "coordinates": {
-        "lat": 31.20847,
-        "lng": 121.360312
+        "lat": 26.58031,
+        "lng": 106.719081
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b00190b8c9",
       "name": "南京脑科医院",
       "aliases": [
         "南京脑科医院",
-        "南京脑科医院"
+        "南京脑科医院",
+        "南京医科大学附属脑科医院"
       ],
       "adcode": "320000",
       "province": "江苏省",
@@ -922,7 +1283,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b024002a6u",
@@ -951,7 +1312,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0303005fe",
@@ -980,7 +1341,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b03070mw10",
@@ -1009,7 +1370,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b033001020",
@@ -1039,13 +1400,14 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b02db03s87",
       "name": "湖南省脑科医院",
       "aliases": [
-        "湖南省立第二人民医院/脑科医院"
+        "湖南省立第二人民医院/脑科医院",
+        "湖南省第二人民医院"
       ],
       "adcode": "430000",
       "province": "湖南省",
@@ -1068,7 +1430,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0lamrcibh",
@@ -1098,7 +1460,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0ffgyko1k",
@@ -1127,13 +1489,14 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0ffhyofx6",
       "name": "河南医药大学第二附属医院",
       "aliases": [
-        "河南省精神卫生中心/新乡医学院第二附属医院"
+        "河南省精神卫生中心/新乡医学院第二附属医院",
+        "新乡医学院第二附属医院"
       ],
       "adcode": "410000",
       "province": "河南省",
@@ -1156,7 +1519,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b03950291n",
@@ -1185,7 +1548,65 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b01c30jiur",
+      "name": "哈尔滨医科大学附属第一医院南岗院区",
+      "aliases": [
+        "哈尔滨医科大学附属第一医院"
+      ],
+      "adcode": "230000",
+      "province": "黑龙江省",
+      "city": "哈尔滨市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "邮政街23号(医大一院地铁站2号口步行50米)",
+      "coordinates": {
+        "lat": 45.765351,
+        "lng": 126.642807
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b019a00b1f",
+      "name": "辽宁省精神卫生中心",
+      "aliases": [
+        "辽宁省精神卫生中心"
+      ],
+      "adcode": "210000",
+      "province": "辽宁省",
+      "city": "铁岭市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "文化路10号",
+      "coordinates": {
+        "lat": 42.540026,
+        "lng": 124.028743
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b03b700ee3",
@@ -1214,7 +1635,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b03e6002z0",
@@ -1243,7 +1664,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b03df060qx",
@@ -1273,7 +1694,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b03df04gda",
@@ -1303,7 +1724,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b00155keix",
@@ -1332,7 +1753,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0ffhijdbc",
@@ -1361,18 +1782,17 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
-      "id": "kdocs-amap-b0ffi2en48",
-      "name": "泰康仙林鼓楼医院",
+      "id": "kdocs-amap-b024f05ejn",
+      "name": "福州市第二总医院神经精神病防治院福州院区",
       "aliases": [
-        "南京 泰康仙林鼓楼医院",
-        "泰康仙林鼓楼医院（南京）"
+        "福州第四医院/福州市第二总医院神经精神病防治院"
       ],
-      "adcode": "320000",
-      "province": "江苏省",
-      "city": "南京市",
+      "adcode": "350000",
+      "province": "福建省",
+      "city": "福州市",
       "level": "未知",
       "category": "其他",
       "departments": [
@@ -1384,14 +1804,14 @@
         "icd11_practice": "unknown",
         "evidence": []
       },
-      "address": "仙林街道灵山北路188号",
+      "address": "南二环451号",
       "coordinates": {
-        "lat": 32.097087,
-        "lng": 118.93109
+        "lat": 26.028807,
+        "lng": 119.284956
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0ffg7aa3a",
@@ -1421,7 +1841,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b036702a3e",
@@ -1451,7 +1871,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b037b00887",
@@ -1480,7 +1900,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0k3sa8i7y",
@@ -1509,13 +1929,14 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0ffg7gj1u",
       "name": "西安市精神卫生中心",
       "aliases": [
-        "西安市精神卫生中心"
+        "西安市精神卫生中心",
+        "陕西省精神卫生中心"
       ],
       "adcode": "610000",
       "province": "陕西省",
@@ -1538,7 +1959,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b017900l12",
@@ -1567,7 +1988,94 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b0173080hg",
+      "name": "郑州大学第一附属医院(河医院区)",
+      "aliases": [
+        "郑州大学第一附属医院"
+      ],
+      "adcode": "410000",
+      "province": "河南省",
+      "city": "郑州市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "五里堡街道河医社区建设东路1号",
+      "coordinates": {
+        "lat": 34.75389,
+        "lng": 113.639979
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b021b041f1",
+      "name": "临沂市第四人民医院总院区",
+      "aliases": [
+        "临沂市第四人民医院"
+      ],
+      "adcode": "370000",
+      "province": "山东省",
+      "city": "临沂市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "前十街121号",
+      "coordinates": {
+        "lat": 35.095222,
+        "lng": 118.310264
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b021301a4b",
+      "name": "山东第一医科大学附属省立医院(中心院区)",
+      "aliases": [
+        "山东省立医院"
+      ],
+      "adcode": "370000",
+      "province": "山东省",
+      "city": "济南市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "经五路324号",
+      "coordinates": {
+        "lat": 36.656805,
+        "lng": 116.977533
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b02190abbf",
@@ -1596,7 +2104,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0idlasvge",
@@ -1625,7 +2133,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b01380sgnm",
@@ -1654,7 +2162,36 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b001d02481",
+      "name": "陕西省人民医院主院区",
+      "aliases": [
+        "陕西省人民医院"
+      ],
+      "adcode": "610000",
+      "province": "陕西省",
+      "city": "西安市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "黄雁村友谊西路256号",
+      "coordinates": {
+        "lat": 34.241294,
+        "lng": 108.925535
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b00140uljc",
@@ -1683,7 +2220,65 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b02f37veig",
+      "name": "深圳市康宁医院(罗湖分院)",
+      "aliases": [
+        "深圳市康宁医院国际门诊"
+      ],
+      "adcode": "440000",
+      "province": "广东省",
+      "city": "深圳市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "翠竹街道翠岭社区翠竹路1080号",
+      "coordinates": {
+        "lat": 22.566535,
+        "lng": 114.126005
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b0ffj5cou2",
+      "name": "成都棕南医院精神科",
+      "aliases": [
+        "成都棕南医院"
+      ],
+      "adcode": "510000",
+      "province": "四川省",
+      "city": "成都市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "玉林街道二环路南二段19号民航科技大厦一楼",
+      "coordinates": {
+        "lat": 30.623159,
+        "lng": 104.067929
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0fffe4ij0",
@@ -1713,7 +2308,152 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b0016050ff",
+      "name": "天津市天津医院(河西院区)",
+      "aliases": [
+        "天津市天津医院"
+      ],
+      "adcode": "120000",
+      "province": "天津市",
+      "city": "天津市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "解放南路406号",
+      "coordinates": {
+        "lat": 39.092091,
+        "lng": 117.224426
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b00155knmh",
+      "name": "同济大学附属东方医院(总院)",
+      "aliases": [
+        "上海市东方医院"
+      ],
+      "adcode": "310000",
+      "province": "上海市",
+      "city": "上海市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "即墨路150号",
+      "coordinates": {
+        "lat": 31.239651,
+        "lng": 121.507883
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b024103zqk",
+      "name": "温州医科大学附属康宁医院",
+      "aliases": [
+        "温州康宁医院"
+      ],
+      "adcode": "330000",
+      "province": "浙江省",
+      "city": "温州市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "黄龙住宅区盛锦路1号",
+      "coordinates": {
+        "lat": 28.011534,
+        "lng": 120.606948
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b0ffg8hlts",
+      "name": "浙江大学医学院附属第二医院(解放路院区)",
+      "aliases": [
+        "浙江大学医学院附属第二医院"
+      ],
+      "adcode": "330000",
+      "province": "浙江省",
+      "city": "杭州市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "小营街道解放路88号",
+      "coordinates": {
+        "lat": 30.253535,
+        "lng": 120.172799
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b031702kil",
+      "name": "南昌大学第一附属医院(东湖院区)",
+      "aliases": [
+        "南昌大学第一附属医院"
+      ],
+      "adcode": "360000",
+      "province": "江西省",
+      "city": "南昌市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "永外正街17号",
+      "coordinates": {
+        "lat": 28.689901,
+        "lng": 115.905452
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b035301ev4",
@@ -1743,7 +2483,65 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b0mg4uy2vv",
+      "name": "贵阳中医脑康医院精神心理科",
+      "aliases": [
+        "贵州贵阳中医脑康医院"
+      ],
+      "adcode": "520000",
+      "province": "贵州省",
+      "city": "贵阳市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "中环路南段贵阳中医脑康医院",
+      "coordinates": {
+        "lat": 26.562443,
+        "lng": 106.683477
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b0ffglld9y",
+      "name": "昆明医科大学附属精神卫生中心",
+      "aliases": [
+        "云南省精神病医院"
+      ],
+      "adcode": "530000",
+      "province": "云南省",
+      "city": "昆明市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "穿金路733号",
+      "coordinates": {
+        "lat": 25.078044,
+        "lng": 102.748865
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0ffgg4mze",
@@ -1773,7 +2571,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b001c8vg35",
@@ -1802,17 +2600,17 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
-      "id": "kdocs-amap-b03a3032b3",
-      "name": "兰州大学第二医院",
+      "id": "kdocs-amap-b030400b6d",
+      "name": "广西脑科医院",
       "aliases": [
-        "甘肃 兰州大学第二医院"
+        "广西壮族自治区脑科医院"
       ],
-      "adcode": "620000",
-      "province": "甘肃省",
-      "city": "兰州市",
+      "adcode": "450000",
+      "province": "广西壮族自治区",
+      "city": "柳州市",
       "level": "未知",
       "category": "其他",
       "departments": [
@@ -1824,14 +2622,72 @@
         "icd11_practice": "unknown",
         "evidence": []
       },
-      "address": "萃英门82-176号(西关地铁站B口步行230米)",
+      "address": "鸡喇路1号",
       "coordinates": {
-        "lat": 36.061389,
-        "lng": 103.810513
+        "lat": 24.281389,
+        "lng": 109.433811
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b01cb00xzt",
+      "name": "大庆市第三医院",
+      "aliases": [
+        "大庆市第三医院"
+      ],
+      "adcode": "230000",
+      "province": "黑龙江省",
+      "city": "大庆市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "让杜路192号",
+      "coordinates": {
+        "lat": 46.672791,
+        "lng": 124.850164
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b0ffgsrr97",
+      "name": "暨南大学附属第一医院(东圃院区)",
+      "aliases": [
+        "暨南大学附属第一医院东圃院区（广州华侨医院）/江门市中心医院"
+      ],
+      "adcode": "440000",
+      "province": "广东省",
+      "city": "广州市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "车陂北街22-1号附近",
+      "coordinates": {
+        "lat": 23.12748,
+        "lng": 113.395016
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b001702698",
@@ -1860,7 +2716,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0ffh0n5u4",
@@ -1890,7 +2746,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b00160dw6j",
@@ -1919,7 +2775,36 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b00155kbtt",
+      "name": "上海市第一人民医院北部",
+      "aliases": [
+        "上海市第一人民医院"
+      ],
+      "adcode": "310000",
+      "province": "上海市",
+      "city": "上海市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "武进路85-86号",
+      "coordinates": {
+        "lat": 31.255364,
+        "lng": 121.484946
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b000a9dpj4",
@@ -1948,7 +2833,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b000a82z2n",
@@ -1977,7 +2862,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0172004tq",
@@ -2006,7 +2891,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0ffi99oq6",
@@ -2035,7 +2920,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0jb31htj6",
@@ -2064,7 +2949,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b03aa0mxxt",
@@ -2093,7 +2978,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b01d701pti",
@@ -2122,7 +3007,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b01d7023h7",
@@ -2151,7 +3036,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b01d70106b",
@@ -2180,7 +3065,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0ffg0gsog",
@@ -2209,7 +3094,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b03b7012b8",
@@ -2238,7 +3123,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b03e400drv",
@@ -2267,7 +3152,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b03df05bdu",
@@ -2296,7 +3181,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0ffidakp6",
@@ -2325,7 +3210,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b00155kt4w",
@@ -2354,7 +3239,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b00155ei82",
@@ -2383,7 +3268,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b00155ax6r",
@@ -2412,7 +3297,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b00140w7rp",
@@ -2441,13 +3326,14 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0fff5uy3v",
       "name": "中山大学附属第三医院(天河院区)",
       "aliases": [
-        "中山大学附属第三医院"
+        "中山大学附属第三医院",
+        "中山大学附属第三医院："
       ],
       "adcode": "440000",
       "province": "广东省",
@@ -2470,7 +3356,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b00140226e",
@@ -2499,7 +3385,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b025002cf9",
@@ -2528,7 +3414,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0ffgrgjro",
@@ -2557,7 +3443,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0h32r5hhj",
@@ -2586,7 +3472,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0ffiufvdh",
@@ -2615,36 +3501,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
-    },
-    {
-      "id": "kdocs-amap-b035300vc0",
-      "name": "贵州省人民医院",
-      "aliases": [
-        "贵州省人民医院"
-      ],
-      "adcode": "520000",
-      "province": "贵州省",
-      "city": "贵阳市",
-      "level": "未知",
-      "category": "其他",
-      "departments": [
-        "未录入"
-      ],
-      "trauma_service": {
-        "cptsd_assessment": "unknown",
-        "cptsd_bpd_diagnosis": "unknown",
-        "icd11_practice": "unknown",
-        "evidence": []
-      },
-      "address": "中山东路83号",
-      "coordinates": {
-        "lat": 26.58031,
-        "lng": 106.719081
-      },
-      "coordinates_source": "geocoded",
-      "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0ffk54jcv",
@@ -2673,7 +3530,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0ffftfcbu",
@@ -2702,7 +3559,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b036b00twx",
@@ -2731,7 +3588,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b03050261f",
@@ -2760,7 +3617,36 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b001c7uu27",
+      "name": "成都市第一人民医院南区",
+      "aliases": [
+        "成都市第一人民医院"
+      ],
+      "adcode": "510000",
+      "province": "四川省",
+      "city": "成都市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "高新区万象北路18号",
+      "coordinates": {
+        "lat": 30.592602,
+        "lng": 104.049879
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0ib2l08gg",
@@ -2789,7 +3675,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b00170l57q",
@@ -2818,7 +3704,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b001791t1i",
@@ -2847,7 +3733,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b00170914b",
@@ -2876,7 +3762,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b031d00l7w",
@@ -2905,7 +3791,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0l3vrj70t",
@@ -2934,7 +3820,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b02db00b1e",
@@ -2963,7 +3849,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b02db03kph",
@@ -2992,7 +3878,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b03830ncek",
@@ -3021,7 +3907,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b03820oyol",
@@ -3050,7 +3936,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0fffglyoy",
@@ -3079,7 +3965,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b038202b8m",
@@ -3108,7 +3994,36 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b001c7wo02",
+      "name": "华西医院(西藏成办分院)",
+      "aliases": [
+        "华西医院西藏成办分院"
+      ],
+      "adcode": "510000",
+      "province": "四川省",
+      "city": "成都市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "浆洗街街道洗面桥横街20号",
+      "coordinates": {
+        "lat": 30.644451,
+        "lng": 104.049375
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0fffx8hqy",
@@ -3137,7 +4052,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b027b016c8",
@@ -3166,7 +4081,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b013702c16",
@@ -3195,7 +4110,65 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b0137063f3",
+      "name": "河北省总医院",
+      "aliases": [
+        "河北医科大学第二医院"
+      ],
+      "adcode": "130000",
+      "province": "河北省",
+      "city": "石家庄市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "和平西路215号",
+      "coordinates": {
+        "lat": 38.057334,
+        "lng": 114.475982
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b0ffi8gls5",
+      "name": "吉林省脑科医院",
+      "aliases": [
+        "吉林省神经精神病医院"
+      ],
+      "adcode": "220000",
+      "province": "吉林省",
+      "city": "四平市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "公园北街",
+      "coordinates": {
+        "lat": 43.174253,
+        "lng": 124.354882
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b00180bp9s",
@@ -3224,7 +4197,7 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0ffj82akl",
@@ -3253,13 +4226,71 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b01730426e",
+      "name": "郑州市第八人民医院",
+      "aliases": [
+        "郑州第八人民医院"
+      ],
+      "adcode": "410000",
+      "province": "河南省",
+      "city": "郑州市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "瑞民街5号",
+      "coordinates": {
+        "lat": 34.717822,
+        "lng": 113.617791
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b0fffa8er0",
+      "name": "西安交通大学第二附属医院主院区",
+      "aliases": [
+        "西安交通大学第二附属医院"
+      ],
+      "adcode": "610000",
+      "province": "陕西省",
+      "city": "西安市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "西五路157号",
+      "coordinates": {
+        "lat": 34.272286,
+        "lng": 108.946402
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b02e30oce6",
       "name": "邵阳市脑科医院",
       "aliases": [
-        "邵阳市脑科医院‌"
+        "邵阳市脑科医院"
       ],
       "adcode": "430000",
       "province": "湖南省",
@@ -3282,13 +4313,13 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0ffijsua0",
       "name": "武汉大学人民医院",
       "aliases": [
-        "武汉大学人民医院‌"
+        "武汉大学人民医院"
       ],
       "adcode": "420000",
       "province": "湖北省",
@@ -3311,13 +4342,42 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b0h2thnagk",
+      "name": "黄石市精神卫生中心",
+      "aliases": [
+        "黄石市精神病医院"
+      ],
+      "adcode": "420000",
+      "province": "湖北省",
+      "city": "黄石市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "经济技术开发区汪仁镇金山大道东698号",
+      "coordinates": {
+        "lat": 30.159508,
+        "lng": 115.120725
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0ffla6wnx",
       "name": "钟祥市人民医院",
       "aliases": [
-        "钟祥市人民医院‌"
+        "钟祥市人民医院"
       ],
       "adcode": "420000",
       "province": "湖北省",
@@ -3340,13 +4400,42 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b001b06qsc",
+      "name": "武汉钢铁(集团)公司第二职工医院",
+      "aliases": [
+        "武汉钢铁(集团)公司第二职工医院"
+      ],
+      "adcode": "420000",
+      "province": "湖北省",
+      "city": "武汉市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "青化路32号",
+      "coordinates": {
+        "lat": 30.604762,
+        "lng": 114.482284
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b0fff53gfe",
       "name": "浙江大学医学院附属第四医院",
       "aliases": [
-        "浙江大学医学院附属第四医院‌"
+        "浙江大学医学院附属第四医院"
       ],
       "adcode": "330000",
       "province": "浙江省",
@@ -3369,13 +4458,13 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b023e075r6",
       "name": "宁波大学附属康宁医院",
       "aliases": [
-        "宁波大学附属康宁医院‌"
+        "宁波大学附属康宁医院"
       ],
       "adcode": "330000",
       "province": "浙江省",
@@ -3391,20 +4480,20 @@
         "icd11_practice": "unknown",
         "evidence": []
       },
-      "address": "庄俞南路1号(宁波大学附属康宁医院)",
+      "address": "庄俞南路1号",
       "coordinates": {
         "lat": 29.937788,
         "lng": 121.61756
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
     },
     {
       "id": "kdocs-amap-b02290hzi5",
       "name": "芜湖市第二人民医院",
       "aliases": [
-        "芜湖市第二人民医院‌"
+        "芜湖市第二人民医院"
       ],
       "adcode": "340000",
       "province": "安徽省",
@@ -3427,7 +4516,80 @@
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
-      "last_verified_at": "2026-12-07"
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b0g1jy6o1y",
+      "name": "合肥立心精神医院",
+      "aliases": [
+        "合肥立心精神病医院"
+      ],
+      "adcode": "340000",
+      "province": "安徽省",
+      "city": "合肥市",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "护城路与古河路交叉口西南140米",
+      "coordinates": {
+        "lat": 31.887087,
+        "lng": 117.408971
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "pending-f71d006f4386",
+      "name": "天津市公安局安康医院",
+      "aliases": [],
+      "adcode": "000000",
+      "province": "待定位",
+      "city": "待定位",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "coordinates": null,
+      "location_status": "pending",
+      "official_sources": []
+    },
+    {
+      "id": "pending-9964539b40d8",
+      "name": "杭州桐庐怡乐脑科医院",
+      "aliases": [],
+      "adcode": "000000",
+      "province": "待定位",
+      "city": "待定位",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "coordinates": null,
+      "location_status": "pending",
+      "official_sources": []
     }
   ]
 }

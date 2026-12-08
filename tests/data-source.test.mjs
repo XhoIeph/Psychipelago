@@ -4,10 +4,10 @@ import { resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import test from 'node:test'
 import { isDeepStrictEqual } from 'node:util'
-import { evaluationComments, reportsFromDocument, reportsWithLocations, doctorsWithLocations, specialtiesFromNote, sourceRows, SOURCE_CAPTURE } from '../scripts/import-kdocs.ts'
-import { doctorsFileSchema, reportsFileSchema } from '../lib/schema.ts'
-import { LOCATION_EVIDENCE } from '../scripts/lib/amap.ts'
-import { hospitalsFromRun, withManualCoordinates } from '../scripts/lib/hospitals.ts'
+import { evaluationComments, reportsFromDocument, reportsWithLocations, doctorsWithLocations, specialtiesFromNote, sourceRows, sourceHospitalNames, SOURCE_CAPTURE } from '../scripts/import-kdocs.ts'
+import { doctorsFileSchema, hospitalSchema, reportsFileSchema } from '../lib/schema.ts'
+import { LOCATION_EVIDENCE, locatedHospitalId } from '../scripts/lib/amap.ts'
+import { hospitalsFromRun, pendingHospitals, withManualCoordinates } from '../scripts/lib/hospitals.ts'
 import { MANUAL_LOCATION_FILE, readManualLocations } from '../scripts/lib/locations.ts'
 import { applyStoredOverrides } from '../scripts/lib/overrides.ts'
 
@@ -21,6 +21,15 @@ const doctors = readJson('data/curated/doctors.json').items
 const expected = hasSnapshot ? applyStoredOverrides('reports', reportsWithLocations(document)) : reports
 // Local overrides may add reports that do not have a source row.
 const sourceReports = reports.filter((report) => !report.id.startsWith('local-'))
+
+test('待定位机构没有地理核验日期', () => {
+  const targets = [{ name: '待定位机构测试', region: '北京' }]
+  const [first] = pendingHospitals(targets)
+  const [replayed] = pendingHospitals(targets)
+  assert.equal(first.last_verified_at, undefined)
+  assert.deepEqual(first, replayed)
+  assert.deepEqual(hospitalSchema.parse(first), first)
+})
 
 // 保真类断言（stage 必须是 unknown、院名与姓名照抄单元格、引文能回溯）只对被覆盖的
 // 那个字段让路：人工修正的定义就是偏离表格，两者不可能同时成立。让路依据只有覆盖层
@@ -90,9 +99,11 @@ test('工作表按病症分组，其他字段保持未知而不是编造', () =>
     // 只有挂不上机构的线索不发布；姓名格写科室、团队、整段科室介绍的行也照样发布，
     // 名称用姓名格那串原文（见 m04980：它和具体医生一样上卡，诊室显示「无」）。
     // 作者要求拿掉某一条时改的是 status，那条不再算 published——这是发布与否的唯一出口。
-    if (!report.hospital_id) {
+    if (report.status === 'unlinked') {
       assert.equal(report.status, 'unlinked')
       assert.match(report.unlinked_reason, /^机构未定位：/u)
+      assert.ok(report.hospital_id, '未定位线索仍须挂到待定位机构，便于保留医生名录')
+      assert.ok(readJson('data/curated/hospitals.json').items.some(hospital => hospital.id === report.hospital_id && hospital.location_status === 'pending'))
     } else if (overridden(report.id, 'status')) {
       assert.equal(report.unlinked_reason, undefined)
     } else {
@@ -121,6 +132,20 @@ test('同格多人各有档案，审核后的评价仍按来源行产出一条�
   assert.equal(leads[0].doctor_name_raw, '甲医生、乙医生')
   assert.equal(leads[0].evidence_quote, row.comments.join('\n\n'))
   assert.doesNotMatch(leads[0].evidence_quote, /本机备注|示例团队/u)
+})
+
+test('机构名与地区会去除不可见格式字符后再与定位依据匹配', () => {
+  const source = {
+    captured_at: '2026-11-27T00:00:00Z', region_mode: 'explicit', feedback_reviewed: true,
+    sheets: [{ index: 0, name: 'cptsd', merges: [], values: [
+      ['地区', '医院名称', '诊室', '姓名', '备注', '评价'],
+      ['安徽\u200b', '合肥立心精神病医院\u200b', '', '甲医生', '', '已审核评价'],
+    ] }],
+  }
+
+  const [row] = sourceRows(source)
+  assert.equal(row.region, '安徽')
+  assert.equal(row.hospital, '合肥立心精神病医院')
 })
 
 test('医生档案与本批线索、定位和覆盖层可完整重放', { skip: !hasSnapshot }, () => {
@@ -168,9 +193,19 @@ test('机构清单等于本轮定位依据加覆盖层，未定位的线索保�
   // 控制台新增的医院只存在覆盖层里，所以比对基准是「定位依据 + 覆盖层」，与 validate-data 一致。
   assert.deepEqual(
     readJson('data/curated/hospitals.json').items,
-    existsSync(LOCATION_EVIDENCE)
-      ? withManualCoordinates(applyStoredOverrides('hospitals', hospitalsFromRun(readJson(LOCATION_EVIDENCE))), readManualLocations())
-      : [],
+    existsSync(LOCATION_EVIDENCE) ? (() => {
+      const run = readJson(LOCATION_EVIDENCE)
+      assert.deepEqual(
+        run.results.map(target => `${target.name}\u0000${target.region}`).sort(),
+        sourceHospitalNames(document).map(target => `${target.name}\u0000${target.region}`).sort(),
+        '定位依据必须覆盖三张主表内的每个医生/线索机构',
+      )
+      const targets = sourceHospitalNames(document).filter(target => !locatedHospitalId(target, run))
+      return withManualCoordinates(applyStoredOverrides('hospitals', [
+        ...hospitalsFromRun(run),
+        ...pendingHospitals(targets),
+      ]), readManualLocations())
+    })() : [],
   )
   // 机构数从两个互相独立的来源对账：左边是烘焙产物（curated/hospitals.json），
   // 右边是定位依据里的机构数减去覆盖层的 remove 墓碑（各自读各自的文件）。
@@ -191,10 +226,12 @@ test('机构清单等于本轮定位依据加覆盖层，未定位的线索保�
   // 控制台新增的医院带 local- 前缀，另行计数：它们不在定位依据里。
   assert.equal(
     readJson('data/curated/hospitals.json').items.filter((item) => !item.id.startsWith('local-')).length,
-    evidenceHospitals.length - removedHospitals.length,
+    evidenceHospitals.length - removedHospitals.length + pendingHospitals(
+      sourceHospitalNames(document).filter(target => !locatedHospitalId(target, readJson(LOCATION_EVIDENCE))),
+    ).length,
   )
-  const unlocated = reports.filter((report) => !report.hospital_id)
-  assert.ok(unlocated.every((report) => report.hospital_name_raw && report.status === 'unlinked'))
+  const unlocated = reports.filter((report) => report.status === 'unlinked')
+  assert.ok(unlocated.every((report) => report.hospital_name_raw && report.hospital_id?.startsWith('pending-')))
   assert.equal(readJson('data/curated/provinces.json').items.length, 34)
   assert.equal(readJson('data/curated/disorders.json').items.length, 7)
   assert.ok(!existsSync('data/evidence/manifest.json'))
@@ -203,7 +240,7 @@ test('机构清单等于本轮定位依据加覆盖层，未定位的线索保�
   for (const report of reports) {
     // 源转写的 id 来自 kdocs；控制台新增的按约定带 local- 前缀，两种都算合法来源。
     assert.match(report.id, /^(?:lead-|kdocs-|local-)/)
-    if (report.hospital_id) assert.match(report.hospital_id, /^kdocs-amap-/)
+    if (report.hospital_id) assert.match(report.hospital_id, /^(?:kdocs-amap-|pending-)/)
     assert.doesNotMatch(JSON.stringify(report), /xiaohongshu|xsec_token|author_|parent_author|reply_to_author|ip_location|retired-2026/u)
   }
   for (const folder of ['data/curated', 'data/generated', 'data/evidence']) {

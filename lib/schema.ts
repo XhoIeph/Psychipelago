@@ -63,7 +63,7 @@ export const hospitalSchema = z.object({
   name: z.string().min(1),
   aliases: z.array(z.string()),
   /** GB/T 2260 省级行政区划代码，必须能在 provinces.json 中找到 */
-  adcode: z.string().regex(/^\d{6}$/),
+  adcode: z.string().regex(/^(?:\d{6}|000000)$/),
   province: z.string().min(1),
   city: z.string().min(1),
   level: z.enum(['三级甲等', '三级乙等', '三级', '二级甲等', '二级', '其他', '未知']),
@@ -82,9 +82,11 @@ export const hospitalSchema = z.object({
   /** Unresolved institutions stay null; province centroids must not become hospital pins. */
   coordinates: z.object({ lat: z.number(), lng: z.number() }).nullable(),
   coordinates_source: z.enum(['geocoded', 'province-centroid', 'manual']).optional(),
+  /** 机构已进入目录，但尚未获得可核实的地图坐标。 */
+  location_status: z.enum(['confirmed', 'pending']).optional(),
   /** 官方来源（医院官网 / 卫健委等）；level=official 的依据 */
   official_sources: z.array(httpUrl),
-  last_verified_at: isoDate,
+  last_verified_at: isoDate.optional(),
 })
 
 /* ------------------------------------------------------------------ 医生 */

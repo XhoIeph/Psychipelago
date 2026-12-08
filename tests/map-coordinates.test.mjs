@@ -114,27 +114,26 @@ test('青岛只保留已定位机构点，本轮市北线索复用原点且高�
   assert.equal(points.some(point => point.name.includes('高新院区')), false)
 })
 
-test('江村和青山湖的线索归到各自院区', () => {
+test('保留本轮明确出现的江村院区，移除本轮没有来源的青山湖独立点', () => {
   const points = mapHospitalInputs(hospitals, reports, saved)
-  for (const [campus, address, poi] of [
-    ['江村院区', '广花二路800号', 'b00140hu1c'],
-    ['青山湖院区', '上坊路43号', 'b0ffm9idri'],
-  ]) {
-    const point = points.find(item => item.id === 'kdocs-amap-' + poi)
-    assert.ok(point.name.includes(campus))
-    assert.ok(point.address.includes(address))
-    assert.equal(point.leads, 1)
-  }
+  const jiangcun = points.find(item => item.id === 'kdocs-amap-b00140hu1c')
+  assert.ok(jiangcun.name.includes('江村院区'))
+  assert.ok(jiangcun.address.includes('广花二路800号'))
+  assert.equal(jiangcun.leads, 1)
+  assert.equal(points.some(item => item.name.includes('青山湖院区')), false)
+  assert.equal(hospitals.some(item => item.name.includes('青山湖院区')), false)
 })
 
-test('北大六院仅在有来源依据的院区挂线索', () => {
+test('北大六院按院区分挂线索', () => {
   const points = mapHospitalInputs(hospitals, reports, saved)
-  const changping = points.filter(point => /北大六院|北京大学第六医院/u.test(point.name))
-  assert.deepEqual(changping.map(point => [point.name, point.address, point.leads]), [
+  const campuses = points.filter(point => /北大六院|北京大学第六医院/u.test(point.name))
+  assert.deepEqual(campuses.map(point => [point.name, point.address, point.leads]), [
     ['北京大学第六医院（昌平院区）', '科学园路2号', 1],
+    ['北京大学第六医院海淀院区', '花园北路51号', 4],
   ])
   const sourceLeads = allReports.filter(report => report.hospital_name_raw === '北京大学第六医院')
   assert.equal(sourceLeads.length, 5)
-  assert.equal(sourceLeads.filter(report => report.status === 'unlinked' && !report.hospital_id).length, 4)
-  assert.ok(sourceLeads.filter(report => report.status === 'published').every(report => report.hospital_id === changping[0].id))
+  assert.ok(sourceLeads.every(report => report.status === 'published'))
+  const byCampus = Object.fromEntries(campuses.map(point => [point.name, point.leads]))
+  assert.equal(byCampus['北京大学第六医院海淀院区'] + byCampus['北京大学第六医院（昌平院区）'], sourceLeads.length)
 })

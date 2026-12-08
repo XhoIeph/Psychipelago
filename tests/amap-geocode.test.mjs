@@ -1,10 +1,40 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { locationTargets, reusableLocation, selectPoi, searchAmap, linkLocationReports } from '../scripts/lib/amap.ts'
+import { locationTargets, reusableLocation, resumeLocationRun, searchName, selectPoi, searchAmap, linkLocationReports } from '../scripts/lib/amap.ts'
 import { gcj02ToWgs84, hospitalsFromRun } from '../scripts/geocode-hospitals.ts'
 
 const target = { name: '北京回龙观医院', region: '', report_ids: ['kdocs-test-p1-l1'] }
 const poi = { id: 'B001', name: '首都医科大学附属北京回龙观医院', location: '116.3,40.1', address: '南店路7号', pname: '北京市', cityname: '北京市', adcode: '', typecode: '090210' }
+
+test('resume reuses completed results and only leaves unfinished targets for lookup', () => {
+  const previous = {
+    source_batch: 'test-batch', generated_at: '2026-12-08T10:00:00Z', requests: 7, requests_total: 19,
+    results: [
+      { ...target, report_ids: ['old-report'], status: 'geocoded', reason: 'confirmed', candidates: [poi], chosen: poi },
+      { ...target, name: 'Other Hospital', report_ids: ['old-unlinked'], status: 'ambiguous', reason: 'two campuses', candidates: [poi] },
+    ],
+  }
+  const resumed = resumeLocationRun([
+    { ...target, report_ids: ['current-report'] },
+    { ...target, name: 'Other Hospital', report_ids: ['current-unlinked'] },
+    { ...target, name: 'New Hospital', report_ids: ['new-report'] },
+  ], previous)
+  assert.equal(resumed.requests, 0)
+  assert.equal(resumed.requests_total, 19)
+  assert.equal(resumed.results[0].status, 'geocoded')
+  assert.deepEqual(resumed.results[0].report_ids, ['current-report'])
+  assert.equal(resumed.results[1].status, 'ambiguous')
+  assert.deepEqual(resumed.results[1].report_ids, ['current-unlinked'])
+  assert.equal(resumed.results[2].status, 'not_queried')
+})
+
+test('non-location institution notes do not block an approved Amap name expansion', () => {
+  assert.equal(
+    searchName('上海市同济大学附属同济医院（能出具书面cptsd诊断）'),
+    '同济大学附属同济医院',
+  )
+  assert.match(searchName('广州医科大学附属脑科医院（江村院区）'), /江村院区/u)
+})
 
 test('source rows create targets even with no institution or coordinates', () => {
   assert.deepEqual(locationTargets([{ id: 'a', hospital_name_raw: '北京回龙观医院' }, { id: 'b', hospital_name_raw: '北京回龙观医院' }]), [{ name: '北京回龙观医院', region: '', report_ids: ['a', 'b'] }])
@@ -120,6 +150,32 @@ test('linking changes only hospital_id, and rejects incomplete or stale source m
   assert.deepEqual(hospitals[0].coordinates, { lng: gcj02ToWgs84(116.3, 40.1)[0], lat: gcj02ToWgs84(116.3, 40.1)[1] })
   assert.deepEqual(hospitals[0].official_sources, [])
   assert.equal(hospitals[0].trauma_service.cptsd_assessment, 'unknown')
+})
+
+test('a blank source region links only when the same institution has one confirmed POI', () => {
+  const blank = { id: 'blank-region', hospital_name_raw: target.name, evidence_quote: '评价', verification: { level: 'unverified' } }
+  const regional = { ...blank, id: 'regional', hospital_region: '北京市' }
+  const noMatch = { ...target, report_ids: [blank.id], status: 'not_found', reason: '无候选', candidates: [] }
+  const confirmed = selectPoi({ ...target, region: '北京市', report_ids: [regional.id] }, [poi])
+  const run = { generated_at: '2026-11-27T00:00:00Z', source_batch: 'batch', requests: 1, results: [noMatch, confirmed] }
+  const linked = linkLocationReports([blank, regional], run)
+  assert.equal(linked[0].hospital_id, 'kdocs-amap-b001')
+  assert.equal(linked[1].hospital_id, 'kdocs-amap-b001')
+})
+
+test('a blank source region stays unlinked when same-name POIs point to different locations', () => {
+  const blank = { id: 'blank-region', hospital_name_raw: target.name, evidence_quote: '评价' }
+  const beijing = { ...blank, id: 'beijing', hospital_region: '北京市' }
+  const shanghai = { ...blank, id: 'shanghai', hospital_region: '上海市' }
+  const noMatch = { ...target, report_ids: [blank.id], status: 'not_found', reason: '无候选', candidates: [] }
+  const north = selectPoi({ ...target, region: '北京市', report_ids: [beijing.id] }, [poi])
+  const southPoi = { ...poi, id: 'B002', pname: '上海市', cityname: '上海市', address: '测试路1号' }
+  const south = selectPoi({ ...target, region: '上海市', report_ids: [shanghai.id] }, [southPoi])
+  const run = { generated_at: '2026-11-27T00:00:00Z', source_batch: 'batch', requests: 2, results: [noMatch, north, south] }
+  const linked = linkLocationReports([blank, beijing, shanghai], run)
+  assert.equal(linked[0].hospital_id, undefined)
+  assert.equal(linked[1].hospital_id, 'kdocs-amap-b001')
+  assert.equal(linked[2].hospital_id, 'kdocs-amap-b002')
 })
 
 test('an explicit campus cannot resolve solely from the base institution or the same campus suffix', () => {

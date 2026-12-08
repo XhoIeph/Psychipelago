@@ -158,6 +158,7 @@ if (disorders && hospitals && doctors && reports && provinces) {
     if (seenHospitalIds.has(id)) errors.push(`hospitals.json: id 重复 → ${id}`)
     seenHospitalIds.add(id)
     const adcode = String(hospital.adcode)
+    if (hospital.location_status === 'pending' && !hospital.coordinates && adcode === '000000') continue
     if (!adcodes.has(adcode)) {
       errors.push(`hospitals.json → ${id}: adcode ${adcode} 不在 provinces.json 中`)
     }

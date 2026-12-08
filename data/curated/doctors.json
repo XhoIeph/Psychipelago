@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-08",
   "items": [
     {
       "id": "kdocs-doctor-0d6561982a9f",
@@ -12,10 +12,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈提到，院内有两位主任医师可评估创伤相关问题。",
+      "evaluation": "有反馈称该院只有两位主任医师可给出诊断。",
       "evaluation_items": [
         {
-          "text": "有反馈提到，院内有两位主任医师可评估创伤相关问题。",
+          "text": "有反馈称该院只有两位主任医师可给出诊断。",
           "source": "maintainer-workbook"
         }
       ],
@@ -31,14 +31,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈认为医生了解复杂创伤相关困难。（反馈月份 2026-06）\n\n有反馈认为医生沟通温和耐心，能认可创伤经历。是否达到 PTSD 诊断标准因个案而异。（反馈月份 2026-11）",
+      "evaluation": "有反馈认为医生温和耐心，了解复杂创伤相关的人格组织困难；即使未达到 PTSD 诊断标准，也认可创伤史并在病历中记录。（反馈日期：2026年6月、2026年11月）",
       "evaluation_items": [
         {
-          "text": "有反馈认为医生了解复杂创伤相关困难。（反馈月份 2026-06）",
-          "source": "maintainer-workbook"
-        },
-        {
-          "text": "有反馈认为医生沟通温和耐心，能认可创伤经历。是否达到 PTSD 诊断标准因个案而异。（反馈月份 2026-11）",
+          "text": "有反馈认为医生温和耐心，了解复杂创伤相关的人格组织困难；即使未达到 PTSD 诊断标准，也认可创伤史并在病历中记录。（反馈日期：2026年6月、2026年11月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -54,10 +50,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "多条反馈对沟通体验评价不一。有人认为沟通较急，尤其在是否用药上，也有人认可诊疗方向。有反馈称医生表示国内尚无 CPTSD 诊断。（反馈月份 2026-06、2026-07、2026-08）",
+      "evaluation": "反馈分歧较大：有反馈认为该医生沟通方式生硬、对不开药的就诊者态度明显转差，带教学生在场时让就诊者感到二次伤害；也有反馈称其表示国内不能下 CPTSD 诊断，只能记录抑郁状态与创伤史。另有反馈提到其不接诊低龄患者。（反馈日期：2026年6月、2026年7月、2026年8月）",
       "evaluation_items": [
         {
-          "text": "多条反馈对沟通体验评价不一。有人认为沟通较急，尤其在是否用药上，也有人认可诊疗方向。有反馈称医生表示国内尚无 CPTSD 诊断。（反馈月份 2026-06、2026-07、2026-08）",
+          "text": "反馈分歧较大：有反馈认为该医生沟通方式生硬、对不开药的就诊者态度明显转差，带教学生在场时让就诊者感到二次伤害；也有反馈称其表示国内不能下 CPTSD 诊断，只能记录抑郁状态与创伤史。另有反馈提到其不接诊低龄患者。（反馈日期：2026年6月、2026年7月、2026年8月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -73,10 +69,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "对创伤相关诊断较谨慎，倾向沿用PTSD框架；EMDR仅以研究项目形式提供。（反馈月份 2026-07）",
+      "evaluation": "有反馈称医生仅按 PTSD 处理，认为创伤严重但不能下精神诊断，并称相关诊断多见于军人；眼动脱敏仅以科研项目形式提供，需等待安排。（反馈日期：2026年7月）",
       "evaluation_items": [
         {
-          "text": "对创伤相关诊断较谨慎，倾向沿用PTSD框架；EMDR仅以研究项目形式提供。（反馈月份 2026-07）",
+          "text": "有反馈称医生仅按 PTSD 处理，认为创伤严重但不能下精神诊断，并称相关诊断多见于军人；眼动脱敏仅以科研项目形式提供，需等待安排。（反馈日期：2026年7月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -92,10 +88,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈建议将创伤相关问题挂到创伤应激门诊，普通门诊接诊较多。有反馈认为医生态度温和，对于需要进一步确诊的情况会建议挂主任医师号。（反馈月份 2026-08、2026-09）",
+      "evaluation": "有反馈建议创伤相关就诊直接挂创伤应激门诊，普通门诊接诊量大；并称该医生问诊耐心，但会建议先由主任医师确诊。另有反馈称用药后躯体反应明显减轻、情绪较平稳。（反馈日期：2026年8月、2026年9月）",
       "evaluation_items": [
         {
-          "text": "有反馈建议将创伤相关问题挂到创伤应激门诊，普通门诊接诊较多。有反馈认为医生态度温和，对于需要进一步确诊的情况会建议挂主任医师号。（反馈月份 2026-08、2026-09）",
+          "text": "有反馈建议创伤相关就诊直接挂创伤应激门诊，普通门诊接诊量大；并称该医生问诊耐心，但会建议先由主任医师确诊。另有反馈称用药后躯体反应明显减轻、情绪较平稳。（反馈日期：2026年8月、2026年9月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -111,14 +107,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈称挂号加问卷约两百元出头。（反馈月份 2026-04）\n\n有反馈称医生耐心温和，如需进一步确诊会建议挂主任医师号。（反馈月份 2026-08）",
+      "evaluation": "有反馈称医生温和耐心，会关注就诊时的紧张情绪，挂号费加问卷约 200 元；也有反馈提到其会建议先由主任医师确诊。（反馈日期：2026年4月、2026年8月）",
       "evaluation_items": [
         {
-          "text": "有反馈称挂号加问卷约两百元出头。（反馈月份 2026-04）",
-          "source": "maintainer-workbook"
-        },
-        {
-          "text": "有反馈称医生耐心温和，如需进一步确诊会建议挂主任医师号。（反馈月份 2026-08）",
+          "text": "有反馈称医生温和耐心，会关注就诊时的紧张情绪，挂号费加问卷约 200 元；也有反馈提到其会建议先由主任医师确诊。（反馈日期：2026年4月、2026年8月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -134,10 +126,67 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "用药调整后症状有改善；有反馈认为其更关注药物治疗，对创伤经历与心理咨询关注较少。（反馈月份 2026-04、2026-06）",
+      "evaluation": "有反馈称其用药一个多月后症状好转；也有反馈认为其不处理创伤经历、只按双相治疗，不提供心理咨询。（反馈日期：2026年4月、2026年6月）",
       "evaluation_items": [
         {
-          "text": "用药调整后症状有改善；有反馈认为其更关注药物治疗，对创伤经历与心理咨询关注较少。（反馈月份 2026-04、2026-06）",
+          "text": "有反馈称其用药一个多月后症状好转；也有反馈认为其不处理创伤经历、只按双相治疗，不提供心理咨询。（反馈日期：2026年4月、2026年6月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-ffbfcbe64253",
+      "name": "马弘",
+      "hospital_id": "kdocs-amap-b000a2ef2c",
+      "department": "精神科",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称可口头诊断 CPTSD，书面记录为 PTSD。（反馈日期：2026年11月）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称可口头诊断 CPTSD，书面记录为 PTSD。（反馈日期：2026年11月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-4c6fff4b47a9",
+      "name": "马燕桃",
+      "hospital_id": "kdocs-amap-b000a2ef2c",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称医生能力较强、态度耐心、用药较对症，但号源紧张；住院观察并由团队评估后，可出具书面 CPTSD 诊断。（反馈日期：2026年11月）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称医生能力较强、态度耐心、用药较对症，但号源紧张；住院观察并由团队评估后，可出具书面 CPTSD 诊断。（反馈日期：2026年11月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-d439a4fd9c1c",
+      "name": "张艳萍",
+      "hospital_id": "kdocs-amap-b000a5d5ae",
+      "department": "心理行为医学科",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "反馈分歧较大：有反馈认为其质疑创伤史、认为就诊者自行诊断并夸大问题，沟通方式造成二次伤害；也有反馈称其温和耐心，能识别内部切换与内部交流而不打断，对创伤解离较友好。（反馈日期：2026年9月、2026年11月）",
+      "evaluation_items": [
+        {
+          "text": "反馈分歧较大：有反馈认为其质疑创伤史、认为就诊者自行诊断并夸大问题，沟通方式造成二次伤害；也有反馈称其温和耐心，能识别内部切换与内部交流而不打断，对创伤解离较友好。（反馈日期：2026年9月、2026年11月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -164,14 +213,14 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈称曾被建议到院外机构做脑循环相关治疗，对该建议和费用感受不佳。（反馈月份 2026-04）\n\n有反馈可出书面多重人格障碍诊断。（反馈月份 2026-04）",
+      "evaluation": "有反馈认为其推荐高价药物基因检测与院外治疗，拒绝后沟通明显恶化；也有反馈对其表示认可。（反馈日期：2026年4月）\n\n有反馈称获得多重人格障碍的书面诊断。（反馈日期：2026年4月）",
       "evaluation_items": [
         {
-          "text": "有反馈称曾被建议到院外机构做脑循环相关治疗，对该建议和费用感受不佳。（反馈月份 2026-04）",
+          "text": "有反馈认为其推荐高价药物基因检测与院外治疗，拒绝后沟通明显恶化；也有反馈对其表示认可。（反馈日期：2026年4月）",
           "source": "maintainer-workbook"
         },
         {
-          "text": "有反馈可出书面多重人格障碍诊断。（反馈月份 2026-04）",
+          "text": "有反馈称获得多重人格障碍的书面诊断。（反馈日期：2026年4月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -209,20 +258,42 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈称获得 CPTSD 口头诊断。（反馈月份 2026-04）",
+      "evaluation": "有反馈称可获口头 CPTSD 诊断；该医生目前在外进修，研究方向涉及 CPTSD。（反馈日期：2026年4月）",
       "evaluation_items": [
         {
-          "text": "有反馈称获得 CPTSD 口头诊断。（反馈月份 2026-04）",
+          "text": "有反馈称可获口头 CPTSD 诊断；该医生目前在外进修，研究方向涉及 CPTSD。（反馈日期：2026年4月）",
           "source": "maintainer-workbook"
         }
       ],
       "evaluation_echoes_report": true
     },
     {
+      "id": "kdocs-doctor-16b723ac6524",
+      "name": "胡建",
+      "hospital_id": "kdocs-amap-b01c30jiur",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
       "id": "kdocs-doctor-e8c1434af69a",
       "name": "李双",
       "hospital_id": "kdocs-amap-b019b01ad1",
       "department": "心理科",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-3ba2303159a2",
+      "name": "王哲",
+      "hospital_id": "kdocs-amap-b019a00b1f",
+      "department": "",
       "title": "",
       "credentials": [],
       "profile_urls": [],
@@ -285,6 +356,86 @@
       "official_sources": []
     },
     {
+      "id": "kdocs-doctor-dde602686b89",
+      "name": "刘飞",
+      "hospital_id": "kdocs-amap-b00155kaoc",
+      "department": "心身医学科 / 精神医学科",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称在国际部获得确诊并写入病历，医生对 CPTSD 有研究，会耐心询问成长经历与症状、倾听时有共情，问诊约半小时；方案以药物控制情绪与解离为主，每两周到本部复查，国际部初诊挂号费约 1000 元，也可挂本部特需门诊。（反馈日期：2026年8月）\n\n有反馈称线上问诊含诊前预评估、5 份专业量表、1 份病史问卷和约 30 分钟一对一视频问诊，时间与线下接近，费用约 680 元；因排在晚间末位，实际问诊接近 40 分钟。（反馈日期：2026年10月）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称在国际部获得确诊并写入病历，医生对 CPTSD 有研究，会耐心询问成长经历与症状、倾听时有共情，问诊约半小时；方案以药物控制情绪与解离为主，每两周到本部复查，国际部初诊挂号费约 1000 元，也可挂本部特需门诊。（反馈日期：2026年8月）",
+          "source": "maintainer-workbook"
+        },
+        {
+          "text": "有反馈称线上问诊含诊前预评估、5 份专业量表、1 份病史问卷和约 30 分钟一对一视频问诊，时间与线下接近，费用约 680 元；因排在晚间末位，实际问诊接近 40 分钟。（反馈日期：2026年10月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-732c59711c8c",
+      "name": "姚军",
+      "hospital_id": "kdocs-amap-b00155kaoc",
+      "department": "心身科",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称可通过医生助理安排就诊；医生温和、会讨论方案，不直接下诊断。线上问诊约 680 元，随后安排线下加号，合计交流约一个半小时。（反馈日期：2026年11月）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称可通过医生助理安排就诊；医生温和、会讨论方案，不直接下诊断。线上问诊约 680 元，随后安排线下加号，合计交流约一个半小时。（反馈日期：2026年11月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-0bc235c4b523",
+      "name": "申远",
+      "hospital_id": "kdocs-amap-b00155kaoc",
+      "department": "心身医学科/精神医学科",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称由医生助理推荐就诊。（反馈日期：2026年11月）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称由医生助理推荐就诊。（反馈日期：2026年11月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-1eb7d9873a31",
+      "name": "陆峥",
+      "hospital_id": "kdocs-amap-b00155kaoc",
+      "department": "心身科",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称由医生助理推荐就诊。（反馈日期：2026年11月）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称由医生助理推荐就诊。（反馈日期：2026年11月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
       "id": "kdocs-doctor-7a092603b69e",
       "name": "张劲松",
       "hospital_id": "kdocs-amap-b00155keix",
@@ -296,50 +447,95 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-7fad9c32d66e",
+      "id": "kdocs-doctor-7662f888b308",
       "name": "王振",
-      "hospital_id": "kdocs-amap-b0ffgzngk5",
+      "hospital_id": "kdocs-amap-b001536893",
       "department": "心理咨询门诊",
       "title": "",
       "credentials": [],
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "公开资料显示其专注强迫、焦虑与创伤领域；有反馈该院诊断应激障碍需两位主任医师。（反馈月份 2026-09、2026-11）",
+      "evaluation": "有反馈称该院需两位主任医师共同诊断应激障碍；另有资料介绍该医生为强迫症、焦虑障碍与 PTSD 方向专家。（反馈日期：2026年9月、2026年11月）",
       "evaluation_items": [
         {
-          "text": "公开资料显示其专注强迫、焦虑与创伤领域；有反馈该院诊断应激障碍需两位主任医师。（反馈月份 2026-09、2026-11）",
+          "text": "有反馈称该院需两位主任医师共同诊断应激障碍；另有资料介绍该医生为强迫症、焦虑障碍与 PTSD 方向专家。（反馈日期：2026年9月、2026年11月）",
           "source": "maintainer-workbook"
         }
       ],
       "evaluation_echoes_report": true
     },
     {
-      "id": "kdocs-doctor-d2019cfce1a5",
+      "id": "kdocs-doctor-dca9621c2f24",
       "name": "金金",
-      "hospital_id": "kdocs-amap-b0ffgzngk5",
+      "hospital_id": "kdocs-amap-b001536893",
       "department": "心理咨询科",
       "title": "",
       "credentials": [],
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "态度温和；可在其他就诊议题中识别并口头提示CPTSD。（反馈月份 2026-04）\n\n可口头诊断CPTSD，但医院系统无对应诊断目录，无法出书面报告；建议长程心理动力学咨询并辅以躯体治疗。有反馈遇到临时停诊、沟通不佳。（反馈月份 2026-07）\n\n沟通专业简洁，会阅读就诊材料并给出用药或咨询建议；表示国内暂无法作出CPTSD诊断，单次就诊时间不长。",
+      "evaluation": "有反馈称因 ADHD 就诊时，医生查看发育史后指出 CPTSD 特征明显，并口头确诊 CPTSD，态度温和。（反馈日期：2026年4月）\n\n有反馈称在该院确诊 CPTSD，但医院系统没有该诊断目录，无法出具纸质报告，建议长程心理动力学咨询并辅以躯体治疗。另有反馈称外地就诊预约周期长，曾遇临时停诊改期，到院后再次改期，影响行程与状态；改挂另一医生后感觉一般，仅面诊开药，问诊中对其因情绪应激无法工作提出质疑。（反馈日期：2026年7月、2026年9月）\n\n有反馈称就诊专业简洁，医生会查看就诊信息，给出服药或心理咨询建议并倾听提问；但表示国内目前无法下 CPTSD 诊断，就诊时间不长。该反馈同时推荐两位医生。（反馈日期：2026年9月、2026年10月）",
       "evaluation_items": [
         {
-          "text": "态度温和；可在其他就诊议题中识别并口头提示CPTSD。（反馈月份 2026-04）",
+          "text": "有反馈称因 ADHD 就诊时，医生查看发育史后指出 CPTSD 特征明显，并口头确诊 CPTSD，态度温和。（反馈日期：2026年4月）",
           "source": "maintainer-workbook"
         },
         {
-          "text": "可口头诊断CPTSD，但医院系统无对应诊断目录，无法出书面报告；建议长程心理动力学咨询并辅以躯体治疗。有反馈遇到临时停诊、沟通不佳。（反馈月份 2026-07）",
+          "text": "有反馈称在该院确诊 CPTSD，但医院系统没有该诊断目录，无法出具纸质报告，建议长程心理动力学咨询并辅以躯体治疗。另有反馈称外地就诊预约周期长，曾遇临时停诊改期，到院后再次改期，影响行程与状态；改挂另一医生后感觉一般，仅面诊开药，问诊中对其因情绪应激无法工作提出质疑。（反馈日期：2026年7月、2026年9月）",
           "source": "maintainer-workbook"
         },
         {
-          "text": "沟通专业简洁，会阅读就诊材料并给出用药或咨询建议；表示国内暂无法作出CPTSD诊断，单次就诊时间不长。",
+          "text": "有反馈称就诊专业简洁，医生会查看就诊信息，给出服药或心理咨询建议并倾听提问；但表示国内目前无法下 CPTSD 诊断，就诊时间不长。该反馈同时推荐两位医生。（反馈日期：2026年9月、2026年10月）",
           "source": "maintainer-workbook"
         }
       ],
       "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-d563fd2848d4",
+      "name": "Herda",
+      "hospital_id": "kdocs-amap-b0fflch87i",
+      "department": "精神科 / 心理健康服务",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称首诊约 90 分钟、复诊约 60 分钟并结合量表，首次诊断 CPTSD、BPD 与 ASD，后续进行调药、心理治疗及艾司氯胺酮治疗；该医生仅使用英语和德语，私立医院收费较高，特需专家号约每分钟 50 元。（反馈日期：2026年5月）\n\n有反馈称获得 BPD 诊断。",
+      "evaluation_items": [
+        {
+          "text": "有反馈称首诊约 90 分钟、复诊约 60 分钟并结合量表，首次诊断 CPTSD、BPD 与 ASD，后续进行调药、心理治疗及艾司氯胺酮治疗；该医生仅使用英语和德语，私立医院收费较高，特需专家号约每分钟 50 元。（反馈日期：2026年5月）",
+          "source": "maintainer-workbook"
+        },
+        {
+          "text": "有反馈称获得 BPD 诊断。",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-35fb4d8cb649",
+      "name": "李洋习",
+      "hospital_id": "kdocs-amap-b0fflch87i",
+      "department": "心理治疗服务",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-e33bf3c7761f",
+      "name": "cptsd康复计划",
+      "hospital_id": "kdocs-amap-b00140hu1b",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
     },
     {
       "id": "kdocs-doctor-5c9cb56843b0",
@@ -351,26 +547,44 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈称医生可评估 CPTSD 和 BPD，普通门诊号源紧张。（反馈月份 2026-05）\n\n有反馈认为医生沟通平和，用药建议专业；也有个案未得到 CPTSD 诊断，获建议尝试团体心理治疗。（反馈月份 2026-11）\n\n可接诊DID；书面诊断需长期观察。（反馈月份 2026-08、2026-09）\n\n可诊断CPTSD与BPD；有反馈仅凭量表开药，未做结构化访谈。（反馈月份 2026-05、2026-11）",
+      "evaluation": "有反馈称挂号约 50 元并确诊 CPTSD 与 BPD；医生态度平和、问诊直接简短、开药较专业，但留给就诊者思考的时间较少。另有反馈认为其态度正常、有耐心；因条件未满足全部诊断条目，建议团体心理治疗。（反馈日期：2026年5月、2026年11月）\n\n有反馈称该医生可看 DID，书面诊断需长期观察；也有反馈称可开具多重人格障碍的书面诊断。（反馈日期：2026年8月、2026年9月）\n\n有反馈称挂号约 50 元并确诊 CPTSD 与 BPD；也有反馈认为其只看量表就开药，未做结构化访谈。（反馈日期：2026年5月、2026年11月）",
       "evaluation_items": [
         {
-          "text": "有反馈称医生可评估 CPTSD 和 BPD，普通门诊号源紧张。（反馈月份 2026-05）",
+          "text": "有反馈称挂号约 50 元并确诊 CPTSD 与 BPD；医生态度平和、问诊直接简短、开药较专业，但留给就诊者思考的时间较少。另有反馈认为其态度正常、有耐心；因条件未满足全部诊断条目，建议团体心理治疗。（反馈日期：2026年5月、2026年11月）",
           "source": "maintainer-workbook"
         },
         {
-          "text": "有反馈认为医生沟通平和，用药建议专业；也有个案未得到 CPTSD 诊断，获建议尝试团体心理治疗。（反馈月份 2026-11）",
+          "text": "有反馈称该医生可看 DID，书面诊断需长期观察；也有反馈称可开具多重人格障碍的书面诊断。（反馈日期：2026年8月、2026年9月）",
           "source": "maintainer-workbook"
         },
         {
-          "text": "可接诊DID；书面诊断需长期观察。（反馈月份 2026-08、2026-09）",
-          "source": "maintainer-workbook"
-        },
-        {
-          "text": "可诊断CPTSD与BPD；有反馈仅凭量表开药，未做结构化访谈。（反馈月份 2026-05、2026-11）",
+          "text": "有反馈称挂号约 50 元并确诊 CPTSD 与 BPD；也有反馈认为其只看量表就开药，未做结构化访谈。（反馈日期：2026年5月、2026年11月）",
           "source": "maintainer-workbook"
         }
       ],
       "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-dc4fbfbc898c",
+      "name": "罗新妮",
+      "hospital_id": "kdocs-amap-b00140hu1b",
+      "department": "临床心理科 / 心身医学科",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-b6a6ca896402",
+      "name": "李婷",
+      "hospital_id": "kdocs-amap-b00140hu1b",
+      "department": "情感障碍科",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
     },
     {
       "id": "kdocs-doctor-c036f6b2614d",
@@ -382,10 +596,52 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "可作BPD确诊与CPTSD口头诊断；该院C-PTSD无法出纸质诊断；相关检查费用约数百元。有反馈初诊医生不倾向作BPD诊断。（反馈月份 2026-05）",
+      "evaluation": "有反馈称在该院获得诊断；另一反馈称在其他医生停诊后改挂该医生，获得 BPD 确诊与 CPTSD 口头诊断，医院无法出具纸质 CPTSD 诊断，BPD 可与 CPTSD 同时检查诊断，相关检查无医保约 500 元。其初诊医生不倾向开 BPD 诊断，也未安排检查，只建议自行了解相关知识。（反馈日期：2026年5月）\n\n有反馈补充费用前提：此前在该院做过的检查可以沿用，本次只检查 CPTSD 与 BPD 相关，费用约 500 元；初诊费用不确定。（反馈日期：2026年5月）",
       "evaluation_items": [
         {
-          "text": "可作BPD确诊与CPTSD口头诊断；该院C-PTSD无法出纸质诊断；相关检查费用约数百元。有反馈初诊医生不倾向作BPD诊断。（反馈月份 2026-05）",
+          "text": "有反馈称在该院获得诊断；另一反馈称在其他医生停诊后改挂该医生，获得 BPD 确诊与 CPTSD 口头诊断，医院无法出具纸质 CPTSD 诊断，BPD 可与 CPTSD 同时检查诊断，相关检查无医保约 500 元。其初诊医生不倾向开 BPD 诊断，也未安排检查，只建议自行了解相关知识。（反馈日期：2026年5月）",
+          "source": "maintainer-workbook"
+        },
+        {
+          "text": "有反馈补充费用前提：此前在该院做过的检查可以沿用，本次只检查 CPTSD 与 BPD 相关，费用约 500 元；初诊费用不确定。（反馈日期：2026年5月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-0061d6c572a5",
+      "name": "李苏义",
+      "hospital_id": "kdocs-amap-b00140hu1b",
+      "department": "儿少科",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称获得口头 CPTSD 诊断。（反馈日期：2026年4月）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称获得口头 CPTSD 诊断。（反馈日期：2026年4月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-622f897c1d5b",
+      "name": "阳琼",
+      "hospital_id": "kdocs-amap-b00140hu1b",
+      "department": "情感障碍科",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称可评估 CPTSD，但需多次面诊；也有反馈认为其不熟悉 CPTSD，建议改挂其他医生。（反馈日期：2026年4月、2026年5月）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称可评估 CPTSD，但需多次面诊；也有反馈认为其不熟悉 CPTSD，建议改挂其他医生。（反馈日期：2026年4月、2026年5月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -401,10 +657,29 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有创伤相关诊断与研究经验，态度温和、愿意倾听，会制定药物与非药物治疗计划，经济困难可协商；以口头诊断为主，系统暂无法录入CPTSD；号源紧张，费用区间较大；可参与院内的创伤聚焦治疗研究。（反馈月份 2026-08）",
+      "evaluation": "有反馈推荐该医生：有 PTSD/CPTSD 诊断经验及相关研究，态度温和、愿意倾听，会根据情况制定药物与非药物治疗计划，经济困难可协商。诊断以口头为主，医疗系统暂无法确诊 CPTSD，主要依靠自述、医患问答与量表。费用方面，普通号约 50 元，专家号 500–1280 元，首诊检查约 150–200 元，量表 70–90 元；普通号出诊时间少、较难挂。另可通过其门诊加入团队的 TF-CBT 研究。（反馈日期：2026年8月）",
       "evaluation_items": [
         {
-          "text": "有创伤相关诊断与研究经验，态度温和、愿意倾听，会制定药物与非药物治疗计划，经济困难可协商；以口头诊断为主，系统暂无法录入CPTSD；号源紧张，费用区间较大；可参与院内的创伤聚焦治疗研究。（反馈月份 2026-08）",
+          "text": "有反馈推荐该医生：有 PTSD/CPTSD 诊断经验及相关研究，态度温和、愿意倾听，会根据情况制定药物与非药物治疗计划，经济困难可协商。诊断以口头为主，医疗系统暂无法确诊 CPTSD，主要依靠自述、医患问答与量表。费用方面，普通号约 50 元，专家号 500–1280 元，首诊检查约 150–200 元，量表 70–90 元；普通号出诊时间少、较难挂。另可通过其门诊加入团队的 TF-CBT 研究。（反馈日期：2026年8月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-752048130c2c",
+      "name": "谢韫诗",
+      "hospital_id": "kdocs-amap-b0j6ahvpfw",
+      "department": "精神科",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称可确诊 CPTSD、DPDR，并可开具 ICD-11 诊断证明；私立机构收费较高。（反馈日期：2026年11月）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称可确诊 CPTSD、DPDR，并可开具 ICD-11 诊断证明；私立机构收费较高。（反馈日期：2026年11月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -420,10 +695,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "态度耐心和善；因行政职务号源很少。（反馈月份 2026-05、2026-10）",
+      "evaluation": "有反馈称该医生可接诊，态度耐心；另有反馈称其行政事务较多，两周仅接诊三人。（反馈日期：2026年5月、2026年10月）",
       "evaluation_items": [
         {
-          "text": "态度耐心和善；因行政职务号源很少。（反馈月份 2026-05、2026-10）",
+          "text": "有反馈称该医生可接诊，态度耐心；另有反馈称其行政事务较多，两周仅接诊三人。（反馈日期：2026年5月、2026年10月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -439,10 +714,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈称医生结合问诊和两份问卷评估，口头提到慢性创伤应激，治疗建议偏向认知行为训练。（反馈月份 2026-09）",
+      "evaluation": "有反馈称医生对创伤方向有一定了解，可做两份问卷（约 100 元）并给出慢性创伤应激的口头诊断；治疗倾向 CBT 认知训练，院内单次约 400 元，网络课程五个月约 2000 元。（反馈日期：2026年9月）",
       "evaluation_items": [
         {
-          "text": "有反馈称医生结合问诊和两份问卷评估，口头提到慢性创伤应激，治疗建议偏向认知行为训练。（反馈月份 2026-09）",
+          "text": "有反馈称医生对创伤方向有一定了解，可做两份问卷（约 100 元）并给出慢性创伤应激的口头诊断；治疗倾向 CBT 认知训练，院内单次约 400 元，网络课程五个月约 2000 元。（反馈日期：2026年9月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -460,6 +735,28 @@
       "official_sources": []
     },
     {
+      "id": "kdocs-doctor-bf32411e170c",
+      "name": "石岩",
+      "hospital_id": "kdocs-amap-b024f05ejn",
+      "department": "临床心理科",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-3304b969d534",
+      "name": "林涌超",
+      "hospital_id": "kdocs-amap-b024f05ejn",
+      "department": "应激障碍专科门诊",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
       "id": "kdocs-doctor-cc810dd8f722",
       "name": "鄢利福",
       "hospital_id": "kdocs-amap-b0303054bl",
@@ -469,10 +766,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "可作相关诊断，但在校学生仅给口头结论；有医生可诊断多重人格与人格障碍。（反馈月份 2026-05）",
+      "evaluation": "有反馈称该院可确诊，但在校学生只给口头诊断；该医生能诊断多重人格与人格障碍。（反馈日期：2026年5月）",
       "evaluation_items": [
         {
-          "text": "可作相关诊断，但在校学生仅给口头结论；有医生可诊断多重人格与人格障碍。（反馈月份 2026-05）",
+          "text": "有反馈称该院可确诊，但在校学生只给口头诊断；该医生能诊断多重人格与人格障碍。（反馈日期：2026年5月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -488,10 +785,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "创伤科可口头诊断CPTSD。（反馈月份 2026-10）",
+      "evaluation": "有反馈称在该院创伤科获得口头 CPTSD 诊断。（反馈日期：2026年10月）",
       "evaluation_items": [
         {
-          "text": "创伤科可口头诊断CPTSD。（反馈月份 2026-10）",
+          "text": "有反馈称在该院创伤科获得口头 CPTSD 诊断。（反馈日期：2026年10月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -551,18 +848,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈称医生会评估创伤相关问题，讨论药物、物理及心理治疗。（反馈月份 2026-05）\n\n有反馈认为医生愿意耐心倾听，评估中可口头说明 CPTSD，书面记录为 PTSD。也有反馈称未做量表或结构化访谈。（反馈月份 2026-10）\n\n有反馈称获得 CPTSD 口头诊断，并得到用药建议。（反馈月份 2026-11）",
+      "evaluation": "反馈较集中：有反馈称该医生熟悉 PTSD/CPTSD，可确诊 CPTSD、书面记录为 PTSD，用药与物理治疗结合，态度随和、能理解情绪；也有反馈认为其治疗偏保守、不建议心理咨询，且没有量表与结构化访谈，对神经多样性就诊者的诊断持质疑态度。挂号约 50 元，一个月药费约 208 元。（反馈日期：2026年5月、2026年10月、2026年11月）",
       "evaluation_items": [
         {
-          "text": "有反馈称医生会评估创伤相关问题，讨论药物、物理及心理治疗。（反馈月份 2026-05）",
-          "source": "maintainer-workbook"
-        },
-        {
-          "text": "有反馈认为医生愿意耐心倾听，评估中可口头说明 CPTSD，书面记录为 PTSD。也有反馈称未做量表或结构化访谈。（反馈月份 2026-10）",
-          "source": "maintainer-workbook"
-        },
-        {
-          "text": "有反馈称获得 CPTSD 口头诊断，并得到用药建议。（反馈月份 2026-11）",
+          "text": "反馈较集中：有反馈称该医生熟悉 PTSD/CPTSD，可确诊 CPTSD、书面记录为 PTSD，用药与物理治疗结合，态度随和、能理解情绪；也有反馈认为其治疗偏保守、不建议心理咨询，且没有量表与结构化访谈，对神经多样性就诊者的诊断持质疑态度。挂号约 50 元，一个月药费约 208 元。（反馈日期：2026年5月、2026年10月、2026年11月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -577,7 +866,38 @@
       "credentials": [],
       "profile_urls": [],
       "specialties": [],
-      "official_sources": []
+      "official_sources": [],
+      "evaluation": "有反馈称该医生不忙时会与就诊者详细交流，对创伤后应激有经验，是较早告知相关诊断的医生。（反馈日期：2026年4月）\n\n有反馈称获得 CPTSD 口头诊断。",
+      "evaluation_items": [
+        {
+          "text": "有反馈称该医生不忙时会与就诊者详细交流，对创伤后应激有经验，是较早告知相关诊断的医生。（反馈日期：2026年4月）",
+          "source": "maintainer-workbook"
+        },
+        {
+          "text": "有反馈称获得 CPTSD 口头诊断。",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-1e390c63ab01",
+      "name": "罗国帅",
+      "hospital_id": "kdocs-amap-b0ffi2en48",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称该医生了解 CPTSD，并给出相关口头诊断。（反馈日期：2026年8月）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称该医生了解 CPTSD，并给出相关口头诊断。（反馈日期：2026年8月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
     },
     {
       "id": "kdocs-doctor-093bdbef279d",
@@ -589,10 +909,71 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "门诊暂不能作出CPTSD诊断，也做不了PTSD量表；可通过院内课题组完成创伤量表并获得内部诊断。（反馈月份 2026-04、2026-08）",
+      "evaluation": "有反馈称住院期间由其课题组给出诊断；也有反馈称该医生无法下 CPTSD 诊断、PTSD 量表也无法完成。另有反馈称该院可做创伤量表，但只能内部诊断。（反馈日期：2026年4月、2026年8月）",
       "evaluation_items": [
         {
-          "text": "门诊暂不能作出CPTSD诊断，也做不了PTSD量表；可通过院内课题组完成创伤量表并获得内部诊断。（反馈月份 2026-04、2026-08）",
+          "text": "有反馈称住院期间由其课题组给出诊断；也有反馈称该医生无法下 CPTSD 诊断、PTSD 量表也无法完成。另有反馈称该院可做创伤量表，但只能内部诊断。（反馈日期：2026年4月、2026年8月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-a7e07465df8c",
+      "name": "黄雨兰",
+      "hospital_id": "kdocs-amap-b0ffjaykfh",
+      "department": "心身医学",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称获得分离转换性障碍的书面诊断，医生态度好，需住院；也有反馈认为其态度不佳、会质疑就诊者。（反馈日期：2026年9月、2026年10月）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称获得分离转换性障碍的书面诊断，医生态度好，需住院；也有反馈认为其态度不佳、会质疑就诊者。（反馈日期：2026年9月、2026年10月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-d76f7ef54a0d",
+      "name": "刘彬彬",
+      "hospital_id": "kdocs-amap-b0346003sj",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称该院可做 ICD-11 评估，医生熟悉 CPTSD 并能给出诊断，同时开展心理治疗与心身科开药；但该医生对 BPD 方向兴趣不大，心理治疗体验一般。（反馈日期：2026年11月）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称该院可做 ICD-11 评估，医生熟悉 CPTSD 并能给出诊断，同时开展心理治疗与心身科开药；但该医生对 BPD 方向兴趣不大，心理治疗体验一般。（反馈日期：2026年11月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-38c5df83a1fe",
+      "name": "蒋富贵",
+      "hospital_id": "kdocs-amap-b0ffjaykfh",
+      "department": "心身医学",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称医生态度好，查房较频繁。（反馈日期：2026年11月）\n\n有反馈称医生负责，可开分离转换性障碍诊断，需住院。（反馈日期：2026年8月）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称医生态度好，查房较频繁。（反馈日期：2026年11月）",
+          "source": "maintainer-workbook"
+        },
+        {
+          "text": "有反馈称医生负责，可开分离转换性障碍诊断，需住院。（反馈日期：2026年8月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -608,14 +989,14 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "儿童青少年门诊可确诊，并建议转创伤门诊。（反馈月份 2026-04）\n\n可经远程咨询给出转换障碍的口头考虑。（反馈月份 2026-06）",
+      "evaluation": "有反馈称在该院儿童青少年门诊获得确诊，医生建议后续转创伤门诊。（反馈日期：2026年4月）\n\n有反馈称远程咨询可获得转换障碍的口头考虑。（反馈日期：2026年6月）",
       "evaluation_items": [
         {
-          "text": "儿童青少年门诊可确诊，并建议转创伤门诊。（反馈月份 2026-04）",
+          "text": "有反馈称在该院儿童青少年门诊获得确诊，医生建议后续转创伤门诊。（反馈日期：2026年4月）",
           "source": "maintainer-workbook"
         },
         {
-          "text": "可经远程咨询给出转换障碍的口头考虑。（反馈月份 2026-06）",
+          "text": "有反馈称远程咨询可获得转换障碍的口头考虑。（反馈日期：2026年6月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -631,10 +1012,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈认为该院诊断与用药方案同三甲医院差异较大、费用更高。（反馈月份 2026-05）",
+      "evaluation": "有反馈不建议该私立医院：诊断与用药方案和三甲医院差异较大，花费明显更高。（反馈日期：2026年5月）",
       "evaluation_items": [
         {
-          "text": "有反馈认为该院诊断与用药方案同三甲医院差异较大、费用更高。（反馈月份 2026-05）",
+          "text": "有反馈不建议该私立医院：诊断与用药方案和三甲医院差异较大，花费明显更高。（反馈日期：2026年5月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -683,10 +1064,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈称普通门诊对创伤相关问题讨论较少，医生建议考虑心理咨询门诊。该医生也在国际门诊出诊。（反馈月份 2026-11）",
+      "evaluation": "有反馈称该医生可看 CPTSD，但号源紧张，普通门诊难以深入，需挂国际门诊或心理咨询门诊；国际门诊约 1560 元，合作诊所初诊约 1000 元、含 6 次。（反馈日期：2026年11月）",
       "evaluation_items": [
         {
-          "text": "有反馈称普通门诊对创伤相关问题讨论较少，医生建议考虑心理咨询门诊。该医生也在国际门诊出诊。（反馈月份 2026-11）",
+          "text": "有反馈称该医生可看 CPTSD，但号源紧张，普通门诊难以深入，需挂国际门诊或心理咨询门诊；国际门诊约 1560 元，合作诊所初诊约 1000 元、含 6 次。（反馈日期：2026年11月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -729,6 +1110,50 @@
       "id": "kdocs-doctor-4f94deeea0f9",
       "name": "李可帅",
       "hospital_id": "kdocs-amap-b017900l12",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-0bd5df250c88",
+      "name": "王长虹",
+      "hospital_id": "kdocs-amap-b0ffhyofx6",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-910f3da5312d",
+      "name": "连楠",
+      "hospital_id": "kdocs-amap-b0173080hg",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-b0f2284a1a6e",
+      "name": "刘浩志",
+      "hospital_id": "kdocs-amap-b021b041f1",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-f5762519cff0",
+      "name": "焦志安",
+      "hospital_id": "kdocs-amap-b021301a4b",
       "department": "",
       "title": "",
       "credentials": [],
@@ -803,6 +1228,39 @@
       "official_sources": []
     },
     {
+      "id": "kdocs-doctor-4f7925c3dedf",
+      "name": "朱金富",
+      "hospital_id": "kdocs-amap-b0ffhyofx6",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-c5707e63a48e",
+      "name": "郝以辉",
+      "hospital_id": "kdocs-amap-b0173080hg",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-13257bb22f5b",
+      "name": "宋东峰",
+      "hospital_id": "kdocs-amap-b001d02481",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
       "id": "kdocs-doctor-1892357e4ecc",
       "name": "王化宁",
       "hospital_id": "kdocs-amap-b001d0208c",
@@ -825,6 +1283,28 @@
       "official_sources": []
     },
     {
+      "id": "kdocs-doctor-74ddfad2ddd4",
+      "name": "杨海晨",
+      "hospital_id": "kdocs-amap-b02f37veig",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-a61491035e9e",
+      "name": "赵敏",
+      "hospital_id": "kdocs-amap-b0ffj5cou2",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
       "id": "kdocs-doctor-00c1be0600d6",
       "name": "刘宇翱",
       "hospital_id": "kdocs-amap-b00140uljc",
@@ -836,8 +1316,63 @@
       "official_sources": []
     },
     {
+      "id": "kdocs-doctor-ef481cfa2b5c",
+      "name": "庄晖",
+      "hospital_id": "kdocs-amap-b00140uljc",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-11d8c45ca3e9",
+      "name": "乔宏",
+      "hospital_id": "kdocs-amap-b000a2ef2c",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-893a4a4c6ddc",
+      "name": "赵祖安",
+      "hospital_id": "kdocs-amap-b000a2ef2c",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
       "id": "kdocs-doctor-8ad0abf255b0",
       "name": "崔界峰",
+      "hospital_id": "kdocs-amap-b000a0989a",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-66647450707f",
+      "name": "凌笋昂",
+      "hospital_id": "kdocs-amap-b000a0989a",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-9fdd4f028753",
+      "name": "肖春玲",
       "hospital_id": "kdocs-amap-b000a0989a",
       "department": "",
       "title": "",
@@ -858,9 +1393,86 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-aa6b60bd6567",
+      "id": "kdocs-doctor-99ffb4b3cfac",
+      "name": "王永军",
+      "hospital_id": "kdocs-amap-b0fffe4ij0",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-d4b9cb526b6f",
+      "name": "孙霞",
+      "hospital_id": "kdocs-amap-b0fffe4ij0",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-52c8cf254191",
+      "name": "王洪娟",
+      "hospital_id": "pending-f71d006f4386",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-88a4b015e84f",
+      "name": "杜长军",
+      "hospital_id": "kdocs-amap-b0016050ff",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-0048fda0aa83",
       "name": "谢斌",
-      "hospital_id": "kdocs-amap-b0ffgzngk5",
+      "hospital_id": "kdocs-amap-b001536893",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-6a9a18f9e26a",
+      "name": "王彦凤",
+      "hospital_id": "kdocs-amap-b001536893",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-1f34acfda35b",
+      "name": "赵旭东",
+      "hospital_id": "kdocs-amap-b00155knmh",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-0629932f0bf2",
+      "name": "张露佳",
+      "hospital_id": "kdocs-amap-b00155knmh",
       "department": "",
       "title": "",
       "credentials": [],
@@ -871,6 +1483,69 @@
     {
       "id": "kdocs-doctor-e3a58ebbea84",
       "name": "张宁",
+      "hospital_id": "kdocs-amap-b00190b8c9",
+      "department": "心理科",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-2efda0b0fffe",
+      "name": "柯晓燕",
+      "hospital_id": "kdocs-amap-b00190b8c9",
+      "department": "心理科",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-fdc866f0257a",
+      "name": "陈一心",
+      "hospital_id": "kdocs-amap-b00190b8c9",
+      "department": "心理科",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-67dba9cdcbe7",
+      "name": "王纯",
+      "hospital_id": "kdocs-amap-b00190b8c9",
+      "department": "心理科",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称该医生可确诊 BPD，医院非药物治疗中心提供 DBT 团体技能项目。（反馈日期：2026年4月）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称该医生可确诊 BPD，医院非药物治疗中心提供 DBT 团体技能项目。（反馈日期：2026年4月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-810be7610188",
+      "name": "梅峰",
+      "hospital_id": "kdocs-amap-b00190b8c9",
+      "department": "心理科",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-6661dc4aafe9",
+      "name": "乔慧芬",
       "hospital_id": "kdocs-amap-b00190b8c9",
       "department": "",
       "title": "",
@@ -891,8 +1566,162 @@
       "official_sources": []
     },
     {
+      "id": "kdocs-doctor-b755c846e6b1",
+      "name": "毛洪京",
+      "hospital_id": "kdocs-amap-b023b02359",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-4d0853991fb9",
+      "name": "唐光政",
+      "hospital_id": "kdocs-amap-b023b02359",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-b3d91f03aed9",
+      "name": "叶敏捷",
+      "hospital_id": "kdocs-amap-b024103zqk",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-2907ee071c6f",
+      "name": "唐伟",
+      "hospital_id": "kdocs-amap-b024103zqk",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-4aef0be7b996",
+      "name": "陈巧珍",
+      "hospital_id": "kdocs-amap-b0ffg8hlts",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-910dfdc6fffa",
+      "name": "李侃",
+      "hospital_id": "kdocs-amap-b0ffm9idri",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-067fe0c15a1b",
+      "name": "王志强",
+      "hospital_id": "kdocs-amap-b0ffm9idri",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-32ae5e1e0915",
+      "name": "夏水银",
+      "hospital_id": "kdocs-amap-b0ffm9idri",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-6f5792347dfa",
+      "name": "范长发",
+      "hospital_id": "kdocs-amap-b0ffm9idri",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-0896fcab8408",
+      "name": "陈友妹",
+      "hospital_id": "kdocs-amap-b031702kil",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-41aa627023e9",
+      "name": "魏波",
+      "hospital_id": "kdocs-amap-b031702kil",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
       "id": "kdocs-doctor-79661e16a921",
       "name": "李莎莎",
+      "hospital_id": "kdocs-amap-b035301ev4",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-89856f696478",
+      "name": "周曹",
+      "hospital_id": "kdocs-amap-b035301ev4",
+      "department": "精神科",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-0ba10b638e46",
+      "name": "罗环跃",
+      "hospital_id": "kdocs-amap-b035301ev4",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-71e0f96d0e27",
+      "name": "赵雪",
       "hospital_id": "kdocs-amap-b035301ev4",
       "department": "",
       "title": "",
@@ -905,6 +1734,61 @@
       "id": "kdocs-doctor-b518110a98db",
       "name": "王艺明",
       "hospital_id": "kdocs-amap-b0ffg7aa3a",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-775494d62064",
+      "name": "曾艳玲",
+      "hospital_id": "kdocs-amap-b0mg4uy2vv",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-d0c0824cd5fb",
+      "name": "阮冶",
+      "hospital_id": "kdocs-amap-b0ffglld9y",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-15c6e31d984b",
+      "name": "姚坚",
+      "hospital_id": "kdocs-amap-b0ffglld9y",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-d22ae85baefd",
+      "name": "许秀峰",
+      "hospital_id": "kdocs-amap-b036702a3e",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-39f677bce87a",
+      "name": "白燕",
+      "hospital_id": "kdocs-amap-b036702a3e",
       "department": "",
       "title": "",
       "credentials": [],
@@ -935,9 +1819,53 @@
       "official_sources": []
     },
     {
+      "id": "kdocs-doctor-c04838338501",
+      "name": "谭樨",
+      "hospital_id": "kdocs-amap-b001c7v2mo",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-3d1614c5c6e2",
+      "name": "潘润德",
+      "hospital_id": "kdocs-amap-b030400b6d",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
       "id": "kdocs-doctor-2214cb9cd89b",
       "name": "陈春林",
       "hospital_id": "kdocs-amap-b0303054bl",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-fbb02eb04389",
+      "name": "李含秋",
+      "hospital_id": "kdocs-amap-b00140hu1b",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-169a5bafd870",
+      "name": "杨婵娟",
+      "hospital_id": "kdocs-amap-b00140hu1b",
       "department": "",
       "title": "",
       "credentials": [],
@@ -957,6 +1885,28 @@
       "official_sources": []
     },
     {
+      "id": "kdocs-doctor-91a56530422f",
+      "name": "郑会蓉",
+      "hospital_id": "kdocs-amap-b00140uerj",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-9006c05555e5",
+      "name": "关念红",
+      "hospital_id": "kdocs-amap-b0fff5uy3v",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
       "id": "kdocs-doctor-25e442cef049",
       "name": "高士元",
       "hospital_id": "kdocs-amap-b000a0989a",
@@ -966,10 +1916,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈可出书面分离转换性障碍诊断。（反馈月份 2026-11）",
+      "evaluation": "有反馈称获得分离转换性障碍的书面诊断。（反馈日期：2026年11月）",
       "evaluation_items": [
         {
-          "text": "有反馈可出书面分离转换性障碍诊断。（反馈月份 2026-11）",
+          "text": "有反馈称获得分离转换性障碍的书面诊断。（反馈日期：2026年11月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -996,10 +1946,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有个案反馈称，住院期间经专家会诊获得 DID 书面诊断，并听到对治疗方向的说明。也有反馈认可会诊及后续治疗方案。",
+      "evaluation": "有反馈称住院期间经两次专家会诊获得 DID 书面诊断，医生口头说明具体病情、治疗方向，并称症状都与创伤反应有关；临床工作者专业负责，治疗方案制定较好，能诊断也能治疗。（反馈日期：2026年10月）",
       "evaluation_items": [
         {
-          "text": "有个案反馈称，住院期间经专家会诊获得 DID 书面诊断，并听到对治疗方向的说明。也有反馈认可会诊及后续治疗方案。",
+          "text": "有反馈称住院期间经两次专家会诊获得 DID 书面诊断，医生口头说明具体病情、治疗方向，并称症状都与创伤反应有关；临床工作者专业负责，治疗方案制定较好，能诊断也能治疗。（反馈日期：2026年10月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -1015,14 +1965,44 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "以口头诊断为主；有反馈可给手写分离转换性障碍诊断。（反馈月份 2026-09）",
+      "evaluation": "有反馈称获得口头诊断，并拿到手写的分离转换性障碍诊断。（反馈日期：2026年9月）",
       "evaluation_items": [
         {
-          "text": "以口头诊断为主；有反馈可给手写分离转换性障碍诊断。（反馈月份 2026-09）",
+          "text": "有反馈称获得口头诊断，并拿到手写的分离转换性障碍诊断。（反馈日期：2026年9月）",
           "source": "maintainer-workbook"
         }
       ],
       "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-e012ba7761ce",
+      "name": "李茜",
+      "hospital_id": "kdocs-amap-b000a2ef2c",
+      "department": "综合二科/特需门诊",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称住院时确诊多重人格障碍。（反馈日期：2026年11月）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称住院时确诊多重人格障碍。（反馈日期：2026年11月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-cf055a915123",
+      "name": "张喜梅",
+      "hospital_id": "kdocs-amap-b000a2ef2c",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
     },
     {
       "id": "kdocs-doctor-bb80cb8a02cd",
@@ -1047,6 +2027,25 @@
       "official_sources": []
     },
     {
+      "id": "kdocs-doctor-3023ea8e84eb",
+      "name": "周珍",
+      "hospital_id": "pending-f71d006f4386",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称三位就诊者中有一位反映该医生倾向把 DID 与应激障碍称为癔症、耐心不足，另外两位未提及此情况。（反馈日期：2026年11月）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称三位就诊者中有一位反映该医生倾向把 DID 与应激障碍称为癔症、耐心不足，另外两位未提及此情况。（反馈日期：2026年11月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
       "id": "kdocs-doctor-c73f5d1076eb",
       "name": "周平",
       "hospital_id": "kdocs-amap-b001d0208c",
@@ -1056,10 +2055,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "可出书面分离转换障碍诊断；门诊不诊断多重人格障碍，需住院。（反馈月份 2026-04、2026-10）",
+      "evaluation": "有反馈称获得分离转换障碍的书面诊断；门诊不能下多重人格障碍诊断，需住院。（反馈日期：2026年4月、2026年10月）",
       "evaluation_items": [
         {
-          "text": "可出书面分离转换障碍诊断；门诊不诊断多重人格障碍，需住院。（反馈月份 2026-04、2026-10）",
+          "text": "有反馈称获得分离转换障碍的书面诊断；门诊不能下多重人格障碍诊断，需住院。（反馈日期：2026年4月、2026年10月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -1075,10 +2074,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "可开疑似分离性转换障碍；不同医生写法不一，有医生仅在描述中写疑似多重人格。（反馈月份 2026-04）",
+      "evaluation": "有反馈称该院可开具疑似分离性转换障碍的诊断，不同医生写法不一，部分仅在描述中写疑似多重人格。（反馈日期：2026年4月）",
       "evaluation_items": [
         {
-          "text": "可开疑似分离性转换障碍；不同医生写法不一，有医生仅在描述中写疑似多重人格。（反馈月份 2026-04）",
+          "text": "有反馈称该院可开具疑似分离性转换障碍的诊断，不同医生写法不一，部分仅在描述中写疑似多重人格。（反馈日期：2026年4月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -1094,10 +2093,29 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈称获得多重人格障碍书面诊断。（反馈月份 2026-04）",
+      "evaluation": "有反馈称获得多重人格障碍的书面诊断。（反馈日期：2026年4月）",
       "evaluation_items": [
         {
-          "text": "有反馈称获得多重人格障碍书面诊断。（反馈月份 2026-04）",
+          "text": "有反馈称获得多重人格障碍的书面诊断。（反馈日期：2026年4月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-66fba15ffca7",
+      "name": "姜爽",
+      "hospital_id": "kdocs-amap-b001802fb0",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称获得多重人格障碍的书面诊断。（反馈日期：2026年4月）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称获得多重人格障碍的书面诊断。（反馈日期：2026年4月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -1113,10 +2131,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "可诊断多重人格障碍，但需住院。（反馈月份 2026-11）",
+      "evaluation": "有反馈称可诊断多重人格障碍，但需住院。（反馈日期：2026年11月）",
       "evaluation_items": [
         {
-          "text": "可诊断多重人格障碍，但需住院。（反馈月份 2026-11）",
+          "text": "有反馈称可诊断多重人格障碍，但需住院。（反馈日期：2026年11月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -1156,6 +2174,17 @@
       "official_sources": []
     },
     {
+      "id": "kdocs-doctor-a50943f2f47b",
+      "name": "王双",
+      "hospital_id": "kdocs-amap-b01cb00xzt",
+      "department": "精神科",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
       "id": "kdocs-doctor-fdeef33f78ee",
       "name": "陈琼琼",
       "hospital_id": "kdocs-amap-b03a30apul",
@@ -1165,10 +2194,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "态度好，可给出多重人格障碍诊断；未成年患者初诊可独自就诊、复诊需家长陪同；对跨性别就诊者友好，会协助与家长沟通；需挂特需门诊。（反馈月份 2026-08、2026-09）",
+      "evaluation": "有反馈称该医生开具多重人格障碍诊断，未成年人初诊可自行就诊、复诊需监护人陪同；无需观察到人格转换即可诊断，对跨性别就诊者友好，会协助沟通；需挂特需号，约 200 元。也有反馈认为其面对就诊者提及其他医生时态度不佳，且不接诊 ADHD 与 ASD。（反馈日期：2026年8月、2026年9月）",
       "evaluation_items": [
         {
-          "text": "态度好，可给出多重人格障碍诊断；未成年患者初诊可独自就诊、复诊需家长陪同；对跨性别就诊者友好，会协助与家长沟通；需挂特需门诊。（反馈月份 2026-08、2026-09）",
+          "text": "有反馈称该医生开具多重人格障碍诊断，未成年人初诊可自行就诊、复诊需监护人陪同；无需观察到人格转换即可诊断，对跨性别就诊者友好，会协助沟通；需挂特需号，约 200 元。也有反馈认为其面对就诊者提及其他医生时态度不佳，且不接诊 ADHD 与 ASD。（反馈日期：2026年8月、2026年9月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -1183,50 +2212,58 @@
       "credentials": [],
       "profile_urls": [],
       "specialties": [],
-      "official_sources": []
+      "official_sources": [],
+      "evaluation": "有反馈称可开具多重人格障碍的书面诊断。（反馈日期：2026年9月）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称可开具多重人格障碍的书面诊断。（反馈日期：2026年9月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
     },
     {
-      "id": "kdocs-doctor-06fe8d366cab",
+      "id": "kdocs-doctor-39b3bb6bf5e6",
       "name": "仇剑崟",
-      "hospital_id": "kdocs-amap-b0ffgzngk5",
+      "hospital_id": "kdocs-amap-b001536893",
       "department": "心理咨询特需门诊1",
       "title": "",
       "credentials": [],
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "多人反馈可出书面分离转换性障碍诊断；可能倾向保护性诊断，即使多次复诊仍沿用初诊结论。（反馈月份 2026-11）",
+      "evaluation": "多人反馈获得分离转换性障碍的书面诊断；有反馈称该医生可能倾向开具保护性诊断，DID 就诊者多次复诊仍维持该诊断。（反馈日期：2026年11月）",
       "evaluation_items": [
         {
-          "text": "多人反馈可出书面分离转换性障碍诊断；可能倾向保护性诊断，即使多次复诊仍沿用初诊结论。（反馈月份 2026-11）",
+          "text": "多人反馈获得分离转换性障碍的书面诊断；有反馈称该医生可能倾向开具保护性诊断，DID 就诊者多次复诊仍维持该诊断。（反馈日期：2026年11月）",
           "source": "maintainer-workbook"
         }
       ],
       "evaluation_echoes_report": true
     },
     {
-      "id": "kdocs-doctor-1a746e71d8d2",
+      "id": "kdocs-doctor-e241a88a05c1",
       "name": "马华舰",
-      "hospital_id": "kdocs-amap-b0ffgzngk5",
+      "hospital_id": "kdocs-amap-b001536893",
       "department": "心理咨询门诊、睡眠障碍门诊",
       "title": "",
       "credentials": [],
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "对多重人格的判断标准较严格；从事解离相关研究，态度耐心，会承认症状但以调药、量表和检查为主，并转介其他医生；可口头诊断分离性转换障碍。（反馈月份 2026-09、2026-11）",
+      "evaluation": "有反馈称该医生认为「多重人格不会知晓其他人格存在」，据此否定诊断；也有反馈称其耐心、正在做 DID 相关研究，会承认症状，但解离障碍只能加药、做量表和脑电图，随后转介其他医生，并口头诊断分离性转换障碍。（反馈日期：2026年9月、2026年11月）",
       "evaluation_items": [
         {
-          "text": "对多重人格的判断标准较严格；从事解离相关研究，态度耐心，会承认症状但以调药、量表和检查为主，并转介其他医生；可口头诊断分离性转换障碍。（反馈月份 2026-09、2026-11）",
+          "text": "有反馈称该医生认为「多重人格不会知晓其他人格存在」，据此否定诊断；也有反馈称其耐心、正在做 DID 相关研究，会承认症状，但解离障碍只能加药、做量表和脑电图，随后转介其他医生，并口头诊断分离性转换障碍。（反馈日期：2026年9月、2026年11月）",
           "source": "maintainer-workbook"
         }
       ],
       "evaluation_echoes_report": true
     },
     {
-      "id": "kdocs-doctor-68bae7affa32",
+      "id": "kdocs-doctor-4754e69c0ef1",
       "name": "肖泽萍",
-      "hospital_id": "kdocs-amap-b0ffgzngk5",
+      "hospital_id": "kdocs-amap-b001536893",
       "department": "心理咨询科",
       "title": "",
       "credentials": [],
@@ -1235,9 +2272,9 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-ec0b460e0fda",
+      "id": "kdocs-doctor-47e0dd0335da",
       "name": "杨晓敏",
-      "hospital_id": "kdocs-amap-b0ffgzngk5",
+      "hospital_id": "kdocs-amap-b001536893",
       "department": "精神科",
       "title": "",
       "credentials": [],
@@ -1246,9 +2283,9 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-fc781e0c0f88",
+      "id": "kdocs-doctor-26a49e421be8",
       "name": "蒋文晖",
-      "hospital_id": "kdocs-amap-b0ffgzngk5",
+      "hospital_id": "kdocs-amap-b001536893",
       "department": "心理咨询门诊、心理咨询特需门诊1",
       "title": "",
       "credentials": [],
@@ -1257,10 +2294,32 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-81dc41108a04",
+      "id": "kdocs-doctor-4d8f4260db03",
       "name": "苏珊珊",
-      "hospital_id": "kdocs-amap-b0ffgzngk5",
+      "hospital_id": "kdocs-amap-b001536893",
       "department": "心理咨询门诊、心理咨询特需特需2",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-5e55cf9f07f2",
+      "name": "吴海波",
+      "hospital_id": "kdocs-amap-b00140hu1b",
+      "department": "精神科",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-4a428d946b71",
+      "name": "余国汉",
+      "hospital_id": "kdocs-amap-b00140hu1b",
+      "department": "",
       "title": "",
       "credentials": [],
       "profile_urls": [],
@@ -1279,6 +2338,55 @@
       "official_sources": []
     },
     {
+      "id": "kdocs-doctor-c6a3c46b5134",
+      "name": "贾艳滨",
+      "hospital_id": "kdocs-amap-b0ffgsrr97",
+      "department": "精神医学科",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-f53031a7d3a9",
+      "name": "王春理",
+      "hospital_id": "kdocs-amap-b0fffgtr83",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称该医生温和耐心，经过较长时间评估并观察到人格切换后，开具多重人格障碍的书面诊断；儿童就诊者较多，增城院区号源较好挂，珠江新城院区需提前约两周。（反馈日期：2026年11月）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称该医生温和耐心，经过较长时间评估并观察到人格切换后，开具多重人格障碍的书面诊断；儿童就诊者较多，增城院区号源较好挂，珠江新城院区需提前约两周。（反馈日期：2026年11月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-9354f9176746",
+      "name": "张晓阳",
+      "hospital_id": "kdocs-amap-b025003yih",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称该医生只看 DID，除院内门诊外还有私人心理咨询；态度好，会根据反馈调整沟通方式。也有反馈对其可靠性持否定态度。（反馈日期：2026年10月）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称该医生只看 DID，除院内门诊外还有私人心理咨询；态度好，会根据反馈调整沟通方式。也有反馈对其可靠性持否定态度。（反馈日期：2026年10月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
       "id": "kdocs-doctor-541874b914ce",
       "name": "郑重 团队",
       "hospital_id": "kdocs-amap-b0ffliuheg",
@@ -1288,18 +2396,22 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈称医生可口头说明转换障碍。另有反馈称医生结合问诊和问卷评估，治疗建议偏向认知行为训练。（后者反馈月份 2026-09）\n\n有反馈可诊断BPD与NPD。\n\n有反馈可诊断BPD与NPD。（反馈月份 2026-05）",
+      "evaluation": "有反馈称另一家医院的医生可口头确诊转换障碍（FND）；在该院则被判断为解离症，多重人格不确定。（反馈日期：2026年5月）\n\n有反馈称该医生对创伤方向有一定了解，可做两份问卷（约 100 元），根据表现与量表给出慢性创伤应激的口头诊断；治疗倾向 CBT 认知训练，院内单次约 400 元，网络课程五个月约 2000 元。（反馈日期：2026年9月）\n\n有反馈称获得 BPD/NPD 诊断。\n\n有反馈称获得 BPD/NPD 诊断。（反馈日期：2026年5月）",
       "evaluation_items": [
         {
-          "text": "有反馈称医生可口头说明转换障碍。另有反馈称医生结合问诊和问卷评估，治疗建议偏向认知行为训练。（后者反馈月份 2026-09）",
+          "text": "有反馈称另一家医院的医生可口头确诊转换障碍（FND）；在该院则被判断为解离症，多重人格不确定。（反馈日期：2026年5月）",
           "source": "maintainer-workbook"
         },
         {
-          "text": "有反馈可诊断BPD与NPD。",
+          "text": "有反馈称该医生对创伤方向有一定了解，可做两份问卷（约 100 元），根据表现与量表给出慢性创伤应激的口头诊断；治疗倾向 CBT 认知训练，院内单次约 400 元，网络课程五个月约 2000 元。（反馈日期：2026年9月）",
           "source": "maintainer-workbook"
         },
         {
-          "text": "有反馈可诊断BPD与NPD。（反馈月份 2026-05）",
+          "text": "有反馈称获得 BPD/NPD 诊断。",
+          "source": "maintainer-workbook"
+        },
+        {
+          "text": "有反馈称获得 BPD/NPD 诊断。（反馈日期：2026年5月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -1315,10 +2427,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈可出书面多重人格障碍诊断。（反馈月份 2026-04）",
+      "evaluation": "有反馈称获得多重人格障碍的书面诊断。（反馈日期：2026年4月）",
       "evaluation_items": [
         {
-          "text": "有反馈可出书面多重人格障碍诊断。（反馈月份 2026-04）",
+          "text": "有反馈称获得多重人格障碍的书面诊断。（反馈日期：2026年4月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -1334,10 +2446,29 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈可出书面多重人格障碍诊断。（反馈月份 2026-04）",
+      "evaluation": "有反馈称获得多重人格障碍的书面诊断。（反馈日期：2026年4月）",
       "evaluation_items": [
         {
-          "text": "有反馈可出书面多重人格障碍诊断。（反馈月份 2026-04）",
+          "text": "有反馈称获得多重人格障碍的书面诊断。（反馈日期：2026年4月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-552f6cdd2427",
+      "name": "李云歌",
+      "hospital_id": "kdocs-amap-b001c7v2mo",
+      "department": "临床心理科／心身医学门诊",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称获得分离转换性障碍的书面诊断。（反馈日期：2026年4月）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称获得分离转换性障碍的书面诊断。（反馈日期：2026年4月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -1353,10 +2484,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "已变更执业机构；有反馈认为沟通以开检查为主、较少回应情绪，就诊体验不佳。（反馈月份 2026-08）",
+      "evaluation": "有反馈称该医生已被其他医院聘走；就诊时未充分回应情绪、持续自述并安排检查，导致症状发作；接诊医院精神科管理混乱、体验较差。（反馈日期：2026年8月）",
       "evaluation_items": [
         {
-          "text": "已变更执业机构；有反馈认为沟通以开检查为主、较少回应情绪，就诊体验不佳。（反馈月份 2026-08）",
+          "text": "有反馈称该医生已被其他医院聘走；就诊时未充分回应情绪、持续自述并安排检查，导致症状发作；接诊医院精神科管理混乱、体验较差。（反馈日期：2026年8月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -1383,10 +2514,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "多人反馈可出书面现实解体-人格解体诊断。",
+      "evaluation": "多人反馈获得现实解体-人格解体诊断的书面诊断。",
       "evaluation_items": [
         {
-          "text": "多人反馈可出书面现实解体-人格解体诊断。",
+          "text": "多人反馈获得现实解体-人格解体诊断的书面诊断。",
           "source": "maintainer-workbook"
         }
       ],
@@ -1402,10 +2533,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈可出书面人格解体-现实解体综合征诊断。",
+      "evaluation": "有反馈称获得人格解体-现实解体综合征的书面诊断。",
       "evaluation_items": [
         {
-          "text": "有反馈可出书面人格解体-现实解体综合征诊断。",
+          "text": "有反馈称获得人格解体-现实解体综合征的书面诊断。",
           "source": "maintainer-workbook"
         }
       ],
@@ -1432,10 +2563,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "反馈不一：有反馈首诊给出疑诊分离转换性障碍并安排检查，未开药；也有反馈认为评估简略、直接沿用既往结论。（反馈月份 2026-05）",
+      "evaluation": "有反馈称初诊获得疑诊分离转换性障碍的诊断，完成三项检查共约 600 元；因状态较好未开药，医生建议有变化再复诊。也有反馈认为其问诊敷衍，未做检查即排除 DID 与 PTSD，仅按既有双相病历处理。（反馈日期：2026年5月）",
       "evaluation_items": [
         {
-          "text": "反馈不一：有反馈首诊给出疑诊分离转换性障碍并安排检查，未开药；也有反馈认为评估简略、直接沿用既往结论。（反馈月份 2026-05）",
+          "text": "有反馈称初诊获得疑诊分离转换性障碍的诊断，完成三项检查共约 600 元；因状态较好未开药，医生建议有变化再复诊。也有反馈认为其问诊敷衍，未做检查即排除 DID 与 PTSD，仅按既有双相病历处理。（反馈日期：2026年5月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -1451,10 +2582,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈称在江西省精神卫生中心青山湖院区获得分离转换性障碍诊断。青云谱院区的诊断情况未获确认。（反馈月份 2026-06）",
+      "evaluation": "有反馈称该院区可开分离转换性障碍诊断，复诊时获得；另一院区能否确诊不确定，但有主任对解离方向较了解。（反馈日期：2026年6月）",
       "evaluation_items": [
         {
-          "text": "有反馈称在江西省精神卫生中心青山湖院区获得分离转换性障碍诊断。青云谱院区的诊断情况未获确认。（反馈月份 2026-06）",
+          "text": "有反馈称该院区可开分离转换性障碍诊断，复诊时获得；另一院区能否确诊不确定，但有主任对解离方向较了解。（反馈日期：2026年6月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -1470,10 +2601,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈可开分离转换性障碍书面诊断。（反馈月份 2026-11）",
+      "evaluation": "有反馈称可开分离转换性障碍的书面诊断。（反馈日期：2026年11月）",
       "evaluation_items": [
         {
-          "text": "有反馈可开分离转换性障碍书面诊断。（反馈月份 2026-11）",
+          "text": "有反馈称可开分离转换性障碍的书面诊断。（反馈日期：2026年11月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -1491,15 +2622,23 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-99ffb4b3cfac",
-      "name": "王永军",
-      "hospital_id": "kdocs-amap-b0fffe4ij0",
-      "department": "",
+      "id": "kdocs-doctor-481678654855",
+      "name": "覃青",
+      "hospital_id": "kdocs-amap-b035300vc0",
+      "department": "心理科",
       "title": "",
       "credentials": [],
       "profile_urls": [],
       "specialties": [],
-      "official_sources": []
+      "official_sources": [],
+      "evaluation": "有反馈称获得分离转换障碍的书面诊断。（反馈日期：2026年4月）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称获得分离转换障碍的书面诊断。（反馈日期：2026年4月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
     },
     {
       "id": "kdocs-doctor-cd8cee737672",
@@ -1513,9 +2652,229 @@
       "official_sources": []
     },
     {
+      "id": "kdocs-doctor-e6eaa1dc3d3b",
+      "name": "康传媛",
+      "hospital_id": "kdocs-amap-b00155knmh",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-ef2be4d6eca0",
+      "name": "金文岚",
+      "hospital_id": "kdocs-amap-b00155kbtt",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-8299087e5140",
+      "name": "陈远岭",
+      "hospital_id": "kdocs-amap-b024103zqk",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-065e0e3d91c1",
+      "name": "王美珍",
+      "hospital_id": "kdocs-amap-b0ffm9idri",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-41c700e4e8ed",
+      "name": "赵静洁",
+      "hospital_id": "kdocs-amap-b035301ev4",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-11d77eabeef4",
+      "name": "马占强",
+      "hospital_id": "kdocs-amap-b035301ev4",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-243ad4cf456c",
+      "name": "佘继祥",
+      "hospital_id": "kdocs-amap-b0ffglld9y",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-27bb06698a40",
+      "name": "王淑行",
+      "hospital_id": "kdocs-amap-b0ffglld9y",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-ac9d89a8c0a9",
+      "name": "李静",
+      "hospital_id": "kdocs-amap-b001c8vg35",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-8938ab208854",
+      "name": "唐向东",
+      "hospital_id": "kdocs-amap-b001c8vg35",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-953ddc1474ee",
+      "name": "姚刚",
+      "hospital_id": "kdocs-amap-b001c7v2mo",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-6d3d75f15d3d",
+      "name": "李忠祥",
+      "hospital_id": "kdocs-amap-b0ffjaykfh",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-8e89e751dbb5",
+      "name": "李静",
+      "hospital_id": "kdocs-amap-b0ffjaykfh",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-6392514d8da2",
+      "name": "️潘丽妹",
+      "hospital_id": "kdocs-amap-b030400b6d",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-1adfb9621b27",
+      "name": "️伍光辉",
+      "hospital_id": "kdocs-amap-b030400b6d",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-2fa4a7351f87",
+      "name": "黄承繁",
+      "hospital_id": "kdocs-amap-b030400b6d",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-58df4ca7d84b",
+      "name": "刘顺发",
+      "hospital_id": "kdocs-amap-b030400b6d",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-8092790e875b",
+      "name": "胡文生",
+      "hospital_id": "kdocs-amap-b00140hu1b",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
       "id": "kdocs-doctor-71a67e026a0f",
       "name": "郑先振",
       "hospital_id": "kdocs-amap-b00140uerj",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-a0d306ce802c",
+      "name": "张晋碚",
+      "hospital_id": "kdocs-amap-b0fff5uy3v",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-cd99d608f937",
+      "name": "陶炯",
+      "hospital_id": "kdocs-amap-b0fff5uy3v",
       "department": "",
       "title": "",
       "credentials": [],
@@ -1544,14 +2903,77 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈认为其回避解离话题、未听完病史即判断创伤程度不足，并复述就诊者自评。",
+      "evaluation": "有反馈称该医生回避解离相关问题，未听完病史即断言创伤不够严重，仅复述就诊者自评。",
       "evaluation_items": [
         {
-          "text": "有反馈认为其回避解离话题、未听完病史即判断创伤程度不足，并复述就诊者自评。",
+          "text": "有反馈称该医生回避解离相关问题，未听完病史即断言创伤不够严重，仅复述就诊者自评。",
           "source": "maintainer-workbook"
         }
       ],
       "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-539982389eb2",
+      "name": "西英俊",
+      "hospital_id": "kdocs-amap-b000a2ef2c",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称其用药一个多月后症状好转；也有反馈认为其不处理创伤经历、只按双相治疗，不提供心理咨询。（反馈日期：2026年4月、2026年6月）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称其用药一个多月后症状好转；也有反馈认为其不处理创伤经历、只按双相治疗，不提供心理咨询。（反馈日期：2026年4月、2026年6月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-7897e34b4751",
+      "name": "刘靖",
+      "hospital_id": "kdocs-amap-b000a2ef2c",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-3e112fef2030",
+      "name": "王向群",
+      "hospital_id": "kdocs-amap-b000a2ef2c",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-6784e7fa3899",
+      "name": "唐宏宇",
+      "hospital_id": "kdocs-amap-b000a2ef2c",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-634d1d52e1e4",
+      "name": "于欣",
+      "hospital_id": "kdocs-amap-b000a2ef2c",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
     },
     {
       "id": "kdocs-doctor-18f2b660c911",
@@ -1678,6 +3100,28 @@
       "id": "kdocs-doctor-969a0b99224e",
       "name": "王学义",
       "hospital_id": "kdocs-amap-b0jb31htj6",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-145d9c1017ac",
+      "name": "乔东东",
+      "hospital_id": "kdocs-amap-b02140828v",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-0d2691cdc36d",
+      "name": "曾波涛",
+      "hospital_id": "kdocs-amap-b02140828v",
       "department": "",
       "title": "",
       "credentials": [],
@@ -1895,45 +3339,46 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-91c5c255ce65",
+      "id": "kdocs-doctor-54875afb7aa9",
       "name": "专家会诊",
-      "hospital_id": "kdocs-amap-b0ffgzngk5",
+      "hospital_id": "kdocs-amap-b001536893",
       "department": "",
       "title": "",
       "credentials": [],
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈可诊断BPD、NPD与ASPD。",
+      "evaluation": "有反馈称获得 BPD/NPD/ASPD 诊断。",
       "evaluation_items": [
         {
-          "text": "有反馈可诊断BPD、NPD与ASPD。",
+          "text": "有反馈称获得 BPD/NPD/ASPD 诊断。",
           "source": "maintainer-workbook"
         }
-      ]
+      ],
+      "evaluation_echoes_report": true
     },
     {
-      "id": "kdocs-doctor-48b07fd7dd4e",
+      "id": "kdocs-doctor-5914d822e514",
       "name": "黄佳团队",
-      "hospital_id": "kdocs-amap-b0ffgzngk5",
+      "hospital_id": "kdocs-amap-b001536893",
       "department": "",
       "title": "",
       "credentials": [],
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈住院期间可诊断BPD。",
+      "evaluation": "有反馈称住院期间获得 BPD 诊断。",
       "evaluation_items": [
         {
-          "text": "有反馈住院期间可诊断BPD。",
+          "text": "有反馈称住院期间获得 BPD 诊断。",
           "source": "maintainer-workbook"
         }
       ]
     },
     {
-      "id": "kdocs-doctor-e61a157d9fb9",
+      "id": "kdocs-doctor-0e739e439c74",
       "name": "徐一峰",
-      "hospital_id": "kdocs-amap-b0ffgzngk5",
+      "hospital_id": "kdocs-amap-b001536893",
       "department": "",
       "title": "",
       "credentials": [],
@@ -1942,9 +3387,9 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-7ce9043baa38",
+      "id": "kdocs-doctor-56d9fe721dd8",
       "name": "王继军",
-      "hospital_id": "kdocs-amap-b0ffgzngk5",
+      "hospital_id": "kdocs-amap-b001536893",
       "department": "",
       "title": "",
       "credentials": [],
@@ -1953,9 +3398,9 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-8649f753e369",
+      "id": "kdocs-doctor-2908943b8054",
       "name": "张海音",
-      "hospital_id": "kdocs-amap-b0ffgzngk5",
+      "hospital_id": "kdocs-amap-b001536893",
       "department": "临床心理科",
       "title": "",
       "credentials": [],
@@ -1964,9 +3409,9 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-fc035197a6f6",
+      "id": "kdocs-doctor-6dc70628168a",
       "name": "陈钰",
-      "hospital_id": "kdocs-amap-b0ffgzngk5",
+      "hospital_id": "kdocs-amap-b001536893",
       "department": "临床心理科",
       "title": "",
       "credentials": [],
@@ -1975,33 +3420,15 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-63e989dc1654",
+      "id": "kdocs-doctor-488fc89121e2",
       "name": "杜亚松",
-      "hospital_id": "kdocs-amap-b0ffgzngk5",
+      "hospital_id": "kdocs-amap-b001536893",
       "department": "儿少精神科",
       "title": "",
       "credentials": [],
       "profile_urls": [],
       "specialties": [],
       "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-d563fd2848d4",
-      "name": "Herda",
-      "hospital_id": "kdocs-amap-b0fflch87i",
-      "department": "",
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": [],
-      "evaluation": "有反馈可诊断BPD。",
-      "evaluation_items": [
-        {
-          "text": "有反馈可诊断BPD。",
-          "source": "maintainer-workbook"
-        }
-      ]
     },
     {
       "id": "kdocs-doctor-be2ae6c78893",
@@ -2123,10 +3550,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈认为其倾向按焦虑抑郁处理躯体症状，用药后症状加重。",
+      "evaluation": "有反馈认为其把躯体症状按焦虑抑郁处理，用药后症状发作。",
       "evaluation_items": [
         {
-          "text": "有反馈认为其倾向按焦虑抑郁处理躯体症状，用药后症状加重。",
+          "text": "有反馈认为其把躯体症状按焦虑抑郁处理，用药后症状发作。",
           "source": "maintainer-workbook"
         }
       ],
@@ -2169,17 +3596,6 @@
       "id": "kdocs-doctor-f444d3a6824b",
       "name": "许明智",
       "hospital_id": "kdocs-amap-b00140w7rp",
-      "department": "",
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-a0d306ce802c",
-      "name": "张晋碚",
-      "hospital_id": "kdocs-amap-b0fff5uy3v",
       "department": "",
       "title": "",
       "credentials": [],
@@ -2263,10 +3679,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈态度好、有耐心。（反馈月份 2026-05）",
+      "evaluation": "有反馈称医生态度好、有耐心。（反馈日期：2026年5月）",
       "evaluation_items": [
         {
-          "text": "有反馈态度好、有耐心。（反馈月份 2026-05）",
+          "text": "有反馈称医生态度好、有耐心。（反馈日期：2026年5月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -2315,44 +3731,14 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "可诊断BPD；心理咨询费用较高。（反馈月份 2026-04）",
+      "evaluation": "有反馈称获得 BPD 诊断，挂号约 1000 元的心理咨询。（反馈日期：2026年4月）",
       "evaluation_items": [
         {
-          "text": "可诊断BPD；心理咨询费用较高。（反馈月份 2026-04）",
+          "text": "有反馈称获得 BPD 诊断，挂号约 1000 元的心理咨询。（反馈日期：2026年4月）",
           "source": "maintainer-workbook"
         }
       ],
       "evaluation_echoes_report": true
-    },
-    {
-      "id": "kdocs-doctor-67dba9cdcbe7",
-      "name": "王纯",
-      "hospital_id": "kdocs-amap-b00190b8c9",
-      "department": "",
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": [],
-      "evaluation": "可诊断BPD；院内非药物治疗中心提供DBT团体技能项目。（反馈月份 2026-04）",
-      "evaluation_items": [
-        {
-          "text": "可诊断BPD；院内非药物治疗中心提供DBT团体技能项目。（反馈月份 2026-04）",
-          "source": "maintainer-workbook"
-        }
-      ],
-      "evaluation_echoes_report": true
-    },
-    {
-      "id": "kdocs-doctor-1e390c63ab01",
-      "name": "罗国帅",
-      "hospital_id": "kdocs-amap-b0ffi2en48",
-      "department": "",
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
     },
     {
       "id": "kdocs-doctor-f52b556bd562",
@@ -2375,10 +3761,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈可诊断BPD。",
+      "evaluation": "有反馈称获得 BPD 诊断。",
       "evaluation_items": [
         {
-          "text": "有反馈可诊断BPD。",
+          "text": "有反馈称获得 BPD 诊断。",
           "source": "maintainer-workbook"
         }
       ]
@@ -2415,10 +3801,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "人格障碍方向经验较多，诊断较直接；沟通简短，有反馈认为回应含糊、后续追问未获回复。（反馈月份 2026-09、2026-10）",
+      "evaluation": "有反馈称获得 NPD/ASPD/PPD 诊断；该医生在人格障碍方向经验较多，能给诊断时会直接给出，口音较重。也有反馈认为其回应含糊，反问后未再回复。（反馈日期：2026年9月、2026年10月）",
       "evaluation_items": [
         {
-          "text": "人格障碍方向经验较多，诊断较直接；沟通简短，有反馈认为回应含糊、后续追问未获回复。（反馈月份 2026-09、2026-10）",
+          "text": "有反馈称获得 NPD/ASPD/PPD 诊断；该医生在人格障碍方向经验较多，能给诊断时会直接给出，口音较重。也有反馈认为其回应含糊，反问后未再回复。（反馈日期：2026年9月、2026年10月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -2456,10 +3842,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "可口头诊断边缘型人格障碍，药物调整效果较好；心理治疗费用较高。（反馈月份 2026-10）",
+      "evaluation": "有反馈称心理治疗约 400 元一次，可口头诊断边缘型人格障碍，药物调整有效。（反馈日期：2026年10月）",
       "evaluation_items": [
         {
-          "text": "可口头诊断边缘型人格障碍，药物调整效果较好；心理治疗费用较高。（反馈月份 2026-10）",
+          "text": "有反馈称心理治疗约 400 元一次，可口头诊断边缘型人格障碍，药物调整有效。（反馈日期：2026年10月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -2470,17 +3856,6 @@
       "name": "向慧",
       "hospital_id": "kdocs-amap-b035300vc0",
       "department": "心理科",
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-89856f696478",
-      "name": "周曹",
-      "hospital_id": "kdocs-amap-b035301ev4",
-      "department": "精神科",
       "title": "",
       "credentials": [],
       "profile_urls": [],
@@ -2574,10 +3949,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈可诊断BPD。（反馈月份 2026-04）",
+      "evaluation": "有反馈称获得 BPD 诊断。（反馈日期：2026年4月）",
       "evaluation_items": [
         {
-          "text": "有反馈可诊断BPD。（反馈月份 2026-04）",
+          "text": "有反馈称获得 BPD 诊断。（反馈日期：2026年4月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -2593,14 +3968,25 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "可口头提示BPD特征，但不提供书面诊断，建议以心理治疗为主。",
+      "evaluation": "有反馈称获得 BPD 诊断；该医生会口头提示符合 BPD 特征，但不给书面诊断，建议以心理治疗为主。",
       "evaluation_items": [
         {
-          "text": "可口头提示BPD特征，但不提供书面诊断，建议以心理治疗为主。",
+          "text": "有反馈称获得 BPD 诊断；该医生会口头提示符合 BPD 特征，但不给书面诊断，建议以心理治疗为主。",
           "source": "maintainer-workbook"
         }
       ],
       "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-945734b40ed0",
+      "name": "耿婷",
+      "hospital_id": "kdocs-amap-b001c7uu27",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
     },
     {
       "id": "kdocs-doctor-1733207720f0",
@@ -2617,6 +4003,80 @@
       "id": "kdocs-doctor-a9539b94bbf5",
       "name": "李江波",
       "hospital_id": "kdocs-amap-b0ib2l08gg",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-409f559195c6",
+      "name": "胡玉凤",
+      "hospital_id": "kdocs-amap-b001c7v2mo",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": [],
+      "evaluation": "有反馈称数年前在该医生处确诊 BPD。（反馈日期：2026年5月）",
+      "evaluation_items": [
+        {
+          "text": "有反馈称数年前在该医生处确诊 BPD。（反馈日期：2026年5月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
+    },
+    {
+      "id": "kdocs-doctor-835a4d35d12c",
+      "name": "马敏",
+      "hospital_id": "kdocs-amap-b001c7v2mo",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-961febc2c15e",
+      "name": "晏铁峻",
+      "hospital_id": "kdocs-amap-b001c7v2mo",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-55e53fc46031",
+      "name": "方玫",
+      "hospital_id": "kdocs-amap-b001c7v2mo",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-db9618094dfa",
+      "name": "彭祖贵",
+      "hospital_id": "kdocs-amap-b001c05yg2",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-23095120669f",
+      "name": "邓红",
+      "hospital_id": "kdocs-amap-b001c05yg2",
       "department": "",
       "title": "",
       "credentials": [],
@@ -2843,10 +4303,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "以药物治疗为主，对创伤相关鉴定持保留态度；有反馈认为问诊时间有限、更关注躯体症状，会转介其他医生。（反馈月份 2026-05、2026-09）",
+      "evaluation": "有反馈认为该医生主要处理开药、不处理创伤，即使国际门诊问诊也约 30 分钟，只问躯体症状后安排检查取药，不适合需要时间建立信任的 CPTSD 就诊。另有反馈称其明确表示不能鉴定 CPTSD，倾向按边缘型人格障碍处理，不开药并转介其他专家评估。（反馈日期：2026年5月、2026年9月）",
       "evaluation_items": [
         {
-          "text": "以药物治疗为主，对创伤相关鉴定持保留态度；有反馈认为问诊时间有限、更关注躯体症状，会转介其他医生。（反馈月份 2026-05、2026-09）",
+          "text": "有反馈认为该医生主要处理开药、不处理创伤，即使国际门诊问诊也约 30 分钟，只问躯体症状后安排检查取药，不适合需要时间建立信任的 CPTSD 就诊。另有反馈称其明确表示不能鉴定 CPTSD，倾向按边缘型人格障碍处理，不开药并转介其他专家评估。（反馈日期：2026年5月、2026年9月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -2862,10 +4322,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "有反馈首诊即可诊断BPD。（反馈月份 2026-10）",
+      "evaluation": "有反馈称首诊即获得 BPD 诊断。（反馈日期：2026年10月）",
       "evaluation_items": [
         {
-          "text": "有反馈首诊即可诊断BPD。（反馈月份 2026-10）",
+          "text": "有反馈称首诊即获得 BPD 诊断。（反馈日期：2026年10月）",
           "source": "maintainer-workbook"
         }
       ],
@@ -2949,6 +4409,28 @@
       "official_sources": []
     },
     {
+      "id": "kdocs-doctor-fc9c21b29a5d",
+      "name": "何兰",
+      "hospital_id": "kdocs-amap-b001c7wo02",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-ed4206850dca",
+      "name": "王大海",
+      "hospital_id": "kdocs-amap-b001c7wo02",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
       "id": "kdocs-doctor-661421d83e9b",
       "name": "赵文暄",
       "hospital_id": "kdocs-amap-b037b00887",
@@ -3004,6 +4486,28 @@
       "official_sources": []
     },
     {
+      "id": "kdocs-doctor-9fcd0d502118",
+      "name": "姚绍敏",
+      "hospital_id": "kdocs-amap-b0137063f3",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-4681cfd2f61c",
+      "name": "张素辉",
+      "hospital_id": "kdocs-amap-b0jb31htj6",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
       "id": "kdocs-doctor-d1075d67198b",
       "name": "郭艳梅",
       "hospital_id": "kdocs-amap-b01380sgnm",
@@ -3015,9 +4519,53 @@
       "official_sources": []
     },
     {
+      "id": "kdocs-doctor-5bad7a454256",
+      "name": "孙东",
+      "hospital_id": "kdocs-amap-b01380sgnm",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-252d13416373",
+      "name": "张继红",
+      "hospital_id": "kdocs-amap-b0ffi8gls5",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
       "id": "kdocs-doctor-e18bc40d140c",
       "name": "尹洪天",
       "hospital_id": "kdocs-amap-b00180bp9s",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-189997fb84c3",
+      "name": "杨秋霞",
+      "hospital_id": "kdocs-amap-b019a00b1f",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-edd722366ffb",
+      "name": "王斌",
+      "hospital_id": "kdocs-amap-b021301a4b",
       "department": "",
       "title": "",
       "credentials": [],
@@ -3092,6 +4640,94 @@
       "official_sources": []
     },
     {
+      "id": "kdocs-doctor-b4dc77d7c69b",
+      "name": "张中发",
+      "hospital_id": "kdocs-amap-b01730426e",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-42814977d485",
+      "name": "杨福收",
+      "hospital_id": "kdocs-amap-b0ffhyofx6",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-63abd63f638b",
+      "name": "成军",
+      "hospital_id": "kdocs-amap-b0173080hg",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-89424d5e98eb",
+      "name": "赵开胜",
+      "hospital_id": "kdocs-amap-b0ffg7gj1u",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-6e13967dc5db",
+      "name": "李炜",
+      "hospital_id": "kdocs-amap-b0ffg7gj1u",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-ce1c7e06d97b",
+      "name": "张欢",
+      "hospital_id": "kdocs-amap-b0fffa8er0",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-a905f887c649",
+      "name": "谌益华",
+      "hospital_id": "kdocs-amap-b02db03s87",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-cfe0037cdeba",
+      "name": "潘腾苏",
+      "hospital_id": "kdocs-amap-b02db03s87",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
       "id": "kdocs-doctor-f88b33fb5463",
       "name": "高海宇",
       "hospital_id": "kdocs-amap-b02e30oce6",
@@ -3112,10 +4748,10 @@
       "profile_urls": [],
       "specialties": [],
       "official_sources": [],
-      "evaluation": "院内多位医生标注人格障碍、情绪障碍、摄食障碍与应激相关障碍等方向。",
+      "evaluation": "该院多位专家擅长人格障碍，方向涵盖神经症、心身疾病、情绪障碍、摄食障碍、应激相关障碍、边缘型人格障碍及青少年心理发育等。",
       "evaluation_items": [
         {
-          "text": "院内多位医生标注人格障碍、情绪障碍、摄食障碍与应激相关障碍等方向。",
+          "text": "该院多位专家擅长人格障碍，方向涵盖神经症、心身疾病、情绪障碍、摄食障碍、应激相关障碍、边缘型人格障碍及青少年心理发育等。",
           "source": "maintainer-workbook"
         }
       ],
@@ -3155,9 +4791,31 @@
       "official_sources": []
     },
     {
+      "id": "kdocs-doctor-b301d8892e4f",
+      "name": "夏青春",
+      "hospital_id": "kdocs-amap-b0h2thnagk",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
       "id": "kdocs-doctor-3e9d6b396c56",
       "name": "宗爽",
       "hospital_id": "kdocs-amap-b0ffla6wnx",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-702982ef092c",
+      "name": "丁少峰",
+      "hospital_id": "kdocs-amap-b001b06qsc",
       "department": "",
       "title": "",
       "credentials": [],
@@ -3180,6 +4838,17 @@
       "id": "kdocs-doctor-f89327989172",
       "name": "钱惠忠",
       "hospital_id": "kdocs-amap-b023b02359",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-5ab5da21d525",
+      "name": "冯斌",
+      "hospital_id": "kdocs-amap-b023b0by5o",
       "department": "",
       "title": "",
       "credentials": [],
@@ -3243,6 +4912,39 @@
       "official_sources": []
     },
     {
+      "id": "kdocs-doctor-abdf2d2702ad",
+      "name": "夏海涛",
+      "hospital_id": "kdocs-amap-b0g1jy6o1y",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-8934521d5524",
+      "name": "马辛",
+      "hospital_id": "kdocs-amap-b000a80zrg",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-4236289a51fa",
+      "name": "谢丽珺",
+      "hospital_id": "kdocs-amap-b001536893",
+      "department": "",
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
       "id": "kdocs-doctor-6987141065dd",
       "name": "郑洪波",
       "hospital_id": "kdocs-amap-b00140uljc",
@@ -3254,9 +4956,9 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-66647450707f",
-      "name": "凌笋昂",
-      "hospital_id": "kdocs-amap-b000a0989a",
+      "id": "kdocs-doctor-d6bde31eb926",
+      "name": "尹岩",
+      "hospital_id": "pending-9964539b40d8",
       "department": "",
       "title": "",
       "credentials": [],
@@ -3265,9 +4967,9 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-9fdd4f028753",
-      "name": "肖春玲",
-      "hospital_id": "kdocs-amap-b000a0989a",
+      "id": "kdocs-doctor-d21349db4168",
+      "name": "吴莉珍",
+      "hospital_id": "pending-f71d006f4386",
       "department": "",
       "title": "",
       "credentials": [],
@@ -3287,9 +4989,9 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-41c700e4e8ed",
-      "name": "赵静洁",
-      "hospital_id": "kdocs-amap-b035301ev4",
+      "id": "kdocs-doctor-259c2b56a808",
+      "name": "黄满丽",
+      "hospital_id": "kdocs-amap-b0ffg8hlts",
       "department": "",
       "title": "",
       "credentials": [],
@@ -3298,9 +5000,9 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-0ba10b638e46",
-      "name": "罗环跃",
-      "hospital_id": "kdocs-amap-b035301ev4",
+      "id": "kdocs-doctor-4bff03570245",
+      "name": "魏钦令",
+      "hospital_id": "kdocs-amap-b0fff5uy3v",
       "department": "",
       "title": "",
       "credentials": [],
