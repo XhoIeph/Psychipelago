@@ -2,7 +2,6 @@
 
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { Hospital, Report } from '@/lib/schema'
-import { MapLeadSections } from './MapLeadSections'
 import type { MapDoctorProfile } from './types'
 
 export type DoctorDisorderStat = { id: string; label: string }
@@ -24,18 +23,17 @@ export function DoctorDetail({
   hasTypedLeads: boolean
   onBackToHospital: () => void
 }) {
-  // 没有收录的字段写「无」并压成次一级颜色，不能留空行。
-  const field = (value: string | undefined | null) => {
-    const trimmed = value?.trim()
-    return trimmed ? { text: trimmed, empty: false } : { text: '无', empty: true }
-  }
-  // 「评价」一律渲染：有评价显示原文，没有写「无」；与线索原文重复时两处文本相同，
-  // 评价节不能凭空消失。数据侧的 evaluation_echoes_report 只留作分析，不在渲染里读。
-  const clinic = field(profile?.department)
-  // `evaluation_items` 是纯增量字段（没评价的医生没有这个键），每位医生可能有多条评价。
-  const ratingItems = (profile?.evaluation_items ?? [])
-    .map((item) => item.text?.trim())
-    .filter((text): text is string => Boolean(text))
+  const clinic = profile?.department?.trim()
+  const publicMessages = reports.filter((report) => report.lead_type === 'public_message')
+  const ratingItems = hasTypedLeads
+    ? reports.filter((report) => report.lead_type === 'patient_feedback').map((report) => ({
+      id: report.id,
+      text: report.evidence_full_text ?? report.evidence_quote,
+    }))
+    : (profile?.evaluation_items ?? [])
+      .map((item) => item.text?.trim())
+      .filter((text): text is string => Boolean(text))
+      .map((text) => ({ id: undefined, text }))
 
   return (
     <div className="tc-detail tc-doctor-detail">
@@ -60,7 +58,7 @@ export function DoctorDetail({
       <div className="tc-doctor-meta-list">
         <p className="tc-doctor-meta tc-doctor-meta--clinic">
           <span className="tc-doctor-meta-label">门诊</span>
-          <span className={clinic.empty ? 'tc-doctor-meta-value is-empty' : 'tc-doctor-meta-value'}>{clinic.text}</span>
+          <span className={clinic ? 'tc-doctor-meta-value' : 'tc-doctor-meta-value is-empty'}>{clinic || '无'}</span>
         </p>
         <p className="tc-doctor-meta tc-doctor-meta--origin tc-doctor-origin">
           <button type="button" className="tc-doctor-origin-link" aria-label={`返回 ${hospital.name}`} onClick={onBackToHospital}>
@@ -69,20 +67,30 @@ export function DoctorDetail({
             <ChevronRight className="tc-row-chev" size={16} aria-hidden="true" />
           </button>
         </p>
+        <div className="tc-doctor-meta tc-doctor-meta--remarks">
+          <span className="tc-doctor-meta-label">备注</span>
+          {publicMessages.length > 0 ? (
+            <div className="tc-doctor-meta-value tc-doctor-meta-messages">
+              {publicMessages.map((report) => (
+                <p key={report.id} data-lead-id={report.id}>{report.evidence_full_text ?? report.evidence_quote}</p>
+              ))}
+            </div>
+          ) : <span className="tc-doctor-meta-value is-empty">无</span>}
+        </div>
       </div>
 
-      {hasTypedLeads ? <MapLeadSections reports={reports} /> : <section className="tc-detail-section tc-doctor-rating">
-        <h3>评价<span className="tc-detail-count">{ratingItems.length} 条</span></h3>
+      <section className="tc-detail-section tc-doctor-rating" data-lead-type={hasTypedLeads ? 'patient_feedback' : undefined}>
+        <h3>{hasTypedLeads ? '患者反馈' : '评价'}<span className="tc-detail-count">{ratingItems.length} 条</span></h3>
         {ratingItems.length === 0 ? (
-          <p className="tc-quote tc-doctor-rating-empty">无</p>
+          <p className="tc-quote tc-doctor-rating-empty">{hasTypedLeads ? '暂无收录' : '无'}</p>
         ) : (
-          ratingItems.map((text, index) => (
-            <article className="tc-rating-card" key={`${index}-${text.slice(0, 12)}`}>
+          ratingItems.map(({ id, text }, index) => (
+            <article className="tc-rating-card" key={id ?? index} data-lead-id={id}>
               <p className="tc-quote">{text}</p>
             </article>
           ))
         )}
-      </section>}
+      </section>
     </div>
   )
 }
