@@ -5,7 +5,7 @@ import { CHINA_BOUNDS, constrainChinaCenter, sidebarCameraFrame } from '../lib/m
 import { fitProvinceFrame, MAP_MAX_ZOOM, MapPoint, project as projectCamera, unproject } from '../lib/map-camera.ts'
 import { attachMapPointer } from '../lib/map-pointer.ts'
 import { showMapNodes } from '../lib/map-mode.ts'
-import { groupMapNodes, mapNodeLayout, NODE_SPACING } from '../lib/map-nodes.ts'
+import { groupMapNodes, hospitalLocateZoom, mapNodeLayout, NODE_SPACING } from '../lib/map-nodes.ts'
 import { mapHospitalInputs } from '../lib/map-coordinates.ts'
 import { densityColor, densityLimits, densitySwatch } from '../lib/map-density.ts'
 
@@ -219,6 +219,18 @@ test('呼和浩特相邻机构越过旧12级上限后拆分，保留各自原坐
     assert.equal(nodes.length,2)
     for (const node of nodes) assert.deepEqual([node.lat,node.lng],[node.members[0].lat,node.members[0].lng])
   }
+})
+
+test('locating a hospital zooms past a cluster while coincident locations stay grouped', () => {
+  const target = { id: 'target', lat: 39.9, lng: 116.4 }
+  const neighbor = { ...target, id: 'neighbor', lng: 116.41 }
+  const hospitals = [target, neighbor]
+  assert.equal(mapNodeLayout(hospitals, hospital => projectCamera(hospital, 10)).length, 1)
+  const zoom = hospitalLocateZoom(hospitals, target.id, 10)
+  assert.ok(zoom > 10 && zoom <= MAP_MAX_ZOOM)
+  assert.ok(mapNodeLayout(hospitals, hospital => projectCamera(hospital, zoom)).some(node => node.key === 'hospital:target'))
+  assert.equal(hospitalLocateZoom(hospitals, target.id, 15), 15)
+  assert.equal(hospitalLocateZoom([target, { ...target, id: 'same-site' }], target.id, 10), 10)
 })
 
 function pointerFixture(onTap) {

@@ -18,14 +18,17 @@ const reports = readJson<{ items: Report[] }>(CURATED_FILES.reports).items
 const publishedReports = reports.filter((report) => report.status === 'published')
 const hospitalById = new Map(hospitals.map((hospital) => [hospital.id, hospital]))
 
-/** 线索 → 省级行政区：优先医院所在地，其次用 IP 属地/自述地区文本匹配省名或简称 */
-function reportAdcode(report: Report): string | undefined {
-  if (report.hospital_id) {
-    const hospital = hospitalById.get(report.hospital_id)
-    if (hospital) return hospital.adcode
-  }
+/** 线索 → 省级行政区：优先关联机构所在地，其次用自述地区文本匹配省名或简称。 */
+function reportAdcodes(report: Report): string[] {
+  const ids = report.hospital_ids?.length ? report.hospital_ids : report.hospital_id ? [report.hospital_id] : []
+  const adcodes = [...new Set(ids.flatMap(id => {
+    const hospital = hospitalById.get(id)
+    return hospital ? [hospital.adcode] : []
+  }))]
+  if (adcodes.length) return adcodes
   // 只用「作者自述所在地」与「医院所在地」；平台 IP 属地不采集
-  return matchProvinceAdcode([report.self_reported_region, report.hospital_region], provinces)
+  const fallback = matchProvinceAdcode([report.self_reported_region, report.hospital_region], provinces)
+  return fallback ? [fallback] : []
 }
 
 const emptyItem = (province: Province) => ({
@@ -43,21 +46,24 @@ const items = new Map(provinces.map((province) => [province.adcode, emptyItem(pr
 let unlocated = 0
 
 for (const report of publishedReports) {
-  const adcode = reportAdcode(report)
-  if (!adcode) {
+  const adcodes = reportAdcodes(report)
+  if (!adcodes.length) {
     unlocated += 1
     continue
   }
-  const item = items.get(adcode)
-  if (!item) continue
-  item.reports_total += 1
-  if (report.disorders.includes('cptsd')) item.reports_by_disorder.cptsd += 1
-  if (report.disorders.includes('bpd')) item.reports_by_disorder.bpd += 1
-  item.reports_by_platform[report.platform] = (item.reports_by_platform[report.platform] ?? 0) + 1
-  item.verification[report.verification.level] += 1
+  for (const adcode of adcodes) {
+    const item = items.get(adcode)
+    if (!item) continue
+    item.reports_total += 1
+    if (report.disorders.includes('cptsd')) item.reports_by_disorder.cptsd += 1
+    if (report.disorders.includes('bpd')) item.reports_by_disorder.bpd += 1
+    item.reports_by_platform[report.platform] = (item.reports_by_platform[report.platform] ?? 0) + 1
+    item.verification[report.verification.level] += 1
+  }
 }
 
 for (const hospital of hospitals) {
+  if (!hospital.coordinates) continue
   const item = items.get(hospital.adcode)
   if (!item) continue
   item.hospitals_total += 1
@@ -84,7 +90,7 @@ const output = {
   totals: {
     reports: publishedReports.length,
     reports_unlocated: unlocated,
-    hospitals: hospitals.length,
+    hospitals: hospitals.filter(hospital => hospital.coordinates).length,
     doctors: doctors.length,
     provinces_with_reports: statsItems.filter((item) => item.reports_total > 0).length,
     provinces_with_hospitals: statsItems.filter((item) => item.hospitals_total > 0).length,

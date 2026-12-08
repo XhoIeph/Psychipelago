@@ -1,3 +1,4 @@
+import { reportHospitalIds } from './map-lead-records.ts'
 import type { DisorderId, Hospital, Report } from './schema'
 import { matchesSearch } from './search'
 import { DISORDER_DISPLAY_LABELS } from './disorder-labels'
@@ -159,19 +160,25 @@ export function buildDoctorLeadIndex(hospitals: Hospital[], reports: Report[]): 
 
   for (const report of reports) {
     if (!report.doctor_name_raw) continue
-    const linked = report.hospital_id ? hospitalById.get(report.hospital_id) : undefined
+    const linked = reportHospitalIds(report).flatMap(id => {
+      const hospital = hospitalById.get(id)
+      return hospital ? [hospital] : []
+    })
     const rawName = report.hospital_name_raw?.trim()
-    if (!linked && (!rawName || /未点名|某.*医院/.test(rawName))) continue
-    const hospital = linked ?? { id: null, name: rawName!, province: report.hospital_region ?? '', city: '' }
+    if (!linked.length && (!rawName || /未点名|某.*医院/.test(rawName))) continue
+    const locations = linked.length ? linked : [{ id: null, name: rawName!, province: report.hospital_region ?? '', city: '' }]
     const disorders = disordersOf(report)
-    for (const name of splitDoctorNames(report.doctor_name_raw)) {
-      const base = `${hospital.id ?? `raw:${hospital.name}`}:${name}`
-      touch(leads, base, makeLead(hospital, name, [], report.id), report.id)
+    const names = splitDoctorNames(report.doctor_name_raw)
+    for (const hospital of locations) {
+      for (const name of names) {
+        const base = `${hospital.id ?? `raw:${hospital.name}`}:${name}`
+        touch(leads, base, makeLead(hospital, name, [], report.id), report.id)
 
-      const merged = leads.get(base)!
-      for (const disorder of disorders) {
-        if (!merged.disorders.includes(disorder)) merged.disorders.push(disorder)
-        touch(entries, `${base}:${disorder}`, makeLead(hospital, name, [disorder], report.id), report.id)
+        const merged = leads.get(base)!
+        for (const disorder of disorders) {
+          if (!merged.disorders.includes(disorder)) merged.disorders.push(disorder)
+          touch(entries, `${base}:${disorder}`, makeLead(hospital, name, [disorder], report.id), report.id)
+        }
       }
     }
   }

@@ -1,20 +1,20 @@
 {
   "source_batch": "sheet-2026-11-27",
-  "generated_at": "2026-12-01T19:38:50.966Z",
-  "requests": 691,
-  "requests_total": 691,
+  "generated_at": "2026-12-08T06:30:08.858Z",
+  "requests": 0,
+  "requests_total": 1178,
   "results": [
     {
       "name": "北京回龙观医院",
       "report_ids": [
-        "lead-9e457ab0de2753cd",
-        "lead-f93d19b18c5d3c4e",
-        "lead-b844b3dafc5e29ee"
+        "lead-e61f7d0df46b08ab",
+        "lead-e241abcfbee2e098",
+        "lead-fe01bdf040e79cfd"
       ],
       "region": "北京",
       "matched_name": "北京回龙观医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B000A0989A",
@@ -42,16 +42,17 @@
     {
       "name": "北京回龙观医院",
       "report_ids": [
-        "lead-1948cd2c77b0d1d7",
-        "lead-209f590967491a4f",
-        "lead-9d39af80e0751547",
-        "lead-ab51ea0f3788b501",
-        "lead-498825d5ee94a395"
+        "lead-f1481b565422c8ca",
+        "lead-93afa794a7cd056d",
+        "lead-5b40eb144e2dbe08",
+        "lead-56792a45a22c6e11",
+        "lead-e1418e495f9a93fe",
+        "lead-bdbcba05bdfd5e52"
       ],
       "region": "",
       "matched_name": "北京回龙观医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B000A0989A",
@@ -77,61 +78,118 @@
       }
     },
     {
-      "name": "北京大学第六医院",
+      "name": "北京大学第六医院（昌平院区）",
       "report_ids": [
-        "lead-0c9c43e419eac72b",
-        "lead-b36b91c7c6da2787",
-        "lead-f1d4d87681a7ffe7"
+        "lead-bdd133b55b62ac01"
       ],
       "region": "",
-      "matched_name": "北京大学第六医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
-    },
-    {
-      "name": "北大国际医院",
-      "report_ids": [
-        "lead-ea7901077098d5bc",
-        "lead-e938c7343065ecfb"
-      ],
-      "region": "",
-      "matched_name": "北大国际医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "医院科室目录核实昌平院区，地址与高德科学园路2号点位一致",
+      "matched_name": "北京大学第六医院（昌平院区）",
+      "campus": "昌平院区",
+      "selection_rule": "explicit-campus",
+      "chosen": {
+        "id": "B0GRGCPUF3",
+        "name": "北大六院",
+        "address": "科学园路2号",
+        "location": "116.266613,40.103261",
+        "pname": "北京市",
+        "cityname": "北京市",
+        "adcode": "",
+        "typecode": "090101"
+      },
       "candidates": [
         {
-          "id": "B000A9Q0A3",
-          "name": "北京大学国际医院",
-          "address": "中关村生命科学园生命园路1号",
-          "location": "116.263513,40.101167",
+          "id": "B0GRGCPUF3",
+          "name": "北大六院",
+          "address": "科学园路2号",
+          "location": "116.266613,40.103261",
           "pname": "北京市",
           "cityname": "北京市",
           "adcode": "",
-          "typecode": "090100"
+          "typecode": "090101"
+        }
+      ]
+    },
+    {
+      "name": "北京大学第六医院",
+      "region": "",
+      "report_ids": [
+        "lead-917872eff15dbfb5",
+        "lead-2a27414e8a0af5f9",
+        "lead-00082276b8da8ca5",
+        "lead-6510aa61bcd2fbfa"
+      ],
+      "matched_name": "北京大学第六医院海淀院区",
+      "status": "geocoded",
+      "reason": "北大六院本部为海淀院区，昌平院区单列",
+      "candidates": [
+        {
+          "id": "B000A2EF2C",
+          "name": "北京大学第六医院海淀院区",
+          "address": "花园北路51号",
+          "location": "116.357522,39.982328",
+          "pname": "北京市",
+          "cityname": "北京市",
+          "adcode": "",
+          "typecode": "090101"
         }
       ],
       "selection_rule": "base-name",
       "chosen": {
-        "id": "B000A9Q0A3",
-        "name": "北京大学国际医院",
-        "address": "中关村生命科学园生命园路1号",
-        "location": "116.263513,40.101167",
+        "id": "B000A2EF2C",
+        "name": "北京大学第六医院海淀院区",
+        "address": "花园北路51号",
+        "location": "116.357522,39.982328",
         "pname": "北京市",
         "cityname": "北京市",
         "adcode": "",
-        "typecode": "090100"
+        "typecode": "090101"
+      }
+    },
+    {
+      "name": "北京积水潭医院",
+      "region": "",
+      "report_ids": [
+        "lead-d0110d25ff4f58f9",
+        "lead-d0110d25ff4f58f9-d2"
+      ],
+      "matched_name": "北京积水潭医院(新街口院区)",
+      "status": "geocoded",
+      "reason": "未注院区，按代表院区取新街口",
+      "candidates": [
+        {
+          "id": "B000A5D5AE",
+          "name": "北京积水潭医院(新街口院区)",
+          "address": "新街口东街31号",
+          "location": "116.374820,39.944269",
+          "pname": "北京市",
+          "cityname": "北京市",
+          "adcode": "",
+          "typecode": ""
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B000A5D5AE",
+        "name": "北京积水潭医院(新街口院区)",
+        "address": "新街口东街31号",
+        "location": "116.374820,39.944269",
+        "pname": "北京市",
+        "cityname": "北京市",
+        "adcode": "",
+        "typecode": ""
       }
     },
     {
       "name": "河南省郑州大学第一附属医院东区",
       "report_ids": [
-        "lead-0ef92b86abff8614"
+        "lead-c3be3d51cbc1c2d7"
       ],
       "region": "河南",
       "matched_name": "郑州大学第一附属医院东区",
       "status": "geocoded",
-      "reason": "匹配院区名称",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFF90QNJ",
@@ -159,129 +217,54 @@
     {
       "name": "青岛精神卫生中心（市北院区）",
       "report_ids": [
-        "lead-847f30245ee1acd3"
+        "lead-54343468c99f3f0f"
       ],
       "region": "山东",
-      "matched_name": "青岛精神卫生中心市北院区",
-      "status": "not_found",
-      "reason": "高德候选未唯一匹配指定院区",
-      "candidates": []
-    },
-    {
-      "name": "哈尔滨医科大学附属第一医院",
-      "report_ids": [],
-      "region": "",
-      "matched_name": "哈尔滨医科大学附属第一医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
-    },
-    {
-      "name": "兰州大学第二医院",
-      "report_ids": [
-        "lead-95d52b49da196437"
-      ],
-      "region": "甘肃",
-      "matched_name": "兰州大学第二医院",
+      "matched_name": "青岛市精神卫生中心",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "市北院区与已核对的南京路299号既有 POI 对应",
       "candidates": [
         {
-          "id": "B03A3032B3",
-          "name": "兰州大学第二医院",
-          "address": "萃英门82-176号(西关地铁站B口步行230米)",
-          "location": "103.812965,36.061106",
-          "pname": "甘肃省",
-          "cityname": "兰州市",
+          "id": "B02140828V",
+          "name": "青岛市精神卫生中心",
+          "address": "南京路299号",
+          "location": "120.385539,36.102571",
+          "pname": "山东省",
+          "cityname": "青岛市",
           "adcode": "",
-          "typecode": "090101"
+          "typecode": "090210|090100",
+          "campus": "市北院区"
         }
       ],
-      "selection_rule": "base-name",
+      "selection_rule": "explicit-campus",
       "chosen": {
-        "id": "B03A3032B3",
-        "name": "兰州大学第二医院",
-        "address": "萃英门82-176号(西关地铁站B口步行230米)",
-        "location": "103.812965,36.061106",
-        "pname": "甘肃省",
-        "cityname": "兰州市",
+        "id": "B02140828V",
+        "name": "青岛市精神卫生中心",
+        "address": "南京路299号",
+        "location": "120.385539,36.102571",
+        "pname": "山东省",
+        "cityname": "青岛市",
         "adcode": "",
-        "typecode": "090101"
-      }
-    },
-    {
-      "name": "新疆维吾尔自治区人民医院",
-      "report_ids": [
-        "lead-37f6654a9bb7a870"
-      ],
-      "region": "",
-      "matched_name": "新疆维吾尔自治区人民医院",
-      "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
-      "candidates": [
-        {
-          "id": "B03DF04GDA",
-          "name": "新疆维吾尔自治区人民医院",
-          "address": "天池路91号",
-          "location": "87.613961,43.783896",
-          "pname": "新疆维吾尔自治区",
-          "cityname": "乌鲁木齐市",
-          "adcode": "",
-          "typecode": "090101"
-        }
-      ],
-      "selection_rule": "base-name",
-      "chosen": {
-        "id": "B03DF04GDA",
-        "name": "新疆维吾尔自治区人民医院",
-        "address": "天池路91号",
-        "location": "87.613961,43.783896",
-        "pname": "新疆维吾尔自治区",
-        "cityname": "乌鲁木齐市",
-        "adcode": "",
-        "typecode": "090101"
-      }
+        "typecode": "090210|090100",
+        "campus": "市北院区"
+      },
+      "campus": "市北院区"
     },
     {
       "name": "上海市同济大学附属同济医院（能出具书面cptsd诊断）",
       "report_ids": [
-        "lead-390cc31bbd7cfe02"
+        "lead-44da13568cfad157"
       ],
       "region": "上海",
-      "matched_name": "上海市同济大学附属同济医院",
-      "status": "not_found",
-      "reason": "高德候选尚未匹配到机构名称",
-      "candidates": []
-    },
-    {
-      "name": "上海市同济大学附属同济医院（能出具书面cptsd诊断）",
-      "report_ids": [
-        "lead-66a2ad6fb1d56694",
-        "lead-f8a97c05617e5c87"
-      ],
-      "region": "",
-      "matched_name": "上海市同济大学附属同济医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
-    },
-    {
-      "name": "上海市精神卫生中心",
-      "report_ids": [
-        "lead-c038a3b661570351",
-        "lead-e2ad322716c63e2a",
-        "lead-217f32d4bfded7c4"
-      ],
-      "region": "",
-      "matched_name": "上海市精神卫生中心",
+      "matched_name": "同济大学附属同济医院",
       "status": "geocoded",
       "reason": "按高德主体/本部及名称匹配选取机构代表位置",
       "candidates": [
         {
-          "id": "B0FFGZNGK5",
-          "name": "上海市精神卫生中心",
-          "address": "沪闵公路与瓶北路交叉口西北120米",
-          "location": "121.405865,31.055542",
+          "id": "B00155KAOC",
+          "name": "同济大学附属同济医院",
+          "address": "新村路389号",
+          "location": "121.431316,31.266805",
           "pname": "上海市",
           "cityname": "上海市",
           "adcode": "",
@@ -290,10 +273,10 @@
       ],
       "selection_rule": "base-name",
       "chosen": {
-        "id": "B0FFGZNGK5",
-        "name": "上海市精神卫生中心",
-        "address": "沪闵公路与瓶北路交叉口西北120米",
-        "location": "121.405865,31.055542",
+        "id": "B00155KAOC",
+        "name": "同济大学附属同济医院",
+        "address": "新村路389号",
+        "location": "121.431316,31.266805",
         "pname": "上海市",
         "cityname": "上海市",
         "adcode": "",
@@ -301,26 +284,119 @@
       }
     },
     {
-      "name": "上海和睦家医院（私立）",
+      "name": "上海市同济大学附属同济医院（能出具书面cptsd诊断）",
       "report_ids": [
-        "lead-5ebd5fba9ca1ccd4"
+        "lead-423b94a15049c03d"
       ],
       "region": "",
-      "matched_name": "上海和睦家医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "matched_name": "同济大学附属同济医院",
+      "status": "geocoded",
+      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "candidates": [
+        {
+          "id": "B00155KAOC",
+          "name": "同济大学附属同济医院",
+          "address": "新村路389号",
+          "location": "121.431316,31.266805",
+          "pname": "上海市",
+          "cityname": "上海市",
+          "adcode": "",
+          "typecode": "090101"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B00155KAOC",
+        "name": "同济大学附属同济医院",
+        "address": "新村路389号",
+        "location": "121.431316,31.266805",
+        "pname": "上海市",
+        "cityname": "上海市",
+        "adcode": "",
+        "typecode": "090101"
+      }
+    },
+    {
+      "name": "上海市精神卫生中心",
+      "report_ids": [
+        "lead-fbd0a12d725fe498",
+        "lead-f9a17d81cea31681",
+        "lead-c267da23d6394e83",
+        "lead-9c102a446f2311c7",
+        "lead-34d006bbb6c3327c",
+        "lead-352d926846a66212",
+        "lead-ad9160f659abb4ac"
+      ],
+      "region": "",
+      "matched_name": "上海交通大学医学院附属精神卫生中心(徐汇院区)",
+      "status": "geocoded",
+      "reason": "采用已核对的高德机构代表点",
+      "candidates": [
+        {
+          "id": "B001536893",
+          "name": "上海交通大学医学院附属精神卫生中心(徐汇院区)",
+          "address": "宛平南路600号",
+          "location": "121.448036,31.187274",
+          "pname": "上海市",
+          "cityname": "上海市",
+          "typecode": "090000"
+        }
+      ],
+      "selection_rule": "main-campus",
+      "chosen": {
+        "id": "B001536893",
+        "name": "上海交通大学医学院附属精神卫生中心(徐汇院区)",
+        "address": "宛平南路600号",
+        "location": "121.448036,31.187274",
+        "pname": "上海市",
+        "cityname": "上海市",
+        "typecode": "090000"
+      }
+    },
+    {
+      "name": "上海和睦家医院（私立）",
+      "region": "",
+      "report_ids": [
+        "lead-952ec39088de606f",
+        "lead-7a1b49850a70faea"
+      ],
+      "matched_name": "上海和睦家医院(长宁院区)",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B0FFLCH87I",
+          "name": "上海和睦家医院(长宁院区)",
+          "address": "平塘路699号",
+          "location": "121.364921,31.206590",
+          "pname": "上海市",
+          "cityname": "上海市",
+          "adcode": "",
+          "typecode": "090100"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B0FFLCH87I",
+        "name": "上海和睦家医院(长宁院区)",
+        "address": "平塘路699号",
+        "location": "121.364921,31.206590",
+        "pname": "上海市",
+        "cityname": "上海市",
+        "adcode": "",
+        "typecode": "090100"
+      }
     },
     {
       "name": "广州医科大学附属脑科医院",
       "report_ids": [
-        "lead-7260bef7562638fd",
-        "lead-b12f279fda252ac9"
+        "lead-047941b966f0ce20",
+        "lead-2f22e1553933e0d7"
       ],
       "region": "广东",
       "matched_name": "广州医科大学附属脑科医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B00140HU1B",
@@ -346,11 +422,47 @@
       }
     },
     {
+      "name": "广州医科大学附属脑科医院（江村院区）",
+      "report_ids": [
+        "lead-4ea547d1b441d7cd"
+      ],
+      "region": "",
+      "matched_name": "广州医科大学附属脑科医院江村院区",
+      "status": "geocoded",
+      "reason": "匹配院区名称",
+      "candidates": [
+        {
+          "id": "B00140HU1C",
+          "name": "广州医科大学附属脑科医院(江村院区)",
+          "address": "广花二路800号",
+          "location": "113.246206,23.275059",
+          "pname": "广东省",
+          "cityname": "广州市",
+          "adcode": "",
+          "typecode": "090208"
+        }
+      ],
+      "selection_rule": "explicit-campus",
+      "chosen": {
+        "id": "B00140HU1C",
+        "name": "广州医科大学附属脑科医院(江村院区)",
+        "address": "广花二路800号",
+        "location": "113.246206,23.275059",
+        "pname": "广东省",
+        "cityname": "广州市",
+        "adcode": "",
+        "typecode": "090208"
+      }
+    },
+    {
       "name": "广州医科大学附属脑科医院",
       "report_ids": [
-        "lead-8b6b7a97ee93261b",
-        "lead-21c071747c5fcfd8",
-        "lead-31ba3bc54f5764c1"
+        "lead-9d0fce3904272324",
+        "lead-bce14d2714d10070",
+        "lead-3682fac267cb2256",
+        "lead-52bb23c7fc7ebf61",
+        "lead-e6d75ae631446df1",
+        "lead-6b797463ee29f057"
       ],
       "region": "",
       "matched_name": "广州医科大学附属脑科医院",
@@ -361,12 +473,13 @@
     {
       "name": "广东省人民医院",
       "report_ids": [
-        "lead-43ab63cf3c36e6ce"
+        "lead-dd3ccfb8735e826c",
+        "lead-81e1ea4ac4d03a5d"
       ],
       "region": "",
       "matched_name": "广东省人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B00140UERJ",
@@ -393,24 +506,46 @@
     },
     {
       "name": "广州卓正医院（私立）",
-      "report_ids": [
-        "lead-268acdfeceea9cbf"
-      ],
       "region": "",
-      "matched_name": "广州卓正医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "report_ids": [
+        "lead-13d57d86807321e7"
+      ],
+      "matched_name": "卓正医疗",
+      "status": "geocoded",
+      "reason": "卓正医疗金穗路门诊部",
+      "candidates": [
+        {
+          "id": "B0J6AHVPFW",
+          "name": "卓正医疗",
+          "address": "金穗路10号",
+          "location": "113.316389,23.123836",
+          "pname": "广东省",
+          "cityname": "广州市",
+          "adcode": "",
+          "typecode": ""
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B0J6AHVPFW",
+        "name": "卓正医疗",
+        "address": "金穗路10号",
+        "location": "113.316389,23.123836",
+        "pname": "广东省",
+        "cityname": "广州市",
+        "adcode": "",
+        "typecode": ""
+      }
     },
     {
       "name": "深圳精神卫生中心/康宁医院（坪山院区）",
       "report_ids": [
-        "lead-4ff2355b8791646c"
+        "lead-50a23a9543b5d0f6"
       ],
       "region": "",
       "matched_name": "深圳市康宁医院坪山院区",
       "status": "geocoded",
-      "reason": "匹配院区名称",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFKC2IK8",
@@ -438,12 +573,12 @@
     {
       "name": "厦门仙岳医院",
       "report_ids": [
-        "lead-83b171a46ac925e9"
+        "lead-fea3259801fb3f76"
       ],
       "region": "福建",
       "matched_name": "厦门仙岳医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B025003YIH",
@@ -469,23 +604,14 @@
       }
     },
     {
-      "name": "福州第四医院/福州市第二总医院神经精神病防治院",
-      "report_ids": [],
-      "region": "",
-      "matched_name": "福州市第二总医院神经精神病防治院",
-      "status": "ambiguous",
-      "reason": "原文并列多个名称，须确认是同一机构或指明出诊地点",
-      "candidates": []
-    },
-    {
       "name": "武汉市精神卫生中心（二七院区）",
       "report_ids": [
-        "lead-05ab14ccfdabd0ab"
+        "lead-b4b8046cf3fb1fc2"
       ],
       "region": "湖北",
       "matched_name": "武汉市精神卫生中心二七院区",
       "status": "geocoded",
-      "reason": "匹配院区名称",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFF49IMU",
@@ -513,12 +639,12 @@
     {
       "name": "浙江省立同德医院（翠苑院区）",
       "report_ids": [
-        "lead-d78e2dbbf3f397a7"
+        "lead-2b6f2a0a54eafa0b"
       ],
       "region": "浙江",
       "matched_name": "浙江省立同德医院翠苑院区",
       "status": "geocoded",
-      "reason": "匹配院区名称",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B023B0BY5O",
@@ -546,12 +672,12 @@
     {
       "name": "南京 泰康仙林鼓楼医院",
       "report_ids": [
-        "lead-15fc72632ad57989"
+        "lead-5ddeffda0329ec43"
       ],
       "region": "江苏",
       "matched_name": "泰康仙林鼓楼医院",
       "status": "geocoded",
-      "reason": "采用高德院内医疗建筑位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFI2EN48",
@@ -579,8 +705,8 @@
     {
       "name": "南京 泰康仙林鼓楼医院",
       "report_ids": [
-        "lead-cfd1bdee44673968",
-        "lead-395f3f8b7658fc67"
+        "lead-d85a7e265d61dd5f",
+        "lead-f422b4ed16f33f21"
       ],
       "region": "",
       "matched_name": "泰康仙林鼓楼医院",
@@ -591,14 +717,12 @@
     {
       "name": "四川大学华西医院",
       "report_ids": [
-        "lead-f4197b2727f3f98e",
-        "lead-1f92e11bbf625f17",
-        "lead-e817e765c1ccc598"
+        "lead-ba348e2fc4a5b3f3"
       ],
       "region": "四川",
       "matched_name": "四川大学华西医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B001C05YG2",
@@ -626,37 +750,79 @@
     {
       "name": "四川省精神医学中心",
       "report_ids": [
-        "lead-4c99fd03fb5789c6",
-        "lead-97e5145af4cd9210",
-        "lead-489cee7f5f5fd4ea",
-        "lead-ade3b6cca85b1c11"
+        "lead-abcd8180393edc6b",
+        "lead-f5f9a9016b65602c",
+        "lead-d9993d20aeabea06",
+        "lead-68856779c6da56b6"
       ],
       "region": "",
-      "matched_name": "四川省精神医学中心",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "matched_name": "四川省精神医学中心(四川省人民医院温江院区)",
+      "status": "geocoded",
+      "reason": "已核对机构名称和高德院址",
+      "candidates": [
+        {
+          "id": "B0FFJAYKFH",
+          "name": "四川省精神医学中心(四川省人民医院温江院区)",
+          "address": "芙蓉大道二段33号",
+          "location": "103.898369,30.713407",
+          "pname": "四川省",
+          "cityname": "成都市",
+          "typecode": "090210"
+        }
+      ],
+      "chosen": {
+        "id": "B0FFJAYKFH",
+        "name": "四川省精神医学中心(四川省人民医院温江院区)",
+        "address": "芙蓉大道二段33号",
+        "location": "103.898369,30.713407",
+        "pname": "四川省",
+        "cityname": "成都市",
+        "typecode": "090210"
+      },
+      "selection_rule": "base-name"
     },
     {
       "name": "四川德阳市医院",
-      "report_ids": [
-        "lead-f627fafe90aa6061"
-      ],
       "region": "",
-      "matched_name": "四川德阳市医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "report_ids": [
+        "lead-a3c80466ae6047ee"
+      ],
+      "matched_name": "德阳市人民医院旌湖院区",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B0346003SJ",
+          "name": "德阳市人民医院旌湖院区",
+          "address": "泰山北路一段173号",
+          "location": "104.396374,31.130978",
+          "pname": "四川省",
+          "cityname": "德阳市",
+          "adcode": "",
+          "typecode": "090101"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B0346003SJ",
+        "name": "德阳市人民医院旌湖院区",
+        "address": "泰山北路一段173号",
+        "location": "104.396374,31.130978",
+        "pname": "四川省",
+        "cityname": "德阳市",
+        "adcode": "",
+        "typecode": "090101"
+      }
     },
     {
       "name": "重庆精神卫生中心",
       "report_ids": [
-        "lead-c7c3b122fe2df794"
+        "lead-7a663c8fca144f90"
       ],
       "region": "",
       "matched_name": "重庆精神卫生中心",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B00170BECF",
@@ -684,12 +850,12 @@
     {
       "name": "贵州省贵阳正宇铁路医院（私立）",
       "report_ids": [
-        "lead-7c5d844fb6dc107d"
+        "lead-14e771b0005fa845"
       ],
       "region": "贵州",
       "matched_name": "贵阳正宇铁路医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0353007B8",
@@ -717,12 +883,12 @@
     {
       "name": "湘雅二医院",
       "report_ids": [
-        "lead-39c8f40c7579775d"
+        "lead-5d9f662e094980b6"
       ],
       "region": "湖南",
       "matched_name": "中南大学湘雅二医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B02DB02FOO",
@@ -748,23 +914,14 @@
       }
     },
     {
-      "name": "郑州大学第一附属医院",
-      "report_ids": [],
-      "region": "",
-      "matched_name": "郑州大学第一附属医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
-    },
-    {
       "name": "北京安定医院",
       "report_ids": [
-        "lead-f1d54e5352ba424e"
+        "lead-5befb7ec082a5cb5"
       ],
       "region": "",
       "matched_name": "北京安定医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B000A80ZRG",
@@ -790,14 +947,23 @@
       }
     },
     {
-      "name": "郑大一附院东区",
+      "name": "天津市公安局安康医院",
       "report_ids": [
-        "lead-832f772450139a6c"
+        "lead-62193c32e23b7b2e"
       ],
+      "region": "",
+      "matched_name": "天津市公安局安康医院",
+      "status": "not_found",
+      "reason": "原文地区空缺，高德未返回唯一的同名机构",
+      "candidates": []
+    },
+    {
+      "name": "郑大一附院东区",
+      "report_ids": [],
       "region": "河南",
       "matched_name": "郑大一附院东区",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFF90QNJ",
@@ -825,12 +991,12 @@
     {
       "name": "陕西省西安市西京医院",
       "report_ids": [
-        "lead-d402fbe828a589bb"
+        "lead-b55f079a9cb1c236"
       ],
       "region": "陕西",
       "matched_name": "西京医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B001D0208C",
@@ -858,12 +1024,12 @@
     {
       "name": "辽宁省中国医科大学附属盛京医院",
       "report_ids": [
-        "lead-8b57ec4fb8b49970"
+        "lead-1c0b8a33bec38f21"
       ],
-      "region": "",
+      "region": "辽宁",
       "matched_name": "中国医科大学附属盛京医院南湖院区",
       "status": "geocoded",
-      "reason": "匹配院区名称",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B00180AHOX",
@@ -889,14 +1055,80 @@
       }
     },
     {
+      "name": "辽宁省中国医科大学附属盛京医院",
+      "report_ids": [],
+      "region": "",
+      "matched_name": "中国医科大学附属盛京医院南湖院区",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B00180AHOX",
+          "name": "中国医科大学附属盛京医院南湖院区",
+          "address": "三好街36号",
+          "location": "123.426265,41.773101",
+          "pname": "辽宁省",
+          "cityname": "沈阳市",
+          "adcode": "",
+          "typecode": "090101"
+        }
+      ],
+      "selection_rule": "explicit-campus",
+      "chosen": {
+        "id": "B00180AHOX",
+        "name": "中国医科大学附属盛京医院南湖院区",
+        "address": "三好街36号",
+        "location": "123.426265,41.773101",
+        "pname": "辽宁省",
+        "cityname": "沈阳市",
+        "adcode": "",
+        "typecode": "090101"
+      }
+    },
+    {
+      "name": "辽宁省肿瘤医院",
+      "report_ids": [],
+      "region": "",
+      "matched_name": "辽宁省肿瘤医院",
+      "status": "geocoded",
+      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "candidates": [
+        {
+          "id": "B001802FB0",
+          "name": "辽宁省肿瘤医院",
+          "address": "万泉街道小河沿路44号",
+          "location": "123.472866,41.794073",
+          "pname": "辽宁省",
+          "cityname": "沈阳市",
+          "adcode": "",
+          "typecode": "090207"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B001802FB0",
+        "name": "辽宁省肿瘤医院",
+        "address": "万泉街道小河沿路44号",
+        "location": "123.472866,41.794073",
+        "pname": "辽宁省",
+        "cityname": "沈阳市",
+        "adcode": "",
+        "typecode": "090207"
+      }
+    },
+    {
       "name": "大连市第七人民医院",
       "report_ids": [
-        "lead-30b3f039a8e3c7bb"
+        "lead-b54d83aa83faa3f6",
+        "lead-3bbc6ca610304d12",
+        "lead-d36ad7d0c9b2cc3c",
+        "lead-08dfb7b55ade4318",
+        "lead-41674dd7f9ddf335"
       ],
       "region": "",
       "matched_name": "大连市第七人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B019B01AD1",
@@ -922,47 +1154,14 @@
       }
     },
     {
-      "name": "黑龙江省大庆市第三医院精神科",
-      "report_ids": [
-        "lead-cf2827c168de28c8"
-      ],
-      "region": "",
-      "matched_name": "大庆市第三医院",
-      "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
-      "candidates": [
-        {
-          "id": "B01CB00XZT",
-          "name": "大庆市第三医院",
-          "address": "让杜路192号",
-          "location": "124.856651,46.674593",
-          "pname": "黑龙江省",
-          "cityname": "大庆市",
-          "adcode": "",
-          "typecode": "090210"
-        }
-      ],
-      "selection_rule": "base-name",
-      "chosen": {
-        "id": "B01CB00XZT",
-        "name": "大庆市第三医院",
-        "address": "让杜路192号",
-        "location": "124.856651,46.674593",
-        "pname": "黑龙江省",
-        "cityname": "大庆市",
-        "adcode": "",
-        "typecode": "090210"
-      }
-    },
-    {
       "name": "甘肃省第二人民医院（西北民族大学附属医院）",
       "report_ids": [
-        "lead-c0afee662506feef"
+        "lead-7c1a938dfd533016"
       ],
       "region": "甘肃",
       "matched_name": "甘肃省第二人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B03A30APUL",
@@ -990,12 +1189,12 @@
     {
       "name": "甘肃 兰州大学第二医院",
       "report_ids": [
-        "lead-f36588295c300712"
+        "lead-1b34973833ffe9e7"
       ],
       "region": "",
       "matched_name": "兰州大学第二医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B03A3032B3",
@@ -1021,92 +1220,77 @@
       }
     },
     {
-      "name": "青岛市精神卫生中心（第七人民医院）",
-      "report_ids": [
-        "lead-49af724948001ddb"
-      ],
-      "region": "山东",
-      "matched_name": "青岛市精神卫生中心",
-      "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
-      "candidates": [
-        {
-          "id": "B02140828V",
-          "name": "青岛市精神卫生中心",
-          "address": "南京路299号",
-          "location": "120.385539,36.102571",
-          "pname": "山东省",
-          "cityname": "青岛市",
-          "adcode": "",
-          "typecode": "090210|090100"
-        }
-      ],
-      "selection_rule": "base-name",
-      "chosen": {
-        "id": "B02140828V",
-        "name": "青岛市精神卫生中心",
-        "address": "南京路299号",
-        "location": "120.385539,36.102571",
-        "pname": "山东省",
-        "cityname": "青岛市",
-        "adcode": "",
-        "typecode": "090210|090100"
-      },
-      "campus": "市北院区"
-    },
-    {
       "name": "上海市精神卫生中心",
       "report_ids": [
-        "lead-bbe609166901f55a",
-        "lead-b4fba9386625ae83",
-        "lead-b4a2ab694b841ea3"
+        "lead-36c535abb1472e78",
+        "lead-9d73180318e18b7c",
+        "lead-2eb47cab8419c9fe"
       ],
       "region": "上海",
-      "matched_name": "上海市精神卫生中心",
+      "matched_name": "上海交通大学医学院附属精神卫生中心(徐汇院区)",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "采用已核对的高德机构代表点",
       "candidates": [
         {
-          "id": "B0FFGZNGK5",
-          "name": "上海市精神卫生中心",
-          "address": "沪闵公路与瓶北路交叉口西北120米",
-          "location": "121.405865,31.055542",
+          "id": "B001536893",
+          "name": "上海交通大学医学院附属精神卫生中心(徐汇院区)",
+          "address": "宛平南路600号",
+          "location": "121.448036,31.187274",
           "pname": "上海市",
           "cityname": "上海市",
-          "adcode": "",
-          "typecode": "090101"
+          "typecode": "090000"
         }
       ],
-      "selection_rule": "base-name",
+      "selection_rule": "main-campus",
       "chosen": {
-        "id": "B0FFGZNGK5",
-        "name": "上海市精神卫生中心",
-        "address": "沪闵公路与瓶北路交叉口西北120米",
-        "location": "121.405865,31.055542",
+        "id": "B001536893",
+        "name": "上海交通大学医学院附属精神卫生中心(徐汇院区)",
+        "address": "宛平南路600号",
+        "location": "121.448036,31.187274",
         "pname": "上海市",
         "cityname": "上海市",
-        "adcode": "",
-        "typecode": "090101"
+        "typecode": "090000"
       }
     },
     {
       "name": "广州妇女儿童医院",
-      "report_ids": [
-        "lead-4b1c570c0be42067"
-      ],
       "region": "",
-      "matched_name": "广州妇女儿童医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "report_ids": [
+        "lead-dc4ae17811e9ad7a"
+      ],
+      "matched_name": "广州市妇女儿童医疗中心(珠江新城院区)",
+      "status": "geocoded",
+      "reason": "原文涉及两院区，按代表院区取珠江新城",
+      "candidates": [
+        {
+          "id": "B0FFFGTR83",
+          "name": "广州市妇女儿童医疗中心(珠江新城院区)",
+          "address": "金穗路9号",
+          "location": "113.320253,23.124874",
+          "pname": "广东省",
+          "cityname": "广州市",
+          "adcode": "",
+          "typecode": ""
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B0FFFGTR83",
+        "name": "广州市妇女儿童医疗中心(珠江新城院区)",
+        "address": "金穗路9号",
+        "location": "113.320253,23.124874",
+        "pname": "广东省",
+        "cityname": "广州市",
+        "adcode": "",
+        "typecode": ""
+      }
     },
     {
       "name": "厦门市仙岳医院",
       "report_ids": [
-        "lead-88b4e20f30bd53ee",
-        "lead-9a91f8c52e7668fb"
+        "lead-8269be35ea1207fa"
       ],
-      "region": "福建",
+      "region": "",
       "matched_name": "厦门市仙岳医院",
       "status": "geocoded",
       "reason": "按高德主体/本部及名称匹配选取机构代表位置",
@@ -1136,13 +1320,11 @@
     },
     {
       "name": "四川大学华西厦门医院",
-      "report_ids": [
-        "lead-44e3be44d7f36b7c"
-      ],
+      "report_ids": [],
       "region": "",
       "matched_name": "四川大学华西厦门医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFLIUHEG",
@@ -1169,24 +1351,44 @@
     },
     {
       "name": "四川省成都第四人民医院",
-      "report_ids": [
-        "lead-866a460290fd13b1"
-      ],
       "region": "",
-      "matched_name": "成都市第四人民医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "report_ids": [
+        "lead-1655c62a5dc178bf"
+      ],
+      "matched_name": "成都市第四人民医院营门口院区",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B001C7V2MO",
+          "name": "成都市第四人民医院营门口院区",
+          "address": "互利西一巷8号",
+          "location": "104.039040,30.691552",
+          "pname": "四川省",
+          "cityname": "成都市",
+          "adcode": "",
+          "typecode": "090101|090210"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B001C7V2MO",
+        "name": "成都市第四人民医院营门口院区",
+        "address": "互利西一巷8号",
+        "location": "104.039040,30.691552",
+        "pname": "四川省",
+        "cityname": "成都市",
+        "adcode": "",
+        "typecode": "090101|090210"
+      }
     },
     {
       "name": "成都军大医院",
-      "report_ids": [
-        "lead-6395064af480250c"
-      ],
+      "report_ids": [],
       "region": "",
       "matched_name": "成都军大医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFFV30J7",
@@ -1214,12 +1416,12 @@
     {
       "name": "重庆精神卫生中心",
       "report_ids": [
-        "lead-851041be2916b5da"
+        "lead-fa1f754eb8fe4f21"
       ],
       "region": "重庆",
       "matched_name": "重庆精神卫生中心",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B00170BECF",
@@ -1247,12 +1449,12 @@
     {
       "name": "浙大一附院",
       "report_ids": [
-        "lead-d87657d7a456bc9f"
+        "lead-23f56e5c75c5d0dd"
       ],
       "region": "浙江",
       "matched_name": "浙江大学医学院附属第一医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B023B0929X",
@@ -1280,12 +1482,12 @@
     {
       "name": "杭州七院",
       "report_ids": [
-        "lead-02964e5dc8a286de"
+        "lead-22d7141cb57f9101"
       ],
       "region": "",
       "matched_name": "杭州市第七人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B023B02359",
@@ -1313,12 +1515,12 @@
     {
       "name": "江苏徐州东方医院",
       "report_ids": [
-        "lead-4177099849af2d10"
+        "lead-056c26424131e331"
       ],
       "region": "",
       "matched_name": "徐州市东方人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B020400B9X",
@@ -1346,12 +1548,13 @@
     {
       "name": "广西南宁第五医院",
       "report_ids": [
-        "lead-5daf60911e9e5bc6"
+        "lead-578f1ba3c3c69387",
+        "lead-4ba80c1ba1f5354a"
       ],
       "region": "广西",
       "matched_name": "南宁市第五人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0303054BL",
@@ -1377,14 +1580,14 @@
       }
     },
     {
-      "name": "江西省精神卫生中心（南昌）",
-      "report_ids": [
-        "lead-f744e5a34b6921a8"
-      ],
+      "name": "江西省精神卫生中心/江西省精神病院",
       "region": "江西",
-      "matched_name": "江西省精神卫生中心",
+      "report_ids": [
+        "lead-18078ef0aaeee83a"
+      ],
+      "matched_name": "江西省精神卫生中心-综合门诊楼",
       "status": "geocoded",
-      "reason": "采用高德院内医疗建筑位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFM9IDRI",
@@ -1397,7 +1600,7 @@
           "typecode": "090000"
         }
       ],
-      "selection_rule": "medical-building",
+      "selection_rule": "base-name",
       "chosen": {
         "id": "B0FFM9IDRI",
         "name": "江西省精神卫生中心-综合门诊楼",
@@ -1412,12 +1615,12 @@
     {
       "name": "合肥市第四医院",
       "report_ids": [
-        "lead-ebcfa45eabd37b0f"
+        "lead-f1eee4bed7b8e8f8"
       ],
       "region": "安徽",
       "matched_name": "合肥市第四人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B022702CDW",
@@ -1443,45 +1646,25 @@
       }
     },
     {
-      "name": "长沙湘雅二医院",
-      "report_ids": [],
-      "region": "湖南",
-      "matched_name": "中南大学湘雅二医院",
-      "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
-      "candidates": [
-        {
-          "id": "B02DB02FOO",
-          "name": "中南大学湘雅二医院",
-          "address": "人民中路139号",
-          "location": "112.993976,28.187932",
-          "pname": "湖南省",
-          "cityname": "长沙市",
-          "adcode": "",
-          "typecode": "090101"
-        }
+      "name": "贵州省人民医院/赫章县人民医院",
+      "region": "",
+      "report_ids": [
+        "lead-8ed8eec82be9ad5d"
       ],
-      "selection_rule": "base-name",
-      "chosen": {
-        "id": "B02DB02FOO",
-        "name": "中南大学湘雅二医院",
-        "address": "人民中路139号",
-        "location": "112.993976,28.187932",
-        "pname": "湖南省",
-        "cityname": "长沙市",
-        "adcode": "",
-        "typecode": "090101"
-      }
+      "matched_name": "贵州省人民医院",
+      "status": "ambiguous",
+      "reason": "原文并列贵阳与毕节两家机构，反馈地点未指明",
+      "candidates": []
     },
     {
       "name": "北京大学第六医院",
-      "report_ids": [
-        "lead-f52b7bd7def7a6a9"
-      ],
       "region": "北京",
-      "matched_name": "北京大学第六医院",
+      "report_ids": [
+        "lead-bc961911ad12fd6c"
+      ],
+      "matched_name": "北京大学第六医院海淀院区",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "北大六院本部为海淀院区，昌平院区单列",
       "candidates": [
         {
           "id": "B000A2EF2C",
@@ -1494,7 +1677,7 @@
           "typecode": "090101"
         }
       ],
-      "selection_rule": "best-score",
+      "selection_rule": "base-name",
       "chosen": {
         "id": "B000A2EF2C",
         "name": "北京大学第六医院海淀院区",
@@ -1508,13 +1691,11 @@
     },
     {
       "name": "上海和睦家医院",
-      "report_ids": [
-        "lead-ab6221cb4b054b49"
-      ],
+      "report_ids": [],
       "region": "上海",
       "matched_name": "上海和睦家医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFLCH87I",
@@ -1542,12 +1723,12 @@
     {
       "name": "广州医科大学附属脑科医院（芳村）",
       "report_ids": [
-        "lead-cf27f036f2e943cd"
+        "lead-4f563ae147917620"
       ],
       "region": "广东",
       "matched_name": "广州医科大学附属脑科医院芳村",
       "status": "geocoded",
-      "reason": "匹配院区名称",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B00140HU1B",
@@ -1575,12 +1756,12 @@
     {
       "name": "广州市惠爱医院",
       "report_ids": [
-        "lead-295959f815bc34ba"
+        "lead-914d0a39f35faab7"
       ],
       "region": "广东",
       "matched_name": "广州医科大学附属脑科医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B00140HU1B",
@@ -1606,15 +1787,48 @@
       }
     },
     {
+      "name": "厦门市仙岳医院",
+      "report_ids": [
+        "lead-9a118dcfff06bf58"
+      ],
+      "region": "福建",
+      "matched_name": "厦门市仙岳医院",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B025003YIH",
+          "name": "厦门市仙岳医院",
+          "address": "仙岳路399号",
+          "location": "118.111082,24.495411",
+          "pname": "福建省",
+          "cityname": "厦门市",
+          "adcode": "",
+          "typecode": "090101"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B025003YIH",
+        "name": "厦门市仙岳医院",
+        "address": "仙岳路399号",
+        "location": "118.111082,24.495411",
+        "pname": "福建省",
+        "cityname": "厦门市",
+        "adcode": "",
+        "typecode": "090101"
+      }
+    },
+    {
       "name": "四川大学华西厦门医院",
       "report_ids": [
-        "lead-410a99ece803c2e5",
-        "lead-f88abc158cff6b43"
+        "lead-f35710e1a8559a0c",
+        "lead-c6fc87cb8fe1e28f"
       ],
       "region": "福建",
       "matched_name": "四川大学华西厦门医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFLIUHEG",
@@ -1642,13 +1856,13 @@
     {
       "name": "南京脑科医院",
       "report_ids": [
-        "lead-62fbb9815ce3ee4e",
-        "lead-9b7f5a1f78391073"
+        "lead-793d7a8bc3db4afb",
+        "lead-8f8d9318ae65b238"
       ],
       "region": "江苏",
       "matched_name": "南京脑科医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B00190B8C9",
@@ -1676,12 +1890,12 @@
     {
       "name": "江苏徐州东方医院",
       "report_ids": [
-        "lead-57ad0f9ffc9ce3d0"
+        "lead-6e19e2b694aeb2cf"
       ],
       "region": "江苏",
       "matched_name": "徐州市东方人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B020400B9X",
@@ -1708,13 +1922,11 @@
     },
     {
       "name": "台州市中心医院",
-      "report_ids": [
-        "lead-a8c63e9d9aa5ba0c"
-      ],
+      "report_ids": [],
       "region": "",
       "matched_name": "台州市中心医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B024002A6U",
@@ -1742,12 +1954,12 @@
     {
       "name": "广西南宁第一人民医院",
       "report_ids": [
-        "lead-859ad6f75db1bca2"
+        "lead-da0fd9f1a8acdc5d"
       ],
       "region": "广西",
       "matched_name": "南宁市第一人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0303005FE",
@@ -1775,12 +1987,12 @@
     {
       "name": "玉林市第四人民医院",
       "report_ids": [
-        "lead-fd11060c0fe93263"
+        "lead-99b4ca5410ef0501"
       ],
       "region": "广西",
       "matched_name": "玉林市第四人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B03070MW10",
@@ -1808,13 +2020,13 @@
     {
       "name": "四川省精神卫生中心（绵阳三医院）",
       "report_ids": [
-        "lead-2cefdf16023aece5",
-        "lead-f0df4e4538dc2604"
+        "lead-efd6f266dcbef611",
+        "lead-c08bcd467201e08c"
       ],
       "region": "",
       "matched_name": "绵阳市第三人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B033001020",
@@ -1841,25 +2053,47 @@
     },
     {
       "name": "成都市第四人民医院",
-      "report_ids": [
-        "lead-74f222f9bd681312"
-      ],
       "region": "",
-      "matched_name": "成都市第四人民医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "report_ids": [
+        "lead-dbc9ceff91ad6702"
+      ],
+      "matched_name": "成都市第四人民医院营门口院区",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B001C7V2MO",
+          "name": "成都市第四人民医院营门口院区",
+          "address": "互利西一巷8号",
+          "location": "104.039040,30.691552",
+          "pname": "四川省",
+          "cityname": "成都市",
+          "adcode": "",
+          "typecode": "090101|090210"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B001C7V2MO",
+        "name": "成都市第四人民医院营门口院区",
+        "address": "互利西一巷8号",
+        "location": "104.039040,30.691552",
+        "pname": "四川省",
+        "cityname": "成都市",
+        "adcode": "",
+        "typecode": "090101|090210"
+      }
     },
     {
       "name": "湖南省立第二人民医院/脑科医院",
       "report_ids": [
-        "lead-237f821e8c031488",
-        "lead-06a1cfa0430f7889"
+        "lead-4881c094f576ef6c",
+        "lead-e41497d90926bc70"
       ],
       "region": "湖南",
       "matched_name": "湖南省脑科医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B02DB03S87",
@@ -1886,13 +2120,11 @@
     },
     {
       "name": "武汉市精神卫生中心",
-      "report_ids": [
-        "lead-d5ed81a8b36917fb"
-      ],
+      "report_ids": [],
       "region": "",
       "matched_name": "武汉市精神卫生中心",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0LAMRCIBH",
@@ -1918,92 +2150,14 @@
       }
     },
     {
-      "name": "武汉钢铁(集团)公司第二职工医院",
-      "report_ids": [],
-      "region": "",
-      "matched_name": "武汉钢铁公司第二职工医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
-    },
-    {
-      "name": "杭州市第七人民医院",
-      "report_ids": [],
-      "region": "",
-      "matched_name": "杭州市第七人民医院",
-      "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
-      "candidates": [
-        {
-          "id": "B023B02359",
-          "name": "杭州市第七人民医院",
-          "address": "天目山路305号(古荡新村地铁站D口步行180米)",
-          "location": "120.113505,30.269947",
-          "pname": "浙江省",
-          "cityname": "杭州市",
-          "adcode": "",
-          "typecode": "090210|090101"
-        }
-      ],
-      "selection_rule": "base-name",
-      "chosen": {
-        "id": "B023B02359",
-        "name": "杭州市第七人民医院",
-        "address": "天目山路305号(古荡新村地铁站D口步行180米)",
-        "location": "120.113505,30.269947",
-        "pname": "浙江省",
-        "cityname": "杭州市",
-        "adcode": "",
-        "typecode": "090210|090101"
-      }
-    },
-    {
-      "name": "成都棕南医院",
-      "report_ids": [],
-      "region": "",
-      "matched_name": "成都棕南医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
-    },
-    {
-      "name": "天津医科大学总医院",
-      "report_ids": [],
-      "region": "",
-      "matched_name": "天津医科大学总医院",
-      "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
-      "candidates": [
-        {
-          "id": "B00160DW6J",
-          "name": "天津医科大学总医院",
-          "address": "鞍山道154号",
-          "location": "117.184617,39.117383",
-          "pname": "天津市",
-          "cityname": "天津市",
-          "adcode": "",
-          "typecode": "090101"
-        }
-      ],
-      "selection_rule": "base-name",
-      "chosen": {
-        "id": "B00160DW6J",
-        "name": "天津医科大学总医院",
-        "address": "鞍山道154号",
-        "location": "117.184617,39.117383",
-        "pname": "天津市",
-        "cityname": "天津市",
-        "adcode": "",
-        "typecode": "090101"
-      }
-    },
-    {
       "name": "北京莱佛士医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-a902430ced53443e"
+      ],
       "region": "",
       "matched_name": "北京莱佛士医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFGYKO1K",
@@ -2030,11 +2184,13 @@
     },
     {
       "name": "河南省精神卫生中心/新乡医学院第二附属医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-42e02893d7f97df7"
+      ],
       "region": "",
       "matched_name": "河南医药大学第二附属医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFHYOFX6",
@@ -2061,11 +2217,13 @@
     },
     {
       "name": "陕西省宝鸡市康复医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-ed44cb9ba06bbd92"
+      ],
       "region": "陕西",
       "matched_name": "宝鸡市康复医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B03950291N",
@@ -2091,21 +2249,77 @@
       }
     },
     {
-      "name": "辽宁省精神卫生中心",
+      "name": "哈尔滨医科大学附属第一医院",
+      "region": "",
       "report_ids": [],
+      "matched_name": "哈尔滨医科大学附属第一医院南岗院区",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B01C30JIUR",
+          "name": "哈尔滨医科大学附属第一医院南岗院区",
+          "address": "邮政街23号(医大一院地铁站2号口步行50米)",
+          "location": "126.648779,45.767300",
+          "pname": "黑龙江省",
+          "cityname": "哈尔滨市",
+          "adcode": "",
+          "typecode": "090101"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B01C30JIUR",
+        "name": "哈尔滨医科大学附属第一医院南岗院区",
+        "address": "邮政街23号(医大一院地铁站2号口步行50米)",
+        "location": "126.648779,45.767300",
+        "pname": "黑龙江省",
+        "cityname": "哈尔滨市",
+        "adcode": "",
+        "typecode": "090101"
+      }
+    },
+    {
+      "name": "辽宁省精神卫生中心",
+      "report_ids": [
+        "lead-459d602d136b6654"
+      ],
       "region": "",
       "matched_name": "辽宁省精神卫生中心",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "status": "geocoded",
+      "reason": "采用已核对的高德机构代表点",
+      "candidates": [
+        {
+          "id": "B019A00B1F",
+          "name": "辽宁省精神卫生中心",
+          "address": "文化路10号",
+          "location": "124.034863,42.542362",
+          "pname": "辽宁省",
+          "cityname": "铁岭市",
+          "typecode": "090210"
+        }
+      ],
+      "chosen": {
+        "id": "B019A00B1F",
+        "name": "辽宁省精神卫生中心",
+        "address": "文化路10号",
+        "location": "124.034863,42.542362",
+        "pname": "辽宁省",
+        "cityname": "铁岭市",
+        "typecode": "090210"
+      },
+      "selection_rule": "main-campus"
     },
     {
       "name": "银川市第一人民医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-980c65656f0f4ea2",
+        "lead-980c65656f0f4ea2-d2"
+      ],
       "region": "宁夏",
       "matched_name": "银川市第一人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B03B700EE3",
@@ -2136,7 +2350,7 @@
       "region": "新疆",
       "matched_name": "喀什地区第一人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B03E6002Z0",
@@ -2163,11 +2377,13 @@
     },
     {
       "name": "新疆医科大学第一附属医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-3693ca23315bad74"
+      ],
       "region": "",
       "matched_name": "新疆医科大学第一附属医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B03DF060QX",
@@ -2193,12 +2409,48 @@
       }
     },
     {
+      "name": "新疆维吾尔自治区人民医院",
+      "report_ids": [
+        "lead-f940b00ab3e76305",
+        "lead-99e22e1c6a795fce"
+      ],
+      "region": "",
+      "matched_name": "新疆维吾尔自治区人民医院",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B03DF04GDA",
+          "name": "新疆维吾尔自治区人民医院",
+          "address": "天池路91号",
+          "location": "87.613961,43.783896",
+          "pname": "新疆维吾尔自治区",
+          "cityname": "乌鲁木齐市",
+          "adcode": "",
+          "typecode": "090101"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B03DF04GDA",
+        "name": "新疆维吾尔自治区人民医院",
+        "address": "天池路91号",
+        "location": "87.613961,43.783896",
+        "pname": "新疆维吾尔自治区",
+        "cityname": "乌鲁木齐市",
+        "adcode": "",
+        "typecode": "090101"
+      }
+    },
+    {
       "name": "上海新华医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-c4fc38b473496539"
+      ],
       "region": "",
       "matched_name": "上海交通大学医学院附属新华医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B00155KEIX",
@@ -2225,11 +2477,13 @@
     },
     {
       "name": "厦门弘爱医院（私立）",
-      "report_ids": [],
+      "report_ids": [
+        "lead-7617ea14af835aed"
+      ],
       "region": "",
       "matched_name": "厦门弘爱医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFHIJDBC",
@@ -2255,12 +2509,48 @@
       }
     },
     {
-      "name": "武汉市精神卫生中心（二七院区）",
+      "name": "福州第四医院/福州市第二总医院神经精神病防治院",
+      "region": "",
       "report_ids": [],
+      "matched_name": "福州市第二总医院神经精神病防治院福州院区",
+      "status": "geocoded",
+      "reason": "两名为同一机构新旧称，同址南二环451号",
+      "candidates": [
+        {
+          "id": "B024F05EJN",
+          "name": "福州市第二总医院神经精神病防治院福州院区",
+          "address": "南二环451号",
+          "location": "119.289736,26.025720",
+          "pname": "福建省",
+          "cityname": "福州市",
+          "adcode": "",
+          "typecode": ""
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B024F05EJN",
+        "name": "福州市第二总医院神经精神病防治院福州院区",
+        "address": "南二环451号",
+        "location": "119.289736,26.025720",
+        "pname": "福建省",
+        "cityname": "福州市",
+        "adcode": "",
+        "typecode": ""
+      }
+    },
+    {
+      "name": "武汉市精神卫生中心（二七院区）",
+      "report_ids": [
+        "lead-709f4db6fc774818",
+        "lead-370dafe4c954b90e",
+        "lead-68c66e50497d706f",
+        "lead-54305397dc031d8c"
+      ],
       "region": "",
       "matched_name": "武汉市精神卫生中心二七院区",
       "status": "geocoded",
-      "reason": "匹配院区名称",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFF49IMU",
@@ -2287,11 +2577,13 @@
     },
     {
       "name": "贵州医科大学附属医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-bb555fcf2ec5ac67"
+      ],
       "region": "贵州",
       "matched_name": "贵州医科大学附属医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFG7AA3A",
@@ -2318,11 +2610,13 @@
     },
     {
       "name": "昆明医科大学第一附属医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-f0e5e7a7ae33068d"
+      ],
       "region": "云南",
       "matched_name": "昆明医科大学第一附属医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B036702A3E",
@@ -2349,11 +2643,13 @@
     },
     {
       "name": "拉萨市人民医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-799d6c83fe5a520d"
+      ],
       "region": "西藏",
       "matched_name": "拉萨市人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B037B00887",
@@ -2380,11 +2676,13 @@
     },
     {
       "name": "潍坊市荣军优抚医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-b4b893fb27b7f7aa"
+      ],
       "region": "",
       "matched_name": "潍坊市荣军优抚医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0K3SA8I7Y",
@@ -2411,11 +2709,15 @@
     },
     {
       "name": "西安市精神卫生中心",
-      "report_ids": [],
+      "report_ids": [
+        "lead-bc5ef79175ce6da9",
+        "lead-7230ed12cea7f5e4",
+        "lead-c94b0ff8962b680f"
+      ],
       "region": "",
       "matched_name": "西安市精神卫生中心",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFG7GJ1U",
@@ -2442,11 +2744,13 @@
     },
     {
       "name": "南阳第二人民医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-a49d203e51af0004"
+      ],
       "region": "",
       "matched_name": "南阳第二人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B017900L12",
@@ -2473,38 +2777,141 @@
     },
     {
       "name": "新乡医学院第二附属医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-20a504ffc5d6e74c",
+        "lead-51bc0c913209f738"
+      ],
       "region": "",
-      "matched_name": "新乡医学院第二附属医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "matched_name": "河南医药大学第二附属医院",
+      "status": "geocoded",
+      "reason": "已核对机构名称和高德院址",
+      "candidates": [
+        {
+          "id": "B0FFHYOFX6",
+          "name": "河南医药大学第二附属医院",
+          "address": "前进路207号",
+          "location": "113.897184,35.327274",
+          "pname": "河南省",
+          "cityname": "新乡市",
+          "adcode": "",
+          "typecode": "090200"
+        }
+      ],
+      "chosen": {
+        "id": "B0FFHYOFX6",
+        "name": "河南医药大学第二附属医院",
+        "address": "前进路207号",
+        "location": "113.897184,35.327274",
+        "pname": "河南省",
+        "cityname": "新乡市",
+        "adcode": "",
+        "typecode": "090200"
+      },
+      "selection_rule": "base-name"
+    },
+    {
+      "name": "郑州大学第一附属医院",
+      "report_ids": [
+        "lead-9147c8d2ae14a6f0",
+        "lead-4c140ccf193ef7d1"
+      ],
+      "region": "",
+      "matched_name": "郑州大学第一附属医院(河医院区)",
+      "status": "geocoded",
+      "reason": "采用已核对的高德机构代表点",
+      "candidates": [
+        {
+          "id": "B0173080HG",
+          "name": "郑州大学第一附属医院(河医院区)",
+          "address": "五里堡街道河医社区建设东路1号",
+          "location": "113.646042,34.752734",
+          "pname": "河南省",
+          "cityname": "郑州市",
+          "typecode": "090101"
+        }
+      ],
+      "chosen": {
+        "id": "B0173080HG",
+        "name": "郑州大学第一附属医院(河医院区)",
+        "address": "五里堡街道河医社区建设东路1号",
+        "location": "113.646042,34.752734",
+        "pname": "河南省",
+        "cityname": "郑州市",
+        "typecode": "090101"
+      },
+      "selection_rule": "main-campus"
     },
     {
       "name": "临沂市第四人民医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-66c5ba14cb437f63"
+      ],
       "region": "",
-      "matched_name": "临沂市第四人民医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "matched_name": "临沂市第四人民医院总院区",
+      "status": "geocoded",
+      "reason": "采用已核对的高德机构代表点",
+      "candidates": [
+        {
+          "id": "B021B041F1",
+          "name": "临沂市第四人民医院总院区",
+          "address": "前十街121号",
+          "location": "118.315932,35.094734",
+          "pname": "山东省",
+          "cityname": "临沂市",
+          "typecode": "090210"
+        }
+      ],
+      "chosen": {
+        "id": "B021B041F1",
+        "name": "临沂市第四人民医院总院区",
+        "address": "前十街121号",
+        "location": "118.315932,35.094734",
+        "pname": "山东省",
+        "cityname": "临沂市",
+        "typecode": "090210"
+      },
+      "selection_rule": "main-campus"
     },
     {
       "name": "山东省立医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-12ae8200b91e53c8"
+      ],
       "region": "",
-      "matched_name": "山东省立医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "matched_name": "山东第一医科大学附属省立医院(中心院区)",
+      "status": "geocoded",
+      "reason": "采用已核对的高德机构代表点",
+      "candidates": [
+        {
+          "id": "B021301A4B",
+          "name": "山东第一医科大学附属省立医院(中心院区)",
+          "address": "经五路324号",
+          "location": "116.983278,36.656994",
+          "pname": "山东省",
+          "cityname": "济南市",
+          "typecode": "090101"
+        }
+      ],
+      "chosen": {
+        "id": "B021301A4B",
+        "name": "山东第一医科大学附属省立医院(中心院区)",
+        "address": "经五路324号",
+        "location": "116.983278,36.656994",
+        "pname": "山东省",
+        "cityname": "济南市",
+        "typecode": "090101"
+      },
+      "selection_rule": "main-campus"
     },
     {
       "name": "山东省戴庄医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-140426f4f3f5817c"
+      ],
       "region": "",
       "matched_name": "戴庄医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B02190ABBF",
@@ -2531,11 +2938,14 @@
     },
     {
       "name": "山东省精神卫生中心",
-      "report_ids": [],
+      "report_ids": [
+        "lead-f74b12569f96cbea",
+        "lead-a8c1e47da4e3b55d"
+      ],
       "region": "",
       "matched_name": "山东大学附属精神卫生中心",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0IDLASVGE",
@@ -2562,11 +2972,14 @@
     },
     {
       "name": "河北省精神卫生中心",
-      "report_ids": [],
+      "report_ids": [
+        "lead-9838214fbdc18761",
+        "lead-75116b9ba2d4ba07"
+      ],
       "region": "",
       "matched_name": "河北省精神卫生中心",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B01380SGNM",
@@ -2593,20 +3006,45 @@
     },
     {
       "name": "陕西省人民医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-d9f9b7efc655722a"
+      ],
       "region": "",
-      "matched_name": "陕西省人民医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "matched_name": "陕西省人民医院主院区",
+      "status": "geocoded",
+      "reason": "采用已核对的高德机构代表点",
+      "candidates": [
+        {
+          "id": "B001D02481",
+          "name": "陕西省人民医院主院区",
+          "address": "黄雁村友谊西路256号",
+          "location": "108.930150,34.239675",
+          "pname": "陕西省",
+          "cityname": "西安市",
+          "typecode": "090101"
+        }
+      ],
+      "chosen": {
+        "id": "B001D02481",
+        "name": "陕西省人民医院主院区",
+        "address": "黄雁村友谊西路256号",
+        "location": "108.930150,34.239675",
+        "pname": "陕西省",
+        "cityname": "西安市",
+        "typecode": "090101"
+      },
+      "selection_rule": "main-campus"
     },
     {
       "name": "空军军医大学西京医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-34ad036974023ee9",
+        "lead-4c4146989840c1cb"
+      ],
       "region": "",
       "matched_name": "西京医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B001D0208C",
@@ -2637,7 +3075,7 @@
       "region": "",
       "matched_name": "白云心理医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B00140ULJC",
@@ -2664,20 +3102,76 @@
     },
     {
       "name": "深圳市康宁医院国际门诊",
-      "report_ids": [],
       "region": "",
-      "matched_name": "深圳市康宁医院国际门诊",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "report_ids": [],
+      "matched_name": "深圳市康宁医院(罗湖分院)",
+      "status": "geocoded",
+      "reason": "国际门诊无独立 POI，挂靠罗湖分院",
+      "candidates": [
+        {
+          "id": "B02F37VEIG",
+          "name": "深圳市康宁医院(罗湖分院)",
+          "address": "翠竹街道翠岭社区翠竹路1080号",
+          "location": "114.131093,22.563840",
+          "pname": "广东省",
+          "cityname": "深圳市",
+          "adcode": "",
+          "typecode": ""
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B02F37VEIG",
+        "name": "深圳市康宁医院(罗湖分院)",
+        "address": "翠竹街道翠岭社区翠竹路1080号",
+        "location": "114.131093,22.563840",
+        "pname": "广东省",
+        "cityname": "深圳市",
+        "adcode": "",
+        "typecode": ""
+      }
+    },
+    {
+      "name": "成都棕南医院",
+      "region": "",
+      "report_ids": [],
+      "matched_name": "成都棕南医院精神科",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B0FFJ5COU2",
+          "name": "成都棕南医院精神科",
+          "address": "玉林街道二环路南二段19号民航科技大厦一楼",
+          "location": "104.070439,30.620726",
+          "pname": "四川省",
+          "cityname": "成都市",
+          "adcode": "",
+          "typecode": "090100"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B0FFJ5COU2",
+        "name": "成都棕南医院精神科",
+        "address": "玉林街道二环路南二段19号民航科技大厦一楼",
+        "location": "104.070439,30.620726",
+        "pname": "四川省",
+        "cityname": "成都市",
+        "adcode": "",
+        "typecode": "090100"
+      }
     },
     {
       "name": "天津市安定医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-0f861cbc40c34711",
+        "lead-4e07dddcdfe045b7"
+      ],
       "region": "",
       "matched_name": "天津市安定医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFFE4IJ0",
@@ -2703,31 +3197,64 @@
       }
     },
     {
-      "name": "天津市公安局安康医院",
-      "report_ids": [],
-      "region": "",
-      "matched_name": "天津市公安局安康医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
-    },
-    {
       "name": "天津市天津医院",
-      "report_ids": [],
       "region": "",
-      "matched_name": "天津市天津医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "report_ids": [],
+      "matched_name": "天津市天津医院(河西院区)",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B0016050FF",
+          "name": "天津市天津医院(河西院区)",
+          "address": "解放南路406号",
+          "location": "117.230698,39.093072",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "090101"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B0016050FF",
+        "name": "天津市天津医院(河西院区)",
+        "address": "解放南路406号",
+        "location": "117.230698,39.093072",
+        "pname": "天津市",
+        "cityname": "天津市",
+        "adcode": "",
+        "typecode": "090101"
+      }
     },
     {
       "name": "上海市东方医院",
       "report_ids": [],
       "region": "",
-      "matched_name": "上海市东方医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "matched_name": "同济大学附属东方医院(总院)",
+      "status": "geocoded",
+      "reason": "采用已核对的高德机构代表点",
+      "candidates": [
+        {
+          "id": "B00155KNMH",
+          "name": "同济大学附属东方医院(总院)",
+          "address": "即墨路150号",
+          "location": "121.512287,31.237613",
+          "pname": "上海市",
+          "cityname": "上海市",
+          "typecode": "090101"
+        }
+      ],
+      "chosen": {
+        "id": "B00155KNMH",
+        "name": "同济大学附属东方医院(总院)",
+        "address": "即墨路150号",
+        "location": "121.512287,31.237613",
+        "pname": "上海市",
+        "cityname": "上海市",
+        "typecode": "090101"
+      },
+      "selection_rule": "main-campus"
     },
     {
       "name": "南京脑科医院",
@@ -2735,7 +3262,7 @@
       "region": "",
       "matched_name": "南京脑科医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B00190B8C9",
@@ -2762,48 +3289,185 @@
     },
     {
       "name": "南京医科大学附属脑科医院",
+      "report_ids": [
+        "lead-e69381606df054c9"
+      ],
+      "region": "",
+      "matched_name": "南京脑科医院",
+      "status": "geocoded",
+      "reason": "已核对机构名称和高德院址",
+      "candidates": [
+        {
+          "id": "B00190B8C9",
+          "name": "南京脑科医院",
+          "address": "广州路264号",
+          "location": "118.768416,32.050252",
+          "pname": "江苏省",
+          "cityname": "南京市",
+          "adcode": "",
+          "typecode": "090208"
+        }
+      ],
+      "chosen": {
+        "id": "B00190B8C9",
+        "name": "南京脑科医院",
+        "address": "广州路264号",
+        "location": "118.768416,32.050252",
+        "pname": "江苏省",
+        "cityname": "南京市",
+        "adcode": "",
+        "typecode": "090208"
+      },
+      "selection_rule": "base-name"
+    },
+    {
+      "name": "杭州市第七人民医院",
       "report_ids": [],
       "region": "",
-      "matched_name": "南京医科大学附属脑科医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "matched_name": "杭州市第七人民医院",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B023B02359",
+          "name": "杭州市第七人民医院",
+          "address": "天目山路305号(古荡新村地铁站D口步行180米)",
+          "location": "120.113505,30.269947",
+          "pname": "浙江省",
+          "cityname": "杭州市",
+          "adcode": "",
+          "typecode": "090210|090101"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B023B02359",
+        "name": "杭州市第七人民医院",
+        "address": "天目山路305号(古荡新村地铁站D口步行180米)",
+        "location": "120.113505,30.269947",
+        "pname": "浙江省",
+        "cityname": "杭州市",
+        "adcode": "",
+        "typecode": "090210|090101"
+      }
     },
     {
       "name": "温州康宁医院",
       "report_ids": [],
       "region": "",
-      "matched_name": "温州康宁医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "matched_name": "温州医科大学附属康宁医院",
+      "status": "geocoded",
+      "reason": "已核对机构名称和高德院址",
+      "candidates": [
+        {
+          "id": "B024103ZQK",
+          "name": "温州医科大学附属康宁医院",
+          "address": "黄龙住宅区盛锦路1号",
+          "location": "120.610866,28.008109",
+          "pname": "浙江省",
+          "cityname": "温州市",
+          "typecode": "090210"
+        }
+      ],
+      "chosen": {
+        "id": "B024103ZQK",
+        "name": "温州医科大学附属康宁医院",
+        "address": "黄龙住宅区盛锦路1号",
+        "location": "120.610866,28.008109",
+        "pname": "浙江省",
+        "cityname": "温州市",
+        "typecode": "090210"
+      },
+      "selection_rule": "base-name"
     },
     {
       "name": "浙江大学医学院附属第二医院",
       "report_ids": [],
       "region": "",
-      "matched_name": "浙江大学医学院附属第二医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "matched_name": "浙江大学医学院附属第二医院(解放路院区)",
+      "status": "geocoded",
+      "reason": "采用已核对的高德机构代表点",
+      "candidates": [
+        {
+          "id": "B0FFG8HLTS",
+          "name": "浙江大学医学院附属第二医院(解放路院区)",
+          "address": "小营街道解放路88号",
+          "location": "120.177439,30.251172",
+          "pname": "浙江省",
+          "cityname": "杭州市",
+          "typecode": "090101"
+        }
+      ],
+      "chosen": {
+        "id": "B0FFG8HLTS",
+        "name": "浙江大学医学院附属第二医院(解放路院区)",
+        "address": "小营街道解放路88号",
+        "location": "120.177439,30.251172",
+        "pname": "浙江省",
+        "cityname": "杭州市",
+        "typecode": "090101"
+      },
+      "selection_rule": "main-campus"
     },
     {
       "name": "江西省精神卫生中心",
-      "report_ids": [],
       "region": "",
-      "matched_name": "江西省精神卫生中心",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "report_ids": [],
+      "matched_name": "江西省精神卫生中心-综合门诊楼",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B0FFM9IDRI",
+          "name": "江西省精神卫生中心-综合门诊楼",
+          "address": "上坊路43号(江西省心理康复中心西1门旁)",
+          "location": "115.931649,28.677696",
+          "pname": "江西省",
+          "cityname": "南昌市",
+          "adcode": "",
+          "typecode": "090000"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B0FFM9IDRI",
+        "name": "江西省精神卫生中心-综合门诊楼",
+        "address": "上坊路43号(江西省心理康复中心西1门旁)",
+        "location": "115.931649,28.677696",
+        "pname": "江西省",
+        "cityname": "南昌市",
+        "adcode": "",
+        "typecode": "090000"
+      }
     },
     {
       "name": "南昌大学第一附属医院",
       "report_ids": [],
       "region": "",
-      "matched_name": "南昌大学第一附属医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "matched_name": "南昌大学第一附属医院(东湖院区)",
+      "status": "geocoded",
+      "reason": "采用已核对的高德机构代表点",
+      "candidates": [
+        {
+          "id": "B031702KIL",
+          "name": "南昌大学第一附属医院(东湖院区)",
+          "address": "永外正街17号",
+          "location": "115.910291,28.686539",
+          "pname": "江西省",
+          "cityname": "南昌市",
+          "typecode": "090101"
+        }
+      ],
+      "chosen": {
+        "id": "B031702KIL",
+        "name": "南昌大学第一附属医院(东湖院区)",
+        "address": "永外正街17号",
+        "location": "115.910291,28.686539",
+        "pname": "江西省",
+        "cityname": "南昌市",
+        "typecode": "090101"
+      },
+      "selection_rule": "main-campus"
     },
     {
       "name": "贵州省第二人民医院",
@@ -2811,7 +3475,7 @@
       "region": "",
       "matched_name": "贵州省第二人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B035301EV4",
@@ -2842,7 +3506,7 @@
       "region": "",
       "matched_name": "贵州医科大学附属医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFG7AA3A",
@@ -2869,21 +3533,65 @@
     },
     {
       "name": "贵州贵阳中医脑康医院",
-      "report_ids": [],
       "region": "",
-      "matched_name": "贵州贵阳中医脑康医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "report_ids": [],
+      "matched_name": "贵阳中医脑康医院精神心理科",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B0MG4UY2VV",
+          "name": "贵阳中医脑康医院精神心理科",
+          "address": "中环路南段贵阳中医脑康医院",
+          "location": "106.687175,26.558875",
+          "pname": "贵州省",
+          "cityname": "贵阳市",
+          "adcode": "",
+          "typecode": "090200"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B0MG4UY2VV",
+        "name": "贵阳中医脑康医院精神心理科",
+        "address": "中环路南段贵阳中医脑康医院",
+        "location": "106.687175,26.558875",
+        "pname": "贵州省",
+        "cityname": "贵阳市",
+        "adcode": "",
+        "typecode": "090200"
+      }
     },
     {
       "name": "云南省精神病医院",
-      "report_ids": [],
       "region": "",
-      "matched_name": "云南省精神病医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "report_ids": [],
+      "matched_name": "昆明医科大学附属精神卫生中心",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B0FFGLLD9Y",
+          "name": "昆明医科大学附属精神卫生中心",
+          "address": "穿金路733号",
+          "location": "102.750354,25.075101",
+          "pname": "云南省",
+          "cityname": "昆明市",
+          "adcode": "",
+          "typecode": "090210|090500"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B0FFGLLD9Y",
+        "name": "昆明医科大学附属精神卫生中心",
+        "address": "穿金路733号",
+        "location": "102.750354,25.075101",
+        "pname": "云南省",
+        "cityname": "昆明市",
+        "adcode": "",
+        "typecode": "090210|090500"
+      }
     },
     {
       "name": "昆明医科大学第一附属医院",
@@ -2900,7 +3608,7 @@
       "region": "",
       "matched_name": "大理州第二人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFGG4MZE",
@@ -2931,7 +3639,7 @@
       "region": "",
       "matched_name": "四川大学华西医院心理卫生中心",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B001C8VG35",
@@ -2960,18 +3668,40 @@
       "name": "广西壮族自治区脑科医院",
       "report_ids": [],
       "region": "",
-      "matched_name": "广西壮族自治区脑科医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "matched_name": "广西脑科医院",
+      "status": "geocoded",
+      "reason": "采用已核对的高德机构代表点",
+      "candidates": [
+        {
+          "id": "B030400B6D",
+          "name": "广西脑科医院",
+          "address": "鸡喇路1号",
+          "location": "109.438402,24.278696",
+          "pname": "广西壮族自治区",
+          "cityname": "柳州市",
+          "typecode": "090208"
+        }
+      ],
+      "chosen": {
+        "id": "B030400B6D",
+        "name": "广西脑科医院",
+        "address": "鸡喇路1号",
+        "location": "109.438402,24.278696",
+        "pname": "广西壮族自治区",
+        "cityname": "柳州市",
+        "typecode": "090208"
+      },
+      "selection_rule": "main-campus"
     },
     {
       "name": "南宁市第五人民医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-53744598572deafe"
+      ],
       "region": "",
       "matched_name": "南宁市第五人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0303054BL",
@@ -3007,11 +3737,13 @@
     },
     {
       "name": "天津市安定医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-9bedb743cb6ded30"
+      ],
       "region": "天津",
       "matched_name": "天津市安定医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFFE4IJ0",
@@ -3037,43 +3769,48 @@
       }
     },
     {
-      "name": "山西医科大学第一附属医院",
-      "report_ids": [],
-      "region": "山西",
-      "matched_name": "山西医科大学第一医院",
+      "name": "大庆市第三医院",
+      "report_ids": [
+        "lead-01264c9f99240180"
+      ],
+      "region": "",
+      "matched_name": "大庆市第三医院",
       "status": "geocoded",
       "reason": "按高德主体/本部及名称匹配选取机构代表位置",
       "candidates": [
         {
-          "id": "B015F0038D",
-          "name": "山西医科大学第一医院(解放路院区)",
-          "address": "解放南路85号",
-          "location": "112.555397,37.853330",
-          "pname": "山西省",
-          "cityname": "太原市",
+          "id": "B01CB00XZT",
+          "name": "大庆市第三医院",
+          "address": "让杜路192号",
+          "location": "124.856651,46.674593",
+          "pname": "黑龙江省",
+          "cityname": "大庆市",
           "adcode": "",
-          "typecode": "090101"
+          "typecode": "090210"
         }
       ],
-      "selection_rule": "best-score",
+      "selection_rule": "base-name",
       "chosen": {
-        "id": "B015F0038D",
-        "name": "山西医科大学第一医院(解放路院区)",
-        "address": "解放南路85号",
-        "location": "112.555397,37.853330",
-        "pname": "山西省",
-        "cityname": "太原市",
+        "id": "B01CB00XZT",
+        "name": "大庆市第三医院",
+        "address": "让杜路192号",
+        "location": "124.856651,46.674593",
+        "pname": "黑龙江省",
+        "cityname": "大庆市",
         "adcode": "",
-        "typecode": "090101"
+        "typecode": "090210"
       }
     },
     {
       "name": "新疆维吾尔自治区人民医院",
-      "report_ids": [],
+      "report_ids": [
+        "lead-3cc2df480ee6603f",
+        "lead-f67cf8cc5c7f4516"
+      ],
       "region": "新疆",
       "matched_name": "新疆维吾尔自治区人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B03DF04GDA",
@@ -3099,21 +3836,14 @@
       }
     },
     {
-      "name": "暨南大学附属第一医院东圃院区（广州华侨医院）/江门市中心医院",
-      "report_ids": [],
-      "region": "",
-      "matched_name": "暨南大学附属第一医院东圃院区",
-      "status": "ambiguous",
-      "reason": "原文并列多个名称，须确认是同一机构或指明出诊地点",
-      "candidates": []
-    },
-    {
       "name": "陆军军医大学第二附属医院（新桥医院）",
-      "report_ids": [],
+      "report_ids": [
+        "lead-ff9243472ebf9103"
+      ],
       "region": "",
       "matched_name": "陆军军医大学第二附属医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B001702698",
@@ -3140,21 +3870,129 @@
     },
     {
       "name": "无锡市精神卫生中心",
-      "report_ids": [],
+      "report_ids": [
+        "lead-3db8a90b469cce76"
+      ],
       "region": "",
       "matched_name": "无锡市精神卫生中心",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "status": "geocoded",
+      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "candidates": [
+        {
+          "id": "B0FFH0N5U4",
+          "name": "无锡市精神卫生中心",
+          "address": "钱荣路156号",
+          "location": "120.232563,31.591807",
+          "pname": "江苏省",
+          "cityname": "无锡市",
+          "adcode": "",
+          "typecode": "090210"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B0FFH0N5U4",
+        "name": "无锡市精神卫生中心",
+        "address": "钱荣路156号",
+        "location": "120.232563,31.591807",
+        "pname": "江苏省",
+        "cityname": "无锡市",
+        "adcode": "",
+        "typecode": "090210"
+      }
+    },
+    {
+      "name": "长沙湘雅二医院",
+      "report_ids": [],
+      "region": "湖南",
+      "matched_name": "中南大学湘雅二医院",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B02DB02FOO",
+          "name": "中南大学湘雅二医院",
+          "address": "人民中路139号",
+          "location": "112.993976,28.187932",
+          "pname": "湖南省",
+          "cityname": "长沙市",
+          "adcode": "",
+          "typecode": "090101"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B02DB02FOO",
+        "name": "中南大学湘雅二医院",
+        "address": "人民中路139号",
+        "location": "112.993976,28.187932",
+        "pname": "湖南省",
+        "cityname": "长沙市",
+        "adcode": "",
+        "typecode": "090101"
+      }
+    },
+    {
+      "name": "天津医科大学总医院",
+      "report_ids": [],
+      "region": "",
+      "matched_name": "天津医科大学总医院",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B00160DW6J",
+          "name": "天津医科大学总医院",
+          "address": "鞍山道154号",
+          "location": "117.184617,39.117383",
+          "pname": "天津市",
+          "cityname": "天津市",
+          "adcode": "",
+          "typecode": "090101"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B00160DW6J",
+        "name": "天津医科大学总医院",
+        "address": "鞍山道154号",
+        "location": "117.184617,39.117383",
+        "pname": "天津市",
+        "cityname": "天津市",
+        "adcode": "",
+        "typecode": "090101"
+      }
     },
     {
       "name": "上海市第一人民医院",
-      "report_ids": [],
       "region": "",
-      "matched_name": "上海市第一人民医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "report_ids": [],
+      "matched_name": "上海市第一人民医院北部",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B00155KBTT",
+          "name": "上海市第一人民医院北部",
+          "address": "武进路85-86号",
+          "location": "121.489433,31.253401",
+          "pname": "上海市",
+          "cityname": "上海市",
+          "adcode": "",
+          "typecode": "090101"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B00155KBTT",
+        "name": "上海市第一人民医院北部",
+        "address": "武进路85-86号",
+        "location": "121.489433,31.253401",
+        "pname": "上海市",
+        "cityname": "上海市",
+        "adcode": "",
+        "typecode": "090101"
+      }
     },
     {
       "name": "首都医科大学附属北京安定医院",
@@ -3162,7 +4000,7 @@
       "region": "北京",
       "matched_name": "首都医科大学附属北京安定医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B000A80ZRG",
@@ -3193,7 +4031,7 @@
       "region": "北京",
       "matched_name": "中国人民解放军总医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B000A9DPJ4",
@@ -3224,7 +4062,7 @@
       "region": "北京",
       "matched_name": "北京协和医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B000A82Z2N",
@@ -3255,7 +4093,7 @@
       "region": "河南",
       "matched_name": "商丘市第一人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0172004TQ",
@@ -3286,7 +4124,7 @@
       "region": "河北",
       "matched_name": "河北省荣军医院保定",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFI99OQ6",
@@ -3317,7 +4155,7 @@
       "region": "河北",
       "matched_name": "河北医科大学第一医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0JB31HTJ6",
@@ -3344,42 +4182,33 @@
     },
     {
       "name": "山东省精卫（青岛）",
-      "report_ids": [],
       "region": "山东",
-      "matched_name": "青岛市精神卫生中心",
-      "status": "ambiguous",
-      "reason": "已确认青岛市精神卫生中心有市北和高新院区，原文未指明出诊院区",
-      "candidates": []
-    },
-    {
-      "name": "辽宁省中国医科大学附属盛京医院",
       "report_ids": [],
-      "region": "辽宁",
-      "matched_name": "中国医科大学附属盛京医院南湖院区",
+      "matched_name": "青岛市精神卫生中心",
       "status": "geocoded",
-      "reason": "匹配院区名称",
+      "reason": "原文未注院区，按代表院区取市北南京路",
       "candidates": [
         {
-          "id": "B00180AHOX",
-          "name": "中国医科大学附属盛京医院南湖院区",
-          "address": "三好街36号",
-          "location": "123.426265,41.773101",
-          "pname": "辽宁省",
-          "cityname": "沈阳市",
+          "id": "B02140828V",
+          "name": "青岛市精神卫生中心",
+          "address": "南京路299号",
+          "location": "120.385539,36.102571",
+          "pname": "山东省",
+          "cityname": "青岛市",
           "adcode": "",
-          "typecode": "090101"
+          "typecode": ""
         }
       ],
-      "selection_rule": "explicit-campus",
+      "selection_rule": "base-name",
       "chosen": {
-        "id": "B00180AHOX",
-        "name": "中国医科大学附属盛京医院南湖院区",
-        "address": "三好街36号",
-        "location": "123.426265,41.773101",
-        "pname": "辽宁省",
-        "cityname": "沈阳市",
+        "id": "B02140828V",
+        "name": "青岛市精神卫生中心",
+        "address": "南京路299号",
+        "location": "120.385539,36.102571",
+        "pname": "山东省",
+        "cityname": "青岛市",
         "adcode": "",
-        "typecode": "090101"
+        "typecode": ""
       }
     },
     {
@@ -3388,7 +4217,7 @@
       "region": "甘肃",
       "matched_name": "天水市第三人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B03AA0MXXT",
@@ -3419,7 +4248,7 @@
       "region": "内蒙古",
       "matched_name": "内蒙古自治区人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B01D701PTI",
@@ -3450,7 +4279,7 @@
       "region": "内蒙古",
       "matched_name": "内蒙古医科大学附属医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B01D7023H7",
@@ -3481,7 +4310,7 @@
       "region": "内蒙古",
       "matched_name": "内蒙古第三医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B01D70106B",
@@ -3512,7 +4341,7 @@
       "region": "宁夏",
       "matched_name": "宁夏宁安医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFG0GSOG",
@@ -3543,7 +4372,7 @@
       "region": "宁夏",
       "matched_name": "宁夏医科大学总医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B03B7012B8",
@@ -3574,7 +4403,7 @@
       "region": "新疆",
       "matched_name": "尉犁县人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B03E400DRV",
@@ -3605,7 +4434,7 @@
       "region": "新疆",
       "matched_name": "乌鲁木齐市南湖医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B03DF05BDU",
@@ -3636,7 +4465,7 @@
       "region": "新疆",
       "matched_name": "乌鲁木齐药业集团附属医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFIDAKP6",
@@ -3667,7 +4496,7 @@
       "region": "新疆",
       "matched_name": "新疆医科大学第一附属医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B03DF060QX",
@@ -3698,7 +4527,7 @@
       "region": "上海",
       "matched_name": "复旦大学附属华山医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B00155KT4W",
@@ -3729,7 +4558,7 @@
       "region": "上海",
       "matched_name": "上海交通大学医学院附属仁济医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B00155EI82",
@@ -3760,7 +4589,7 @@
       "region": "上海",
       "matched_name": "同济大学附属精神卫生中心",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B00155AX6R",
@@ -3791,7 +4620,7 @@
       "region": "广东",
       "matched_name": "广东省人民医院惠福分院",
       "status": "geocoded",
-      "reason": "匹配院区名称",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B00140W7RP",
@@ -3822,7 +4651,7 @@
       "region": "广东",
       "matched_name": "中山大学附属第三医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFF5UY3V",
@@ -3853,7 +4682,7 @@
       "region": "广东",
       "matched_name": "中山大学附属第一医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B00140226E",
@@ -3884,7 +4713,7 @@
       "region": "广东",
       "matched_name": "深圳市康宁医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFKC2IK8",
@@ -3915,7 +4744,7 @@
       "region": "福建",
       "matched_name": "厦门大学附属第一医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B025002CF9",
@@ -3946,7 +4775,7 @@
       "region": "江苏",
       "matched_name": "无锡市精神卫生中心",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFH0N5U4",
@@ -3977,7 +4806,7 @@
       "region": "江苏",
       "matched_name": "泰康仙林鼓楼医院",
       "status": "geocoded",
-      "reason": "采用高德院内医疗建筑位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFI2EN48",
@@ -4008,7 +4837,7 @@
       "region": "浙江",
       "matched_name": "温州医科大学附属第一医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFGRGJRO",
@@ -4039,7 +4868,7 @@
       "region": "湖北",
       "matched_name": "武汉市精神卫生中心",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0LAMRCIBH",
@@ -4070,7 +4899,7 @@
       "region": "广西",
       "matched_name": "北海冉升医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0H32R5HHJ",
@@ -4101,7 +4930,7 @@
       "region": "广西",
       "matched_name": "北海市人民医院银滩院区",
       "status": "geocoded",
-      "reason": "匹配院区名称",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFIUFVDH",
@@ -4132,7 +4961,7 @@
       "region": "贵州",
       "matched_name": "贵州省人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B035300VC0",
@@ -4163,7 +4992,7 @@
       "region": "贵州",
       "matched_name": "贵州省第二人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B035301EV4",
@@ -4194,7 +5023,7 @@
       "region": "云南",
       "matched_name": "大理州第二人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFGG4MZE",
@@ -4225,7 +5054,7 @@
       "region": "云南",
       "matched_name": "文山州第二人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFK54JCV",
@@ -4256,7 +5085,7 @@
       "region": "云南",
       "matched_name": "玉溪市第二人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFFTFCBU",
@@ -4287,7 +5116,7 @@
       "region": "云南",
       "matched_name": "保山市第三人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B036B00TWX",
@@ -4318,7 +5147,7 @@
       "region": "云南",
       "matched_name": "昆明医科大学第一附属医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B036702A3E",
@@ -4349,7 +5178,7 @@
       "region": "云南",
       "matched_name": "桂林医科大学第一附属医院乐群院区",
       "status": "geocoded",
-      "reason": "匹配院区名称",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B03050261F",
@@ -4380,7 +5209,7 @@
       "region": "四川",
       "matched_name": "绵阳市第三人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B033001020",
@@ -4407,12 +5236,34 @@
     },
     {
       "name": "成都市第一人民医院",
-      "report_ids": [],
       "region": "",
-      "matched_name": "成都市第一人民医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "report_ids": [],
+      "matched_name": "成都市第一人民医院南区",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B001C7UU27",
+          "name": "成都市第一人民医院南区",
+          "address": "高新区万象北路18号",
+          "location": "104.052348,30.590126",
+          "pname": "四川省",
+          "cityname": "成都市",
+          "adcode": "",
+          "typecode": "090101"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B001C7UU27",
+        "name": "成都市第一人民医院南区",
+        "address": "高新区万象北路18号",
+        "location": "104.052348,30.590126",
+        "pname": "四川省",
+        "cityname": "成都市",
+        "adcode": "",
+        "typecode": "090101"
+      }
     },
     {
       "name": "四川省人民医院",
@@ -4420,7 +5271,7 @@
       "region": "",
       "matched_name": "四川省人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0IB2L08GG",
@@ -4460,7 +5311,7 @@
       "region": "重庆",
       "matched_name": "重庆市精神卫生中心",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B00170BECF",
@@ -4491,7 +5342,7 @@
       "region": "重庆",
       "matched_name": "重庆医科大学附属第一医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B00170L57Q",
@@ -4522,7 +5373,7 @@
       "region": "重庆",
       "matched_name": "重庆医科大学附属第二医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B001791T1I",
@@ -4553,7 +5404,7 @@
       "region": "重庆",
       "matched_name": "陆军军医大学西南医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B00170914B",
@@ -4584,7 +5435,7 @@
       "region": "江西",
       "matched_name": "赣州市第三人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B031D00L7W",
@@ -4615,7 +5466,7 @@
       "region": "江西",
       "matched_name": "赣南医科大学第一附属医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0L3VRJ70T",
@@ -4646,7 +5497,7 @@
       "region": "湖南",
       "matched_name": "中南大学湘雅医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B02DB00B1E",
@@ -4677,7 +5528,7 @@
       "region": "湖南",
       "matched_name": "湖南省儿童医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B02DB03KPH",
@@ -4708,7 +5559,7 @@
       "region": "海南",
       "matched_name": "中国人民解放军总医院海南医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B03830NCEK",
@@ -4739,7 +5590,7 @@
       "region": "海南",
       "matched_name": "海南医科大学第一附属医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B03820OYOL",
@@ -4770,7 +5621,7 @@
       "region": "海南",
       "matched_name": "海南省肿瘤医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFFGLYOY",
@@ -4801,7 +5652,7 @@
       "region": "海南",
       "matched_name": "海南省安宁医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B038202B8M",
@@ -4830,10 +5681,30 @@
       "name": "华西医院西藏成办分院",
       "report_ids": [],
       "region": "西藏",
-      "matched_name": "华西医院西藏成办分院",
-      "status": "not_found",
-      "reason": "高德候选未唯一匹配指定院区",
-      "candidates": []
+      "matched_name": "华西医院(西藏成办分院)",
+      "status": "geocoded",
+      "reason": "已核对机构名称和高德院址",
+      "candidates": [
+        {
+          "id": "B001C7WO02",
+          "name": "华西医院(西藏成办分院)",
+          "address": "浆洗街街道洗面桥横街20号",
+          "location": "104.051845,30.641995",
+          "pname": "四川省",
+          "cityname": "成都市",
+          "typecode": "090101"
+        }
+      ],
+      "chosen": {
+        "id": "B001C7WO02",
+        "name": "华西医院(西藏成办分院)",
+        "address": "浆洗街街道洗面桥横街20号",
+        "location": "104.051845,30.641995",
+        "pname": "四川省",
+        "cityname": "成都市",
+        "typecode": "090101"
+      },
+      "selection_rule": "explicit-campus"
     },
     {
       "name": "西藏自治区人民医院",
@@ -4841,7 +5712,7 @@
       "region": "西藏",
       "matched_name": "西藏自治区人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFFX8HQY",
@@ -4872,7 +5743,7 @@
       "region": "",
       "matched_name": "聊城市第四人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B027B016C8",
@@ -4903,7 +5774,7 @@
       "region": "",
       "matched_name": "石家庄市第八医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B013702C16",
@@ -4930,12 +5801,34 @@
     },
     {
       "name": "河北医科大学第二医院",
-      "report_ids": [],
       "region": "",
-      "matched_name": "河北医科大学第二医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "report_ids": [],
+      "matched_name": "河北省总医院",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B0137063F3",
+          "name": "河北省总医院",
+          "address": "和平西路215号",
+          "location": "114.482117,38.058064",
+          "pname": "河北省",
+          "cityname": "石家庄市",
+          "adcode": "",
+          "typecode": "090101"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B0137063F3",
+        "name": "河北省总医院",
+        "address": "和平西路215号",
+        "location": "114.482117,38.058064",
+        "pname": "河北省",
+        "cityname": "石家庄市",
+        "adcode": "",
+        "typecode": "090101"
+      }
     },
     {
       "name": "河北医科大学第一医院",
@@ -4948,12 +5841,34 @@
     },
     {
       "name": "吉林省神经精神病医院",
-      "report_ids": [],
       "region": "",
-      "matched_name": "吉林省神经精神病医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "report_ids": [],
+      "matched_name": "吉林省脑科医院",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B0FFI8GLS5",
+          "name": "吉林省脑科医院",
+          "address": "公园北街",
+          "location": "124.361098,43.176839",
+          "pname": "吉林省",
+          "cityname": "四平市",
+          "adcode": "",
+          "typecode": "090208"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B0FFI8GLS5",
+        "name": "吉林省脑科医院",
+        "address": "公园北街",
+        "location": "124.361098,43.176839",
+        "pname": "吉林省",
+        "cityname": "四平市",
+        "adcode": "",
+        "typecode": "090208"
+      }
     },
     {
       "name": "辽宁省人民医院",
@@ -4961,7 +5876,7 @@
       "region": "",
       "matched_name": "辽宁省人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B00180BP9S",
@@ -4992,7 +5907,7 @@
       "region": "",
       "matched_name": "临沂市荣军优抚医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B0FFJ82AKL",
@@ -5019,45 +5934,131 @@
     },
     {
       "name": "郑州第八人民医院",
-      "report_ids": [],
       "region": "",
+      "report_ids": [],
       "matched_name": "郑州市第八人民医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B01730426E",
+          "name": "郑州市第八人民医院",
+          "address": "瑞民街5号",
+          "location": "113.623829,34.716604",
+          "pname": "河南省",
+          "cityname": "郑州市",
+          "adcode": "",
+          "typecode": "090210"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B01730426E",
+        "name": "郑州市第八人民医院",
+        "address": "瑞民街5号",
+        "location": "113.623829,34.716604",
+        "pname": "河南省",
+        "cityname": "郑州市",
+        "adcode": "",
+        "typecode": "090210"
+      }
     },
     {
       "name": "陕西省精神卫生中心",
-      "report_ids": [],
       "region": "",
-      "matched_name": "陕西省精神卫生中心",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "report_ids": [],
+      "matched_name": "西安市精神卫生中心",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B0FFG7GJ1U",
+          "name": "西安市精神卫生中心",
+          "address": "康和路666号",
+          "location": "109.004853,34.172844",
+          "pname": "陕西省",
+          "cityname": "西安市",
+          "adcode": "",
+          "typecode": "090210|090100"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B0FFG7GJ1U",
+        "name": "西安市精神卫生中心",
+        "address": "康和路666号",
+        "location": "109.004853,34.172844",
+        "pname": "陕西省",
+        "cityname": "西安市",
+        "adcode": "",
+        "typecode": "090210|090100"
+      }
     },
     {
       "name": "西安交通大学第二附属医院",
       "report_ids": [],
       "region": "",
-      "matched_name": "西安交通大学第二附属医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "matched_name": "西安交通大学第二附属医院主院区",
+      "status": "geocoded",
+      "reason": "采用已核对的高德机构代表点",
+      "candidates": [
+        {
+          "id": "B0FFFA8ER0",
+          "name": "西安交通大学第二附属医院主院区",
+          "address": "西五路157号",
+          "location": "108.951071,34.270711",
+          "pname": "陕西省",
+          "cityname": "西安市",
+          "typecode": "090101"
+        }
+      ],
+      "chosen": {
+        "id": "B0FFFA8ER0",
+        "name": "西安交通大学第二附属医院主院区",
+        "address": "西五路157号",
+        "location": "108.951071,34.270711",
+        "pname": "陕西省",
+        "cityname": "西安市",
+        "typecode": "090101"
+      },
+      "selection_rule": "main-campus"
     },
     {
       "name": "湖南省第二人民医院",
       "report_ids": [],
       "region": "",
-      "matched_name": "湖南省第二人民医院",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "matched_name": "湖南省脑科医院",
+      "status": "geocoded",
+      "reason": "已核对机构名称和高德院址",
+      "candidates": [
+        {
+          "id": "B02DB03S87",
+          "name": "湖南省脑科医院",
+          "address": "芙蓉中路三段427号(涂家冲地铁站4号口步行270米)",
+          "location": "112.985911,28.155219",
+          "pname": "湖南省",
+          "cityname": "长沙市",
+          "adcode": "",
+          "typecode": "090208"
+        }
+      ],
+      "chosen": {
+        "id": "B02DB03S87",
+        "name": "湖南省脑科医院",
+        "address": "芙蓉中路三段427号(涂家冲地铁站4号口步行270米)",
+        "location": "112.985911,28.155219",
+        "pname": "湖南省",
+        "cityname": "长沙市",
+        "adcode": "",
+        "typecode": "090208"
+      },
+      "selection_rule": "base-name"
     },
     {
-      "name": "邵阳市脑科医院‌",
+      "name": "邵阳市脑科医院",
       "report_ids": [],
       "region": "",
-      "matched_name": "邵阳市脑科医院‌",
+      "matched_name": "邵阳市脑科医院",
       "status": "geocoded",
       "reason": "按高德主体/本部及名称匹配选取机构代表位置",
       "candidates": [
@@ -5085,10 +6086,10 @@
       }
     },
     {
-      "name": "武汉大学人民医院‌",
+      "name": "武汉大学人民医院",
       "report_ids": [],
       "region": "",
-      "matched_name": "武汉大学人民医院‌",
+      "matched_name": "武汉大学人民医院",
       "status": "geocoded",
       "reason": "按高德主体/本部及名称匹配选取机构代表位置",
       "candidates": [
@@ -5116,19 +6117,41 @@
       }
     },
     {
-      "name": "黄石市精神病医院‌",
-      "report_ids": [],
+      "name": "黄石市精神病医院",
       "region": "",
-      "matched_name": "黄石市精神病医院‌",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "report_ids": [],
+      "matched_name": "黄石市精神卫生中心",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B0H2THNAGK",
+          "name": "黄石市精神卫生中心",
+          "address": "经济技术开发区汪仁镇金山大道东698号",
+          "location": "115.126200,30.157151",
+          "pname": "湖北省",
+          "cityname": "黄石市",
+          "adcode": "",
+          "typecode": "090210"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B0H2THNAGK",
+        "name": "黄石市精神卫生中心",
+        "address": "经济技术开发区汪仁镇金山大道东698号",
+        "location": "115.126200,30.157151",
+        "pname": "湖北省",
+        "cityname": "黄石市",
+        "adcode": "",
+        "typecode": "090210"
+      }
     },
     {
-      "name": "钟祥市人民医院‌",
+      "name": "钟祥市人民医院",
       "report_ids": [],
       "region": "",
-      "matched_name": "钟祥市人民医院‌",
+      "matched_name": "钟祥市人民医院",
       "status": "geocoded",
       "reason": "按高德主体/本部及名称匹配选取机构代表位置",
       "candidates": [
@@ -5156,19 +6179,72 @@
       }
     },
     {
-      "name": "浙江省立同德医院‌",
-      "report_ids": [],
+      "name": "武汉钢铁(集团)公司第二职工医院",
       "region": "",
-      "matched_name": "浙江省立同德医院‌",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "report_ids": [],
+      "matched_name": "武汉钢铁(集团)公司第二职工医院",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B001B06QSC",
+          "name": "武汉钢铁(集团)公司第二职工医院",
+          "address": "青化路32号",
+          "location": "114.487646,30.602360",
+          "pname": "湖北省",
+          "cityname": "武汉市",
+          "adcode": "",
+          "typecode": "090100"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B001B06QSC",
+        "name": "武汉钢铁(集团)公司第二职工医院",
+        "address": "青化路32号",
+        "location": "114.487646,30.602360",
+        "pname": "湖北省",
+        "cityname": "武汉市",
+        "adcode": "",
+        "typecode": "090100"
+      }
     },
     {
-      "name": "浙江大学医学院附属第四医院‌",
+      "name": "浙江省立同德医院",
+      "region": "",
+      "report_ids": [],
+      "matched_name": "浙江省立同德医院翠苑院区",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B023B0BY5O",
+          "name": "浙江省立同德医院翠苑院区",
+          "address": "古翠路234号",
+          "location": "120.120497,30.284147",
+          "pname": "浙江省",
+          "cityname": "杭州市",
+          "adcode": "",
+          "typecode": "090101"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B023B0BY5O",
+        "name": "浙江省立同德医院翠苑院区",
+        "address": "古翠路234号",
+        "location": "120.120497,30.284147",
+        "pname": "浙江省",
+        "cityname": "杭州市",
+        "adcode": "",
+        "typecode": "090101"
+      }
+    },
+    {
+      "name": "浙江大学医学院附属第四医院",
       "report_ids": [],
       "region": "",
-      "matched_name": "浙江大学医学院附属第四医院‌",
+      "matched_name": "浙江大学医学院附属第四医院",
       "status": "geocoded",
       "reason": "按高德主体/本部及名称匹配选取机构代表位置",
       "candidates": [
@@ -5196,17 +6272,17 @@
       }
     },
     {
-      "name": "宁波大学附属康宁医院‌",
+      "name": "宁波大学附属康宁医院",
       "report_ids": [],
       "region": "",
-      "matched_name": "宁波大学附属康宁医院‌",
+      "matched_name": "宁波大学附属康宁医院",
       "status": "geocoded",
       "reason": "按高德主体/本部及名称匹配选取机构代表位置",
       "candidates": [
         {
           "id": "B023E075R6",
           "name": "宁波大学附属康宁医院",
-          "address": "庄俞南路1号(宁波大学附属康宁医院)",
+          "address": "庄俞南路1号",
           "location": "121.621662,29.935166",
           "pname": "浙江省",
           "cityname": "宁波市",
@@ -5218,7 +6294,7 @@
       "chosen": {
         "id": "B023E075R6",
         "name": "宁波大学附属康宁医院",
-        "address": "庄俞南路1号(宁波大学附属康宁医院)",
+        "address": "庄俞南路1号",
         "location": "121.621662,29.935166",
         "pname": "浙江省",
         "cityname": "宁波市",
@@ -5232,7 +6308,7 @@
       "region": "",
       "matched_name": "合肥市第四人民医院",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
       "candidates": [
         {
           "id": "B022702CDW",
@@ -5258,10 +6334,10 @@
       }
     },
     {
-      "name": "芜湖市第二人民医院‌",
+      "name": "芜湖市第二人民医院",
       "report_ids": [],
       "region": "",
-      "matched_name": "芜湖市第二人民医院‌",
+      "matched_name": "芜湖市第二人民医院",
       "status": "geocoded",
       "reason": "按高德主体/本部及名称匹配选取机构代表位置",
       "candidates": [
@@ -5289,31 +6365,97 @@
       }
     },
     {
-      "name": "合肥立心精神病医院‌",
-      "report_ids": [],
+      "name": "合肥立心精神病医院",
       "region": "",
-      "matched_name": "合肥立心精神病医院‌",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "report_ids": [],
+      "matched_name": "合肥立心精神医院",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B0G1JY6O1Y",
+          "name": "合肥立心精神医院",
+          "address": "护城路与古河路交叉口西南140米",
+          "location": "117.414725,31.885252",
+          "pname": "安徽省",
+          "cityname": "合肥市",
+          "adcode": "",
+          "typecode": "090210"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B0G1JY6O1Y",
+        "name": "合肥立心精神医院",
+        "address": "护城路与古河路交叉口西南140米",
+        "location": "117.414725,31.885252",
+        "pname": "安徽省",
+        "cityname": "合肥市",
+        "adcode": "",
+        "typecode": "090210"
+      }
     },
     {
       "name": "北京安定医院国际医疗部",
-      "report_ids": [],
       "region": "",
-      "matched_name": "北京安定医院国际医疗部",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "report_ids": [],
+      "matched_name": "首都医科大学附属北京安定医院",
+      "status": "geocoded",
+      "reason": "国际医疗部无独立 POI，挂靠安定医院总院",
+      "candidates": [
+        {
+          "id": "B000A80ZRG",
+          "name": "首都医科大学附属北京安定医院",
+          "address": "安康胡同5号",
+          "location": "116.376791,39.952767",
+          "pname": "北京市",
+          "cityname": "北京市",
+          "adcode": "",
+          "typecode": "090101"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B000A80ZRG",
+        "name": "首都医科大学附属北京安定医院",
+        "address": "安康胡同5号",
+        "location": "116.376791,39.952767",
+        "pname": "北京市",
+        "cityname": "北京市",
+        "adcode": "",
+        "typecode": "090101"
+      }
     },
     {
       "name": "上海市精神卫生中心特宵门诊",
-      "report_ids": [],
       "region": "",
-      "matched_name": "上海市精神卫生中心特宵门诊",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
-      "candidates": []
+      "report_ids": [],
+      "matched_name": "上海交通大学医学院附属精神卫生中心(徐汇院区)",
+      "status": "geocoded",
+      "reason": "“特宵”为“特需”笔误，特需医疗科在徐汇院区",
+      "candidates": [
+        {
+          "id": "B001536893",
+          "name": "上海交通大学医学院附属精神卫生中心(徐汇院区)",
+          "address": "宛平南路600号",
+          "location": "121.448036,31.187274",
+          "pname": "上海市",
+          "cityname": "上海市",
+          "adcode": "",
+          "typecode": ""
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B001536893",
+        "name": "上海交通大学医学院附属精神卫生中心(徐汇院区)",
+        "address": "宛平南路600号",
+        "location": "121.448036,31.187274",
+        "pname": "上海市",
+        "cityname": "上海市",
+        "adcode": "",
+        "typecode": ""
+      }
     },
     {
       "name": "杭州桐庐怡乐脑科医院",
@@ -5326,26 +6468,17 @@
     },
     {
       "name": "北大六院、北京心邻医学中心、北京医大中西医结合医院等多点执业。",
-      "report_ids": [],
       "region": "",
-      "matched_name": "北大六院、北京心邻医学中心、北京医大中西医结合医院等多点执业。",
-      "status": "ambiguous",
-      "reason": "原文并列多个名称，须确认是同一机构或指明出诊地点",
-      "candidates": []
-    },
-    {
-      "name": "北大六院",
       "report_ids": [],
-      "region": "",
-      "matched_name": "北大六院",
+      "matched_name": "北京大学第六医院海淀院区",
       "status": "geocoded",
-      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "reason": "多点执业，取首位北大六院海淀院区",
       "candidates": [
         {
-          "id": "B0GRGCPUF3",
-          "name": "北大六院",
-          "address": "科学园路2号",
-          "location": "116.266613,40.103261",
+          "id": "B000A2EF2C",
+          "name": "北京大学第六医院海淀院区",
+          "address": "花园北路51号",
+          "location": "116.357522,39.982328",
           "pname": "北京市",
           "cityname": "北京市",
           "adcode": "",
@@ -5354,10 +6487,41 @@
       ],
       "selection_rule": "base-name",
       "chosen": {
-        "id": "B0GRGCPUF3",
-        "name": "北大六院",
-        "address": "科学园路2号",
-        "location": "116.266613,40.103261",
+        "id": "B000A2EF2C",
+        "name": "北京大学第六医院海淀院区",
+        "address": "花园北路51号",
+        "location": "116.357522,39.982328",
+        "pname": "北京市",
+        "cityname": "北京市",
+        "adcode": "",
+        "typecode": "090101"
+      }
+    },
+    {
+      "name": "北大六院",
+      "region": "",
+      "report_ids": [],
+      "matched_name": "北京大学第六医院海淀院区",
+      "status": "geocoded",
+      "reason": "简称按本部海淀院区落地，昌平院区单列",
+      "candidates": [
+        {
+          "id": "B000A2EF2C",
+          "name": "北京大学第六医院海淀院区",
+          "address": "花园北路51号",
+          "location": "116.357522,39.982328",
+          "pname": "北京市",
+          "cityname": "北京市",
+          "adcode": "",
+          "typecode": "090101"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B000A2EF2C",
+        "name": "北京大学第六医院海淀院区",
+        "address": "花园北路51号",
+        "location": "116.357522,39.982328",
         "pname": "北京市",
         "cityname": "北京市",
         "adcode": "",
@@ -5366,11 +6530,136 @@
     },
     {
       "name": "中山大学附属第三医院：",
+      "region": "",
+      "report_ids": [],
+      "matched_name": "中山大学附属第三医院(天河院区)",
+      "status": "geocoded",
+      "reason": "复用上一轮同机构、同地区且通过当前匹配规则的定位",
+      "candidates": [
+        {
+          "id": "B0FFF5UY3V",
+          "name": "中山大学附属第三医院(天河院区)",
+          "address": "石牌街道天河路600号(岗顶地铁站D口步行50米)",
+          "location": "113.341211,23.134165",
+          "pname": "广东省",
+          "cityname": "广州市",
+          "adcode": "",
+          "typecode": "090101"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B0FFF5UY3V",
+        "name": "中山大学附属第三医院(天河院区)",
+        "address": "石牌街道天河路600号(岗顶地铁站D口步行50米)",
+        "location": "113.341211,23.134165",
+        "pname": "广东省",
+        "cityname": "广州市",
+        "adcode": "",
+        "typecode": "090101"
+      }
+    },
+    {
+      "name": "暨南大学附属第一医院(东圃院区)",
+      "region": "",
+      "report_ids": [],
+      "matched_name": "暨南大学附属第一医院(东圃院区)",
+      "status": "geocoded",
+      "reason": "复用已核实的东圃院区 POI",
+      "candidates": [
+        {
+          "id": "B0FFGSRR97",
+          "name": "暨南大学附属第一医院(东圃院区)",
+          "address": "车陂北街22-1号附近",
+          "location": "113.400540,23.124984",
+          "pname": "广东省",
+          "cityname": "广州市",
+          "adcode": "",
+          "typecode": ""
+        }
+      ],
+      "selection_rule": "explicit-campus",
+      "chosen": {
+        "id": "B0FFGSRR97",
+        "name": "暨南大学附属第一医院(东圃院区)",
+        "address": "车陂北街22-1号附近",
+        "location": "113.400540,23.124984",
+        "pname": "广东省",
+        "cityname": "广州市",
+        "adcode": "",
+        "typecode": ""
+      }
+    },
+    {
+      "name": "江门市中心医院",
       "report_ids": [],
       "region": "",
-      "matched_name": "中山大学附属第三医院：",
-      "status": "not_found",
-      "reason": "原文地区空缺，高德未返回唯一的同名机构",
+      "matched_name": "江门市中心医院",
+      "status": "geocoded",
+      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "candidates": [
+        {
+          "id": "B02EE017E5",
+          "name": "江门市中心医院",
+          "address": "海傍街23号",
+          "location": "113.114497,22.605921",
+          "pname": "广东省",
+          "cityname": "江门市",
+          "adcode": "",
+          "typecode": "090101"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B02EE017E5",
+        "name": "江门市中心医院",
+        "address": "海傍街23号",
+        "location": "113.114497,22.605921",
+        "pname": "广东省",
+        "cityname": "江门市",
+        "adcode": "",
+        "typecode": "090101"
+      }
+    },
+    {
+      "name": "赫章县人民医院",
+      "report_ids": [],
+      "region": "",
+      "matched_name": "赫章县人民医院",
+      "status": "geocoded",
+      "reason": "按高德主体/本部及名称匹配选取机构代表位置",
+      "candidates": [
+        {
+          "id": "B03590P4LB",
+          "name": "赫章县人民医院",
+          "address": "小康一路与福田路交叉口东150米",
+          "location": "104.729418,27.118529",
+          "pname": "贵州省",
+          "cityname": "毕节市",
+          "adcode": "",
+          "typecode": "090100"
+        }
+      ],
+      "selection_rule": "base-name",
+      "chosen": {
+        "id": "B03590P4LB",
+        "name": "赫章县人民医院",
+        "address": "小康一路与福田路交叉口东150米",
+        "location": "104.729418,27.118529",
+        "pname": "贵州省",
+        "cityname": "毕节市",
+        "adcode": "",
+        "typecode": "090100"
+      }
+    },
+    {
+      "name": "暨南大学附属第一医院东圃院区（广州华侨医院）/江门市中心医院",
+      "region": "",
+      "report_ids": [
+        "lead-247a19e472053dd2"
+      ],
+      "status": "ambiguous",
+      "reason": "同一行列出多家已确认院址，关联两处既有院址，不指定单一院区",
       "candidates": []
     }
   ],
@@ -5378,5 +6667,41 @@
   "endpoint": "https://restapi.amap.com/v3/place/text",
   "source_crs": "GCJ-02",
   "stored_crs": "WGS84",
-  "conversion": "three-iteration approximate inverse"
+  "conversion": "three-iteration approximate inverse",
+  "multi_site_doctors": [
+    {
+      "source_name": "暨南大学附属第一医院东圃院区（广州华侨医院）/江门市中心医院",
+      "source_region": "",
+      "target_name": "江门市中心医院",
+      "locations": [
+        {
+          "name": "暨南大学附属第一医院(东圃院区)",
+          "region": "",
+          "hospital_id": "kdocs-amap-b0ffgsrr97"
+        },
+        {
+          "name": "江门市中心医院",
+          "region": "",
+          "hospital_id": "kdocs-amap-b02ee017e5"
+        }
+      ]
+    },
+    {
+      "source_name": "贵州省人民医院/赫章县人民医院",
+      "source_region": "",
+      "target_name": "赫章县人民医院",
+      "locations": [
+        {
+          "name": "贵州省人民医院",
+          "region": "贵州",
+          "hospital_id": "kdocs-amap-b035300vc0"
+        },
+        {
+          "name": "赫章县人民医院",
+          "region": "",
+          "hospital_id": "kdocs-amap-b03590p4lb"
+        }
+      ]
+    }
+  ]
 }

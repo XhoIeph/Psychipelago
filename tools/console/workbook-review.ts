@@ -138,6 +138,7 @@ export function applyWorkbookDecisions(
   entries: ReviewEntry[],
   rawDecisions: Array<{ id: string; include: boolean; reviewed: boolean; comments: string[] }>,
   rawDeletions: Array<{ id: string; targetId: string }>,
+  options: { ignoreDeletions?: boolean } = {},
 ): SourceDocument {
   const decisions = new Map(rawDecisions.map((decision) => [decision.id, decision]))
   const sourceEntries = entries.filter((entry) => entry.source)
@@ -152,7 +153,7 @@ export function applyWorkbookDecisions(
 
   const deletionTargets = new Map(rawDeletions.map((entry) => [entry.id, entry.targetId]))
   const excluded = new Set<string>()
-  for (const entry of entries.filter((item) => item.id.startsWith('delete-'))) {
+  for (const entry of options.ignoreDeletions ? [] : entries.filter((item) => item.id.startsWith('delete-'))) {
     const candidates = entry.candidateIds ?? []
     const selected = deletionTargets.get(entry.id) ?? ''
     if (selected === 'none' && entry.kind === 'unmatched-delete') continue

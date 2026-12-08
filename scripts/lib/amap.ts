@@ -31,6 +31,43 @@ export type LocationRun = {
   requests: number
   requests_total?: number
   results: LocationResult[]
+  /** Verified facilities for roster-only rows that name several practice sites. */
+  multi_site_doctors?: {
+    source_name: string
+    source_region: string
+    target_name: string
+    locations: { name: string; region: string; hospital_id: string }[]
+  }[]
+}
+
+export function resumeLocationRun(targets: LocationTarget[], previous: LocationRun): LocationRun {
+  const prior = new Map(previous.results.map(result => [targetKey(result.name, result.region), result]))
+  return {
+    ...previous,
+    requests: 0,
+    requests_total: previous.requests_total ?? previous.requests,
+    results: targets.map(target => {
+      const result = prior.get(targetKey(target.name, target.region))
+      return result
+        ? { ...result, report_ids: target.report_ids }
+        : { ...target, status: 'not_queried', reason: '尚未查询', candidates: [] }
+    }),
+  }
+}
+
+export function locationName(name: string, department = '', feedback = ''): string {
+  // The hospital lists these inpatient wards at its Changping campus.
+  if (/^(北京大学第六医院|北大六院)$/u.test(name) && /^(临床心理病房|综合二科)$/u.test(department)) {
+    return '北京大学第六医院（昌平院区）'
+  }
+  if (name === '广州医科大学附属脑科医院' && /[（(]江村[）)]/u.test(department)) {
+    return '广州医科大学附属脑科医院（江村院区）'
+  }
+
+  if (name === '江西省精神卫生中心/江西省精神病院' && feedback.includes('青山湖院区')) {
+    return '江西省精神病院（青山湖院区）'
+  }
+  return name
 }
 
 /**
@@ -42,11 +79,11 @@ function targetKey(name: string, region: string): string {
 }
 
 /**
- * 同一行里的多条发言拆成的线索共用原始行 id（`-p2` 起是拆出来的段落）。
+ * 同一行里的公开消息和多条反馈共用原始行 id；后缀只区分独立内容。
  * 机构定位是机构级事实，拆段不会多出机构，所以归集时回到原始行 id。
  */
 export function baseReportId(id: string): string {
-  return id.replace(/-p\d+$/u, '')
+  return id.replace(/-(?:p\d+|m\d+)$/u, '')
 }
 
 /**
@@ -58,12 +95,22 @@ export function baseReportId(id: string): string {
  */
 export function locationTargets(reports: Report[], extra: { name: string; region: string }[] = []): LocationTarget[] {
   const groups = new Map<string, LocationTarget>()
+  const feedbackByRow = new Map<string, string>()
   for (const report of reports) {
-    const name = report.hospital_name_raw!
+    if (report.lead_type !== 'public_message') {
+      const base = baseReportId(report.id)
+      if (!feedbackByRow.has(base)) {
+        feedbackByRow.set(base, report.evidence_full_text ?? report.evidence_quote)
+      }
+    }
+  }
+  for (const report of reports) {
+    const base = baseReportId(report.id)
+    const context = feedbackByRow.get(base) ?? (report.lead_type === 'public_message' ? '' : report.evidence_full_text ?? report.evidence_quote)
+    const name = locationName(report.hospital_name_raw!, report.department, context)
     const region = report.hospital_region ?? ''
     const key = targetKey(name, region)
     const target = groups.get(key) ?? { name, report_ids: [], region }
-    const base = baseReportId(report.id)
     if (!target.report_ids.includes(base)) target.report_ids.push(base)
     groups.set(key, target)
   }
@@ -73,6 +120,16 @@ export function locationTargets(reports: Report[], extra: { name: string; region
     if (!groups.has(key)) groups.set(key, { name: item.name, region: item.region, report_ids: [] })
   }
   return [...groups.values()]
+}
+
+export function locatedHospitalId(target: Pick<LocationTarget, 'name' | 'region'>, run: LocationRun): string | undefined {
+  const exact = run.results.find(result => result.name === target.name && result.region === target.region)
+  if (exact?.status === 'geocoded' && exact.chosen) return `kdocs-amap-${exact.chosen.id.toLowerCase()}`
+  if (target.region) return undefined
+  const ids = new Set(run.results
+    .filter(result => result.name === target.name && result.status === 'geocoded' && result.chosen)
+    .map(result => result.chosen!.id.toLowerCase()))
+  return ids.size === 1 ? `kdocs-amap-${[...ids][0]}` : undefined
 }
 
 /**
@@ -85,6 +142,17 @@ export function nameVariants(raw: string): string[] {
   return parts.map((part, index) => index < parts.length - 1 && !/医院|卫生院|中心|诊所/u.test(part) ? `${part}医院` : part)
 }
 
+function isLocationNote(note: string): boolean {
+  return (note.length <= 12 && note.endsWith('院区')) || /^(?:芳村|保定|青岛|南昌|海南)$/u.test(note)
+}
+
+export function sourceNameAliases(raw: string): string[] {
+  return [...new Set(nameVariants(raw).map(name => name
+    .replace(/[（(]([^）)]*)[）)]/gu, (_, note: string) => isLocationNote(note) ? `（${note}）` : '')
+    .trim()
+  ).filter(name => name.length > 0 && name.length <= 40 && !/[。；！？!?]/u.test(name)))]
+}
+
 /** 原文地区写错、机构本身明确的几家：按机构实际所在地定位，原文地名仍原样留在 hospital_region 里备查。 */
 const REGION_OVERRIDES: Record<string, string> = {
   // 桂林医学院附属医院在广西桂林，来源把它记在云南。
@@ -94,7 +162,9 @@ const REGION_OVERRIDES: Record<string, string> = {
 export function searchName(raw: string): string {
   // 来源在跨省就诊的机构名前写了地区（「云南 大理州第二人民医院」），高德不接受这种前缀。
   const bare = nameVariants(raw)[0].replace(/^[^\s]{2,6}\s+/u, '')
-  return (SOURCE_NAME_EXPANSIONS[raw] ?? SOURCE_NAME_EXPANSIONS[bare] ?? bare).replace(/[（(]([^）)]*)[）)]/gu, (_, note: string) => /院区|芳村|^(?:保定|青岛|南昌|海南)$/u.test(note) ? note : '')
+  const withoutNonLocationNote = bare.replace(/[（(]([^）)]*)[）)]/gu, (_, note: string) => isLocationNote(note) ? note : '')
+  return (SOURCE_NAME_EXPANSIONS[raw] ?? SOURCE_NAME_EXPANSIONS[bare] ?? SOURCE_NAME_EXPANSIONS[withoutNonLocationNote] ?? bare)
+    .replace(/[（(]([^）)]*)[）)]/gu, (_, note: string) => isLocationNote(note) ? note : '')
 }
 
 /** 查询与省界校验用的地区；原文地区写错的少数机构按实际所在地查，证据里仍保留原文地区。 */
@@ -265,6 +335,9 @@ export function normalizedName(name: string): string {
 export function selectPoi(target: LocationTarget, pois: Poi[], requireUniqueWithoutRegion = false): LocationResult {
   const matchedName = searchName(target.name)
   const base: LocationResult = { name: target.name, report_ids: target.report_ids, region: target.region, matched_name: matchedName, status: 'not_found', reason: '高德候选尚未匹配到机构名称', candidates: pois }
+  if (/^(北京大学第六医院|北大六院)$/u.test(target.name)) {
+    return { ...base, status: 'ambiguous', reason: '北大六院设海淀、昌平院区，来源未指明院区' }
+  }
   if (target.name === '山东省精卫（青岛）' || target.name === '山东省青岛精神卫生中心') {
     return { ...base, status: 'ambiguous', reason: '已确认青岛市精神卫生中心有市北和高新院区，原文未指明出诊院区' }
   }
@@ -359,8 +432,9 @@ export function linkLocationReports(reports: Report[], run: LocationRun, extra: 
     }
     if (result.status === 'geocoded') {
       if (!result.chosen || !result.selection_rule || !result.candidates.some(poi => JSON.stringify(poi) === JSON.stringify(result.chosen))) throw new Error(`定位缺少候选依据或选点规则：${target.name}`)
-      for (const id of result.report_ids) links.set(id, `kdocs-amap-${result.chosen.id.toLowerCase()}`)
     } else if (result.chosen) throw new Error(`未确定机构不能关联坐标：${target.name}`)
+    const hospitalId = locatedHospitalId(target, run)
+    if (hospitalId) for (const id of target.report_ids) links.set(id, hospitalId)
   }
   return reports.map(report => {
     const hospitalId = links.get(baseReportId(report.id))

@@ -58,6 +58,7 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
   province(): string | null
   /** 当前筛选命中的医院；null 表示没有筛选。省内图钉与头部「N 家医院」取同一份集合。 */
   activeIds(): Set<string> | null
+  pinLeadCount(hospitalId: string): number
   pinKeywords(hospitalId: string): string[]
   /** fromPin 表示由地图图钉触发：手机端只让位、不移动镜头。 */
   selectHospital(id: string, fromPin?: { y: number }): void
@@ -267,7 +268,7 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
         node.exit?.kill(); node.exit = undefined
         node.element.inert = !nodesOn
         node.element.setAttribute('aria-label', entry.members.length === 1
-          ? `${entry.members[0].name} · ${entry.members[0].leads} 条线索`
+          ? `${entry.members[0].name} · ${options.pinLeadCount(entry.members[0].id)} 条线索`
           : `${entry.members.length} 家医院，${camera.getZoom() >= MAP_MAX_ZOOM - .001 ? '查看医院' : '点击放大'}`)
         if (nodesOn) node.marker.show()
         if (created) {

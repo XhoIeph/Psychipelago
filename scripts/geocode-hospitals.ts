@@ -8,10 +8,10 @@ import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
 import { doctorsFileSchema, hospitalsFileSchema, reportsFileSchema } from '../lib/schema.ts'
 import type { Hospital, Report } from '../lib/schema.ts'
-import { acceptsManualCoordinate, hospitalsFromRun, withManualCoordinates } from './lib/hospitals.ts'
-import { doctorsFromDocument, hospitalsWithOverrides, markUnlinked, readReviewedSourceDocument, reportsFromDocument, sourceHospitalNames, SOURCE_BATCH } from './import-kdocs.ts'
+import { acceptsManualCoordinate, hospitalsFromRun, pendingHospitalId, pendingHospitals, withManualCoordinates } from './lib/hospitals.ts'
+import { doctorsFromDocument, hospitalsWithOverrides, readReviewedSourceDocument, reportsFromDocument, reportsWithLocations, sourceHospitalNames, SOURCE_BATCH } from './import-kdocs.ts'
 import type { SourceDocument } from './import-kdocs.ts'
-import { LOCATION_EVIDENCE, locationTargets, reusableLocation, searchName, searchCity, selectPoi, searchAmap, linkLocationReports } from './lib/amap.ts'
+import { LOCATION_EVIDENCE, locationTargets, locatedHospitalId, locationName, reusableLocation, resumeLocationRun, searchName, searchCity, selectPoi, searchAmap, linkLocationReports } from './lib/amap.ts'
 import type { LocationRun, Poi } from './lib/amap.ts'
 import { pickCandidate, queryLocation, readManualLocations, resolveTarget, upsertManualLocation } from './lib/locations.ts'
 import { CURATED_FILES, readJson, writeJson } from './lib/paths.ts'
@@ -35,10 +35,12 @@ export { hospitalsFromRun, gcj02ToWgs84 } from './lib/hospitals.ts'
 
 export function applyRun(reports: Report[], run: LocationRun, document: SourceDocument) {
   if (run.source_batch !== SOURCE_BATCH || run.results.some(result => result.status === 'not_queried')) throw new Error('定位报告批次不符或尚未完成查询')
-  const linked = markUnlinked(linkLocationReports(reports, run, sourceHospitalNames(document)), run)
+  const targets = sourceHospitalNames(document, run)
+  const linked = reportsWithLocations(document, run, reports)
   // 与烘焙同一条合成：派生集 → 覆盖层 → 人工确定的坐标。少补最后一步，
   // 这里写出的 hospitals.json 就与 validate 的比对基准差一批坐标，那份红会指向「有人手改数据」。
-  const hospitals = withManualCoordinates(applyStoredOverrides('hospitals', hospitalsFromRun(run)), readManualLocations())
+  const pending = pendingHospitals(targets.filter(target => !locatedHospitalId(target, run)))
+  const hospitals = withManualCoordinates(applyStoredOverrides('hospitals', [...hospitalsFromRun(run), ...pending]), readManualLocations())
   const updated_at = run.generated_at.slice(0, 10)
   const hospitalFile = hospitalsFileSchema.parse({ schema_version: '1.0.0', updated_at, items: hospitals })
   const reportFile = reportsFileSchema.parse({ schema_version: '1.0.0', updated_at, items: applyStoredOverrides('reports', linked) })
@@ -48,7 +50,7 @@ export function applyRun(reports: Report[], run: LocationRun, document: SourceDo
   writeJson(CURATED_FILES.hospitals, hospitalFile)
   writeJson(CURATED_FILES.reports, reportFile)
   writeJson(CURATED_FILES.doctors, doctorFile)
-  console.log(`已入库 ${hospitals.length} 个位置，${doctorFile.items.length} 位医生，关联 ${linked.filter(report => report.hospital_id).length}/${linked.length} 条来源；其余保留未定位`)
+  console.log(`已入库 ${hospitals.length} 个位置，${doctorFile.items.length} 位医生，关联 ${linked.filter(report => report.hospital_id || report.hospital_ids?.length).length}/${linked.length} 条来源；其余保留未定位`)
 }
 
 async function main() {
@@ -110,12 +112,17 @@ async function main() {
     }
     const target = resolveTarget(hospitals, args[args.indexOf('--query') + 1] ?? '')
     if (!target.name) throw new Error('--query 需要一家机构的 id 或名称')
+    // Use a city named in the institution itself when the source region cell is blank.
+    const cityIndex = args.indexOf('--city')
+    const queryTarget = cityIndex >= 0
+      ? { ...target, region: args[cityIndex + 1] ?? '' }
+      : target
     // 没有 id 的记录合不进坐标表：图钉是按医院 id 挂的，先让这家机构进库。
     if (!target.hospital_id) {
       throw new Error(`找不到机构 ${target.name}：先在控制台为它新增条目拿到 id，再用 id 查坐标`)
     }
     const previous = readManualLocations().find(entry => entry.hospital_id === target.hospital_id || entry.name === target.name)
-    const entry = await queryLocation(loadEnvKey(), target, previous)
+    const entry = await queryLocation(loadEnvKey(), queryTarget, previous)
     upsertManualLocation(entry)
     console.log(`${entry.name}：查询「${entry.query.keywords}」 city=${entry.query.city || '(不带)'}，${entry.candidates.length} 条候选`)
     for (const poi of entry.candidates) {
@@ -137,12 +144,24 @@ async function main() {
     return
   }
   const reuseOnly = args.includes('--reuse-only')
-  const targets = locationTargets(reports, sourceHospitalNames(document))
-  const run: LocationRun = { source_batch: SOURCE_BATCH, generated_at: new Date().toISOString(), requests: 0, requests_total: 0,
-    results: targets.map(target => ({ ...target, status: 'not_queried', reason: '尚未查询', candidates: [] })) }
+  const existingRun = existsSync(LOCATION_EVIDENCE) ? readJson<LocationRun>(LOCATION_EVIDENCE) : undefined
+  const sourceRun = existingRun?.source_batch === SOURCE_BATCH ? existingRun : undefined
+  const targets = locationTargets(reports, sourceHospitalNames(document, sourceRun))
   const rawPath = 'data/raw/amap-2026-11-27.json'
+  const resume = args.includes('--resume')
+  if (resume && (args.includes('--missing') || reuseOnly || args.includes('--reuse'))) throw new Error('--resume 不能与 --missing、--reuse-only 或 --reuse 同用')
+  let run: LocationRun
+  if (resume) {
+    if (!existsSync(rawPath)) throw new Error(`没有可续查的本地报告：${rawPath}`)
+    const previous = readJson<LocationRun>(rawPath)
+    if (previous.source_batch !== SOURCE_BATCH) throw new Error('本地续查报告不属于当前批次')
+    run = resumeLocationRun(targets, previous)
+  } else {
+    run = { source_batch: SOURCE_BATCH, generated_at: new Date().toISOString(), requests: 0, requests_total: 0,
+      results: targets.map(target => ({ ...target, status: 'not_queried', reason: '尚未查询', candidates: [] })) }
+  }
   if ((args.includes('--missing') || reuseOnly) && existsSync(LOCATION_EVIDENCE)) {
-    const previous = readJson<LocationRun>(LOCATION_EVIDENCE)
+    const previous = existingRun!
     if (previous.source_batch !== SOURCE_BATCH) throw new Error('已有定位不属于当前批次，须重新全量定位')
     const byTarget = new Map(previous.results.map(result => [`${result.name}\u0000${result.region}`, result]))
     run.requests_total = previous.requests_total ?? previous.requests
@@ -178,7 +197,7 @@ async function main() {
   const countedFetch: typeof fetch = (...args) => { run.requests++; run.requests_total!++; return fetch(...args) }
   try {
     for (let index = 0; index < targets.length; index++) {
-      if (run.results[index].status === 'geocoded') continue
+      if (run.results[index].status !== 'not_queried') continue
       const target = targets[index]
       const known = reusable.get(`${target.name}\u0000${target.region}`)
       if (known) {

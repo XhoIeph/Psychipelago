@@ -4,10 +4,10 @@ import { resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import test from 'node:test'
 import { isDeepStrictEqual } from 'node:util'
-import { evaluationComments, reportsFromDocument, reportsWithLocations, doctorsWithLocations, specialtiesFromNote, sourceRows, SOURCE_CAPTURE } from '../scripts/import-kdocs.ts'
-import { doctorsFileSchema, reportsFileSchema } from '../lib/schema.ts'
-import { LOCATION_EVIDENCE } from '../scripts/lib/amap.ts'
-import { hospitalsFromRun, withManualCoordinates } from '../scripts/lib/hospitals.ts'
+import { evaluationComments, reportsFromDocument, reportsWithLocations, doctorsFromDocument, doctorsWithLocations, specialtiesFromNote, sourceRows, sourceHospitalNames, markUnlinked, SOURCE_BATCH, SOURCE_CAPTURE } from '../scripts/import-kdocs.ts'
+import { doctorsFileSchema, hospitalSchema, reportsFileSchema } from '../lib/schema.ts'
+import { LOCATION_EVIDENCE, baseReportId, locatedHospitalId, locationTargets } from '../scripts/lib/amap.ts'
+import { hospitalsFromRun, pendingHospitals, withManualCoordinates } from '../scripts/lib/hospitals.ts'
 import { MANUAL_LOCATION_FILE, readManualLocations } from '../scripts/lib/locations.ts'
 import { applyStoredOverrides } from '../scripts/lib/overrides.ts'
 
@@ -21,6 +21,142 @@ const doctors = readJson('data/curated/doctors.json').items
 const expected = hasSnapshot ? applyStoredOverrides('reports', reportsWithLocations(document)) : reports
 // Local overrides may add reports that do not have a source row.
 const sourceReports = reports.filter((report) => !report.id.startsWith('local-'))
+
+test('待定位机构没有地理核验日期', () => {
+  const targets = [{ name: '待定位机构测试', region: '北京' }]
+  const [first] = pendingHospitals(targets)
+  const [replayed] = pendingHospitals(targets)
+  assert.equal(first.last_verified_at, undefined)
+  assert.deepEqual(first, replayed)
+  assert.deepEqual(hospitalSchema.parse(first), first)
+})
+
+test('医院和地区空白只从合并单元格继承，不沿用上一行', () => {
+  const document = {
+    captured_at: '2026-12-08', region_mode: 'explicit',
+    sheets: [{ index: 0, name: 'cptsd', source_row_offset: 0, merges: [], values: [
+      ['地区', '医院名称', '诊室', '姓名', '备注', '评价'],
+      ['北京', '甲医院', '', '甲医生', '', ''],
+      ['', '', '门诊', '乙医生', '', '评价正文'],
+    ] }],
+  }
+  const rows = sourceRows(document)
+  assert.equal(rows[0].region, '北京')
+  assert.equal(rows[0].hospital, '甲医院')
+  assert.equal(rows[1].region, '')
+  assert.equal(rows[1].hospital, '')
+  assert.equal(rows[1].doctor, '乙')
+})
+
+test('只有本机审核映射确认的名单续行才继承机构和地区', () => {
+  const document = {
+    captured_at: '2026-12-08', region_mode: 'explicit',
+    hospital_continuations: [{ sheet: 'cptsd', row: 3, anchor_row: 2, evidence: ['split-name-list'] }],
+    sheets: [{ index: 0, name: 'cptsd', source_row_offset: 0, merges: [], values: [
+      ['地区', '医院名称', '诊室', '姓名', '备注', '评价'],
+      ['北京', '甲医院', '', '甲医生', '', ''],
+      ['', '', '', '乙医生', '', ''],
+      ['', '', '', '丙医生', '', ''],
+    ] }],
+  }
+  const rows = sourceRows(document)
+  assert.equal(rows[1].region, '北京')
+  assert.equal(rows[1].hospital, '甲医院')
+  assert.equal(rows[2].region, '')
+  assert.equal(rows[2].hospital, '')
+})
+
+test('多机构医生行的公开消息只保存一份并关联所有已确认院址', () => {
+  const document = {
+    captured_at: '2026-12-08', region_mode: 'explicit', feedback_reviewed: true, public_messages_reviewed: true,
+    sheets: [{ index: 0, name: 'osdd-did', source_row_offset: 0, merges: [], values: [
+      ['地区', '医院名称', '诊室', '姓名', '公开消息', '患者反馈'],
+    ['', '甲医院/乙医院', '', '王某医生', '公开信息', '作者甲：一条独立反馈'],
+    ] }],
+  }
+  const row = sourceRows(document)[0]
+  const sites = [
+    { name: '甲医院', region: '北京', hospital_id: 'hospital-a' },
+    { name: '乙医院', region: '北京', hospital_id: 'hospital-b' },
+  ]
+  const poi = (id, name) => ({ id, name, address: '', location: '116.4,39.9', pname: '北京', cityname: '北京', adcode: '110000', typecode: '090100' })
+  const run = {
+    source_batch: SOURCE_BATCH, generated_at: '2026-12-08', requests: 0, results: [
+      { name: row.hospital, region: row.region, report_ids: [row.reportId], status: 'ambiguous', reason: 'same clinician rostered at both sites', candidates: [] },
+      ...sites.map(site => ({
+        name: site.name, region: site.region, report_ids: [], status: 'geocoded', reason: 'existing',
+        candidates: [poi(site.hospital_id, site.name)], chosen: poi(site.hospital_id, site.name), selection_rule: 'base-name',
+      })),
+    ],
+    multi_site_doctors: [{ source_name: row.hospital, source_region: row.region, target_name: '甲医院', locations: sites }],
+  }
+  const reports = reportsWithLocations(document, run)
+  assert.equal(reports.length, 2)
+  const message = reports.find(report => report.lead_type === 'public_message')
+  const feedback = reports.find(report => report.lead_type === 'patient_feedback')
+  assert.equal(message.status, 'published')
+  assert.equal(message.hospital_id, undefined)
+  assert.deepEqual(message.hospital_ids, ['hospital-a', 'hospital-b'])
+  assert.equal(message.evidence_quote, '公开信息')
+  assert.deepEqual(feedback.hospital_ids, ['hospital-a', 'hospital-b'])
+  assert.equal(feedback.evidence_quote, '一条独立反馈')
+  const doctors = doctorsFromDocument(document, reports, run)
+  assert.equal(doctors.length, 2)
+  assert.ok(doctors.every(doctor => doctor.evaluation_items?.length === 1))
+  assert.ok(doctors.every(doctor => doctor.evaluation_items[0].text === '一条独立反馈'))
+})
+
+test('名录行用多个已核实院址分别建档，无法判定反馈地点时不把评价挂到任一家', () => {
+  const document = {
+    captured_at: '2026-12-08', region_mode: 'explicit', feedback_reviewed: true,
+    sheets: [{ index: 0, name: 'osdd-did', source_row_offset: 0, merges: [], values: [
+      ['地区', '医院名称', '诊室', '姓名', '备注', '评价'],
+      ['', '甲医院/乙医院', '', '王某医生', '', '评价正文'],
+    ] }],
+  }
+  const row = sourceRows(document)[0]
+  const report = reportsFromDocument(document)[0]
+  const run = {
+    source_batch: 'test-batch', generated_at: '2026-12-08', requests: 0, results: [],
+    multi_site_doctors: [{ source_name: row.hospital, source_region: '', target_name: '甲医院', locations: [
+      { name: '甲医院', region: '', hospital_id: 'hospital-a' },
+      { name: '乙医院', region: '', hospital_id: 'hospital-b' },
+    ] }],
+  }
+  const unlinked = markUnlinked([report], {
+    ...run, results: [{ name: row.hospital, region: '', report_ids: [row.reportId], status: 'ambiguous', reason: '原文列出两个不同地点，无法确认反馈发生地点', candidates: [] }],
+  })[0]
+  unlinked.hospital_id = 'pending-combined-site'
+  const doctors = doctorsFromDocument(document, [unlinked], run)
+  assert.deepEqual(doctors.map(item => item.hospital_id).sort(), ['hospital-a', 'hospital-b'])
+  assert.ok(doctors.every(item => item.disorders.includes('osdd') && item.disorders.includes('did')))
+  assert.ok(doctors.every(item => item.evaluation === undefined && item.evaluation_items === undefined))
+  assert.match(unlinked.unlinked_reason, /^机构归属待核对：/u)
+})
+
+test('备注单独存在时不会生成无医生无线索的医院点', () => {
+  const document = {
+    captured_at: '2026-12-08', region_mode: 'explicit',
+    sheets: [{ index: 0, name: 'cptsd', source_row_offset: 0, merges: [], values: [
+      ['地区', '医院名称', '诊室', '姓名', '备注', '评价'],
+      ['北京', '仅备注医院', '', '', '内部来源说明', ''],
+    ] }],
+  }
+  assert.deepEqual(sourceHospitalNames(document), [])
+})
+
+test('已审核的公开消息行可建立机构关联，未审核消息不参与定位', () => {
+  const document = {
+    captured_at: '2026-12-08', region_mode: 'explicit',
+    sheets: [{ index: 0, name: 'cptsd', source_row_offset: 0, merges: [], values: [
+      ['地区', '医院名称', '诊室', '姓名', '公开消息', '患者反馈'],
+      ['北京', '消息医院', '', '', '公开的机构说明', ''],
+    ] }],
+  }
+  assert.deepEqual(sourceHospitalNames(document), [])
+  document.public_messages_reviewed = true
+  assert.deepEqual(sourceHospitalNames(document), [{ name: '消息医院', region: '北京' }])
+})
 
 // 保真类断言（stage 必须是 unknown、院名与姓名照抄单元格、引文能回溯）只对被覆盖的
 // 那个字段让路：人工修正的定义就是偏离表格，两者不可能同时成立。让路依据只有覆盖层
@@ -41,6 +177,7 @@ const faithful = (field) => sourceReports.filter((report) => !overridden(report.
 
 test('三张主表经过审核后可重放，公开线索不带工作表定位字段', { skip: !hasSnapshot }, () => {
   assert.equal(document.feedback_reviewed, true)
+  assert.equal(document.public_messages_reviewed, true)
   assert.deepEqual(document.sheets.map((sheet) => sheet.name), ['cptsd', 'osdd-did', '人格障碍'])
   assert.ok(reports.every((report) => report.source_url === undefined &&
     report.source_post_id === undefined && report.evidence_context === undefined))
@@ -53,13 +190,20 @@ test('三张主表经过审核后可重放，公开线索不带工作表定位�
 test('定位可以在本机回溯，报告与每行审核后的评价一致', { skip: !hasSnapshot }, () => {
   const rows = new Map(sourceRows(document).map(row => [row.reportId, row]))
   for (const report of sourceReports) {
-    const row = rows.get(report.id)
+    const row = rows.get(baseReportId(report.id))
     assert.ok(row, report.id)
     if (!overridden(report.id, 'hospital_name_raw')) assert.ok(report.hospital_name_raw === row.hospital)
     if (!overridden(report.id, 'hospital_region')) assert.ok(report.hospital_region === (row.region || undefined))
     if (!overridden(report.id, 'department')) assert.ok(report.department === (row.department || undefined))
     if (!overridden(report.id, 'doctor_name_raw')) assert.ok(report.doctor_name_raw === (row.doctors.join('、') || undefined))
-    assert.ok(row.comments.length > 0)
+    const text = report.evidence_full_text ?? report.evidence_quote
+    if (report.lead_type === 'public_message') {
+      assert.ok(row.publicMessage)
+      assert.equal(text, row.publicMessage)
+    } else {
+      assert.ok(row.comments.length > 0)
+      assert.ok(row.comments.includes(text))
+    }
     assert.ok(report.evidence_quote.length <= 200)
     if (report.evidence_full_text) assert.ok(report.evidence_full_text.length <= 2000)
   }
@@ -90,9 +234,15 @@ test('工作表按病症分组，其他字段保持未知而不是编造', () =>
     // 只有挂不上机构的线索不发布；姓名格写科室、团队、整段科室介绍的行也照样发布，
     // 名称用姓名格那串原文（见 m04980：它和具体医生一样上卡，诊室显示「无」）。
     // 作者要求拿掉某一条时改的是 status，那条不再算 published——这是发布与否的唯一出口。
-    if (!report.hospital_id) {
+    if (report.status === 'unlinked') {
       assert.equal(report.status, 'unlinked')
-      assert.match(report.unlinked_reason, /^机构未定位：/u)
+      assert.match(report.unlinked_reason, /^(机构未定位|机构归属待核对)：/u)
+      if (report.hospital_id) {
+        assert.ok(readJson('data/curated/hospitals.json').items.some(hospital => hospital.id === report.hospital_id && hospital.location_status === 'pending'))
+      } else {
+        const run = readJson(LOCATION_EVIDENCE)
+        assert.ok(run.multi_site_doctors?.some(site => site.source_name === report.hospital_name_raw), '无法确定出诊地点的多机构评价不应造一个合并医院')
+      }
     } else if (overridden(report.id, 'status')) {
       assert.equal(report.unlinked_reason, undefined)
     } else {
@@ -105,35 +255,58 @@ test('工作表按病症分组，其他字段保持未知而不是编造', () =>
   }
 })
 
-test('同格多人各有档案，审核后的评价仍按来源行产出一条线索', () => {
+test('同格不同发言各自产出线索并保留在对应医生档案', () => {
   const source = {
     captured_at: '2026-11-27T00:00:00Z', region_mode: 'explicit', feedback_reviewed: true,
     sheets: [{ index: 0, name: 'cptsd', merges: [], values: [
       ['地区', '医院名称', '诊室', '姓名', '备注', '评价'],
-      ['北京', '示例医院', '', '示例团队', '本机备注', '第一段评价\n\n第二段评价'],
+      ['北京', '示例医院', '', '示例团队', '本机备注', '作者甲：第一条评价\n作者乙：第二条评价'],
     ] }],
     doctor_rosters: [{ sheet: 'cptsd', row: 2, names: ['甲医生', '乙医生'] }],
   }
   const [row] = sourceRows(source)
   const leads = reportsFromDocument(source)
   assert.deepEqual(row.doctors, ['甲医生', '乙医生'])
-  assert.equal(leads.length, 1)
-  assert.equal(leads[0].doctor_name_raw, '甲医生、乙医生')
-  assert.equal(leads[0].evidence_quote, row.comments.join('\n\n'))
-  assert.doesNotMatch(leads[0].evidence_quote, /本机备注|示例团队/u)
+  assert.equal(row.comments.length, 2)
+  assert.equal(leads.length, 2)
+  assert.deepEqual(leads.map(item => item.evidence_quote), row.comments)
+  assert.deepEqual(leads.map(item => item.id), [row.reportId, `${row.reportId}-p2`])
+  assert.ok(leads.every(item => item.doctor_name_raw === '甲医生、乙医生'))
+  assert.ok(leads.every(item => !/作者甲|作者乙|本机备注|示例团队/u.test(item.evidence_quote)))
+})
+
+test('机构名与地区会去除不可见格式字符后再与定位依据匹配', () => {
+  const source = {
+    captured_at: '2026-11-27T00:00:00Z', region_mode: 'explicit', feedback_reviewed: true,
+    sheets: [{ index: 0, name: 'cptsd', merges: [], values: [
+      ['地区', '医院名称', '诊室', '姓名', '备注', '评价'],
+      ['安徽\u200b', '合肥立心精神病医院\u200b', '', '甲医生', '', '已审核评价'],
+    ] }],
+  }
+
+  const [row] = sourceRows(source)
+  assert.equal(row.region, '安徽')
+  assert.equal(row.hospital, '合肥立心精神病医院')
 })
 
 test('医生档案与本批线索、定位和覆盖层可完整重放', { skip: !hasSnapshot }, () => {
   const hospitalIds = new Set(readJson('data/curated/hospitals.json').items.map(item => item.id))
   assert.deepEqual(doctors, applyStoredOverrides('doctors', doctorsWithLocations(document, expected)))
   assert.equal(new Set(doctors.map(doctor => doctor.id)).size, doctors.length)
+  assert.ok(doctors.every(doctor => doctor.disorders.length > 0), '没有评价的医生名录也应保留来源表病种分类')
+  const rosterOnly = doctors.filter(doctor => !doctor.evaluation && !doctor.evaluation_items?.length)
+  assert.ok(rosterOnly.length > 0)
+  assert.ok(rosterOnly.every(doctor => doctor.disorders.length > 0))
   for (const doctor of doctors) {
     assert.match(doctor.id, /^kdocs-doctor-[0-9a-f]{12}$/)
     assert.ok(hospitalIds.has(doctor.hospital_id), doctor.hospital_id)
     assert.equal(doctor.title, '')
     assert.doesNotMatch(`${doctor.department}${doctor.title}`, /未录入|未知|暂无/u)
     assert.equal(doctor.last_verified_at, undefined)
-    if ((doctor.evaluation ?? '').replace(/\s+/gu, '').length < 20) assert.equal(doctor.evaluation_echoes_report, undefined)
+    const evaluations = doctor.evaluation_items ?? []
+    if (evaluations.every(item => item.text.replace(/\s+/gu, '').length < 20)) {
+      assert.equal(doctor.evaluation_echoes_report, undefined)
+    }
   }
 })
 
@@ -164,18 +337,29 @@ test('已发布线索点到的每个名称，在那家医院都有卡可点开',
   assert.deepEqual(missing, [])
 })
 
-test('机构清单等于本轮定位依据加覆盖层，未定位的线索保留院名而不编造坐标', () => {
+test('机构清单等于本轮定位依据加覆盖层，未定位的线索保留院名而不编造坐标', { skip: !hasSnapshot }, () => {
   // 控制台新增的医院只存在覆盖层里，所以比对基准是「定位依据 + 覆盖层」，与 validate-data 一致。
   assert.deepEqual(
     readJson('data/curated/hospitals.json').items,
-    existsSync(LOCATION_EVIDENCE)
-      ? withManualCoordinates(applyStoredOverrides('hospitals', hospitalsFromRun(readJson(LOCATION_EVIDENCE))), readManualLocations())
-      : [],
+    existsSync(LOCATION_EVIDENCE) ? (() => {
+      const run = readJson(LOCATION_EVIDENCE)
+      assert.deepEqual(
+        run.results.map(target => `${target.name}\u0000${target.region}`).sort(),
+        locationTargets(reportsFromDocument(document), sourceHospitalNames(document, run)).map(target => `${target.name}\u0000${target.region}`).sort(),
+        '定位依据必须覆盖三张主表内的每个医生/线索机构',
+      )
+      const targets = sourceHospitalNames(document, run).filter(target => !locatedHospitalId(target, run))
+      return withManualCoordinates(applyStoredOverrides('hospitals', [
+        ...hospitalsFromRun(run),
+        ...pendingHospitals(targets),
+      ]), readManualLocations())
+    })() : [],
   )
   // 机构数从两个互相独立的来源对账：左边是烘焙产物（curated/hospitals.json），
   // 右边是定位依据里的机构数减去覆盖层的 remove 墓碑（各自读各自的文件）。
   // 两边读同一个派生值就成了自证，所以这里刻意不拿 applyStoredOverrides 的结果当基准。
-  const evidenceHospitals = existsSync(LOCATION_EVIDENCE) ? hospitalsFromRun(readJson(LOCATION_EVIDENCE)) : []
+  const evidenceRun = existsSync(LOCATION_EVIDENCE) ? readJson(LOCATION_EVIDENCE) : undefined
+  const evidenceHospitals = evidenceRun ? hospitalsFromRun(evidenceRun) : []
   const removedHospitals = existsSync('data/overrides/hospitals')
     ? readdirSync('data/overrides/hospitals')
       .filter((file) => file.endsWith('.json'))
@@ -191,10 +375,15 @@ test('机构清单等于本轮定位依据加覆盖层，未定位的线索保�
   // 控制台新增的医院带 local- 前缀，另行计数：它们不在定位依据里。
   assert.equal(
     readJson('data/curated/hospitals.json').items.filter((item) => !item.id.startsWith('local-')).length,
-    evidenceHospitals.length - removedHospitals.length,
+    evidenceHospitals.length - removedHospitals.length + pendingHospitals(
+      sourceHospitalNames(document, evidenceRun).filter(target => !locatedHospitalId(target, evidenceRun)),
+    ).length,
   )
-  const unlocated = reports.filter((report) => !report.hospital_id)
-  assert.ok(unlocated.every((report) => report.hospital_name_raw && report.status === 'unlinked'))
+  const unlocated = reports.filter((report) => report.status === 'unlinked')
+  assert.ok(unlocated.every((report) => report.hospital_name_raw && (
+    report.hospital_id?.startsWith('pending-') ||
+    (!report.hospital_id && report.unlinked_reason?.startsWith('机构归属待核对：'))
+  )))
   assert.equal(readJson('data/curated/provinces.json').items.length, 34)
   assert.equal(readJson('data/curated/disorders.json').items.length, 7)
   assert.ok(!existsSync('data/evidence/manifest.json'))
@@ -203,7 +392,7 @@ test('机构清单等于本轮定位依据加覆盖层，未定位的线索保�
   for (const report of reports) {
     // 源转写的 id 来自 kdocs；控制台新增的按约定带 local- 前缀，两种都算合法来源。
     assert.match(report.id, /^(?:lead-|kdocs-|local-)/)
-    if (report.hospital_id) assert.match(report.hospital_id, /^kdocs-amap-/)
+    if (report.hospital_id) assert.match(report.hospital_id, /^(?:kdocs-amap-|pending-)/)
     assert.doesNotMatch(JSON.stringify(report), /xiaohongshu|xsec_token|author_|parent_author|reply_to_author|ip_location|retired-2026/u)
   }
   for (const folder of ['data/curated', 'data/generated', 'data/evidence']) {
@@ -213,21 +402,29 @@ test('机构清单等于本轮定位依据加覆盖层，未定位的线索保�
   }
 })
 
-test('本批同一原文行的段落保留顺序，跨行同文不合并', () => {
+test('同一医生的重复原文仍作为两条独立线索和两条评价保存', () => {
   const sample = ['北京', '甲医院', '', '张三', '', 'alice：第一段\nbob：第二段']
   const mini = { captured_at: '2026-11-21T00:00:00Z', region_mode: 'explicit', sheets: [{index: 0, name: 'cptsd', merges: [], values: [
     ['地区', '医院名称', '诊室', '姓名', '备注', '评价'], sample, sample,
   ]}] }
+  const duplicated = ['北京', '甲医院', '', '张三', '', '相同的独立反馈']
+  mini.sheets[0].values.push(duplicated, duplicated)
   const items = reportsFromDocument(mini)
-  assert.equal(items.length, 2)
-  assert.notEqual(items[0].id, items[1].id)
-  for (const item of items) assert.equal(item.evidence_quote, '第一段\n\n第二段')
+  const sameFeedback = items.slice(-2)
+  assert.equal(items.length, 6)
+  assert.notEqual(sameFeedback[0].id, sameFeedback[1].id)
+  assert.deepEqual(sameFeedback.map(item => item.evidence_quote), ['相同的独立反馈', '相同的独立反馈'])
+  const [doctor] = doctorsFromDocument(mini, items)
+  assert.equal(doctor.evaluation, undefined)
+  assert.deepEqual(doctor.evaluation_items.map(item => item.text), [
+    '第一段', '第二段', '第一段', '第二段', '相同的独立反馈', '相同的独立反馈',
+  ])
 })
 
 test('高德用机构主体或指定院区，多点和未找到的机构不挂点', () => {
   const { results } = readJson(LOCATION_EVIDENCE)
   for (const result of results.filter(item => item.status !== 'geocoded')) assert.equal(result.chosen, undefined)
-  const hospitals = readJson('data/curated/hospitals.json').items
+  const hospitals = hospitalsFromRun(readJson(LOCATION_EVIDENCE))
   const campuses = new Map(results.filter(item => item.chosen && item.campus).map(item => [item.chosen.id, item.campus]))
   for (const item of results.filter(item => item.chosen && item.selection_rule !== 'institution-building')) {
     assert.ok(item.selection_rule)
@@ -307,6 +504,7 @@ test('昵称独占一行时剥掉，标注前缀不当成第二个人', () => {
   )
   // 一格里真有两个人说话，仍然按署名分开
   assert.deepEqual(evaluationComments('alice：我去了\nbob：我也去过'), ['我去了', '我也去过'])
+  assert.deepEqual(evaluationComments('alice：第一次反馈\nalice：第二次反馈'), ['第一次反馈', '第二次反馈'])
 })
 
 test('平台专长介绍不进线索，落到医生档案的 specialties', () => {
@@ -349,9 +547,9 @@ test('平台专长介绍不进线索，落到医生档案的 specialties', () =>
   assert.deepEqual(specialtiesFromNote('有小红书账号，初诊只在国际部'), [], '普通备注不解析成专长')
 })
 
-test('已发布线索的引文不会是一句平台专长介绍', () => {
+test('患者反馈不导入为平台专长介绍', () => {
   const offenders = reports
-    .filter((report) => report.status === 'published' && /^第三方页面显示/u.test(report.evidence_quote ?? ''))
+    .filter((report) => report.lead_type === 'patient_feedback' && report.status === 'published' && /^第三方页面显示/u.test(report.evidence_quote ?? ''))
     .map((report) => report.id)
   assert.deepEqual(offenders, [], '平台专长介绍不是病友的话，不能当线索')
 })

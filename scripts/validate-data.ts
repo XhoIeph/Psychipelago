@@ -82,7 +82,7 @@ const doctors = parseOrReport('doctors.json', doctorsFileSchema, doctorsRaw) as
   | { items: Array<Record<string, unknown>> }
   | null
 const reports = parseOrReport('reports.json', reportsFileSchema, reportsRaw) as
-  | { items: Array<Record<string, unknown>> }
+  | { items: Report[] }
   | null
 const provinces = parseOrReport('provinces.json', provincesFileSchema, provincesRaw) as
   | { items: Array<Record<string, unknown>> }
@@ -114,8 +114,12 @@ if (sourceDocument && sourceStructureValid && reports && !isDeepStrictEqual(repo
 }
 // 机构清单与烘焙走同一个函数：覆盖层之后还要补人工选定的坐标，
 // 两边各拼一次迟早会漂，漂出来的差异会伪装成「有人手改数据」。
-const expectedHospitals = hospitalsWithOverrides(items => withOverrides('hospitals', items)) ?? []
-if (hospitals && !isDeepStrictEqual(hospitals.items, expectedHospitals)) errors.push('hospitals.json 与本轮高德定位依据不一致，不能恢复退役机构或手改坐标')
+// 机构重放同样依赖本地审核快照；CI 没有快照时只能跳过这一项，
+// 但结构、引用和坐标出处检查仍会继续。
+if (sourceDocument && sourceStructureValid) {
+  const expectedHospitals = hospitalsWithOverrides(items => withOverrides('hospitals', items)) ?? []
+  if (hospitals && !isDeepStrictEqual(hospitals.items, expectedHospitals)) errors.push('hospitals.json 与本轮高德定位依据不一致，不能恢复退役机构或手改坐标')
+}
 // 坐标的出处只有两个：那轮高德定位的证据，和 amap-manual.json 里人工选定的点。
 // hospitals.json 里有坐标、两处却都查不到出处，说明这条坐标是凭空长出来的。
 // 以前这种记录要等到 build-aggregates 合成页面坐标表才炸，离保存已经过了八分钟；这里提前到几秒。
@@ -158,6 +162,7 @@ if (disorders && hospitals && doctors && reports && provinces) {
     if (seenHospitalIds.has(id)) errors.push(`hospitals.json: id 重复 → ${id}`)
     seenHospitalIds.add(id)
     const adcode = String(hospital.adcode)
+    if (hospital.location_status === 'pending' && !hospital.coordinates && adcode === '000000') continue
     if (!adcodes.has(adcode)) {
       errors.push(`hospitals.json → ${id}: adcode ${adcode} 不在 provinces.json 中`)
     }
@@ -184,6 +189,14 @@ if (disorders && hospitals && doctors && reports && provinces) {
 
     if (report.hospital_id && !hospitalIds.has(String(report.hospital_id))) {
       errors.push(`reports.json → ${id}: hospital_id ${String(report.hospital_id)} 不存在`)
+    }
+    for (const hospitalId of report.hospital_ids ?? []) {
+      if (!hospitalIds.has(String(hospitalId))) {
+        errors.push(`reports.json → ${id}: hospital_ids 包含不存在的机构 ${String(hospitalId)}`)
+      }
+    }
+    if (report.hospital_id && report.hospital_ids?.length) {
+      errors.push(`reports.json → ${id}: hospital_id 与 hospital_ids 不能同时使用`)
     }
     if (report.doctor_id && !doctorIds.has(String(report.doctor_id))) {
       errors.push(`reports.json → ${id}: doctor_id ${String(report.doctor_id)} 不存在`)
@@ -214,7 +227,7 @@ if (disorders && hospitals && doctors && reports && provinces) {
     }
 
     const verification = report.verification as { level?: string } | undefined
-    if (verification?.level === 'official' && !report.hospital_id) {
+    if (verification?.level === 'official' && !report.hospital_id && !report.hospital_ids?.length) {
       warnings.push(`reports.json → ${id}: 标记 official 但没有关联医院，建议补充 hospital_id`)
     }
 
@@ -234,7 +247,7 @@ if (disorders && hospitals && doctors && reports && provinces) {
     // 占位名不得建立机构关联（2026-09-11 曾把「全国DBT基地名单」当成一家机构登记）
     const PLACEHOLDER_NAME = /未点名|名单|线索|待核实|某精神|某脑科|某顶级/
     const rawName = typeof report.hospital_name_raw === 'string' ? report.hospital_name_raw : ''
-    if (rawName && PLACEHOLDER_NAME.test(rawName) && report.hospital_id) {
+    if (rawName && PLACEHOLDER_NAME.test(rawName) && (report.hospital_id || report.hospital_ids?.length)) {
       errors.push(`reports.json → ${id}: hospital_name_raw 为占位名（${rawName}）却关联了 hospital_id`)
     }
 
@@ -268,6 +281,7 @@ if (disorders && hospitals && doctors && reports && provinces) {
   // Validate the actual references instead of assuming every institution needs a report.
   const referencedHospitalIds = new Set([
     ...reports.items.map((report) => report.hospital_id).filter(Boolean),
+    ...reports.items.flatMap((report) => report.hospital_ids ?? []),
     ...doctors.items.map((doctor) => doctor.hospital_id).filter(Boolean),
   ])
   for (const hospital of hospitals.items) {
@@ -278,7 +292,7 @@ if (disorders && hospitals && doctors && reports && provinces) {
   // id 是位置的坐标，只有表序号、行号与段号；分享 id 与表名都不许出现在这里。
   const oddIds = reports.items
     .map((item) => String(item.id))
-    .filter((id) => !/^(?:lead-[a-f0-9]{16}(?:-d\d+)?(?:-p\d+)?|local-[a-z0-9-]+)$/u.test(id))
+    .filter((id) => !/^(?:lead-[a-f0-9]{16}(?:-d\d+)?(?:-(?:p|m)\d+)?|local-[a-z0-9-]+)$/u.test(id))
   for (const id of oddIds.slice(0, 5)) {
     errors.push(`reports.json → ${id}: 线索 id 必须使用不含来源位置的标识`)
   }

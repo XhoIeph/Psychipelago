@@ -107,14 +107,14 @@ test('只由医院、诊室和医生名构成的自动名录引文可单独识�
   assert.equal(isDirectoryOnlyReport({ ...directory, doctor_name_raw: undefined }), false)
 })
 
-test('医院简称能匹配正式院名，未定位的市北线索不生成独立机构', () => {
+test('医院简称能匹配正式院名，市北线索复用既有机构点', () => {
   const shandong = hospitals.find(item => item.name === '山东大学附属精神卫生中心')
   assert.ok(shandong && matchesSearch(shandong.aliases.join(' '), '山东省精卫'))
   const qingdao = hospitals.find(item => item.name === '青岛市精神卫生中心（市北院区）')
   assert.ok(qingdao && matchesSearch(qingdao.aliases.join(' '), '青岛市精神卫生中心（第七人民医院）'))
   const cityNorth = reports.find(item => item.hospital_name_raw === '青岛精神卫生中心（市北院区）')
   assert.ok(cityNorth)
-  assert.equal(cityNorth.status, 'unlinked')
-  assert.equal(cityNorth.hospital_id, undefined)
+  assert.equal(cityNorth.status, 'published')
+  assert.equal(cityNorth.hospital_id, qingdao.id)
   assert.ok(matchesSearch(qingdao.name, '市北院区'))
 })

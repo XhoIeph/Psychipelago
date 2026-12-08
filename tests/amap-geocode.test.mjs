@@ -1,10 +1,53 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { locationTargets, reusableLocation, selectPoi, searchAmap, linkLocationReports } from '../scripts/lib/amap.ts'
+import { locationTargets, reusableLocation, resumeLocationRun, searchName, selectPoi, searchAmap, linkLocationReports, sourceNameAliases } from '../scripts/lib/amap.ts'
 import { gcj02ToWgs84, hospitalsFromRun } from '../scripts/geocode-hospitals.ts'
 
 const target = { name: '北京回龙观医院', region: '', report_ids: ['kdocs-test-p1-l1'] }
 const poi = { id: 'B001', name: '首都医科大学附属北京回龙观医院', location: '116.3,40.1', address: '南店路7号', pname: '北京市', cityname: '北京市', adcode: '', typecode: '090210' }
+
+test('resume reuses completed results and only leaves unfinished targets for lookup', () => {
+  const previous = {
+    source_batch: 'test-batch', generated_at: '2026-12-08T10:00:00Z', requests: 7, requests_total: 19,
+    results: [
+      { ...target, report_ids: ['old-report'], status: 'geocoded', reason: 'confirmed', candidates: [poi], chosen: poi },
+      { ...target, name: 'Other Hospital', report_ids: ['old-unlinked'], status: 'ambiguous', reason: 'two campuses', candidates: [poi] },
+    ],
+  }
+  const resumed = resumeLocationRun([
+    { ...target, report_ids: ['current-report'] },
+    { ...target, name: 'Other Hospital', report_ids: ['current-unlinked'] },
+    { ...target, name: 'New Hospital', report_ids: ['new-report'] },
+  ], previous)
+  assert.equal(resumed.requests, 0)
+  assert.equal(resumed.requests_total, 19)
+  assert.equal(resumed.results[0].status, 'geocoded')
+  assert.deepEqual(resumed.results[0].report_ids, ['current-report'])
+  assert.equal(resumed.results[1].status, 'ambiguous')
+  assert.deepEqual(resumed.results[1].report_ids, ['current-unlinked'])
+  assert.equal(resumed.results[2].status, 'not_queried')
+})
+
+test('non-location institution notes do not block an approved Amap name expansion', () => {
+  assert.equal(
+    searchName('上海市同济大学附属同济医院（能出具书面cptsd诊断）'),
+    '同济大学附属同济医院',
+  )
+  assert.match(searchName('广州医科大学附属脑科医院（江村院区）'), /江村院区/u)
+})
+
+test('hospital aliases keep institution names, split same-site aliases, and discard prose', () => {
+  assert.deepEqual(sourceNameAliases('河南省精神卫生中心/新乡医学院第二附属医院'), [
+    '河南省精神卫生中心',
+    '新乡医学院第二附属医院',
+  ])
+  assert.deepEqual(sourceNameAliases('上海市同济大学附属同济医院（可出具书面诊断意见）'), [
+    '上海市同济大学附属同济医院',
+  ])
+  assert.deepEqual(sourceNameAliases('北大六院（多点执业说明：两地均可接诊，请先电话确认）'), [
+    '北大六院',
+  ])
+})
 
 test('source rows create targets even with no institution or coordinates', () => {
   assert.deepEqual(locationTargets([{ id: 'a', hospital_name_raw: '北京回龙观医院' }, { id: 'b', hospital_name_raw: '北京回龙观医院' }]), [{ name: '北京回龙观医院', region: '', report_ids: ['a', 'b'] }])
@@ -45,7 +88,8 @@ test('reuses a prior approved POI for an explicitly named active campus with the
 test('an unspecified campus uses the institution representative; explicit campus never falls back', () => {
   assert.equal(selectPoi(target, [poi, { ...poi, id: 'B002' }]).selection_rule, 'base-name')
   const campuses = [{ ...poi, name: '北京大学第六医院海淀院区' }, { ...poi, id: 'B002', name: '北京大学第六医院昌平院区' }]
-  assert.equal(selectPoi({ ...target, name: '北京大学第六医院' }, campuses).chosen.id, 'B001')
+  assert.equal(selectPoi({ ...target, name: '北京大学第六医院' }, campuses).status, 'ambiguous')
+  assert.equal(selectPoi({ ...target, name: '北大六院' }, [campuses[1]]).status, 'ambiguous')
   assert.equal(selectPoi({ ...target, name: '北京大学第六医院（海淀院区）' }, campuses).chosen.id, 'B001')
   assert.equal(selectPoi({ ...target, chosen: poi }, []).chosen, undefined)
   assert.equal(selectPoi({ ...target, name: '北京大学第六医院（昌平院区）' }, [campuses[0]]).chosen, undefined)
@@ -121,6 +165,32 @@ test('linking changes only hospital_id, and rejects incomplete or stale source m
   assert.equal(hospitals[0].trauma_service.cptsd_assessment, 'unknown')
 })
 
+test('a blank source region links only when the same institution has one confirmed POI', () => {
+  const blank = { id: 'blank-region', hospital_name_raw: target.name, evidence_quote: '评价', verification: { level: 'unverified' } }
+  const regional = { ...blank, id: 'regional', hospital_region: '北京市' }
+  const noMatch = { ...target, report_ids: [blank.id], status: 'not_found', reason: '无候选', candidates: [] }
+  const confirmed = selectPoi({ ...target, region: '北京市', report_ids: [regional.id] }, [poi])
+  const run = { generated_at: '2026-11-27T00:00:00Z', source_batch: 'batch', requests: 1, results: [noMatch, confirmed] }
+  const linked = linkLocationReports([blank, regional], run)
+  assert.equal(linked[0].hospital_id, 'kdocs-amap-b001')
+  assert.equal(linked[1].hospital_id, 'kdocs-amap-b001')
+})
+
+test('a blank source region stays unlinked when same-name POIs point to different locations', () => {
+  const blank = { id: 'blank-region', hospital_name_raw: target.name, evidence_quote: '评价' }
+  const beijing = { ...blank, id: 'beijing', hospital_region: '北京市' }
+  const shanghai = { ...blank, id: 'shanghai', hospital_region: '上海市' }
+  const noMatch = { ...target, report_ids: [blank.id], status: 'not_found', reason: '无候选', candidates: [] }
+  const north = selectPoi({ ...target, region: '北京市', report_ids: [beijing.id] }, [poi])
+  const southPoi = { ...poi, id: 'B002', pname: '上海市', cityname: '上海市', address: '测试路1号' }
+  const south = selectPoi({ ...target, region: '上海市', report_ids: [shanghai.id] }, [southPoi])
+  const run = { generated_at: '2026-11-27T00:00:00Z', source_batch: 'batch', requests: 2, results: [noMatch, north, south] }
+  const linked = linkLocationReports([blank, beijing, shanghai], run)
+  assert.equal(linked[0].hospital_id, undefined)
+  assert.equal(linked[1].hospital_id, 'kdocs-amap-b001')
+  assert.equal(linked[2].hospital_id, 'kdocs-amap-b002')
+})
+
 test('an explicit campus cannot resolve solely from the base institution or the same campus suffix', () => {
   const source = { ...target, name: '示例医院（东院区）' }
   const main = { ...poi, name: '示例医院' }
@@ -156,4 +226,18 @@ test('a Qingdao hospital name without a campus is not assigned to a campus from 
   const source = { ...target, name: '山东省精卫（青岛）', region: '山东' }
   const gaoxin = { ...poi, name: '青岛市精神卫生中心高新院区', pname: '山东省', cityname: '青岛市' }
   assert.equal(selectPoi(source, [gaoxin]).status, 'ambiguous')
+})
+
+test('campus-specific departments are matched independently of the parent hospital', () => {
+  const reports = [
+    { id: 'ward', hospital_name_raw: '北京大学第六医院', department: '临床心理病房' },
+    { id: 'mixed', hospital_name_raw: '北京大学第六医院', department: '综合二科/特需门诊' },
+    { id: 'general', hospital_name_raw: '北京大学第六医院', department: '精神科' },
+    { id: 'clinic', hospital_name_raw: '广州医科大学附属脑科医院', department: '普通精神科门诊(江村)' },
+  ]
+  assert.deepEqual(locationTargets(reports).map(t => [t.name, t.report_ids]), [
+    ['北京大学第六医院（昌平院区）', ['ward']],
+    ['北京大学第六医院', ['mixed', 'general']],
+    ['广州医科大学附属脑科医院（江村院区）', ['clinic']],
+  ])
 })

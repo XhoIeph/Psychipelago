@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import { MapApp } from '@/components/map/MapApp'
 import { MapPrivacyNotice } from '@/components/map/MapPrivacyNotice'
-import { formatPublishedAt, formatReportSource } from '@/lib/format'
+import { formatPublishedAt } from '@/lib/format'
 import { mapHospitalInputs } from '@/lib/map-coordinates'
+import { indexMapLeads } from '@/lib/map-lead-records'
 import mapLocations from '@/data/generated/locations.json'
 import {
   disorders,
@@ -21,26 +22,27 @@ export const metadata: Metadata = {
 
 export default function MapPage() {
   const mapHospitals = mapHospitalInputs(hospitals, publicReports, mapLocations.results)
-
-  const mapLeads = Object.fromEntries(
-    mapHospitals.map((hospital) => [
-      hospital.id,
-      publicReports
-        .filter((report) => report.hospital_id === hospital.id)
-        .map((report) => ({
-          id: report.id,
-          quote: report.evidence_quote,
-          contextNote: report.evidence_context?.parent_excerpt
-            ? `该评论回复的原话：「${report.evidence_context.parent_excerpt}」`
-            : undefined,
-          stage: report.stage,
-          publishedAt: formatPublishedAt(report.published_at, report.published_at_precision),
-          fullText: report.evidence_full_text,
-          doctorName: report.doctor_name_raw,
-          disorders: report.disorders,
-        })),
-    ]),
-  )
+  const reportsByHospital = indexMapLeads(publicReports)
+  const leadsByHospital = Object.fromEntries(hospitals.map((hospital) => [
+    hospital.id,
+    (reportsByHospital.get(hospital.id) ?? []).map((report) => ({
+      id: report.id,
+      leadType: report.lead_type,
+      quote: report.evidence_quote,
+      contextNote: report.evidence_context?.parent_excerpt
+        ? '该评论回复的原话：「' + report.evidence_context.parent_excerpt + '」'
+        : undefined,
+      stage: report.stage,
+      publishedAt: formatPublishedAt(report.published_at, report.published_at_precision),
+      fullText: report.evidence_full_text,
+      doctorName: report.doctor_name_raw,
+      disorders: report.disorders,
+    })),
+  ]))
+  const reportCounts = Object.fromEntries(hospitals.map((hospital) => [
+    hospital.id,
+    reportsByHospital.get(hospital.id)?.length ?? 0,
+  ]))
 
   const statMap = Object.fromEntries(
     provinceStats.items.map((item) => [
@@ -55,28 +57,22 @@ export default function MapPage() {
     ]),
   )
 
-  const reportCounts = Object.fromEntries(
-    hospitals.map((hospital) => [
-      hospital.id,
-      publicReports.filter((report) => report.hospital_id === hospital.id).length,
-    ]),
-  )
-
   return (
     <MapApp
       provinces={provinces}
       mapHospitals={mapHospitals}
-      leadsByHospital={mapLeads}
+      leadsByHospital={leadsByHospital}
       provinceStats={statMap}
       hospitals={hospitals}
       reports={publicReports}
       disorders={disorders}
       reportCounts={reportCounts}
-      doctorProfiles={doctors.map(({ hospital_id, name, department, evaluation_items }) => ({
-        hospital_id,
-        name,
-        department,
-        evaluation_items: evaluation_items?.map(({ text }) => ({ text })),
+      doctorProfiles={doctors.map((doctor) => ({
+        hospital_id: doctor.hospital_id,
+        name: doctor.name,
+        department: doctor.department,
+        disorders: 'disorders' in doctor && Array.isArray(doctor.disorders) ? doctor.disorders : [],
+        evaluation_items: doctor.evaluation_items?.map(({ text }) => ({ text })),
       }))}
       privacyNotice={<MapPrivacyNotice />}
     />
