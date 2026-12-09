@@ -1,27 +1,15 @@
 import Link from 'next/link'
 
 /**
- * 共享品牌组件：图形标 + 英文词标 + 中文名三件分开用，而不是整张锁排缩到很小。
- *
- * 资产都从品牌源文件 `Psychipelago_SVG.svg` 里按图层拆出来（`python .botharness/psy-merge/split-brand.py`）：
- * - `public/brand/psychipelago-mark.svg`      六块岛屿 + 星，自带品牌色，永远原色
- * - `public/brand/psychipelago-wordmark-en.svg` Psychipelago 的成形字（单色）
- * - `public/brand/psychipelago-name-zh.svg`     群岛两字（单色）
- * 后两份是单色路径，用 CSS mask 上色，所以浅底/深底同一个文件、颜色跟着 `--tc-accent` 走，
- * 不需要再维护一套深色副本。
- *
- * 三态的尺寸按同一个基准 `height`（图形标的高度）换算：
- * 英文词标 0.42×、中文 0.34×、两者间距 3px。这样 40px 的站头里词标也有 17px 高，
- * 比把整张锁排压到 40px（词标只有 11px）清楚得多。
- *
- * 服务端组件（无 'use client'）；basePath 由 next.config.ts 通过 env 注入。
+ * The original-color mark stays separate from monochrome wordmarks so the
+ * text can follow the active theme through --tc-accent.
  */
 
 const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(/\/+$/, '')
 const asset = (name: string) => `url("${BASE_PATH}/brand/${name}")`
 
 /** 各自的固有比例，用来算宽高，避免加载前后位移 */
-const MARK_ASPECT = 421.4 / 291.74
+const MARK_ASPECT = 369 / 288
 const EN_ASPECT = 770.03 / 127.22
 const ZH_ASPECT = 218.52 / 104.41
 
@@ -67,7 +55,7 @@ export function Brand({ height = 34, className }: BrandProps) {
     <Link href="/" className={className ? `tc-brand ${className}` : 'tc-brand'} aria-label="群岛 Psychipelago">
       <img
         className="tc-brand-mark"
-        src={`${BASE_PATH}/brand/psychipelago-mark.svg`}
+        src={`${BASE_PATH}/brand/psychipelago-mark.webp`}
         alt=""
         aria-hidden="true"
         width={markWidth}
@@ -97,7 +85,7 @@ export function BrandMark({ height = 72, className }: { height?: number; classNa
   return (
     <img
       className={className ? `tc-brand-mark ${className}` : 'tc-brand-mark'}
-      src={`${BASE_PATH}/brand/psychipelago-mark.svg`}
+      src={`${BASE_PATH}/brand/psychipelago-mark.webp`}
       alt="群岛 Psychipelago 标识"
       width={width}
       height={height}

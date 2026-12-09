@@ -1,0 +1,93 @@
+.credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--tc-accent-soft);
+  color: var(--tc-accent-strong);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.wave {
+  position: absolute;
+  inset: auto 24px 18px auto;
+  z-index: -1;
+  color: var(--tc-accent);
+  opacity: .42;
+}
+
+.chapter {
+  --chapter-accent: var(--tc-accent);
+  --chapter-tint: var(--tc-accent-soft);
+  margin-block: 0 clamp(32px, 6vw, 64px);
+  padding-inline: clamp(0px, calc((100vw - 460px) / 8), 36px);
+  scroll-margin-top: calc(var(--tc-site-header-height) + 20px);
+}
+
+.chapter[data-chapter='ptsd'] {
+  --chapter-accent: var(--tc-official);
+  --chapter-tint: var(--tc-official-soft);
+}
+.chapter[data-chapter='cptsd'] {
+  --chapter-accent: var(--tc-corroborated);
+  --chapter-tint: var(--tc-corroborated-soft);
+}
+.chapter[data-chapter='dissociation'] {
+  --chapter-accent: var(--tc-accent);
+  --chapter-tint: color-mix(in srgb, var(--tc-accent) 12%, var(--tc-surface));
+}
+.chapter[data-chapter='continuum'] {
+  --chapter-accent: var(--tc-accent-strong);
+  --chapter-tint: color-mix(in srgb, var(--tc-accent) 9%, var(--tc-surface-muted));
+}
+.chapter[data-chapter='references'] {
+  --chapter-accent: var(--tc-corroborated);
+  --chapter-tint: var(--tc-corroborated-soft);
+}
+
+.chapter .overview {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+.chapter .overview li {
+  position: relative;
+  margin: 0;
+  padding: 14px 16px 14px 42px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--chapter-accent) 16%, var(--tc-surface));
+}
+.chapter .overview li::before {
+  position: absolute;
+  inset: 22px auto auto 18px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--chapter-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--chapter-accent) 16%, transparent);
+  content: '';
+}
+.chapter .overview strong { color: var(--chapter-accent); }
+.takeaway {
+  margin-block-start: var(--tc-space-5);
+  padding: clamp(18px, 3vw, 24px);
+  border-inline-start: 3px solid var(--chapter-accent);
+  border-radius: 8px var(--tc-radius-lg) var(--tc-radius-lg) 8px;
+  background: color-mix(in srgb, var(--chapter-accent) 12%, var(--tc-surface));
+}
+.takeaway h3 { margin-block: 0 var(--tc-space-2); }
+.takeaway p { margin-block-end: 0; }
+
+.chapter[data-chapter='references'] ol {
+  padding: clamp(16px, 3vw, 26px);
+  padding-inline-start: clamp(36px, 5vw, 50px);
+  background: var(--tc-surface);
+  border-radius: var(--tc-radius-lg);
+}
+
+@media (max-width: 520px) {
+  .wave { display: none; }
+}

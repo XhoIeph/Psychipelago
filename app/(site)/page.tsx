@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight, ClipboardList, Mail, MapPinned, MessageCircle } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ClipboardList, LibraryBig, Mail, MapPinned, MessageCircle } from 'lucide-react'
 import { TransitionLink } from '@/components/PageTransition'
 import { HomeEmblem } from '@/components/home/HomeEmblem'
 import { HomeMotion } from '@/components/home/HomeMotion'
@@ -47,6 +47,7 @@ export default function HomePage() {
                   就诊地图 <ArrowRight size={18} aria-hidden="true" />
                 </TransitionLink>
                 <Link className="tc-button tc-home-door" href="/psy/">量表测试</Link>
+                <TransitionLink className="tc-button tc-home-door" href="/resources/">资源仓库</TransitionLink>
               </div>
             </div>
             <div className="tc-home-atlas" aria-hidden="true">
@@ -88,7 +89,7 @@ export default function HomePage() {
               <h3>在群岛，你可以</h3>
               <div className="tc-home-guide-items">
                 <svg className="tc-home-guide-route" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M78 68 C250 18 328 105 500 60 S750 18 922 68" />
+                  <path d="M114 68 C205 68 278 34 372 42 S532 81 628 64 S799 35 886 57" />
                 </svg>
                 <Link className="tc-home-guide-item" href="/map/">
                   <span className="tc-home-guide-icon"><MapPinned size={24} aria-hidden="true" /></span>
@@ -100,6 +101,11 @@ export default function HomePage() {
                   <strong>使用量表</strong>
                   <span>完成自评，查看结果与建议</span>
                 </Link>
+                <TransitionLink className="tc-home-guide-item" href="/resources/">
+                  <span className="tc-home-guide-icon"><LibraryBig size={24} aria-hidden="true" /></span>
+                  <strong>浏览资源仓库</strong>
+                  <span>阅读创伤与解离的科普文章</span>
+                </TransitionLink>
                 <a className="tc-home-guide-item" href="#home-feedback-title">
                   <span className="tc-home-guide-icon"><MessageCircle size={24} aria-hidden="true" /></span>
                   <strong>提供线索或建议</strong>

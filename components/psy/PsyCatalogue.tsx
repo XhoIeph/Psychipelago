@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { InteractiveCardLink } from '@/components/InteractiveCardLink'
 import { ChevronRight } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { gsap } from 'gsap'
@@ -110,7 +110,7 @@ export function PsyCatalogue({ items }: { items: PsyScale[] }) {
         <ul className="tc-psy-grid" ref={gridRef}>
           {rows.map(([key, { base, count }]) => (
             <li key={key}>
-              <article className="tc-psy-card">
+              <InteractiveCardLink href={`/psy/${base.id}/`} className="tc-psy-card">
                 <h2 className="tc-psy-card-name">
                   <span className="tc-psy-card-code" lang="en">{base.name}</span>
                   <span className="tc-psy-card-full-name">{FAMILY_TITLES[key] ?? base.fullName}</span>
@@ -122,12 +122,12 @@ export function PsyCatalogue({ items }: { items: PsyScale[] }) {
                     <span className="tc-lead-tag">{psyCategoryLabel(base.category)}</span>
                     {count === 1 && <span>{base.questionCount} 题</span>}
                   </span>
-                  <Link href={`/psy/${base.id}/`} className="tc-psy-card-cta">
+                  <span className="tc-psy-card-cta" aria-hidden="true">
                     查看量表
                     <ChevronRight size={16} aria-hidden="true" />
-                  </Link>
+                  </span>
                 </div>
-              </article>
+              </InteractiveCardLink>
             </li>
           ))}
         </ul>
