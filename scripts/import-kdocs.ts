@@ -94,6 +94,15 @@ function splitSpeaker(line: string): { speaker: string; rest: string } | null {
   return { speaker, rest: match[2].trim() }
 }
 
+/** 反馈日期可能单独占一段，不能当成一条只有日期的评价。 */
+const DATE_ONLY = /^(?:反馈日期\s*[：:]\s*)?20\d{2}(?:[.\-/年]\d{1,2}(?:月)?(?:日)?)?[.。]?$/u
+
+function dateOnly(text: string): string | null {
+  const trimmed = text.trim()
+  if (!DATE_ONLY.test(trimmed)) return null
+  return trimmed.replace(/^反馈日期\s*[：:]\s*/u, '')
+}
+
 /**
  * 整格第一行常常只有发帖人昵称（原表里不带冒号）。这种行不入库，但要先认出它，
  * 否则它会变成一条只有两个字的假评价——「尘尘」那样。
@@ -156,15 +165,28 @@ export function sanitizePublicFeedback(text: string): string {
  * 署名本身只用于切分，不入库；公开数据不保留作者标识。
  */
 export function evaluationComments(raw: string): string[] {
-  const trimmed = raw.replace(/\r\n?/gu, '\n').split('\n').map(line => line.trim()).filter(Boolean)
-  if (!trimmed.length) return []
+  const rawLines = raw.replace(/\r\n?/gu, '\n').split('\n').map(line => line.trim())
+  const nonEmpty = rawLines.filter(Boolean)
+  if (!nonEmpty.length) return []
   // 首行只有昵称、后面又跟着「X：」形态的行：那是署名，剥掉，别让它变成一条假评价。
-  const leadingName = isBareSpeaker(trimmed[0]) && trimmed.slice(1).some(line => /^[^\r\n]{1,24}[：:]/u.test(line))
-  const lines = leadingName ? trimmed.slice(1) : trimmed
+  const leadingName = isBareSpeaker(nonEmpty[0]) && nonEmpty.slice(1).some(line => /^[^\r\n]{1,24}[：:]/u.test(line))
+  const lines = rawLines.slice()
+  if (leadingName) {
+    const first = lines.findIndex(Boolean)
+    if (first >= 0) lines.splice(first, 1)
+  }
+  while (lines.length && !lines[0]) lines.shift()
+  while (lines.length && !lines[lines.length - 1]) lines.pop()
   if (!lines.length) return []
-  const marked = lines.some(line => splitSpeaker(line) || ANNOTATION_LINE.test(line))
-  // 没有署名的一格就是一条，保持原样（多行仍属同一条长评）
-  if (!marked) return [sanitizePublicFeedback(lines.join('\n'))].filter(Boolean)
+
+  const contentLines = lines.filter(Boolean)
+  const marked = contentLines.some(line => splitSpeaker(line) || ANNOTATION_LINE.test(line))
+  // 空行是维护者分开不同反馈的明确边界；没有署名也没有空行时，多行仍是同一条长评。
+  const separated = lines.some((line, index) => !line && index > 0 && index < lines.length - 1 && lines[index - 1] && lines[index + 1])
+  if (!marked && !separated) {
+    const text = sanitizePublicFeedback(contentLines.join('\n'))
+    return text && !dateOnly(text) ? [text] : []
+  }
 
   type Block = { speaker: string | null; lines: string[] }
   const blocks: Block[] = []
@@ -175,6 +197,10 @@ export function evaluationComments(raw: string): string[] {
     return block
   }
   for (const line of lines) {
+    if (!line) {
+      if (current?.lines.length) current = null
+      continue
+    }
     const head = splitSpeaker(line)
     if (head) {
       current = blockFor(head.speaker)
@@ -198,7 +224,19 @@ export function evaluationComments(raw: string): string[] {
     if (!current) current = blockFor(null)
     current.lines.push(line)
   }
-  return blocks.map(block => sanitizePublicFeedback(block.lines.join('\n'))).filter(Boolean)
+  const comments: string[] = []
+  for (const block of blocks) {
+    const text = sanitizePublicFeedback(block.lines.join('\n'))
+    if (!text) continue
+    const date = dateOnly(text)
+    if (date) {
+      const previous = comments.pop()
+      if (previous) comments.push(`${previous}\n反馈日期：${date}`)
+      continue
+    }
+    comments.push(text)
+  }
+  return comments
 }
 
 function splitName(cell: string): { name: string; annotations: string[] } {

@@ -140,14 +140,14 @@ test('北大六院按院区分挂线索', () => {
     reports.filter(report => reportHospitalIds(report).includes(point.id)),
   ]))
   assert.deepEqual(campuses.map(point => [point.name, point.address, point.leads]), [
-    ['北京大学第六医院（昌平院区）', '科学园路2号', 2],
-    ['北京大学第六医院海淀院区', '花园北路51号', 6],
+    ['北京大学第六医院（昌平院区）', '科学园路2号', 3],
+    ['北京大学第六医院海淀院区', '花园北路51号', 7],
   ])
   const sourceLeads = allReports.filter(report => report.hospital_name_raw === '北京大学第六医院')
-  assert.equal(sourceLeads.length, 8)
+  assert.equal(sourceLeads.length, 10)
   assert.ok(sourceLeads.every(report => report.status === 'published'))
-  assert.deepEqual(leadTypeCounts(byCampus['北京大学第六医院（昌平院区）']), { public_message: 1, patient_feedback: 1 })
-  assert.deepEqual(leadTypeCounts(byCampus['北京大学第六医院海淀院区']), { public_message: 2, patient_feedback: 4 })
+  assert.deepEqual(leadTypeCounts(byCampus['北京大学第六医院（昌平院区）']), { public_message: 1, patient_feedback: 2 })
+  assert.deepEqual(leadTypeCounts(byCampus['北京大学第六医院海淀院区']), { public_message: 2, patient_feedback: 5 })
   assert.equal(byCampus['北京大学第六医院海淀院区'].length + byCampus['北京大学第六医院（昌平院区）'].length, sourceLeads.length)
 })
 

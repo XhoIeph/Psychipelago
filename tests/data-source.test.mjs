@@ -219,15 +219,15 @@ test('工作表按病症分组，其他字段保持未知而不是编造', () =>
   ]))
   // 一条线索最多只带一个病症组合；跨表同引文合并会带上另一张表的病症标签，
   // 所以这里同时接受单表和合并后的组合，但拒绝来源表之外的标签。
-  assert.deepEqual(Object.keys(byDisorder), ['cptsd', 'cptsd/osdd/did', 'osdd/did', 'osdd/did/pd', 'pd'])
+  assert.deepEqual(Object.keys(byDisorder), ['cptsd', 'cptsd/osdd/did', 'cptsd/pd', 'osdd/did', 'osdd/did/pd', 'pd'])
   assert.equal(Object.values(byDisorder).reduce((sum, count) => sum + count, 0), grouped.length)
   assert.equal(
     grouped.filter((report) => report.disorders.includes('cptsd')).length,
-    byDisorder.cptsd + byDisorder['cptsd/osdd/did'],
+    byDisorder.cptsd + byDisorder['cptsd/osdd/did'] + byDisorder['cptsd/pd'],
   )
   assert.equal(
     grouped.filter((report) => report.disorders.includes('pd')).length,
-    byDisorder.pd + byDisorder['osdd/did/pd'],
+    byDisorder.pd + byDisorder['osdd/did/pd'] + byDisorder['cptsd/pd'],
   )
   for (const report of sourceReports) {
     // stage 只在没被覆盖时必须是 unknown：人工改过阶段就是层里那个值。
@@ -545,6 +545,22 @@ test('昵称独占一行时剥掉，标注前缀不当成第二个人', () => {
   // 一格里真有两个人说话，仍然按署名分开
   assert.deepEqual(evaluationComments('alice：我去了\nbob：我也去过'), ['我去了', '我也去过'])
   assert.deepEqual(evaluationComments('alice：第一次反馈\nalice：第二次反馈'), ['第一次反馈', '第二次反馈'])
+  // 新版工作簿用空行分隔同一格里的多条匿名反馈；每条反馈必须各占一张卡，不能并成一段。
+  assert.deepEqual(
+    evaluationComments('匿名反馈1：第一次反馈。反馈日期：2026.6\n\n第二次反馈。反馈日期：2026.7'),
+    ['第一次反馈。反馈日期：2026.6', '第二次反馈。反馈日期：2026.7'],
+  )
+  assert.deepEqual(
+    evaluationComments('第一段没有署名\n\n第二段也没有署名'),
+    ['第一段没有署名', '第二段也没有署名'],
+  )
+  // 单独占一段的日期属于上一条反馈，不是一张只有日期的评价卡。
+  assert.deepEqual(
+    evaluationComments('第一条反馈\n\n2026.9\n\n第二条反馈\n\n2026.10'),
+    ['第一条反馈\n反馈日期：2026.9', '第二条反馈\n反馈日期：2026.10'],
+  )
+  assert.deepEqual(evaluationComments('2026.9'), [])
+  assert.deepEqual(evaluationComments('第一行\n第二行'), ['第一行\n第二行'])
 })
 
 test('平台专长介绍不进线索，落到医生档案的 specialties', () => {
