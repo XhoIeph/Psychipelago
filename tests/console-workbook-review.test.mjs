@@ -90,3 +90,21 @@ test('apply requires explicit review and persists only sanitized feedback', () =
   }], [])
   assert.match(phoneConsultation.sheets[0].values[1][5], /电话远程咨询过/)
 })
+
+test('review console keeps separate feedback paragraphs separate', () => {
+  const document = { captured_at: '2026-11-27', sheets: [{
+    index: 0, name: 'cptsd', rows: 2, cols: 6, merges: [], source_row_offset: 1,
+    values: [['地区', '医院名称', '诊室', '姓名', '备注', '评价'], ['北京', '医院', '门诊', '医生', '', '原评价']],
+  }] }
+  const entries = reviewWorkbook(document, [], [])
+  const output = applyWorkbookDecisions(document, entries, [{
+    id: entries[0].id,
+    include: true,
+    reviewed: true,
+    comments: ['第一条反馈。反馈日期：2026.6', '第二条反馈。反馈日期：2026.7'],
+  }], [])
+  assert.equal(
+    output.sheets[0].values[1][5],
+    '匿名反馈1：第一条反馈。反馈日期：2026.6\n\n匿名反馈2：第二条反馈。反馈日期：2026.7',
+  )
+})

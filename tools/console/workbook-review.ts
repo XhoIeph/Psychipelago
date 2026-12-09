@@ -188,7 +188,7 @@ export function applyWorkbookDecisions(
     const comments = decision.include && !excluded.has(entry.id)
       ? decision.comments.map((text) => sanitizePublicFeedback(text)).filter(Boolean)
       : []
-    cells[5] = comments.map((text, index) => '匿名反馈' + String(index + 1) + '：' + text).join('\n')
+    cells[5] = comments.map((text, index) => '匿名反馈' + String(index + 1) + '：' + text).join('\n\n')
   }
   next.feedback_reviewed = true
   next.captured_at = new Date().toISOString().slice(0, 10)
