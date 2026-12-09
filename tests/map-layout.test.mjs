@@ -7,19 +7,30 @@ import { attachMapPointer } from '../lib/map-pointer.ts'
 import { showMapNodes } from '../lib/map-mode.ts'
 import { groupMapNodes, hospitalLocateZoom, mapNodeLayout, NODE_SPACING } from '../lib/map-nodes.ts'
 import { mapHospitalInputs } from '../lib/map-coordinates.ts'
-import { densityColor, densityLimits, densitySwatch } from '../lib/map-density.ts'
+import { densityColor, densityLimits, densityScale, densityScore, densitySwatch } from '../lib/map-density.ts'
 
-test('省级填色按当前线索数分档，低于全国高位的省份不提前变成最深色', () => {
-  const stats = { a: { reports: 39 }, b: { reports: 15 }, c: { reports: 32 }, d: { reports: 0 } }
-  const limits = densityLimits(stats)
-  assert.deepEqual(limits, [8, 16, 24, 32, 39])
-  for (const theme of ['light', 'dark']) {
-    assert.equal(densityColor(theme, 0, limits), 'transparent')
-    assert.equal(densityColor(theme, 15, limits), densitySwatch(theme, 1, 5))
-    assert.equal(densityColor(theme, 32, limits), densitySwatch(theme, 3, 5))
-    assert.equal(densityColor(theme, 39, limits), densitySwatch(theme, 4, 5))
+test('省级填色按线索优先的归一化加权分档', () => {
+  const stats = {
+    a: { reports: 22, doctors: 44 },
+    b: { reports: 22, doctors: 0 },
+    c: { reports: 0, doctors: 44 },
+    d: { reports: 0, doctors: 0 },
   }
-  assert.deepEqual(densityLimits({ a: { reports: 3 } }), [1, 2, 3])
+  const scale = densityScale(stats)
+  const limits = densityLimits(stats)
+  assert.deepEqual(limits, [.2, .4, .6, .8, 1])
+  assert.equal(densityScore(stats.a, scale), 1)
+  assert.equal(densityScore(stats.b, scale), .8)
+  assert.equal(densityScore(stats.c, scale), .2)
+  assert.equal(densityScore(stats.d, scale), 0)
+  for (const theme of ['light', 'dark']) {
+    assert.equal(densityColor(theme, densityScore(stats.d, scale)), 'transparent')
+    assert.equal(densityColor(theme, densityScore(stats.c, scale)), densitySwatch(theme, 0, 5))
+    assert.equal(densityColor(theme, densityScore(stats.b, scale)), densitySwatch(theme, 3, 5))
+    assert.equal(densityColor(theme, densityScore(stats.a, scale)), densitySwatch(theme, 4, 5))
+  }
+  const doctorOnly = { a: { reports: 0, doctors: 7 }, b: { reports: 0, doctors: 0 } }
+  assert.equal(densityScore(doctorOnly.a, densityScale(doctorOnly)), 1)
   assert.deepEqual(densityLimits({}), [])
 })
 
