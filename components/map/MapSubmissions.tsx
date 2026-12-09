@@ -13,7 +13,7 @@ export function MapSubmissions() {
         </a>
       </li>
       <li>
-        <p>我们也在寻找可以合作的志愿者，一同维护项目的线索仓库，若有志向，可联系我们的小红书账号</p>
+        <p>我们也在寻找可以合作的志愿者，一同维护项目的线索仓库，若有合作意向，可联系我们的小红书账号</p>
         <a className="tc-button" href="https://www.xiaohongshu.com/user/profile/684922bb000000001d0178b7" target="_blank" rel="noopener noreferrer">
           <img src={`${basePath}/brand/xiaohongshu.svg`} alt="" width={20} height={20} />
           群岛 Psychipelago

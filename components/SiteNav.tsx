@@ -48,7 +48,8 @@ export function SiteNav() {
             item.href === '/'
               ? pathname === '/'
               : `${pathname.replace(/\/$/, '')}/`.startsWith(item.href)
-          const NavLink = item.href === '/map/' ? TransitionLink : Link
+          const withTransition = item.href === '/map/' || item.href === '/resources/' || pathname.startsWith('/resources/')
+          const NavLink = withTransition ? TransitionLink : Link
           return (
             <NavLink key={item.href} href={item.href} prefetch={item.href === '/map/' ? false : undefined} aria-current={active ? 'page' : undefined} onClick={() => setOpenOn(null)}>
               {item.label}

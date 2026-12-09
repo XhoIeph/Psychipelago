@@ -1434,8 +1434,8 @@ export function MapApp(props: Props) {
           {!isDesktop && <ThemeToggle theme={theme} onToggle={toggleTheme} />}
           {!isDesktop && (openCard === 'about' || closingCard === 'about') && (
             <section id="tc-project-card" className={closingCard === 'about' ? 'tc-project-card is-closing' : 'tc-project-card'} aria-label="关于项目">
-              <div className="tc-row tc-row--between"><strong>群岛 Psychipelago</strong></div>
-              <p>本项目旨在为CPTSD/BPD人群提供全国就诊地图，帮助更多人治疗心理创伤与障碍</p>
+              <div className="tc-row tc-row--between"><strong>群岛 Psychipelago</strong><span>就诊地图</span></div>
+              <p>整理全国就诊线索，并提供心理量表与创伤、解离科普文章。</p>
               <div className="tc-row">
                 <TransitionLink className="tc-card-action" href="/about/">了解我们</TransitionLink>
                 <button type="button" className="tc-card-action" aria-haspopup="dialog" onClick={() => submitDialogRef.current?.showModal()}>
