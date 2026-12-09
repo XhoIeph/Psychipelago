@@ -85,6 +85,52 @@ function displayDesc(desc?: string) {
     .trim()
 }
 
+const ITQ_DIMENSION_HINTS: Record<string, string> = {
+  再体验: '反复侵入的记忆或梦境',
+  回避: '回避相关记忆或提醒',
+  当前威胁感: '持续警觉或不安',
+  情绪失调: '情绪难以调节',
+  负面自我概念: '负面自我评价',
+  人际关系困扰: '信任与亲近困难',
+}
+
+function dimensionHint(scaleId: string, dimension: PsyDimensionScore) {
+  if (scaleId === 'itq' || scaleId === 'itqca') return ITQ_DIMENSION_HINTS[dimension.name] ?? ''
+  const source = dimension.interp || displayDesc(dimension.desc)
+  return source.match(/^.*?(?:[。！？.!?](?=\s|$)|$)/u)?.[0].trim() ?? ''
+}
+
+function dimensionRatio(dimension: PsyDimensionScore, barMax: number) {
+  const maximum = perItemMax(dimension, barMax)
+  const value = dimension.score ?? dimension.raw ?? 0
+  return maximum > 0 ? Math.max(0, Math.min(1, value / maximum)) : 0
+}
+
+function displayScore(value: number) {
+  return Number.isInteger(value) ? String(value) : value.toFixed(1).replace(/\.0$/u, '')
+}
+
+function dimensionReading(dimensions: PsyDimensionScore[], barMax: number) {
+  if (dimensions.length === 0) return ''
+  const entries = dimensions.map((dimension) => ({
+    dimension,
+    ratio: dimensionRatio(dimension, barMax),
+    score: dimension.score ?? dimension.raw ?? 0,
+    max: perItemMax(dimension, barMax),
+  }))
+  const highest = Math.max(...entries.map((entry) => entry.ratio))
+  if (highest === 0) return '各维度得分均为 0，可结合题目内容回看作答。'
+  const leading = entries.filter((entry) => entry.ratio === highest)
+  if (leading.length === entries.length) return '各维度得分相近，可按题目逐项回看。'
+  const label = leading.length === 1
+    ? '“' + leading[0].dimension.name + '”'
+    : leading.length === 2
+      ? '“' + leading[0].dimension.name + '”和“' + leading[1].dimension.name + '”'
+      : leading.length + ' 个维度'
+  const relation = leading.length === 1 ? '得分相对最高' : '得分并列相对最高'
+  return label + relation + '（' + displayScore(leading[0].score) + '/' + displayScore(leading[0].max) + '），可先回看对应题目。'
+}
+
 /** 维度名偏长，雷达图的轴标签只留前几个字，完整名称在下方的维度列表里。 */
 function axisLabel(name: string) {
   const clean = name.replace(/[（(].*?[)）]/g, '').trim()
@@ -177,16 +223,26 @@ export default function PsyReport({
   const matchedLevel = levels.find((level) => level.label === result.level)
   const summaryLines = toLines(result.summary ?? matchedLevel?.summary)
   const advice = toLines(result.advice ?? matchedLevel?.advice)
-  const adviceLines = advice.length ? advice : [
-    '如果有几道题特别贴近你的感受，可以先记下来。以后回看，或和信任的人聊起时，可以从这些题说起。',
-  ]
   const oldItq = result.scaleId === 'itq' && !result.scoringVersion
-  const readingNote = result.scaleId === 'pid5' && result.scoringVersion === 'pid5-zh-dsm5-220' ? '' : result.scaleId === 'itq' && !oldItq
-    ? '可以从各维度看起，留意哪些感受在过去一个月里对生活影响最大。'
-    : '回看这次的分数时，可以想想哪些感受最近更常出现，又在哪些时候轻一些。'
+  const isItqFamily = result.scaleId === 'itq' || result.scaleId === 'itqca'
   const dso = result.scaleId === 'itq' && result.scoringVersion ? result.secondaryMetrics?.[0] : undefined
   const hasPrimaryScore = result.primaryScore !== undefined
   const barMax = useMemo(() => dimensionMax(dimensions, result.scaleId), [dimensions, result.scaleId])
+  const dimensionRatios = dimensions.map((dimension) => dimensionRatio(dimension, barMax))
+  const highestDimensionRatio = Math.max(0, ...dimensionRatios)
+  const highestDimensionCount = dimensionRatios.filter((ratio) => ratio === highestDimensionRatio).length
+  const readingNote = result.scaleId === 'pid5' && result.scoringVersion === 'pid5-zh-dsm5-220'
+    ? ''
+    : dimensionReading(dimensions, barMax) || '回看这次的分数时，可以留意近期更常出现的感受。'
+  const adviceLines = advice.length ? advice : isItqFamily
+    ? [
+      '选一道相对突出的题目，记下常见情境和对生活的影响。',
+      '如果这些感受持续影响生活，可带着对应题目与专业人员讨论。',
+    ]
+    : [
+      '选一道最贴近近期体验的题，记下相关情境和影响。',
+      '之后可回看这些记录，或带去与专业人员讨论。',
+    ]
   const tone = toneFor(result.levelType)
   // 引擎给的单位常带一段「(0 - 40)」，与右侧的「/ 40」重复，页面上只留纯单位。
   const unitText = (result.primaryMetric?.unit ?? '').replace(
@@ -332,12 +388,6 @@ export default function PsyReport({
         </section>
       )}
 
-      <section className="tc-psy-summary" aria-labelledby="psy-summary-title">
-        <h2 id="psy-summary-title">结果解读</h2>
-        {readingNote && <p>{readingNote}</p>}
-        {summaryLines.map((line) => <p key={line}>{line}</p>)}
-      </section>
-
       {levels.length > 0 && (
         <section className="tc-psy-levels" aria-label="等级区间">
           <h2>等级区间</h2>
@@ -362,31 +412,47 @@ export default function PsyReport({
           <h2>各维度</h2>
           {dimensions.length >= 3 && <RadarChart dimensions={dimensions} barMax={barMax} />}
           <ul>
-            {dimensions.map((dimension) => {
+            {dimensions.map((dimension, index) => {
               const value = dimension.score ?? dimension.raw ?? 0
               const dimensionColor = dimensionTone(dimension)
               const itemMax = perItemMax(dimension, barMax)
               const width = Math.max(0, Math.min(100, Math.round((value / itemMax) * 100)))
+              const hint = dimensionHint(result.scaleId, dimension)
+              const relativeLeader = !dimension.level && highestDimensionRatio > 0 && highestDimensionCount === 1 && dimensionRatios[index] === highestDimensionRatio
               return (
                 <li key={dimension.id ?? dimension.name}>
                   <div className="tc-psy-dims-head">
                     <span className="tc-psy-dims-name">{dimension.name}</span>
                     <span className="tc-psy-dims-value" data-tone={dimensionColor}>
                       <span>{value}{(dimension.max || parseDescMax(dimension.desc)) ? ` / ${itemMax}` : null}</span>
-                      {dimension.level && <span className="tc-psy-badge" data-tone={dimensionColor}>{dimension.level}</span>}
+                      {dimension.level
+                        ? <span className="tc-psy-badge" data-tone={dimensionColor}>{dimension.level}</span>
+                        : relativeLeader && <span className="tc-psy-badge" data-relative="true">相对突出</span>}
                     </span>
                   </div>
                   <div className="tc-psy-dims-track" aria-hidden="true">
                     <span style={{ width: `${width}%` }} data-tone={dimensionColor} />
                   </div>
-                  {displayDesc(dimension.desc) && <p className="tc-psy-dims-desc">{displayDesc(dimension.desc)}</p>}
-                  {dimension.interp && <p className="tc-psy-dims-interp">{dimension.interp}</p>}
+                  {hint && <p className="tc-psy-dims-desc">{hint}</p>}
                 </li>
               )
             })}
           </ul>
         </section>
       )}
+
+      <section className="tc-psy-summary" aria-labelledby="psy-summary-title">
+        <h2 id="psy-summary-title">结果解读</h2>
+        {readingNote && <p>{readingNote}</p>}
+        {summaryLines.map((line) => <p key={line}>{line}</p>)}
+      </section>
+
+      <section className="tc-psy-advice" aria-labelledby="psy-advice-title">
+        <h2 id="psy-advice-title">测评建议</h2>
+        {adviceLines.length === 1 ? <p>{adviceLines[0]}</p> : (
+          <ul>{adviceLines.map((line) => <li key={line}>{line}</li>)}</ul>
+        )}
+      </section>
 
       {(result.validityConclusion || result.codeInterpretation) && (
         <section className="tc-psy-validity" aria-label="效度与编码型">
@@ -411,13 +477,6 @@ export default function PsyReport({
           </dl>
         </section>
       )}
-
-      <section className="tc-psy-advice" aria-labelledby="psy-advice-title">
-        <h2 id="psy-advice-title">测评建议</h2>
-        {adviceLines.length === 1 ? <p>{adviceLines[0]}</p> : (
-          <ul>{adviceLines.map((line) => <li key={line}>{line}</li>)}</ul>
-        )}
-      </section>
 
       <div className="tc-psy-report-footer">
         <a href={SITE_ORIGIN}>{new URL(SITE_ORIGIN).hostname}</a>

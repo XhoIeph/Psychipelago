@@ -49,6 +49,7 @@ export default function MapPage() {
       item.adcode,
       {
         reports: item.reports_total,
+        doctors: item.doctors_total,
         hospitals: item.hospitals_total,
         withEvidence: item.hospitals_with_service_evidence,
         cptsd: item.reports_by_disorder.cptsd,

@@ -9,12 +9,12 @@ import { attachMapWheelZoom } from './map-wheel-zoom'
 import { attachMapPointer } from './map-pointer'
 import { showPinOrbit } from './map-pin-orbit'
 import type { Theme } from './theme'
-import { DENSITY_OPACITY, densityColor, densityLimits } from './map-density'
+import { DENSITY_OPACITY, densityColor, densityScale, densityScore } from './map-density'
 
 export type { Theme }
 const PROVINCE_HIT_ZOOM = 8
 const palettes: Record<Theme, { hitFill: string; hitStroke: string; hitOpacity: number; missOpacity: number; stroke: string }> = {
-  light: { hitFill: '#3b634b', hitStroke: 'rgba(59,99,75,.5)', hitOpacity: .26, missOpacity: .04, stroke: '#78a88e' },
+  light: { hitFill: '#246d47', hitStroke: 'rgba(36,109,71,.5)', hitOpacity: .26, missOpacity: .04, stroke: '#7aba9a' },
   dark: { hitFill: '#8fd7a8', hitStroke: 'rgba(143,215,168,.5)', hitOpacity: .24, missOpacity: .02, stroke: '#4a5f57' },
 }
 type Geometry = { features: { properties: { adcode: string | number; name?: string }; geometry: { type?: string; coordinates: CoordinateTree } }[] }
@@ -29,7 +29,7 @@ type ProvinceEntry = {
 }
 type ProvinceLift = { path: Path2D; x: number; y: number; span: number; opacity: number; spread: number }
 const provinceLight = {
-  light: ['rgba(197,242,213,.56)', 'rgba(197,242,213,.31)'],
+  light: ['rgba(159,213,181,.56)', 'rgba(83,158,104,.31)'],
   dark: ['rgba(143,215,168,.36)', 'rgba(143,215,168,.20)'],
 }
 type AmapTileCoord = { x: number; y: number; z: number; key: string }
@@ -75,7 +75,7 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
   /** 初始主题；之后切换走 setTheme()。 */
   theme: Theme
 }) {
-  const countLimits = densityLimits(options.stats)
+  const colorScale = densityScale(options.stats)
   let size = new MapPoint(container.clientWidth, container.clientHeight)
   function countryFrame() {
     const wide = size.x >= 1000
@@ -315,14 +315,15 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
     const entry = provinces.get(adcode)
     if (!entry) return
     const palette = palettes[theme]
-    const reports = options.stats[adcode]?.reports ?? 0
-    const fillColor = densityColor(theme, reports, countLimits)
+    const stat = options.stats[adcode] ?? { reports: 0, doctors: 0 }
+    const score = densityScore(stat, colorScale)
+    const fillColor = densityColor(theme, score)
     const hit = filterHits ? filterHits.has(adcode) : null
     const style = hit === true
       ? { fillColor: palette.hitFill, fillOpacity: palette.hitOpacity, strokeColor: palette.hitStroke, strokeWeight: 1, strokeOpacity: 1 }
       : hit === false
-        ? { fillColor, fillOpacity: reports > 0 ? palette.missOpacity : 0, strokeColor: palette.stroke, strokeWeight: 1.1, strokeOpacity: .25 }
-        : { fillColor, fillOpacity: reports > 0 ? DENSITY_OPACITY[theme] : 0, strokeColor: palette.stroke, strokeWeight: 1.1, strokeOpacity: 1 }
+        ? { fillColor, fillOpacity: score > 0 ? palette.missOpacity : 0, strokeColor: palette.stroke, strokeWeight: 1.1, strokeOpacity: .25 }
+        : { fillColor, fillOpacity: score > 0 ? DENSITY_OPACITY[theme] : 0, strokeColor: palette.stroke, strokeWeight: 1.1, strokeOpacity: 1 }
     style.fillOpacity *= opacity.density
     style.strokeOpacity *= opacity.density
     if (adcode === provinceOutline) {

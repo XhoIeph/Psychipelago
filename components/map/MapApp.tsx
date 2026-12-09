@@ -1522,7 +1522,7 @@ export function MapApp(props: Props) {
 
       {!activeDisorderIds && countLimits.length > 0 && (
         <div className="tc-mapapp-legend">
-          <span>线索密度</span>
+          <span>线索为主，医生名录为辅</span>
           <span
             className="tc-ramp"
             aria-hidden="true"

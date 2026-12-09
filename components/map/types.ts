@@ -51,6 +51,7 @@ export type MapLead = {
 
 export type MapProvinceStat = {
   reports: number
+  doctors: number
   hospitals: number
   withEvidence: number
   cptsd: number
