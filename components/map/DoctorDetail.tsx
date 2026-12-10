@@ -24,7 +24,11 @@ export function DoctorDetail({
   onBackToHospital: () => void
 }) {
   const clinic = profile?.department?.trim()
+  const note = profile?.note?.trim()
   const publicMessages = reports.filter((report) => report.lead_type === 'public_message')
+  const noteRepeatsPublicMessage = Boolean(note) && publicMessages.some(
+    (report) => (report.evidence_full_text ?? report.evidence_quote).trim() === note,
+  )
   const ratingItems = hasTypedLeads
     ? reports.filter((report) => report.lead_type === 'patient_feedback').map((report) => ({
       id: report.id,
@@ -69,8 +73,9 @@ export function DoctorDetail({
         </p>
         <div className="tc-doctor-meta tc-doctor-meta--remarks">
           <span className="tc-doctor-meta-label">备注</span>
-          {publicMessages.length > 0 ? (
+          {note || publicMessages.length > 0 ? (
             <div className="tc-doctor-meta-value tc-doctor-meta-messages">
+              {note && !noteRepeatsPublicMessage && <p className="tc-doctor-note">{note}</p>}
               {publicMessages.map((report) => (
                 <p key={report.id} data-lead-id={report.id}>{report.evidence_full_text ?? report.evidence_quote}</p>
               ))}

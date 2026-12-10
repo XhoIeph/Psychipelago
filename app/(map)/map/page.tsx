@@ -72,6 +72,7 @@ export default function MapPage() {
         hospital_id: doctor.hospital_id,
         name: doctor.name,
         department: doctor.department,
+        note: doctor.note,
         disorders: 'disorders' in doctor && Array.isArray(doctor.disorders) ? doctor.disorders : [],
         evaluation_items: doctor.evaluation_items?.map(({ text }) => ({ text })),
       }))}
