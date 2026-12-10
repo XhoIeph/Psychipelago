@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-08T16:24:44.464Z",
+  "generated_at": "2026-12-10T14:34:45.246Z",
   "provider": "amap",
   "source_crs": "GCJ-02",
   "stored_crs": "GCJ-02",
@@ -261,22 +261,6 @@
       }
     },
     {
-      "hospital_id": "kdocs-amap-b00155kbtt",
-      "name": "上海市第一人民医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B00155KBTT",
-        "name": "上海市第一人民医院北部",
-        "address": "武进路85-86号",
-        "location": "121.489433,31.253401",
-        "pname": "上海市",
-        "cityname": "上海市",
-        "adcode": "",
-        "typecode": "090101"
-      }
-    },
-    {
       "hospital_id": "kdocs-amap-b00155keix",
       "name": "上海新华医院",
       "status": "geocoded",
@@ -293,21 +277,6 @@
       }
     },
     {
-      "hospital_id": "kdocs-amap-b00155knmh",
-      "name": "上海市东方医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B00155KNMH",
-        "name": "同济大学附属东方医院(总院)",
-        "address": "即墨路150号",
-        "location": "121.512287,31.237613",
-        "pname": "上海市",
-        "cityname": "上海市",
-        "typecode": "090101"
-      }
-    },
-    {
       "hospital_id": "kdocs-amap-b00155kt4w",
       "name": "复旦大学附属华山医院",
       "status": "geocoded",
@@ -319,22 +288,6 @@
         "location": "121.442932,31.216111",
         "pname": "上海市",
         "cityname": "上海市",
-        "adcode": "",
-        "typecode": "090101"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b0016050ff",
-      "name": "天津市天津医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B0016050FF",
-        "name": "天津市天津医院(河西院区)",
-        "address": "解放南路406号",
-        "location": "117.230698,39.093072",
-        "pname": "天津市",
-        "cityname": "天津市",
         "adcode": "",
         "typecode": "090101"
       }
@@ -576,22 +529,6 @@
         "pname": "四川省",
         "cityname": "成都市",
         "typecode": "090101"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b001c8vg35",
-      "name": "四川大学华西医院心理卫生中心",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B001C8VG35",
-        "name": "四川大学华西医院心理卫生中心",
-        "address": "电信南街38号附6号",
-        "location": "104.061759,30.636854",
-        "pname": "四川省",
-        "cityname": "成都市",
-        "adcode": "",
-        "typecode": "090000"
       }
     },
     {
@@ -1259,21 +1196,6 @@
         "cityname": "南宁市",
         "adcode": "",
         "typecode": "090210"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b030400b6d",
-      "name": "广西壮族自治区脑科医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B030400B6D",
-        "name": "广西脑科医院",
-        "address": "鸡喇路1号",
-        "location": "109.438402,24.278696",
-        "pname": "广西壮族自治区",
-        "cityname": "柳州市",
-        "typecode": "090208"
       }
     },
     {
@@ -1947,7 +1869,7 @@
     },
     {
       "hospital_id": "kdocs-amap-b0ffgg4mze",
-      "name": "大理州第二人民医院",
+      "name": "云南 大理州第二人民医院",
       "status": "geocoded",
       "provenance": "evidence",
       "chosen": {
@@ -1959,22 +1881,6 @@
         "cityname": "大理白族自治州",
         "adcode": "",
         "typecode": "090100"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b0ffglld9y",
-      "name": "云南省精神病医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B0FFGLLD9Y",
-        "name": "昆明医科大学附属精神卫生中心",
-        "address": "穿金路733号",
-        "location": "102.750354,25.075101",
-        "pname": "云南省",
-        "cityname": "昆明市",
-        "adcode": "",
-        "typecode": "090210|090500"
       }
     },
     {

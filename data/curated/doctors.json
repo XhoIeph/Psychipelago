@@ -1272,8 +1272,6 @@
       "department": "精神科",
       "disorders": [
         "cptsd",
-        "osdd",
-        "did",
         "pd"
       ],
       "title": "",
@@ -1579,907 +1577,6 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-656372ce41a3",
-      "name": "沈家宏",
-      "hospital_id": "kdocs-amap-b00140uljc",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-74ddfad2ddd4",
-      "name": "杨海晨",
-      "hospital_id": "kdocs-amap-b02f37veig",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-a61491035e9e",
-      "name": "赵敏",
-      "hospital_id": "kdocs-amap-b0ffj5cou2",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-00c1be0600d6",
-      "name": "刘宇翱",
-      "hospital_id": "kdocs-amap-b00140uljc",
-      "department": "",
-      "disorders": [
-        "cptsd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-ef481cfa2b5c",
-      "name": "庄晖",
-      "hospital_id": "kdocs-amap-b00140uljc",
-      "department": "",
-      "disorders": [
-        "cptsd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-11d8c45ca3e9",
-      "name": "乔宏",
-      "hospital_id": "kdocs-amap-b000a2ef2c",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did",
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-893a4a4c6ddc",
-      "name": "赵祖安",
-      "hospital_id": "kdocs-amap-b000a2ef2c",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-8ad0abf255b0",
-      "name": "崔界峰",
-      "hospital_id": "kdocs-amap-b000a0989a",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-66647450707f",
-      "name": "凌笋昂",
-      "hospital_id": "kdocs-amap-b000a0989a",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-9fdd4f028753",
-      "name": "肖春玲",
-      "hospital_id": "kdocs-amap-b000a0989a",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-a24009d34785",
-      "name": "徐广明",
-      "hospital_id": "kdocs-amap-b0fffe4ij0",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did",
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-99ffb4b3cfac",
-      "name": "王永军",
-      "hospital_id": "kdocs-amap-b0fffe4ij0",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-d4b9cb526b6f",
-      "name": "孙霞",
-      "hospital_id": "kdocs-amap-b0fffe4ij0",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-52c8cf254191",
-      "name": "王洪娟",
-      "hospital_id": "pending-f71d006f4386",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-88a4b015e84f",
-      "name": "杜长军",
-      "hospital_id": "kdocs-amap-b0016050ff",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-0048fda0aa83",
-      "name": "谢斌",
-      "hospital_id": "kdocs-amap-b001536893",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-6a9a18f9e26a",
-      "name": "王彦凤",
-      "hospital_id": "kdocs-amap-b001536893",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-1f34acfda35b",
-      "name": "赵旭东",
-      "hospital_id": "kdocs-amap-b00155knmh",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-0629932f0bf2",
-      "name": "张露佳",
-      "hospital_id": "kdocs-amap-b00155knmh",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-e3a58ebbea84",
-      "name": "张宁",
-      "hospital_id": "kdocs-amap-b00190b8c9",
-      "department": "心理科",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-2efda0b0fffe",
-      "name": "柯晓燕",
-      "hospital_id": "kdocs-amap-b00190b8c9",
-      "department": "心理科",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-fdc866f0257a",
-      "name": "陈一心",
-      "hospital_id": "kdocs-amap-b00190b8c9",
-      "department": "心理科",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-67dba9cdcbe7",
-      "name": "王纯",
-      "hospital_id": "kdocs-amap-b00190b8c9",
-      "department": "心理科",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did",
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": [],
-      "evaluation_items": [
-        {
-          "text": "有反馈称该医生可确诊 BPD，医院非药物治疗中心提供 DBT 团体技能项目。（反馈日期：2026年4月）",
-          "source": "maintainer-workbook"
-        }
-      ],
-      "evaluation_echoes_report": true
-    },
-    {
-      "id": "kdocs-doctor-810be7610188",
-      "name": "梅峰",
-      "hospital_id": "kdocs-amap-b00190b8c9",
-      "department": "心理科",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-6661dc4aafe9",
-      "name": "乔慧芬",
-      "hospital_id": "kdocs-amap-b00190b8c9",
-      "department": "",
-      "disorders": [
-        "cptsd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-73ca675a547c",
-      "name": "陈树林",
-      "hospital_id": "kdocs-amap-b023b02359",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-b755c846e6b1",
-      "name": "毛洪京",
-      "hospital_id": "kdocs-amap-b023b02359",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-4d0853991fb9",
-      "name": "唐光政",
-      "hospital_id": "kdocs-amap-b023b02359",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-b3d91f03aed9",
-      "name": "叶敏捷",
-      "hospital_id": "kdocs-amap-b024103zqk",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did",
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-2907ee071c6f",
-      "name": "唐伟",
-      "hospital_id": "kdocs-amap-b024103zqk",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-4aef0be7b996",
-      "name": "陈巧珍",
-      "hospital_id": "kdocs-amap-b0ffg8hlts",
-      "department": "",
-      "disorders": [
-        "cptsd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-910dfdc6fffa",
-      "name": "李侃",
-      "hospital_id": "kdocs-amap-b0ffm9idri",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-067fe0c15a1b",
-      "name": "王志强",
-      "hospital_id": "kdocs-amap-b0ffm9idri",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did",
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-32ae5e1e0915",
-      "name": "夏水银",
-      "hospital_id": "kdocs-amap-b0ffm9idri",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did",
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-6f5792347dfa",
-      "name": "范长发",
-      "hospital_id": "kdocs-amap-b0ffm9idri",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-0896fcab8408",
-      "name": "陈友妹",
-      "hospital_id": "kdocs-amap-b031702kil",
-      "department": "",
-      "disorders": [
-        "cptsd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-41aa627023e9",
-      "name": "魏波",
-      "hospital_id": "kdocs-amap-b031702kil",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-79661e16a921",
-      "name": "李莎莎",
-      "hospital_id": "kdocs-amap-b035301ev4",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did",
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-89856f696478",
-      "name": "周曹",
-      "hospital_id": "kdocs-amap-b035301ev4",
-      "department": "精神科",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did",
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-0ba10b638e46",
-      "name": "罗环跃",
-      "hospital_id": "kdocs-amap-b035301ev4",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did",
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-71e0f96d0e27",
-      "name": "赵雪",
-      "hospital_id": "kdocs-amap-b035301ev4",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-b518110a98db",
-      "name": "王艺明",
-      "hospital_id": "kdocs-amap-b0ffg7aa3a",
-      "department": "",
-      "disorders": [
-        "cptsd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-775494d62064",
-      "name": "曾艳玲",
-      "hospital_id": "kdocs-amap-b0mg4uy2vv",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did",
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-d0c0824cd5fb",
-      "name": "阮冶",
-      "hospital_id": "kdocs-amap-b0ffglld9y",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-15c6e31d984b",
-      "name": "姚坚",
-      "hospital_id": "kdocs-amap-b0ffglld9y",
-      "department": "",
-      "disorders": [
-        "cptsd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-d22ae85baefd",
-      "name": "许秀峰",
-      "hospital_id": "kdocs-amap-b036702a3e",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-39f677bce87a",
-      "name": "白燕",
-      "hospital_id": "kdocs-amap-b036702a3e",
-      "department": "",
-      "disorders": [
-        "cptsd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-e3fb4bbacbd1",
-      "name": "陈福新",
-      "hospital_id": "kdocs-amap-b0ffgg4mze",
-      "department": "",
-      "disorders": [
-        "cptsd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-1128966eae56",
-      "name": "杨彦春",
-      "hospital_id": "kdocs-amap-b001c8vg35",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-c04838338501",
-      "name": "谭樨",
-      "hospital_id": "kdocs-amap-b001c7v2mo",
-      "department": "",
-      "disorders": [
-        "cptsd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-3d1614c5c6e2",
-      "name": "潘润德",
-      "hospital_id": "kdocs-amap-b030400b6d",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-2214cb9cd89b",
-      "name": "陈春林",
-      "hospital_id": "kdocs-amap-b0303054bl",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did",
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-fbb02eb04389",
-      "name": "李含秋",
-      "hospital_id": "kdocs-amap-b00140hu1b",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-169a5bafd870",
-      "name": "杨婵娟",
-      "hospital_id": "kdocs-amap-b00140hu1b",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-933647920b94",
-      "name": "谢永标",
-      "hospital_id": "kdocs-amap-b00140uerj",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did",
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-91a56530422f",
-      "name": "郑会蓉",
-      "hospital_id": "kdocs-amap-b00140uerj",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-9006c05555e5",
-      "name": "关念红",
-      "hospital_id": "kdocs-amap-b0fff5uy3v",
-      "department": "",
-      "disorders": [
-        "cptsd",
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
       "id": "kdocs-doctor-25e442cef049",
       "name": "高士元",
       "hospital_id": "kdocs-amap-b000a0989a",
@@ -2586,6 +1683,22 @@
       "id": "kdocs-doctor-cf055a915123",
       "name": "张喜梅",
       "hospital_id": "kdocs-amap-b000a2ef2c",
+      "department": "",
+      "disorders": [
+        "osdd",
+        "did",
+        "pd"
+      ],
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-a24009d34785",
+      "name": "徐广明",
+      "hospital_id": "kdocs-amap-b0fffe4ij0",
       "department": "",
       "disorders": [
         "osdd",
@@ -3012,6 +2125,22 @@
       "official_sources": []
     },
     {
+      "id": "kdocs-doctor-933647920b94",
+      "name": "谢永标",
+      "hospital_id": "kdocs-amap-b00140uerj",
+      "department": "",
+      "disorders": [
+        "osdd",
+        "did",
+        "pd"
+      ],
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
       "id": "kdocs-doctor-dba25dd096ce",
       "name": "李刚",
       "hospital_id": "kdocs-amap-b00140uerj",
@@ -3401,10 +2530,10 @@
       ]
     },
     {
-      "id": "kdocs-doctor-cd8cee737672",
-      "name": "杨建立",
-      "hospital_id": "kdocs-amap-b00160dw6j",
-      "department": "",
+      "id": "kdocs-doctor-e3a58ebbea84",
+      "name": "张宁",
+      "hospital_id": "kdocs-amap-b00190b8c9",
+      "department": "心理科",
       "disorders": [
         "osdd",
         "did"
@@ -3416,10 +2545,10 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-e6eaa1dc3d3b",
-      "name": "康传媛",
-      "hospital_id": "kdocs-amap-b00155knmh",
-      "department": "",
+      "id": "kdocs-doctor-2efda0b0fffe",
+      "name": "柯晓燕",
+      "hospital_id": "kdocs-amap-b00190b8c9",
+      "department": "心理科",
       "disorders": [
         "osdd",
         "did"
@@ -3431,10 +2560,10 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-ef2be4d6eca0",
-      "name": "金文岚",
-      "hospital_id": "kdocs-amap-b00155kbtt",
-      "department": "",
+      "id": "kdocs-doctor-fdc866f0257a",
+      "name": "陈一心",
+      "hospital_id": "kdocs-amap-b00190b8c9",
+      "department": "心理科",
       "disorders": [
         "osdd",
         "did"
@@ -3446,25 +2575,10 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-8299087e5140",
-      "name": "陈远岭",
-      "hospital_id": "kdocs-amap-b024103zqk",
-      "department": "",
-      "disorders": [
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-065e0e3d91c1",
-      "name": "王美珍",
-      "hospital_id": "kdocs-amap-b0ffm9idri",
-      "department": "",
+      "id": "kdocs-doctor-67dba9cdcbe7",
+      "name": "王纯",
+      "hospital_id": "kdocs-amap-b00190b8c9",
+      "department": "心理科",
       "disorders": [
         "osdd",
         "did",
@@ -3474,255 +2588,20 @@
       "credentials": [],
       "profile_urls": [],
       "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-41c700e4e8ed",
-      "name": "赵静洁",
-      "hospital_id": "kdocs-amap-b035301ev4",
-      "department": "",
-      "disorders": [
-        "osdd",
-        "did",
-        "pd"
+      "official_sources": [],
+      "evaluation_items": [
+        {
+          "text": "有反馈称该医生可确诊 BPD，医院非药物治疗中心提供 DBT 团体技能项目。（反馈日期：2026年4月）",
+          "source": "maintainer-workbook"
+        }
       ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
+      "evaluation_echoes_report": true
     },
     {
-      "id": "kdocs-doctor-11d77eabeef4",
-      "name": "马占强",
-      "hospital_id": "kdocs-amap-b035301ev4",
-      "department": "",
-      "disorders": [
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-243ad4cf456c",
-      "name": "佘继祥",
-      "hospital_id": "kdocs-amap-b0ffglld9y",
-      "department": "",
-      "disorders": [
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-27bb06698a40",
-      "name": "王淑行",
-      "hospital_id": "kdocs-amap-b0ffglld9y",
-      "department": "",
-      "disorders": [
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-ac9d89a8c0a9",
-      "name": "李静",
-      "hospital_id": "kdocs-amap-b001c8vg35",
-      "department": "",
-      "disorders": [
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-8938ab208854",
-      "name": "唐向东",
-      "hospital_id": "kdocs-amap-b001c8vg35",
-      "department": "",
-      "disorders": [
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-953ddc1474ee",
-      "name": "姚刚",
-      "hospital_id": "kdocs-amap-b001c7v2mo",
-      "department": "",
-      "disorders": [
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-6d3d75f15d3d",
-      "name": "李忠祥",
-      "hospital_id": "kdocs-amap-b0ffjaykfh",
-      "department": "",
-      "disorders": [
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-8e89e751dbb5",
-      "name": "李静",
-      "hospital_id": "kdocs-amap-b0ffjaykfh",
-      "department": "",
-      "disorders": [
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-6392514d8da2",
-      "name": "️潘丽妹",
-      "hospital_id": "kdocs-amap-b030400b6d",
-      "department": "",
-      "disorders": [
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-1adfb9621b27",
-      "name": "️伍光辉",
-      "hospital_id": "kdocs-amap-b030400b6d",
-      "department": "",
-      "disorders": [
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-2fa4a7351f87",
-      "name": "黄承繁",
-      "hospital_id": "kdocs-amap-b030400b6d",
-      "department": "",
-      "disorders": [
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-58df4ca7d84b",
-      "name": "刘顺发",
-      "hospital_id": "kdocs-amap-b030400b6d",
-      "department": "",
-      "disorders": [
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-8092790e875b",
-      "name": "胡文生",
-      "hospital_id": "kdocs-amap-b00140hu1b",
-      "department": "",
-      "disorders": [
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-71a67e026a0f",
-      "name": "郑先振",
-      "hospital_id": "kdocs-amap-b00140uerj",
-      "department": "",
-      "disorders": [
-        "osdd",
-        "did"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-a0d306ce802c",
-      "name": "张晋碚",
-      "hospital_id": "kdocs-amap-b0fff5uy3v",
-      "department": "",
-      "disorders": [
-        "osdd",
-        "did",
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-cd99d608f937",
-      "name": "陶炯",
-      "hospital_id": "kdocs-amap-b0fff5uy3v",
-      "department": "",
+      "id": "kdocs-doctor-810be7610188",
+      "name": "梅峰",
+      "hospital_id": "kdocs-amap-b00190b8c9",
+      "department": "心理科",
       "disorders": [
         "osdd",
         "did"
@@ -4640,6 +3519,20 @@
       "official_sources": []
     },
     {
+      "id": "kdocs-doctor-a0d306ce802c",
+      "name": "张晋碚",
+      "hospital_id": "kdocs-amap-b0fff5uy3v",
+      "department": "",
+      "disorders": [
+        "pd"
+      ],
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
       "id": "kdocs-doctor-e3d048646c51",
       "name": "崔立谦",
       "hospital_id": "kdocs-amap-b00140226e",
@@ -4946,6 +3839,20 @@
       "name": "向慧",
       "hospital_id": "kdocs-amap-b035300vc0",
       "department": "心理科",
+      "disorders": [
+        "pd"
+      ],
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-89856f696478",
+      "name": "周曹",
+      "hospital_id": "kdocs-amap-b035301ev4",
+      "department": "精神科",
       "disorders": [
         "pd"
       ],
@@ -6315,9 +5222,51 @@
       "official_sources": []
     },
     {
+      "id": "kdocs-doctor-656372ce41a3",
+      "name": "沈家宏",
+      "hospital_id": "kdocs-amap-b00140uljc",
+      "department": "",
+      "disorders": [
+        "pd"
+      ],
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
       "id": "kdocs-doctor-6987141065dd",
       "name": "郑洪波",
       "hospital_id": "kdocs-amap-b00140uljc",
+      "department": "",
+      "disorders": [
+        "pd"
+      ],
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-74ddfad2ddd4",
+      "name": "杨海晨",
+      "hospital_id": "kdocs-amap-b02f37veig",
+      "department": "",
+      "disorders": [
+        "pd"
+      ],
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-a61491035e9e",
+      "name": "赵敏",
+      "hospital_id": "kdocs-amap-b0ffj5cou2",
       "department": "",
       "disorders": [
         "pd"
@@ -6343,8 +5292,92 @@
       "official_sources": []
     },
     {
+      "id": "kdocs-doctor-11d8c45ca3e9",
+      "name": "乔宏",
+      "hospital_id": "kdocs-amap-b000a2ef2c",
+      "department": "",
+      "disorders": [
+        "pd"
+      ],
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-893a4a4c6ddc",
+      "name": "赵祖安",
+      "hospital_id": "kdocs-amap-b000a2ef2c",
+      "department": "",
+      "disorders": [
+        "pd"
+      ],
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-8ad0abf255b0",
+      "name": "崔界峰",
+      "hospital_id": "kdocs-amap-b000a0989a",
+      "department": "",
+      "disorders": [
+        "pd"
+      ],
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-66647450707f",
+      "name": "凌笋昂",
+      "hospital_id": "kdocs-amap-b000a0989a",
+      "department": "",
+      "disorders": [
+        "pd"
+      ],
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-9fdd4f028753",
+      "name": "肖春玲",
+      "hospital_id": "kdocs-amap-b000a0989a",
+      "department": "",
+      "disorders": [
+        "pd"
+      ],
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
       "id": "kdocs-doctor-d21349db4168",
       "name": "吴莉珍",
+      "hospital_id": "pending-f71d006f4386",
+      "department": "",
+      "disorders": [
+        "pd"
+      ],
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-52c8cf254191",
+      "name": "王洪娟",
       "hospital_id": "pending-f71d006f4386",
       "department": "",
       "disorders": [
@@ -6371,9 +5404,163 @@
       "official_sources": []
     },
     {
+      "id": "kdocs-doctor-b3d91f03aed9",
+      "name": "叶敏捷",
+      "hospital_id": "kdocs-amap-b024103zqk",
+      "department": "",
+      "disorders": [
+        "pd"
+      ],
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
       "id": "kdocs-doctor-259c2b56a808",
       "name": "黄满丽",
       "hospital_id": "kdocs-amap-b0ffg8hlts",
+      "department": "",
+      "disorders": [
+        "pd"
+      ],
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-067fe0c15a1b",
+      "name": "王志强",
+      "hospital_id": "kdocs-amap-b0ffm9idri",
+      "department": "",
+      "disorders": [
+        "pd"
+      ],
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-065e0e3d91c1",
+      "name": "王美珍",
+      "hospital_id": "kdocs-amap-b0ffm9idri",
+      "department": "",
+      "disorders": [
+        "pd"
+      ],
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-32ae5e1e0915",
+      "name": "夏水银",
+      "hospital_id": "kdocs-amap-b0ffm9idri",
+      "department": "",
+      "disorders": [
+        "pd"
+      ],
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-6f5792347dfa",
+      "name": "范长发",
+      "hospital_id": "kdocs-amap-b0ffm9idri",
+      "department": "",
+      "disorders": [
+        "pd"
+      ],
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-41aa627023e9",
+      "name": "魏波",
+      "hospital_id": "kdocs-amap-b031702kil",
+      "department": "",
+      "disorders": [
+        "pd"
+      ],
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-79661e16a921",
+      "name": "李莎莎",
+      "hospital_id": "kdocs-amap-b035301ev4",
+      "department": "",
+      "disorders": [
+        "pd"
+      ],
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-41c700e4e8ed",
+      "name": "赵静洁",
+      "hospital_id": "kdocs-amap-b035301ev4",
+      "department": "",
+      "disorders": [
+        "pd"
+      ],
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-0ba10b638e46",
+      "name": "罗环跃",
+      "hospital_id": "kdocs-amap-b035301ev4",
+      "department": "",
+      "disorders": [
+        "pd"
+      ],
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-775494d62064",
+      "name": "曾艳玲",
+      "hospital_id": "kdocs-amap-b0mg4uy2vv",
+      "department": "",
+      "disorders": [
+        "pd"
+      ],
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-2214cb9cd89b",
+      "name": "陈春林",
+      "hospital_id": "kdocs-amap-b0303054bl",
       "department": "",
       "disorders": [
         "pd"
