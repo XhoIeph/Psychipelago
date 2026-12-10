@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-11",
   "items": [
     {
       "id": "lead-e61f7d0df46b08ab",
@@ -24,7 +24,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -55,7 +55,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -86,7 +86,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -117,7 +117,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -148,7 +148,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -179,7 +179,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -210,7 +210,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -241,7 +241,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -272,7 +272,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -303,7 +303,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -334,7 +334,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -365,7 +365,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -396,7 +396,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -427,7 +427,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -458,7 +458,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -489,7 +489,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -520,7 +520,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -551,7 +551,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -581,7 +581,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -612,7 +612,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -645,7 +645,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -678,7 +678,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -711,7 +711,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -742,7 +742,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -774,7 +774,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -806,7 +806,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -838,7 +838,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -869,7 +869,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -901,7 +901,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -933,7 +933,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -965,7 +965,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -996,7 +996,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1027,7 +1027,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1059,7 +1059,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1090,7 +1090,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1123,7 +1123,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1156,7 +1156,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1188,7 +1188,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1220,7 +1220,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1252,7 +1252,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1283,7 +1283,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1314,7 +1314,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1345,7 +1345,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1376,7 +1376,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1407,7 +1407,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1438,7 +1438,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1469,7 +1469,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1500,7 +1500,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1531,7 +1531,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1562,7 +1562,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1593,7 +1593,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1625,7 +1625,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1661,7 +1661,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1693,7 +1693,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1725,7 +1725,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1756,7 +1756,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1787,7 +1787,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1818,7 +1818,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1849,7 +1849,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1880,7 +1880,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1912,7 +1912,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1944,7 +1944,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -1975,7 +1975,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2006,7 +2006,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2037,7 +2037,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2068,7 +2068,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2100,7 +2100,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2131,7 +2131,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2165,7 +2165,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2196,7 +2196,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2227,7 +2227,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2258,7 +2258,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2289,7 +2289,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2320,7 +2320,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2351,7 +2351,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2383,7 +2383,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2415,7 +2415,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2447,7 +2447,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2479,7 +2479,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2511,7 +2511,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2543,7 +2543,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2575,7 +2575,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2605,7 +2605,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2635,7 +2635,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2667,7 +2667,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2699,7 +2699,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2731,7 +2731,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2763,7 +2763,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2796,7 +2796,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2827,7 +2827,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2857,7 +2857,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2888,7 +2888,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2919,7 +2919,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2950,7 +2950,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -2982,7 +2982,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3014,7 +3014,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3046,7 +3046,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3078,7 +3078,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3109,7 +3109,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3140,7 +3140,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3170,7 +3170,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3200,7 +3200,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3231,7 +3231,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3262,7 +3262,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3293,7 +3293,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3323,7 +3323,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3353,7 +3353,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3383,7 +3383,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3413,7 +3413,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3443,7 +3443,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3473,7 +3473,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3503,7 +3503,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3534,7 +3534,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3564,7 +3564,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3594,7 +3594,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3624,7 +3624,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3654,7 +3654,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3685,7 +3685,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3714,7 +3714,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3747,7 +3747,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3778,7 +3778,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3810,7 +3810,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3842,7 +3842,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3874,7 +3874,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3905,7 +3905,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3937,7 +3937,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3968,7 +3968,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -3999,7 +3999,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4030,7 +4030,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4038,7 +4038,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
+      "unlinked_reason": "机构未定位：高德候选尚未匹配到机构名称"
     },
     {
       "id": "lead-62193c32e23b7b2e",
@@ -4062,7 +4062,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4070,7 +4070,7 @@
         "sensitive": false
       },
       "status": "unlinked",
-      "unlinked_reason": "机构未定位：原文地区空缺，高德未返回唯一的同名机构"
+      "unlinked_reason": "机构未定位：高德候选尚未匹配到机构名称"
     },
     {
       "id": "lead-2ef0d00cd18b5eb8",
@@ -4096,7 +4096,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4129,7 +4129,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4161,7 +4161,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4193,7 +4193,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4225,7 +4225,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4256,7 +4256,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4288,7 +4288,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4320,7 +4320,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4352,7 +4352,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4385,7 +4385,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4418,7 +4418,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4451,7 +4451,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4483,7 +4483,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4516,7 +4516,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4549,7 +4549,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4582,7 +4582,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4615,7 +4615,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4647,7 +4647,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4679,7 +4679,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4711,7 +4711,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4743,7 +4743,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4775,7 +4775,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4807,7 +4807,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4839,7 +4839,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4871,7 +4871,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4904,7 +4904,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4937,7 +4937,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -4969,7 +4969,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5000,7 +5000,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5031,7 +5031,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5066,7 +5066,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5097,7 +5097,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5128,7 +5128,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5159,7 +5159,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5191,7 +5191,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5223,7 +5223,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5255,7 +5255,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5288,7 +5288,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5320,7 +5320,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5353,7 +5353,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5384,7 +5384,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5416,7 +5416,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5452,7 +5452,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5488,7 +5488,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5521,7 +5521,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5554,7 +5554,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5586,7 +5586,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5621,7 +5621,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5654,7 +5654,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5688,7 +5688,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5722,7 +5722,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5756,7 +5756,41 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
+      },
+      "flags": {
+        "contains_minor": false,
+        "contains_selfharm_detail": false,
+        "sensitive": false
+      },
+      "status": "published"
+    },
+    {
+      "id": "lead-0968734d0adaf9d6",
+      "lead_type": "patient_feedback",
+      "platform": "web",
+      "source_channel": "browser_session",
+      "published_at_precision": "unknown",
+      "hospital_region": "山东",
+      "hospital_id": "kdocs-amap-b0idlasvge",
+      "hospital_name_raw": "山东省精神卫生中心（济南）",
+      "doctor_name_raw": "乔东东",
+      "disorders": [
+        "pd"
+      ],
+      "source_topics": [
+        "人格障碍"
+      ],
+      "stage": "unknown",
+      "experience": null,
+      "evidence_quote": "有反馈推荐该医生，认为其专业能力强，可诊断人格障碍；目前主要在儿少方向，不坐心理咨询门诊。（反馈日期：2026年9月）",
+      "evidence_source": "article",
+      "verification": {
+        "level": "unverified"
+      },
+      "extraction": {
+        "tool": "maintainer-workbook-import",
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5790,7 +5824,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5824,7 +5858,41 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
+      },
+      "flags": {
+        "contains_minor": false,
+        "contains_selfharm_detail": false,
+        "sensitive": false
+      },
+      "status": "published"
+    },
+    {
+      "id": "lead-cbaeea3d25c027fe",
+      "lead_type": "patient_feedback",
+      "platform": "web",
+      "source_channel": "browser_session",
+      "published_at_precision": "unknown",
+      "hospital_region": "上海",
+      "hospital_id": "kdocs-amap-b0fflch87i",
+      "hospital_name_raw": "上海和睦家医院",
+      "doctor_name_raw": "Herda",
+      "disorders": [
+        "pd"
+      ],
+      "source_topics": [
+        "人格障碍"
+      ],
+      "stage": "unknown",
+      "experience": null,
+      "evidence_quote": "有反馈获得 BPD 诊断。",
+      "evidence_source": "article",
+      "verification": {
+        "level": "unverified"
+      },
+      "extraction": {
+        "tool": "maintainer-workbook-import",
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5859,42 +5927,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
-      },
-      "flags": {
-        "contains_minor": false,
-        "contains_selfharm_detail": false,
-        "sensitive": false
-      },
-      "status": "published"
-    },
-    {
-      "id": "lead-914d0a39f35faab7",
-      "lead_type": "patient_feedback",
-      "platform": "web",
-      "source_channel": "browser_session",
-      "published_at_precision": "unknown",
-      "hospital_region": "广东",
-      "hospital_id": "kdocs-amap-b00140hu1b",
-      "hospital_name_raw": "广州市惠爱医院",
-      "department": "精神科",
-      "doctor_name_raw": "郑英君",
-      "disorders": [
-        "pd"
-      ],
-      "source_topics": [
-        "人格障碍"
-      ],
-      "stage": "unknown",
-      "experience": null,
-      "evidence_quote": "有反馈认为其把躯体症状按焦虑抑郁处理，用药后症状发作。",
-      "evidence_source": "article",
-      "verification": {
-        "level": "unverified"
-      },
-      "extraction": {
-        "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5929,7 +5962,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5963,7 +5996,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -5997,7 +6030,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -6031,7 +6064,40 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
+      },
+      "flags": {
+        "contains_minor": false,
+        "contains_selfharm_detail": false,
+        "sensitive": false
+      },
+      "status": "published"
+    },
+    {
+      "id": "lead-ba136c871eead27d",
+      "lead_type": "patient_feedback",
+      "platform": "web",
+      "source_channel": "browser_session",
+      "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b024002a6u",
+      "hospital_name_raw": "台州市中心医院",
+      "doctor_name_raw": "杨敏",
+      "disorders": [
+        "pd"
+      ],
+      "source_topics": [
+        "人格障碍"
+      ],
+      "stage": "unknown",
+      "experience": null,
+      "evidence_quote": "有反馈获得 BPD 诊断。",
+      "evidence_source": "article",
+      "verification": {
+        "level": "unverified"
+      },
+      "extraction": {
+        "tool": "maintainer-workbook-import",
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -6066,7 +6132,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -6101,7 +6167,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -6136,7 +6202,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -6171,41 +6237,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
-      },
-      "flags": {
-        "contains_minor": false,
-        "contains_selfharm_detail": false,
-        "sensitive": false
-      },
-      "status": "published"
-    },
-    {
-      "id": "lead-c6fc87cb8fe1e28f",
-      "lead_type": "patient_feedback",
-      "platform": "web",
-      "source_channel": "browser_session",
-      "published_at_precision": "unknown",
-      "hospital_region": "福建",
-      "hospital_id": "kdocs-amap-b0ffliuheg",
-      "hospital_name_raw": "四川大学华西厦门医院",
-      "doctor_name_raw": "郑重 团队",
-      "disorders": [
-        "pd"
-      ],
-      "source_topics": [
-        "人格障碍"
-      ],
-      "stage": "unknown",
-      "experience": null,
-      "evidence_quote": "有反馈称获得 BPD/NPD 诊断。（反馈日期：2026年5月）",
-      "evidence_source": "article",
-      "verification": {
-        "level": "unverified"
-      },
-      "extraction": {
-        "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -6238,7 +6270,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -6271,7 +6303,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -6304,7 +6336,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -6314,7 +6346,7 @@
       "status": "published"
     },
     {
-      "id": "lead-dbc9ceff91ad6702",
+      "id": "lead-5d5583104535175f",
       "lead_type": "patient_feedback",
       "platform": "web",
       "source_channel": "browser_session",
@@ -6330,14 +6362,14 @@
       ],
       "stage": "unknown",
       "experience": null,
-      "evidence_quote": "有反馈称数年前在该医生处确诊 BPD。（反馈日期：2026年5月）",
+      "evidence_quote": "有反馈称 2019 年在该医生处确诊 BPD。（反馈日期：2026年5月）",
       "evidence_source": "article",
       "verification": {
         "level": "unverified"
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -6347,41 +6379,7 @@
       "status": "published"
     },
     {
-      "id": "lead-5a4f9981f6f873ac",
-      "lead_type": "patient_feedback",
-      "platform": "web",
-      "source_channel": "browser_session",
-      "published_at_precision": "unknown",
-      "hospital_region": "湖南",
-      "hospital_id": "kdocs-amap-b02db03s87",
-      "hospital_name_raw": "湖南省立第二人民医院/脑科医院",
-      "doctor_name_raw": "刘光亚",
-      "disorders": [
-        "pd"
-      ],
-      "source_topics": [
-        "人格障碍"
-      ],
-      "stage": "unknown",
-      "experience": null,
-      "evidence_quote": "有反馈认为该医生主要处理开药、不处理创伤，即使国际门诊问诊也约 30 分钟，只问躯体症状后安排检查取药，不适合需要时间建立信任的 CPTSD 就诊。（反馈日期：2026年5月）",
-      "evidence_source": "article",
-      "verification": {
-        "level": "unverified"
-      },
-      "extraction": {
-        "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
-      },
-      "flags": {
-        "contains_minor": false,
-        "contains_selfharm_detail": false,
-        "sensitive": false
-      },
-      "status": "published"
-    },
-    {
-      "id": "lead-5a4f9981f6f873ac-p2",
+      "id": "lead-4085921bc8ac3da5",
       "lead_type": "patient_feedback",
       "platform": "web",
       "source_channel": "browser_session",
@@ -6405,7 +6403,7 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,
@@ -6439,7 +6437,106 @@
       },
       "extraction": {
         "tool": "maintainer-workbook-import",
-        "captured_at": "2026-12-07"
+        "captured_at": "2026-12-11"
+      },
+      "flags": {
+        "contains_minor": false,
+        "contains_selfharm_detail": false,
+        "sensitive": false
+      },
+      "status": "published"
+    },
+    {
+      "id": "lead-36d851e71d50a69c",
+      "lead_type": "patient_feedback",
+      "platform": "web",
+      "source_channel": "browser_session",
+      "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b02190abbf",
+      "hospital_name_raw": "山东省戴庄医院",
+      "doctor_name_raw": "靳士立",
+      "disorders": [
+        "pd"
+      ],
+      "source_topics": [
+        "人格障碍"
+      ],
+      "stage": "unknown",
+      "experience": null,
+      "evidence_quote": "有反馈称其擅长 BPD。",
+      "evidence_source": "article",
+      "verification": {
+        "level": "unverified"
+      },
+      "extraction": {
+        "tool": "maintainer-workbook-import",
+        "captured_at": "2026-12-11"
+      },
+      "flags": {
+        "contains_minor": false,
+        "contains_selfharm_detail": false,
+        "sensitive": false
+      },
+      "status": "published"
+    },
+    {
+      "id": "lead-be522c9864d9038e",
+      "lead_type": "patient_feedback",
+      "platform": "web",
+      "source_channel": "browser_session",
+      "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b001d02481",
+      "hospital_name_raw": "陕西省人民医院",
+      "doctor_name_raw": "宋东峰",
+      "disorders": [
+        "pd"
+      ],
+      "source_topics": [
+        "人格障碍"
+      ],
+      "stage": "unknown",
+      "experience": null,
+      "evidence_quote": "有反馈获得 BPD 诊断。（反馈日期：2026年5月）",
+      "evidence_source": "article",
+      "verification": {
+        "level": "unverified"
+      },
+      "extraction": {
+        "tool": "maintainer-workbook-import",
+        "captured_at": "2026-12-11"
+      },
+      "flags": {
+        "contains_minor": false,
+        "contains_selfharm_detail": false,
+        "sensitive": false
+      },
+      "status": "published"
+    },
+    {
+      "id": "lead-1183ea1631743d39",
+      "lead_type": "patient_feedback",
+      "platform": "web",
+      "source_channel": "browser_session",
+      "published_at_precision": "unknown",
+      "hospital_id": "kdocs-amap-b0ffla6wnx",
+      "hospital_name_raw": "钟祥市人民医院",
+      "doctor_name_raw": "宗爽",
+      "disorders": [
+        "pd"
+      ],
+      "source_topics": [
+        "人格障碍"
+      ],
+      "stage": "unknown",
+      "experience": null,
+      "evidence_quote": "有反馈称其擅长 BPD、PPD。",
+      "evidence_source": "article",
+      "verification": {
+        "level": "unverified"
+      },
+      "extraction": {
+        "tool": "maintainer-workbook-import",
+        "captured_at": "2026-12-11"
       },
       "flags": {
         "contains_minor": false,

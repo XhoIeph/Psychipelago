@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-11",
   "items": [
     {
       "id": "kdocs-doctor-0d6561982a9f",
@@ -380,8 +380,7 @@
       "hospital_id": "kdocs-amap-b019a00b1f",
       "department": "",
       "disorders": [
-        "cptsd",
-        "pd"
+        "cptsd"
       ],
       "title": "",
       "credentials": [],
@@ -413,8 +412,7 @@
       "hospital_id": "kdocs-amap-b03e6002z0",
       "department": "精神心理科",
       "disorders": [
-        "cptsd",
-        "pd"
+        "cptsd"
       ],
       "title": "",
       "credentials": [],
@@ -428,8 +426,7 @@
       "hospital_id": "kdocs-amap-b03df060qx",
       "department": "心理医学科",
       "disorders": [
-        "cptsd",
-        "pd"
+        "cptsd"
       ],
       "title": "",
       "credentials": [],
@@ -618,6 +615,10 @@
       "evaluation_items": [
         {
           "text": "有反馈称首诊约 90 分钟、复诊约 60 分钟并结合量表，首次诊断 CPTSD、BPD 与 ASD，后续进行调药、心理治疗及艾司氯胺酮治疗；该医生仅使用英语和德语，私立医院收费较高，特需专家号约每分钟 50 元。（反馈日期：2026年5月）",
+          "source": "maintainer-workbook"
+        },
+        {
+          "text": "有反馈获得 BPD 诊断。",
           "source": "maintainer-workbook"
         }
       ],
@@ -1265,8 +1266,7 @@
       "hospital_id": "kdocs-amap-b0ffg7aa3a",
       "department": "心理科",
       "disorders": [
-        "cptsd",
-        "pd"
+        "cptsd"
       ],
       "title": "",
       "credentials": [],
@@ -1295,8 +1295,7 @@
       "hospital_id": "kdocs-amap-b037b00887",
       "department": "精神科",
       "disorders": [
-        "cptsd",
-        "pd"
+        "cptsd"
       ],
       "title": "",
       "credentials": [],
@@ -1363,8 +1362,7 @@
       "hospital_id": "kdocs-amap-b0ffg7gj1u",
       "department": "",
       "disorders": [
-        "cptsd",
-        "pd"
+        "cptsd"
       ],
       "title": "",
       "credentials": [],
@@ -1394,8 +1392,7 @@
       "hospital_id": "kdocs-amap-b0ffhyofx6",
       "department": "",
       "disorders": [
-        "cptsd",
-        "pd"
+        "cptsd"
       ],
       "title": "",
       "credentials": [],
@@ -1573,7 +1570,14 @@
       "profile_urls": [],
       "specialties": [],
       "note": "官网明确：\"擅长：焦虑障碍综合治疗、人格障碍心理治疗、高压人群团体治疗。\"",
-      "official_sources": []
+      "official_sources": [],
+      "evaluation_items": [
+        {
+          "text": "有反馈获得 BPD 诊断。（反馈日期：2026年5月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
     },
     {
       "id": "kdocs-doctor-1892357e4ecc",
@@ -1708,7 +1712,7 @@
       "credentials": [],
       "profile_urls": [],
       "specialties": [],
-      "note": "来源：有来医生、健康之路、北京医大中西医结合医院官网、微博、99健康等。\n• 明确：\"擅长：抑郁症、焦虑症、失眠、精神分裂症、双相情感障碍、老年精神疾病、成瘾戒断综合症、精神障碍、躁狂抑郁症、心境障碍、产后抑郁症、妄想症、幽闭恐惧症、更年期抑郁症、疑病症、嗜睡症、神经衰弱、强迫症、躯体化障碍、植物神经紊乱、头晕头痛、躁狂症、情绪障碍、社交恐惧症、疑病症、幻听、应激障碍、分离性障碍、睡眠障碍、心理障碍、人格障碍、恐惧症等精神心理常见病高发病的诊断及药物治疗。\"",
+      "note": "在北大六院、北京心邻医学中心、北京医大中西医结合医院等多点执业。\n\n来源：有来医生、健康之路、北京医大中西医结合医院官网、微博、99健康等。\n明确：\"擅长：抑郁症、焦虑症、失眠、精神分裂症、双相情感障碍、老年精神疾病、成瘾戒断综合症、精神障碍、躁狂抑郁症、心境障碍、应激障碍、分离性障碍、睡眠障碍、心理障碍、人格障碍、恐惧症等精神心理常见病高发病的诊断及药物治疗。\"",
       "official_sources": []
     },
     {
@@ -1725,7 +1729,7 @@
       "credentials": [],
       "profile_urls": [],
       "specialties": [],
-      "note": "天津市安定医院 徐广明（主任医师、博导、院长）\n• 来源：有来医生、百度百科、文明网、博禾医生、健康160等。\n• 明确：\"擅长：情感障碍、转换障碍、创伤后应激障碍、创伤、躯体形式障碍、人格障碍、焦虑症、精神分裂症、双相情感障碍。\"",
+      "note": "来源：有来医生、百度百科、文明网、博禾医生、健康160等。\n明确：\"擅长：情感障碍、转换障碍、创伤后应激障碍、创伤、躯体形式障碍、人格障碍、焦虑症、精神分裂症、双相情感障碍。\"",
       "official_sources": []
     },
     {
@@ -1791,8 +1795,7 @@
       "department": "心身科",
       "disorders": [
         "osdd",
-        "did",
-        "pd"
+        "did"
       ],
       "title": "",
       "credentials": [],
@@ -2279,13 +2282,8 @@
         {
           "text": "有反馈称获得 BPD/NPD 诊断。",
           "source": "maintainer-workbook"
-        },
-        {
-          "text": "有反馈称获得 BPD/NPD 诊断。（反馈日期：2026年5月）",
-          "source": "maintainer-workbook"
         }
-      ],
-      "evaluation_echoes_report": true
+      ]
     },
     {
       "id": "kdocs-doctor-b0096bf35e64",
@@ -2705,48 +2703,6 @@
       "evaluation_echoes_report": true
     },
     {
-      "id": "kdocs-doctor-7897e34b4751",
-      "name": "刘靖",
-      "hospital_id": "kdocs-amap-b000a2ef2c",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-3e112fef2030",
-      "name": "王向群",
-      "hospital_id": "kdocs-amap-b000a2ef2c",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-6784e7fa3899",
-      "name": "唐宏宇",
-      "hospital_id": "kdocs-amap-b000a2ef2c",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
       "id": "kdocs-doctor-634d1d52e1e4",
       "name": "于欣",
       "hospital_id": "kdocs-amap-b000a2ef2c",
@@ -2759,90 +2715,6 @@
       "profile_urls": [],
       "specialties": [],
       "note": "曾主审《解读人格障碍》科普书，但官方专长写的是“老年期精神障碍”，研究方向为心境障碍、精神分裂症、痴呆等",
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-18f2b660c911",
-      "name": "李献云",
-      "hospital_id": "kdocs-amap-b000a0989a",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-2ed8b7bb244d",
-      "name": "崔勇",
-      "hospital_id": "kdocs-amap-b000a0989a",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-30d7918b6767",
-      "name": "杨甫德",
-      "hospital_id": "kdocs-amap-b000a0989a",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-785699003456",
-      "name": "王刚",
-      "hospital_id": "kdocs-amap-b000a80zrg",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-313788057710",
-      "name": "李占江",
-      "hospital_id": "kdocs-amap-b000a80zrg",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-f009517ac26a",
-      "name": "姜长青",
-      "hospital_id": "kdocs-amap-b000a80zrg",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
       "official_sources": []
     },
     {
@@ -2861,62 +2733,6 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-2aca2fa3d1b8",
-      "name": "洪霞",
-      "hospital_id": "kdocs-amap-b000a82z2n",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-55160721d022",
-      "name": "魏镜",
-      "hospital_id": "kdocs-amap-b000a82z2n",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-d04a755f77e6",
-      "name": "陈彦",
-      "hospital_id": "kdocs-amap-b0172004tq",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-df91055e68c1",
-      "name": "回秀清",
-      "hospital_id": "kdocs-amap-b0ffi99oq6",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
       "id": "kdocs-doctor-969a0b99224e",
       "name": "王学义",
       "hospital_id": "kdocs-amap-b0jb31htj6",
@@ -2932,9 +2748,9 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-145d9c1017ac",
+      "id": "kdocs-doctor-49d24a748ff8",
       "name": "乔东东",
-      "hospital_id": "kdocs-amap-b02140828v",
+      "hospital_id": "kdocs-amap-b0idlasvge",
       "department": "",
       "disorders": [
         "pd"
@@ -2943,7 +2759,14 @@
       "credentials": [],
       "profile_urls": [],
       "specialties": [],
-      "official_sources": []
+      "official_sources": [],
+      "evaluation_items": [
+        {
+          "text": "有反馈推荐该医生，认为其专业能力强，可诊断人格障碍；目前主要在儿少方向，不坐心理咨询门诊。（反馈日期：2026年9月）",
+          "source": "maintainer-workbook"
+        }
+      ],
+      "evaluation_echoes_report": true
     },
     {
       "id": "kdocs-doctor-0d2691cdc36d",
@@ -2972,259 +2795,6 @@
       "profile_urls": [],
       "specialties": [],
       "note": "挂号平台页面擅长栏写明“抑郁症，情绪障碍，精神分裂症，躁狂症，人格障碍……”",
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-8abcf4b2c3ec",
-      "name": "巴图",
-      "hospital_id": "kdocs-amap-b01d701pti",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-fc7189b71879",
-      "name": "赵静",
-      "hospital_id": "kdocs-amap-b01d701pti",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-08d8354c09a0",
-      "name": "刘畅",
-      "hospital_id": "kdocs-amap-b01d7023h7",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-42c172d4d454",
-      "name": "李媛媛",
-      "hospital_id": "kdocs-amap-b01d7023h7",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-f954551f527e",
-      "name": "孙雅",
-      "hospital_id": "kdocs-amap-b01d70106b",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-cfbe99558a4a",
-      "name": "张蔷",
-      "hospital_id": "kdocs-amap-b01d70106b",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-78eef498369a",
-      "name": "景兰",
-      "hospital_id": "kdocs-amap-b01d70106b",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-73b61989560a",
-      "name": "徐卫国",
-      "hospital_id": "kdocs-amap-b0ffg0gsog",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-ac657dbb5be2",
-      "name": "王焕秋",
-      "hospital_id": "kdocs-amap-b0ffg0gsog",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-d59264bcdebf",
-      "name": "雍生满",
-      "hospital_id": "kdocs-amap-b0ffg0gsog",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-bf999d21ae28",
-      "name": "马风红",
-      "hospital_id": "kdocs-amap-b03b700ee3",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-173046508bab",
-      "name": "李秀萍",
-      "hospital_id": "kdocs-amap-b03b7012b8",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-8bbaee600a9b",
-      "name": "陈彦华",
-      "hospital_id": "kdocs-amap-b03b7012b8",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-524bb329b928",
-      "name": "莫先行",
-      "hospital_id": "kdocs-amap-b03e400drv",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-ff8a16ac901c",
-      "name": "万魏",
-      "hospital_id": "kdocs-amap-b03df05bdu",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "note": "挂号费5块，不用排队",
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-d27fc612c3fa",
-      "name": "齐小军",
-      "hospital_id": "kdocs-amap-b0ffidakp6",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-8471e84b2867",
-      "name": "胡红星",
-      "hospital_id": "kdocs-amap-b03df060qx",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-314c5c63a1e5",
-      "name": "刘若楠",
-      "hospital_id": "kdocs-amap-b03df04gda",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
       "official_sources": []
     },
     {
@@ -3269,118 +2839,6 @@
       ]
     },
     {
-      "id": "kdocs-doctor-0e739e439c74",
-      "name": "徐一峰",
-      "hospital_id": "kdocs-amap-b001536893",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-56d9fe721dd8",
-      "name": "王继军",
-      "hospital_id": "kdocs-amap-b001536893",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-2908943b8054",
-      "name": "张海音",
-      "hospital_id": "kdocs-amap-b001536893",
-      "department": "临床心理科",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-6dc70628168a",
-      "name": "陈钰",
-      "hospital_id": "kdocs-amap-b001536893",
-      "department": "临床心理科",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-488fc89121e2",
-      "name": "杜亚松",
-      "hospital_id": "kdocs-amap-b001536893",
-      "department": "儿少精神科",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-be2ae6c78893",
-      "name": "施慎逊",
-      "hospital_id": "kdocs-amap-b00155kt4w",
-      "department": "精神医学科",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-1155089d9a10",
-      "name": "骆艳丽",
-      "hospital_id": "kdocs-amap-b00155ei82",
-      "department": "心理医学科",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-e2e2ce3f3c5e",
-      "name": "吴志国",
-      "hospital_id": "kdocs-amap-b00155ei82",
-      "department": "心理医学科",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
       "id": "kdocs-doctor-80ead2027c2d",
       "name": "赵旭东",
       "hospital_id": "kdocs-amap-b00155ax6r",
@@ -3393,62 +2851,6 @@
       "profile_urls": [],
       "specialties": [],
       "note": "主编《心身医学》含人格障碍专章；曾系统讲述\"伴人格障碍患者的心理治疗\"",
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-bf9d9b4daa18",
-      "name": "苗国栋",
-      "hospital_id": "kdocs-amap-b00140hu1b",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-ade709b24adb",
-      "name": "刘铁榜",
-      "hospital_id": "kdocs-amap-b00140hu1b",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-c92b29964816",
-      "name": "郭扬波",
-      "hospital_id": "kdocs-amap-b00140hu1b",
-      "department": "临床心理科",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-ed39c96a92c4",
-      "name": "陆小兵",
-      "hospital_id": "kdocs-amap-b00140hu1b",
-      "department": "精神科",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
       "official_sources": []
     },
     {
@@ -3469,73 +2871,10 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-268534e03065",
-      "name": "林伟成",
-      "hospital_id": "kdocs-amap-b00140hu1b",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
       "id": "kdocs-doctor-5377b3cf1f09",
       "name": "郑英君",
       "hospital_id": "kdocs-amap-b00140hu1b",
       "department": "精神科",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": [],
-      "evaluation_items": [
-        {
-          "text": "有反馈认为其把躯体症状按焦虑抑郁处理，用药后症状发作。",
-          "source": "maintainer-workbook"
-        }
-      ],
-      "evaluation_echoes_report": true
-    },
-    {
-      "id": "kdocs-doctor-bdf79dfb1187",
-      "name": "徐贵云",
-      "hospital_id": "kdocs-amap-b00140hu1b",
-      "department": "情感障碍科",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-88b9a27d4816",
-      "name": "宁玉萍",
-      "hospital_id": "kdocs-amap-b00140hu1b",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-74e734b40f0f",
-      "name": "贾福军",
-      "hospital_id": "kdocs-amap-b00140w7rp",
-      "department": "",
       "disorders": [
         "pd"
       ],
@@ -3563,38 +2902,10 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-a0d306ce802c",
-      "name": "张晋碚",
-      "hospital_id": "kdocs-amap-b0fff5uy3v",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-e3d048646c51",
-      "name": "崔立谦",
-      "hospital_id": "kdocs-amap-b00140226e",
-      "department": "临床心理科",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
       "id": "kdocs-doctor-f4fe57888241",
       "name": "罗国志",
       "hospital_id": "kdocs-amap-b0ffkc2ik8",
-      "department": "老年情绪障碍科",
+      "department": "坪山-特需心理健康门诊",
       "disorders": [
         "pd"
       ],
@@ -3603,48 +2914,6 @@
       "profile_urls": [],
       "specialties": [],
       "note": "老年情绪障碍科的病区主任，擅长强迫症，焦虑症，抑郁症，边缘型人格障碍及自恋型人格障碍的治疗",
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-9af84a836148",
-      "name": "郑一雄",
-      "hospital_id": "kdocs-amap-b025003yih",
-      "department": "精神科",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-5802412d27a5",
-      "name": "丁丽君",
-      "hospital_id": "kdocs-amap-b025003yih",
-      "department": "精神科",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-1628554f2097",
-      "name": "陈进东",
-      "hospital_id": "kdocs-amap-b025003yih",
-      "department": "心理科",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
       "official_sources": []
     },
     {
@@ -3683,34 +2952,6 @@
         }
       ],
       "evaluation_echoes_report": true
-    },
-    {
-      "id": "kdocs-doctor-337b964130bf",
-      "name": "林多朵",
-      "hospital_id": "kdocs-amap-b025003yih",
-      "department": "精神科",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-bcfc4774d952",
-      "name": "黄伟容",
-      "hospital_id": "kdocs-amap-b025002cf9",
-      "department": "精神科",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
     },
     {
       "id": "kdocs-doctor-0c9054772974",
@@ -3774,7 +3015,13 @@
       "credentials": [],
       "profile_urls": [],
       "specialties": [],
-      "official_sources": []
+      "official_sources": [],
+      "evaluation_items": [
+        {
+          "text": "有反馈获得 BPD 诊断。",
+          "source": "maintainer-workbook"
+        }
+      ]
     },
     {
       "id": "kdocs-doctor-702c0d247e2f",
@@ -3891,20 +3138,6 @@
       "evaluation_echoes_report": true
     },
     {
-      "id": "kdocs-doctor-93265f0aaaf5",
-      "name": "向慧",
-      "hospital_id": "kdocs-amap-b035300vc0",
-      "department": "心理科",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
       "id": "kdocs-doctor-89856f696478",
       "name": "周曹",
       "hospital_id": "kdocs-amap-b035301ev4",
@@ -3917,34 +3150,6 @@
       "profile_urls": [],
       "specialties": [],
       "note": "公开擅长列表明确含\"人格障碍\"",
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-f466761d07f5",
-      "name": "覃颖",
-      "hospital_id": "kdocs-amap-b035301ev4",
-      "department": "成瘾医学科",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-262d9fdbe3d6",
-      "name": "李丽洁",
-      "hospital_id": "kdocs-amap-b0ffgg4mze",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
       "official_sources": []
     },
     {
@@ -3963,34 +3168,6 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-aea7ff3a65a7",
-      "name": "李文勇",
-      "hospital_id": "kdocs-amap-b0ffftfcbu",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-ef1e37812271",
-      "name": "张亚娟",
-      "hospital_id": "kdocs-amap-b036b00twx",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
       "id": "kdocs-doctor-eecbf6511380",
       "name": "黄永新",
       "hospital_id": "kdocs-amap-b03050261f",
@@ -4003,20 +3180,6 @@
       "profile_urls": [],
       "specialties": [],
       "note": "官网擅长写明“焦虑障碍，抑郁障碍，双相障碍，人格障碍，适应障碍……”",
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-4a1c61ed417b",
-      "name": "心身疾病一科设有“人格障碍专业组”",
-      "hospital_id": "kdocs-amap-b033001020",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
       "official_sources": []
     },
     {
@@ -4068,48 +3231,6 @@
       "evaluation_echoes_report": true
     },
     {
-      "id": "kdocs-doctor-945734b40ed0",
-      "name": "耿婷",
-      "hospital_id": "kdocs-amap-b001c7uu27",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-1733207720f0",
-      "name": "李静",
-      "hospital_id": "kdocs-amap-b0ib2l08gg",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-a9539b94bbf5",
-      "name": "李江波",
-      "hospital_id": "kdocs-amap-b0ib2l08gg",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
       "id": "kdocs-doctor-409f559195c6",
       "name": "胡玉凤",
       "hospital_id": "kdocs-amap-b001c7v2mo",
@@ -4124,333 +3245,11 @@
       "official_sources": [],
       "evaluation_items": [
         {
-          "text": "有反馈称数年前在该医生处确诊 BPD。（反馈日期：2026年5月）",
+          "text": "有反馈称 2019 年在该医生处确诊 BPD。（反馈日期：2026年5月）",
           "source": "maintainer-workbook"
         }
       ],
       "evaluation_echoes_report": true
-    },
-    {
-      "id": "kdocs-doctor-835a4d35d12c",
-      "name": "马敏",
-      "hospital_id": "kdocs-amap-b001c7v2mo",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-961febc2c15e",
-      "name": "晏铁峻",
-      "hospital_id": "kdocs-amap-b001c7v2mo",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-55e53fc46031",
-      "name": "方玫",
-      "hospital_id": "kdocs-amap-b001c7v2mo",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-db9618094dfa",
-      "name": "彭祖贵",
-      "hospital_id": "kdocs-amap-b001c05yg2",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-23095120669f",
-      "name": "邓红",
-      "hospital_id": "kdocs-amap-b001c05yg2",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-10d78108c441",
-      "name": "汪波",
-      "hospital_id": "kdocs-amap-b00170becf",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-2a5bf5c7050b",
-      "name": "况利",
-      "hospital_id": "kdocs-amap-b00170becf",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-db1e21bb3c6e",
-      "name": "周建初",
-      "hospital_id": "kdocs-amap-b00170becf",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-7efbbd678440",
-      "name": "罗捷",
-      "hospital_id": "kdocs-amap-b00170becf",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-bab0a7e2da9c",
-      "name": "况利",
-      "hospital_id": "kdocs-amap-b00170l57q",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-f339257e791d",
-      "name": "蒙华庆",
-      "hospital_id": "kdocs-amap-b00170l57q",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-23d8765738e7",
-      "name": "李静",
-      "hospital_id": "kdocs-amap-b00170l57q",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-1bfafb66ea61",
-      "name": "博一笑",
-      "hospital_id": "kdocs-amap-b00170l57q",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-b837a1a85140",
-      "name": "郭志勇",
-      "hospital_id": "kdocs-amap-b001791t1i",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-e0170ef65bc5",
-      "name": "张琪",
-      "hospital_id": "kdocs-amap-b001791t1i",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-1121411bf596",
-      "name": "何梅",
-      "hospital_id": "kdocs-amap-b00170914b",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-609e4b8fb864",
-      "name": "瞿伟",
-      "hospital_id": "kdocs-amap-b00170914b",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-1d7ab7eee45a",
-      "name": "申璎",
-      "hospital_id": "kdocs-amap-b031d00l7w",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-941dea2c7533",
-      "name": "刘少华",
-      "hospital_id": "kdocs-amap-b031d00l7w",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-0da76b9d57c2",
-      "name": "谢秀东",
-      "hospital_id": "kdocs-amap-b031d00l7w",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-02c327c3347b",
-      "name": "方锋峰",
-      "hospital_id": "kdocs-amap-b031d00l7w",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-f418974347ce",
-      "name": "唐宏",
-      "hospital_id": "kdocs-amap-b0l3vrj70t",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-46d80693b830",
-      "name": "郑亚楠",
-      "hospital_id": "kdocs-amap-b0l3vrj70t",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
     },
     {
       "id": "kdocs-doctor-ef3e1df560bf",
@@ -4482,10 +3281,6 @@
       "official_sources": [],
       "evaluation_items": [
         {
-          "text": "有反馈认为该医生主要处理开药、不处理创伤，即使国际门诊问诊也约 30 分钟，只问躯体症状后安排检查取药，不适合需要时间建立信任的 CPTSD 就诊。（反馈日期：2026年5月）",
-          "source": "maintainer-workbook"
-        },
-        {
           "text": "有反馈称其明确表示不能鉴定 CPTSD，倾向按边缘型人格障碍处理，不开药，并转介其他专家评估。（反馈日期：2026年9月）",
           "source": "maintainer-workbook"
         }
@@ -4514,300 +3309,6 @@
       "evaluation_echoes_report": true
     },
     {
-      "id": "kdocs-doctor-ca4a577a36fa",
-      "name": "马静",
-      "hospital_id": "kdocs-amap-b02db03kph",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-82393b6f6f3f",
-      "name": "崔红",
-      "hospital_id": "kdocs-amap-b03830ncek",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-46991d8480ea",
-      "name": "苏朝霞",
-      "hospital_id": "kdocs-amap-b03820oyol",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-9631f16ddae1",
-      "name": "郑慧凝",
-      "hospital_id": "kdocs-amap-b0fffglyoy",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-b67ec46a6ea9",
-      "name": "王文伶",
-      "hospital_id": "kdocs-amap-b038202b8m",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-f956d77ba9f4",
-      "name": "罗儒献",
-      "hospital_id": "kdocs-amap-b038202b8m",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-040470fc2518",
-      "name": "肖玉瑛",
-      "hospital_id": "kdocs-amap-b038202b8m",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-fc9c21b29a5d",
-      "name": "何兰",
-      "hospital_id": "kdocs-amap-b001c7wo02",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-ed4206850dca",
-      "name": "王大海",
-      "hospital_id": "kdocs-amap-b001c7wo02",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-661421d83e9b",
-      "name": "赵文暄",
-      "hospital_id": "kdocs-amap-b037b00887",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-35ea465e620a",
-      "name": "王丽平",
-      "hospital_id": "kdocs-amap-b0fffx8hqy",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-65ea8e7e2c77",
-      "name": "张峰",
-      "hospital_id": "kdocs-amap-b027b016c8",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-5a8e7223ba86",
-      "name": "刘雷",
-      "hospital_id": "kdocs-amap-b0idlasvge",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-fc38a50aedec",
-      "name": "刘建峰",
-      "hospital_id": "kdocs-amap-b013702c16",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-9fcd0d502118",
-      "name": "姚绍敏",
-      "hospital_id": "kdocs-amap-b0137063f3",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-4681cfd2f61c",
-      "name": "张素辉",
-      "hospital_id": "kdocs-amap-b0jb31htj6",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-d1075d67198b",
-      "name": "郭艳梅",
-      "hospital_id": "kdocs-amap-b01380sgnm",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-5bad7a454256",
-      "name": "孙东",
-      "hospital_id": "kdocs-amap-b01380sgnm",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-252d13416373",
-      "name": "张继红",
-      "hospital_id": "kdocs-amap-b0ffi8gls5",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-e18bc40d140c",
-      "name": "尹洪天",
-      "hospital_id": "kdocs-amap-b00180bp9s",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-189997fb84c3",
-      "name": "杨秋霞",
-      "hospital_id": "kdocs-amap-b019a00b1f",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
       "id": "kdocs-doctor-edd722366ffb",
       "name": "王斌",
       "hospital_id": "kdocs-amap-b021301a4b",
@@ -4823,20 +3324,6 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-a9f6e4b04dfc",
-      "name": "吕锋",
-      "hospital_id": "kdocs-amap-b0ffj82akl",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
       "id": "kdocs-doctor-1ed1afc3484d",
       "name": "靳士立",
       "hospital_id": "kdocs-amap-b02190abbf",
@@ -4849,7 +3336,13 @@
       "profile_urls": [],
       "specialties": [],
       "note": "好大夫在线（haodf.com）山东省戴庄医院推荐专家列表明确：\"擅长：对各种难治性精神病，尤其对伴有强迫症状的精神分裂症、人格障碍、网瘾、惊恐发作、躯体形式障碍、快速循环型情感障碍等的疾病的诊断和治疗具有独到的见解。\"",
-      "official_sources": []
+      "official_sources": [],
+      "evaluation_items": [
+        {
+          "text": "有反馈称其擅长 BPD。",
+          "source": "maintainer-workbook"
+        }
+      ]
     },
     {
       "id": "kdocs-doctor-c256fb4984eb",
@@ -4864,20 +3357,6 @@
       "profile_urls": [],
       "specialties": [],
       "note": "有来医生（youlai.cn）、好大夫在线、家庭医生在线均明确：\"擅长各型分裂症、躁狂症、抑郁症，强迫症，焦虑症，老年期精神障碍，器质性精神障碍…酒精和药物成瘾，人格、品行障碍，儿童抽动症、多动症等精神疾病的诊疗。\"",
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-b8b1fdff112a",
-      "name": "柴新生",
-      "hospital_id": "kdocs-amap-b0idlasvge",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
       "official_sources": []
     },
     {
@@ -4956,34 +3435,6 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-89424d5e98eb",
-      "name": "赵开胜",
-      "hospital_id": "kdocs-amap-b0ffg7gj1u",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-6e13967dc5db",
-      "name": "李炜",
-      "hospital_id": "kdocs-amap-b0ffg7gj1u",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
       "id": "kdocs-doctor-ce1c7e06d97b",
       "name": "张欢",
       "hospital_id": "kdocs-amap-b0fffa8er0",
@@ -4995,7 +3446,7 @@
       "credentials": [],
       "profile_urls": [],
       "specialties": [],
-      "note": "来源：有来医生、博禾医生、家庭医生在线、好大夫在线、120健康等多平台均明确。\n• 简介：\"擅长精神心理科常见病的诊治，如抑郁症、焦虑症、自闭症、强迫症、心理障碍、人格障碍、社交恐惧等等。\"\n• 详细擅长领域：精神分裂症、自闭症、社交恐惧症、情感障碍、人格障碍、抑郁症、双相情感障碍、躯体形式障碍、焦虑症、强迫症、心理障碍。",
+      "note": "来源：有来医生、博禾医生、家庭医生在线、好大夫在线、120健康等多平台均明确。\n• 简介：\"擅长精神心理科常见病的诊治，如抑郁症、焦虑症、自闭症、强迫症、心理障碍、人格障碍、社交恐惧等等。\"",
       "official_sources": []
     },
     {
@@ -5011,20 +3462,6 @@
       "profile_urls": [],
       "specialties": [],
       "note": "来源：博禾医生、家庭医生在线、湖南妇女儿童医院报道。\n• 明确：\"擅长：抑郁症、焦虑症、网瘾、精神分裂症、妄想症、孤独症、躁狂症、人格障碍、强迫症、精神障碍、情感障碍、心境障碍。\"",
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-cfe0037cdeba",
-      "name": "潘腾苏",
-      "hospital_id": "kdocs-amap-b02db03s87",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
       "official_sources": []
     },
     {
@@ -5054,7 +3491,7 @@
       "credentials": [],
       "profile_urls": [],
       "specialties": [],
-      "note": "来源：有来医生、博禾医生、百度健康、好大夫在线、家庭医生在线、健康之路、中国心理学会注册系统。\n• 明确：\"专业擅长：青少年厌学；失眠症；边缘型人格障碍；创伤后应激障碍；社交恐惧症；余光恐惧症；强迫症；恐惧症；进食障碍；焦虑抑郁症；酒精成瘾；神经衰弱；精神分裂症；洁癖。\"\n• 简介：武汉大学医学院临床医学学士、华中师范大学心理咨询与治疗硕士；中国心理学会注册心理师、国家卫健委心理治疗师和心理治疗督导师；接受过中德、中美、中英等系统规范化培训；心理治疗时数超 1 万小时。参与编著\"十一五\"国家重点图书《人格障碍的心理咨询和治疗》。",
+      "note": "来源：有来医生、博禾医生、百度健康、好大夫在线、家庭医生在线、健康之路、中国心理学会注册系统。\n• 明确：\"专业擅长：青少年厌学；失眠症；边缘型人格障碍；创伤后应激障碍；社交恐惧症；余光恐惧症；强迫症；恐惧症；进食障碍；焦虑抑郁症；酒精成瘾；神经衰弱；精神分裂症；洁癖。\"\n• 简介：武汉大学医学院临床医学学士、华中师范大学心理咨询与治疗硕士；中国心理学会注册心理师、国家卫健委心理治疗师和心理治疗督导师；接受过中德、中美、中英等系统规范化培训；心理治疗时数超 1 万小时。参与编著\"十一五\"国家重点图书《人格障碍的心理咨询和治疗》。\n同院（武汉精神卫生中心）有多位专家擅长人格障碍：李小龙（各类神经症、心身疾病、人格障碍心理治疗）、张洁（人格障碍、情绪障碍、抑郁症、焦虑症）、陈静（神经症、情绪问题、摄食障碍、应激相关障碍和人格障碍的治疗）、张淑芳（抑郁症、焦虑症、创伤后应激障碍、惊恐障碍、性心理障碍、青春期的心理问题、边缘性人格障碍）、杨帆（人格障碍、情绪障碍、青少年青春期心理发育障碍）。",
       "official_sources": []
     },
     {
@@ -5088,20 +3525,6 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-92abaa6c9e3f",
-      "name": "刘浩",
-      "hospital_id": "kdocs-amap-b0ffijsua0",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
       "id": "kdocs-doctor-b301d8892e4f",
       "name": "夏青春",
       "hospital_id": "kdocs-amap-b0h2thnagk",
@@ -5129,63 +3552,13 @@
       "profile_urls": [],
       "specialties": [],
       "note": "来源：百度健康、有来医生、钟祥市人民医院官网、湖北日报、钟祥市委组织部公示、澎湃新闻、健康报。\n• 明确：\"专业擅长：青少年抑郁症；焦虑抑郁症；创伤后应激障碍；被害妄想症；广泛性焦虑障碍；社交恐惧症；产后抑郁症；躁狂抑郁症；妄想症；人格障碍；偏执型人格障碍；边缘型人格障碍；表演型人格障碍；失眠症；强迫症。\"",
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-702982ef092c",
-      "name": "丁少峰",
-      "hospital_id": "kdocs-amap-b001b06qsc",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-ffb90409af46",
-      "name": "江长旺",
-      "hospital_id": "kdocs-amap-b023b02359",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-f89327989172",
-      "name": "钱惠忠",
-      "hospital_id": "kdocs-amap-b023b02359",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-5ab5da21d525",
-      "name": "冯斌",
-      "hospital_id": "kdocs-amap-b023b0by5o",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
+      "official_sources": [],
+      "evaluation_items": [
+        {
+          "text": "有反馈称其擅长 BPD、PPD。",
+          "source": "maintainer-workbook"
+        }
+      ]
     },
     {
       "id": "kdocs-doctor-b6028f37c7f9",
@@ -5203,20 +3576,6 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-997b0a07d8c5",
-      "name": "桂冬辉",
-      "hospital_id": "kdocs-amap-b023e075r6",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
       "id": "kdocs-doctor-2fe5245feec2",
       "name": "李泽爱",
       "hospital_id": "kdocs-amap-b022702cdw",
@@ -5229,20 +3588,6 @@
       "profile_urls": [],
       "specialties": [],
       "note": "来源：有来医生、家庭医生在线、百度百科、妙手医生。\n• 明确：\"擅长：各类疑难精神疾病，如精神分裂症、自闭症、网瘾、烟草依赖、人格障碍、厌学、被害妄想、多动症、急性短暂性精神病障碍等的诊断治疗以及司法精神病学鉴定。\"\n\n• 备注：2012 年下半年退休，2016 年因受贿罪被判刑。如需就诊请先核实其目前是否仍在出诊。",
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-3f35829ed570",
-      "name": "谢雯",
-      "hospital_id": "kdocs-amap-b022702cdw",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
       "official_sources": []
     },
     {
@@ -5276,34 +3621,6 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-8934521d5524",
-      "name": "马辛",
-      "hospital_id": "kdocs-amap-b000a80zrg",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-4236289a51fa",
-      "name": "谢丽珺",
-      "hospital_id": "kdocs-amap-b001536893",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
       "id": "kdocs-doctor-656372ce41a3",
       "name": "沈家宏",
       "hospital_id": "kdocs-amap-b00140uljc",
@@ -5319,62 +3636,6 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-6987141065dd",
-      "name": "郑洪波",
-      "hospital_id": "kdocs-amap-b00140uljc",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-74ddfad2ddd4",
-      "name": "杨海晨",
-      "hospital_id": "kdocs-amap-b02f37veig",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-a61491035e9e",
-      "name": "赵敏",
-      "hospital_id": "kdocs-amap-b0ffj5cou2",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-d6bde31eb926",
-      "name": "尹岩",
-      "hospital_id": "pending-9964539b40d8",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
       "id": "kdocs-doctor-11d8c45ca3e9",
       "name": "乔宏",
       "hospital_id": "kdocs-amap-b000a2ef2c",
@@ -5386,7 +3647,7 @@
       "credentials": [],
       "profile_urls": [],
       "specialties": [],
-      "note": "来源：有来医生、好大夫在线、博禾医生、家庭医生在线、北京大学第六医院官网、北京心邻医学中心等。\n• 明确：\"擅长：抑郁症、焦虑症、幽闭恐惧症、中度抑郁症、重度抑郁症、失眠、青少年心理障碍、厌学、精神分裂症、精神障碍、双相情感障碍、神经衰弱、躯体化障碍、强迫症、恐惧症、社交恐惧症、创伤后应激障碍、焦虑障碍、心境障碍、孤独症、人格障碍、社交障碍等精神心理疾病的临床治疗，通晓精神药理学、心理咨询。\"",
+      "note": "来源：有来医生、好大夫在线、博禾医生、家庭医生在线、北京大学第六医院官网、北京心邻医学中心等。\n 明确：\"擅长：抑郁症、焦虑症、幽闭恐惧症、中度抑郁症、重度抑郁症、失眠、青少年心理障碍、厌学、精神分裂症、精神障碍、双相情感障碍、神经衰弱、躯体化障碍、强迫症、恐惧症、社交恐惧症、创伤后应激障碍、焦虑障碍、心境障碍、孤独症、人格障碍、社交障碍等精神心理疾病的临床治疗，通晓精神药理学、心理咨询。\"",
       "official_sources": []
     },
     {
@@ -5401,7 +3662,7 @@
       "credentials": [],
       "profile_urls": [],
       "specialties": [],
-      "note": "来源：有来医生、家庭医生在线、百度百科、妙手医生。\n• 明确：\"擅长：癔症、人格障碍、创伤及应激相关障碍等精神、心理疾病的诊疗。\"已退休",
+      "note": "来源：有来医生、家庭医生在线、百度百科、妙手医生。\n• 明确：\"擅长：癔症、人格障碍、创伤及应激相关障碍等精神、心理疾病的诊疗。\"\n已退休",
       "official_sources": []
     },
     {
@@ -5416,7 +3677,7 @@
       "credentials": [],
       "profile_urls": [],
       "specialties": [],
-      "note": "来源：好大夫在线、博禾医生、家庭医生在线、搜狗百科、复禾健康等。\n• 明确：\"基于各种精神心理障碍患者或来访者的需要，根据症状或个人成长的轻重缓急，分阶段地运用认知行为疗法、催眠疗法和温尼科特式心理动力学治疗，并将各种心理治疗流派有机结合，针对焦虑恐惧、各类人格障碍、愤怒烦躁、情感困扰、婚姻家庭关系、夫妻治疗、性心理障碍、亲子关系、网络成瘾、双相情感障碍、有一定程度自知力的精神分裂症患者。\"",
+      "note": "来源：好大夫在线、博禾医生、家庭医生在线、搜狗百科、复禾健康等。\n•明确：\"基于各种精神心理障碍患者或来访者的需要，根据症状或个人成长的轻重缓急，分阶段地运用认知行为疗法、催眠疗法和温尼科特式心理动力学治疗，并将各种心理治疗流派有机结合，针对焦虑恐惧、各类人格障碍、愤怒烦躁、情感困扰、婚姻家庭关系、夫妻治疗、性心理障碍、亲子关系、网络成瘾、双相情感障碍、有一定程度自知力的精神分裂症患者。\"",
       "official_sources": []
     },
     {
@@ -5435,20 +3696,6 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-9fdd4f028753",
-      "name": "肖春玲",
-      "hospital_id": "kdocs-amap-b000a0989a",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
       "id": "kdocs-doctor-d21349db4168",
       "name": "吴莉珍",
       "hospital_id": "pending-f71d006f4386",
@@ -5461,62 +3708,6 @@
       "profile_urls": [],
       "specialties": [],
       "note": "来源：有来医生、博禾医生、家庭医生在线、北方网等。\n• 明确：\"擅长：治疗抑郁症、精神分裂症、情感障碍、躁郁症、人格障碍、双相情感障碍等疾病。\"",
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-52c8cf254191",
-      "name": "王洪娟",
-      "hospital_id": "pending-f71d006f4386",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-16e10bc0c8c6",
-      "name": "张勉",
-      "hospital_id": "kdocs-amap-b00160dw6j",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-b3d91f03aed9",
-      "name": "叶敏捷",
-      "hospital_id": "kdocs-amap-b024103zqk",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
-      "id": "kdocs-doctor-259c2b56a808",
-      "name": "黄满丽",
-      "hospital_id": "kdocs-amap-b0ffg8hlts",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
       "official_sources": []
     },
     {
@@ -5580,20 +3771,6 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-41aa627023e9",
-      "name": "魏波",
-      "hospital_id": "kdocs-amap-b031702kil",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
       "id": "kdocs-doctor-79661e16a921",
       "name": "李莎莎",
       "hospital_id": "kdocs-amap-b035301ev4",
@@ -5635,7 +3812,7 @@
       "credentials": [],
       "profile_urls": [],
       "specialties": [],
-      "note": "贵州省精神卫生中心官网/微医团队介绍）：\"擅长睡眠障碍、情绪障碍、抑郁症、焦虑症、强迫症、恐惧症的诊断、治疗；人格（性格）、心理行为特征的评定、分析和调整矫治；心理健康咨询、培训，心理治疗。\"\n• 有来医生明确：\"擅长疾病：焦虑症、精神分裂症、自闭症、自动症、重度抑郁发作、中度抑郁发作、躁狂、应激相关障碍、性欲倒错障碍、思维障碍、睡眠行为障碍、双相情感障碍、轻躁狂发作、轻度抑郁发作、轻度人格障碍。\"",
+      "note": "有来医生明确：\"擅长疾病：焦虑症、精神分裂症、自闭症、自动症、重度抑郁发作、中度抑郁发作、躁狂、应激相关障碍、性欲倒错障碍、思维障碍、睡眠行为障碍、双相情感障碍、轻躁狂发作、轻度抑郁发作、轻度人格障碍。\"",
       "official_sources": []
     },
     {
@@ -5654,20 +3831,6 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-2214cb9cd89b",
-      "name": "陈春林",
-      "hospital_id": "kdocs-amap-b0303054bl",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
       "id": "kdocs-doctor-4bff03570245",
       "name": "魏钦令",
       "hospital_id": "kdocs-amap-b0fff5uy3v",
@@ -5680,6 +3843,21 @@
       "profile_urls": [],
       "specialties": [],
       "note": "博禾医生明确：\n擅长疾病：反应性精神病、急性应激反应、进食障碍、品行障碍、强迫性障碍、轻度抑郁发作、人格障碍、神经性厌食、社交恐惧症、适应障碍、睡眠障碍、神游症、贪食、性身份障碍、应激障碍等",
+      "official_sources": []
+    },
+    {
+      "id": "kdocs-doctor-267932bac262",
+      "name": "王成美",
+      "hospital_id": "kdocs-amap-b021307zt9",
+      "department": "心理咨询科",
+      "disorders": [
+        "pd"
+      ],
+      "title": "",
+      "credentials": [],
+      "profile_urls": [],
+      "specialties": [],
+      "note": "擅长：专业擅长于青少年学习心理疏导、小儿多动症、情绪与行为、适应障碍的治疗、躯体疾病伴发的心理障碍、神经衰弱、癔病、各种抑郁症、广泛性焦虑症，强迫症、社交恐惧症、疑病性神经症、创伤后应激障碍、更年期综合症、酒精依赖、慢性酒精中毒、偏执状态、双向情感障碍、人格障碍、癫痫、各种类型精神分裂症的治疗。\n来源：平安好医生",
       "official_sources": []
     }
   ]

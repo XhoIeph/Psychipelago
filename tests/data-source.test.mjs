@@ -178,7 +178,7 @@ const faithful = (field) => sourceReports.filter((report) => !overridden(report.
 test('三张主表经过审核后可重放，公开线索不带工作表定位字段', { skip: !hasSnapshot }, () => {
   assert.equal(document.feedback_reviewed, true)
   assert.equal(document.public_messages_reviewed, true)
-  assert.deepEqual(document.sheets.map((sheet) => sheet.name), ['cptsd', 'osdd-did', '人格障碍'])
+  assert.deepEqual(document.sheets.map((sheet) => sheet.name), ['cptsd', 'osdd-did', '人格障碍有repo'])
   assert.ok(reports.every((report) => report.source_url === undefined &&
     report.source_post_id === undefined && report.evidence_context === undefined))
   assert.ok(doctors.some((doctor) => typeof doctor.note === 'string' && doctor.note.length > 0))

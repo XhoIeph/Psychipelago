@@ -17,10 +17,10 @@ async function fixture() {
   const osdd = workbook.addWorksheet('osdd-did')
   osdd.addRow(['说明', '本地说明', '', '', '', ''])
   osdd.addRow(['地区', '医院名称', '诊室', '姓名', '', ''])
-  const personality = workbook.addWorksheet('人格障碍')
+  const personality = workbook.addWorksheet('人格障碍有repo')
   personality.addRow(['说明', '本地说明', '', '', '', ''])
-  personality.addRow(['北京', '无表头医院', '', '姓名', '', '评价'])
-  workbook.addWorksheet('人格障碍筛选中').addRow(['参考'])
+  personality.addRow(['地区', '医院名称', '', '姓名/门诊名', '', ''])
+  personality.addRow(['北京', '无表头医院', '', '甲', '', '评价'])
   workbook.addWorksheet('考虑删除').addRow(['记录'])
   workbook.getWorksheet('考虑删除').addRow(['北京', '示例医院', '门诊一', '甲', '', '', ''])
   return workbook.xlsx.writeBuffer()
@@ -28,7 +28,7 @@ async function fixture() {
 
 test('reads only the three confirmed main sheets and retains merged cell ranges', async () => {
   const result = await parseWorkbook(Buffer.from(await fixture()))
-  assert.deepEqual(result.document.sheets.map((sheet) => sheet.name), ['cptsd', 'osdd-did', '人格障碍'])
+  assert.deepEqual(result.document.sheets.map((sheet) => sheet.name), ['cptsd', 'osdd-did', '人格障碍有repo'])
   assert.equal(result.document.region_mode, 'explicit')
   assert.deepEqual(result.document.sheets[0].merges, [
     { r1: 2, c1: 1, r2: 3, c2: 1 },
@@ -39,7 +39,7 @@ test('reads only the three confirmed main sheets and retains merged cell ranges'
   assert.equal(result.document.sheets[2].values[0][0], '地区')
   assert.equal(result.document.sheets[2].values[1][1], '无表头医院')
   assert.equal(result.document.sheets[0].source_row_offset, 1)
-  assert.equal(result.document.sheets[2].source_row_offset, 0)
+  assert.equal(result.document.sheets[2].source_row_offset, 1)
   assert.equal(result.counts.consideredForRemoval, 1)
 })
 
@@ -56,10 +56,9 @@ test('skips repeated column headers while reading source institutions', async ()
   cptsd.addRow(['北京', '北京机构', '', '甲', '', ''])
   cptsd.addRow(['地区', '医院名称', '', '姓名/门诊名', '备注', '评价'])
   cptsd.addRow(['上海', '上海机构', '', '乙', '', ''])
-  for (const name of ['osdd-did', '人格障碍']) {
+  for (const name of ['osdd-did', '人格障碍有repo']) {
     workbook.addWorksheet(name).addRow(['地区', '医院名称', '诊室', '姓名', '备注', '评价'])
   }
-  workbook.addWorksheet('人格障碍筛选中')
   workbook.addWorksheet('考虑删除')
 
   const result = await parseWorkbook(Buffer.from(await workbook.xlsx.writeBuffer()))
@@ -78,10 +77,9 @@ test('does not carry a previous province into a new unlabelled institution, but 
   cptsd.addRow(['上海', '第三机构', '', '丙', '', ''])
   cptsd.addRow(['', '第四机构', '', '丁', '', ''])
   cptsd.mergeCells('A4:A5')
-  for (const name of ['osdd-did', '人格障碍']) {
+  for (const name of ['osdd-did', '人格障碍有repo']) {
     workbook.addWorksheet(name).addRow(['地区', '医院名称', '诊室', '姓名', '备注', '评价'])
   }
-  workbook.addWorksheet('人格障碍筛选中')
   workbook.addWorksheet('考虑删除')
 
   const result = await parseWorkbook(Buffer.from(await workbook.xlsx.writeBuffer()))

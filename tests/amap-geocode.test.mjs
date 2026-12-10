@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { locationTargets, reusableLocation, resumeLocationRun, searchName, selectPoi, searchAmap, linkLocationReports, sourceNameAliases } from '../scripts/lib/amap.ts'
+import { locationTargets, reusableLocation, resumeLocationRun, searchCity, searchName, searchRegion, selectPoi, searchAmap, linkLocationReports, sourceNameAliases } from '../scripts/lib/amap.ts'
 import { gcj02ToWgs84, hospitalsFromRun } from '../scripts/geocode-hospitals.ts'
 
 const target = { name: '北京回龙观医院', region: '', report_ids: ['kdocs-test-p1-l1'] }
@@ -34,6 +34,15 @@ test('non-location institution notes do not block an approved Amap name expansio
     '同济大学附属同济医院',
   )
   assert.match(searchName('广州医科大学附属脑科医院（江村院区）'), /江村院区/u)
+})
+
+test('names that carry the city but leave the region blank stay inside that province', () => {
+  const qianfoshan = { name: '山东省千佛山医院', region: '', report_ids: [] }
+  assert.equal(searchName(qianfoshan.name), '山东第一医科大学第一附属医院')
+  assert.equal(searchCity(qianfoshan), '济南市')
+  assert.equal(searchRegion(qianfoshan), '山东')
+  assert.equal(searchRegion({ name: '南京 泰康仙林鼓楼医院', region: '', report_ids: [] }), '江苏')
+  assert.equal(searchRegion({ name: '天津市公安局安康医院', region: '', report_ids: [] }), '天津')
 })
 
 test('hospital aliases keep institution names, split same-site aliases, and discard prose', () => {
