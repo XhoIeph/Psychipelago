@@ -2265,64 +2265,6 @@
       "last_verified_at": "2026-12-08"
     },
     {
-      "id": "kdocs-amap-b0016050ff",
-      "name": "天津市天津医院(河西院区)",
-      "aliases": [
-        "天津市天津医院"
-      ],
-      "adcode": "120000",
-      "province": "天津市",
-      "city": "天津市",
-      "level": "未知",
-      "category": "其他",
-      "departments": [
-        "未录入"
-      ],
-      "trauma_service": {
-        "cptsd_assessment": "unknown",
-        "cptsd_bpd_diagnosis": "unknown",
-        "icd11_practice": "unknown",
-        "evidence": []
-      },
-      "address": "解放南路406号",
-      "coordinates": {
-        "lat": 39.092091,
-        "lng": 117.224426
-      },
-      "coordinates_source": "geocoded",
-      "official_sources": [],
-      "last_verified_at": "2026-12-08"
-    },
-    {
-      "id": "kdocs-amap-b00155knmh",
-      "name": "同济大学附属东方医院(总院)",
-      "aliases": [
-        "上海市东方医院"
-      ],
-      "adcode": "310000",
-      "province": "上海市",
-      "city": "上海市",
-      "level": "未知",
-      "category": "其他",
-      "departments": [
-        "未录入"
-      ],
-      "trauma_service": {
-        "cptsd_assessment": "unknown",
-        "cptsd_bpd_diagnosis": "unknown",
-        "icd11_practice": "unknown",
-        "evidence": []
-      },
-      "address": "即墨路150号",
-      "coordinates": {
-        "lat": 31.239651,
-        "lng": 121.507883
-      },
-      "coordinates_source": "geocoded",
-      "official_sources": [],
-      "last_verified_at": "2026-12-08"
-    },
-    {
       "id": "kdocs-amap-b024103zqk",
       "name": "温州医科大学附属康宁医院",
       "aliases": [
@@ -2468,123 +2410,6 @@
       "last_verified_at": "2026-12-08"
     },
     {
-      "id": "kdocs-amap-b0ffglld9y",
-      "name": "昆明医科大学附属精神卫生中心",
-      "aliases": [
-        "云南省精神病医院"
-      ],
-      "adcode": "530000",
-      "province": "云南省",
-      "city": "昆明市",
-      "level": "未知",
-      "category": "其他",
-      "departments": [
-        "未录入"
-      ],
-      "trauma_service": {
-        "cptsd_assessment": "unknown",
-        "cptsd_bpd_diagnosis": "unknown",
-        "icd11_practice": "unknown",
-        "evidence": []
-      },
-      "address": "穿金路733号",
-      "coordinates": {
-        "lat": 25.078044,
-        "lng": 102.748865
-      },
-      "coordinates_source": "geocoded",
-      "official_sources": [],
-      "last_verified_at": "2026-12-08"
-    },
-    {
-      "id": "kdocs-amap-b0ffgg4mze",
-      "name": "大理州第二人民医院",
-      "aliases": [
-        "大理州第二人民医院",
-        "云南 大理州第二人民医院"
-      ],
-      "adcode": "530000",
-      "province": "云南省",
-      "city": "大理白族自治州",
-      "level": "未知",
-      "category": "其他",
-      "departments": [
-        "未录入"
-      ],
-      "trauma_service": {
-        "cptsd_assessment": "unknown",
-        "cptsd_bpd_diagnosis": "unknown",
-        "icd11_practice": "unknown",
-        "evidence": []
-      },
-      "address": "创新工业园区满江红山路(琪年地产对面)",
-      "coordinates": {
-        "lat": 25.622298,
-        "lng": 100.280124
-      },
-      "coordinates_source": "geocoded",
-      "official_sources": [],
-      "last_verified_at": "2026-12-08"
-    },
-    {
-      "id": "kdocs-amap-b001c8vg35",
-      "name": "四川大学华西医院心理卫生中心",
-      "aliases": [
-        "四川大学华西医院心理卫生中心"
-      ],
-      "adcode": "510000",
-      "province": "四川省",
-      "city": "成都市",
-      "level": "未知",
-      "category": "其他",
-      "departments": [
-        "未录入"
-      ],
-      "trauma_service": {
-        "cptsd_assessment": "unknown",
-        "cptsd_bpd_diagnosis": "unknown",
-        "icd11_practice": "unknown",
-        "evidence": []
-      },
-      "address": "电信南街38号附6号",
-      "coordinates": {
-        "lat": 30.639294,
-        "lng": 104.059266
-      },
-      "coordinates_source": "geocoded",
-      "official_sources": [],
-      "last_verified_at": "2026-12-08"
-    },
-    {
-      "id": "kdocs-amap-b030400b6d",
-      "name": "广西脑科医院",
-      "aliases": [
-        "广西壮族自治区脑科医院"
-      ],
-      "adcode": "450000",
-      "province": "广西壮族自治区",
-      "city": "柳州市",
-      "level": "未知",
-      "category": "其他",
-      "departments": [
-        "未录入"
-      ],
-      "trauma_service": {
-        "cptsd_assessment": "unknown",
-        "cptsd_bpd_diagnosis": "unknown",
-        "icd11_practice": "unknown",
-        "evidence": []
-      },
-      "address": "鸡喇路1号",
-      "coordinates": {
-        "lat": 24.281389,
-        "lng": 109.433811
-      },
-      "coordinates_source": "geocoded",
-      "official_sources": [],
-      "last_verified_at": "2026-12-08"
-    },
-    {
       "id": "kdocs-amap-b01cb00xzt",
       "name": "大庆市第三医院",
       "aliases": [
@@ -2695,35 +2520,6 @@
       "coordinates": {
         "lat": 39.116318,
         "lng": 117.178276
-      },
-      "coordinates_source": "geocoded",
-      "official_sources": [],
-      "last_verified_at": "2026-12-08"
-    },
-    {
-      "id": "kdocs-amap-b00155kbtt",
-      "name": "上海市第一人民医院北部",
-      "aliases": [
-        "上海市第一人民医院"
-      ],
-      "adcode": "310000",
-      "province": "上海市",
-      "city": "上海市",
-      "level": "未知",
-      "category": "其他",
-      "departments": [
-        "未录入"
-      ],
-      "trauma_service": {
-        "cptsd_assessment": "unknown",
-        "cptsd_bpd_diagnosis": "unknown",
-        "icd11_practice": "unknown",
-        "evidence": []
-      },
-      "address": "武进路85-86号",
-      "coordinates": {
-        "lat": 31.255364,
-        "lng": 121.484946
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
@@ -3450,6 +3246,35 @@
       "coordinates": {
         "lat": 26.58031,
         "lng": 106.719081
+      },
+      "coordinates_source": "geocoded",
+      "official_sources": [],
+      "last_verified_at": "2026-12-08"
+    },
+    {
+      "id": "kdocs-amap-b0ffgg4mze",
+      "name": "大理州第二人民医院",
+      "aliases": [
+        "云南 大理州第二人民医院"
+      ],
+      "adcode": "530000",
+      "province": "云南省",
+      "city": "大理白族自治州",
+      "level": "未知",
+      "category": "其他",
+      "departments": [
+        "未录入"
+      ],
+      "trauma_service": {
+        "cptsd_assessment": "unknown",
+        "cptsd_bpd_diagnosis": "unknown",
+        "icd11_practice": "unknown",
+        "evidence": []
+      },
+      "address": "创新工业园区满江红山路(琪年地产对面)",
+      "coordinates": {
+        "lat": 25.622298,
+        "lng": 100.280124
       },
       "coordinates_source": "geocoded",
       "official_sources": [],
