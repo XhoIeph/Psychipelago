@@ -9,7 +9,7 @@ import { resolve } from 'node:path'
 import { doctorsFileSchema, hospitalsFileSchema, reportsFileSchema } from '../lib/schema.ts'
 import type { Hospital, Report } from '../lib/schema.ts'
 import { acceptsManualCoordinate, hospitalsFromRun, pendingHospitalId, pendingHospitals, withManualCoordinates } from './lib/hospitals.ts'
-import { doctorsFromDocument, hospitalsWithOverrides, readReviewedSourceDocument, reportsFromDocument, reportsWithLocations, sourceHospitalNames, SOURCE_BATCH } from './import-kdocs.ts'
+import { doctorsFromDocument, hospitalsWithOverrides, readReviewedSourceDocument, reportsFromDocument, reportsWithLocations, sourceHospitalNames, sourceRows, SOURCE_BATCH } from './import-kdocs.ts'
 import type { SourceDocument } from './import-kdocs.ts'
 import { LOCATION_EVIDENCE, locationTargets, locatedHospitalId, locationName, reusableLocation, resumeLocationRun, searchName, searchCity, selectPoi, searchAmap, linkLocationReports } from './lib/amap.ts'
 import type { LocationRun, Poi } from './lib/amap.ts'
@@ -163,6 +163,11 @@ async function main() {
   if ((args.includes('--missing') || reuseOnly) && existsSync(LOCATION_EVIDENCE)) {
     const previous = existingRun!
     if (previous.source_batch !== SOURCE_BATCH) throw new Error('已有定位不属于当前批次，须重新全量定位')
+    // 多院区医生不是单独的原文行，重跑 targets 时必须从上一轮带着走；
+    // 否则这条映射会静默消失，apply 时医院清单与来源对不上。
+    const sourceKeys = new Set(sourceRows(document).map(row => `${row.hospital}\u0000${row.region}`))
+    const multiSite = (previous.multi_site_doctors ?? []).filter(item => sourceKeys.has(`${item.source_name}\u0000${item.source_region}`))
+    if (multiSite.length) run.multi_site_doctors = multiSite
     const byTarget = new Map(previous.results.map(result => [`${result.name}\u0000${result.region}`, result]))
     run.requests_total = previous.requests_total ?? previous.requests
     // 线索的合并规则变了以后，report_ids 会随来源变化；定位结果是机构级事实，按机构名与地区沿用，
