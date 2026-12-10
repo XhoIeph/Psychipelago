@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-10T14:34:45.246Z",
+  "generated_at": "2026-12-10T19:50:28.113Z",
   "provider": "amap",
   "source_crs": "GCJ-02",
   "stored_crs": "GCJ-02",
@@ -70,22 +70,6 @@
       }
     },
     {
-      "hospital_id": "kdocs-amap-b000a82z2n",
-      "name": "北京协和医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B000A82Z2N",
-        "name": "北京协和医院(东单院区)",
-        "address": "帅府园1号",
-        "location": "116.415130,39.912815",
-        "pname": "北京市",
-        "cityname": "北京市",
-        "adcode": "",
-        "typecode": "090101"
-      }
-    },
-    {
       "hospital_id": "kdocs-amap-b000a9dpj4",
       "name": "中国人民解放军总医院301",
       "status": "geocoded",
@@ -97,22 +81,6 @@
         "location": "116.276578,39.904572",
         "pname": "北京市",
         "cityname": "北京市",
-        "adcode": "",
-        "typecode": "090101"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b00140226e",
-      "name": "中山大学附属第一医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B00140226E",
-        "name": "中山大学附属第一医院",
-        "address": "中山二路58号",
-        "location": "113.291007,23.126383",
-        "pname": "广东省",
-        "cityname": "广州市",
         "adcode": "",
         "typecode": "090101"
       }
@@ -229,22 +197,6 @@
       }
     },
     {
-      "hospital_id": "kdocs-amap-b00155ei82",
-      "name": "上海交通大学医学院附属仁济医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B00155EI82",
-        "name": "上海交通大学医学院附属仁济医院(东院区)",
-        "address": "浦建路160号",
-        "location": "121.522239,31.206949",
-        "pname": "上海市",
-        "cityname": "上海市",
-        "adcode": "",
-        "typecode": "090101"
-      }
-    },
-    {
       "hospital_id": "kdocs-amap-b00155kaoc",
       "name": "上海市同济大学附属同济医院（能出具书面cptsd诊断）",
       "status": "geocoded",
@@ -277,38 +229,6 @@
       }
     },
     {
-      "hospital_id": "kdocs-amap-b00155kt4w",
-      "name": "复旦大学附属华山医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B00155KT4W",
-        "name": "复旦大学附属华山医院",
-        "address": "华山路493号",
-        "location": "121.442932,31.216111",
-        "pname": "上海市",
-        "cityname": "上海市",
-        "adcode": "",
-        "typecode": "090101"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b00160dw6j",
-      "name": "天津医科大学总医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B00160DW6J",
-        "name": "天津医科大学总医院",
-        "address": "鞍山道154号",
-        "location": "117.184617,39.117383",
-        "pname": "天津市",
-        "cityname": "天津市",
-        "adcode": "",
-        "typecode": "090101"
-      }
-    },
-    {
       "hospital_id": "kdocs-amap-b001702698",
       "name": "陆军军医大学第二附属医院（新桥医院）",
       "status": "geocoded",
@@ -318,22 +238,6 @@
         "name": "陆军军医大学第二附属医院",
         "address": "新桥正街177号(上桥地铁站1号口步行390米)",
         "location": "106.438430,29.519834",
-        "pname": "重庆市",
-        "cityname": "重庆市",
-        "adcode": "",
-        "typecode": "090101"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b00170914b",
-      "name": "陆军军医大学西南医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B00170914B",
-        "name": "陆军军医大学西南医院",
-        "address": "高滩岩正街30号",
-        "location": "106.452226,29.536801",
         "pname": "重庆市",
         "cityname": "重庆市",
         "adcode": "",
@@ -354,38 +258,6 @@
         "cityname": "重庆市",
         "adcode": "",
         "typecode": "090210"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b00170l57q",
-      "name": "重庆医科大学附属第一医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B00170L57Q",
-        "name": "重庆医科大学附属第一医院院本部",
-        "address": "袁家岗友谊路1号",
-        "location": "106.512621,29.530815",
-        "pname": "重庆市",
-        "cityname": "重庆市",
-        "adcode": "",
-        "typecode": "090101"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b001791t1i",
-      "name": "重庆医科大学附属第二医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B001791T1I",
-        "name": "重庆医科大学附属第二医院渝中院区",
-        "address": "临江路74-76号(近中华路)",
-        "location": "106.574661,29.560179",
-        "pname": "重庆市",
-        "cityname": "重庆市",
-        "adcode": "",
-        "typecode": "090101"
       }
     },
     {
@@ -421,24 +293,8 @@
       }
     },
     {
-      "hospital_id": "kdocs-amap-b00180bp9s",
-      "name": "辽宁省人民医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B00180BP9S",
-        "name": "辽宁省人民医院",
-        "address": "文艺路33号",
-        "location": "123.453397,41.776003",
-        "pname": "辽宁省",
-        "cityname": "沈阳市",
-        "adcode": "",
-        "typecode": "090101"
-      }
-    },
-    {
       "hospital_id": "kdocs-amap-b00190b8c9",
-      "name": "南京脑科医院",
+      "name": "南京医科大学附属脑科医院",
       "status": "geocoded",
       "provenance": "evidence",
       "chosen": {
@@ -453,22 +309,6 @@
       }
     },
     {
-      "hospital_id": "kdocs-amap-b001b06qsc",
-      "name": "武汉钢铁(集团)公司第二职工医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B001B06QSC",
-        "name": "武汉钢铁(集团)公司第二职工医院",
-        "address": "青化路32号",
-        "location": "114.487646,30.602360",
-        "pname": "湖北省",
-        "cityname": "武汉市",
-        "adcode": "",
-        "typecode": "090100"
-      }
-    },
-    {
       "hospital_id": "kdocs-amap-b001c05yg2",
       "name": "四川大学华西医院",
       "status": "geocoded",
@@ -478,22 +318,6 @@
         "name": "四川大学华西医院院本部",
         "address": "国学巷37号",
         "location": "104.060517,30.641485",
-        "pname": "四川省",
-        "cityname": "成都市",
-        "adcode": "",
-        "typecode": "090101"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b001c7uu27",
-      "name": "成都市第一人民医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B001C7UU27",
-        "name": "成都市第一人民医院南区",
-        "address": "高新区万象北路18号",
-        "location": "104.052348,30.590126",
         "pname": "四川省",
         "cityname": "成都市",
         "adcode": "",
@@ -517,23 +341,8 @@
       }
     },
     {
-      "hospital_id": "kdocs-amap-b001c7wo02",
-      "name": "华西医院西藏成办分院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B001C7WO02",
-        "name": "华西医院(西藏成办分院)",
-        "address": "浆洗街街道洗面桥横街20号",
-        "location": "104.051845,30.641995",
-        "pname": "四川省",
-        "cityname": "成都市",
-        "typecode": "090101"
-      }
-    },
-    {
       "hospital_id": "kdocs-amap-b001d0208c",
-      "name": "陕西省西安市西京医院",
+      "name": "空军军医大学西京医院",
       "status": "geocoded",
       "provenance": "evidence",
       "chosen": {
@@ -563,38 +372,6 @@
       }
     },
     {
-      "hospital_id": "kdocs-amap-b013702c16",
-      "name": "石家庄市第八医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B013702C16",
-        "name": "石家庄市第八医院",
-        "address": "新华路620号",
-        "location": "114.419660,38.051319",
-        "pname": "河北省",
-        "cityname": "石家庄市",
-        "adcode": "",
-        "typecode": "090210"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b0137063f3",
-      "name": "河北医科大学第二医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B0137063F3",
-        "name": "河北省总医院",
-        "address": "和平西路215号",
-        "location": "114.482117,38.058064",
-        "pname": "河北省",
-        "cityname": "石家庄市",
-        "adcode": "",
-        "typecode": "090101"
-      }
-    },
-    {
       "hospital_id": "kdocs-amap-b01380sgnm",
       "name": "河北省精神卫生中心",
       "status": "geocoded",
@@ -608,22 +385,6 @@
         "cityname": "保定市",
         "adcode": "",
         "typecode": "090210"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b0172004tq",
-      "name": "河南商丘市第一人民医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B0172004TQ",
-        "name": "商丘市第一人民医院",
-        "address": "凯旋南路292号(近北海路)",
-        "location": "115.621914,34.395716",
-        "pname": "河南省",
-        "cityname": "商丘市",
-        "adcode": "",
-        "typecode": "090101"
       }
     },
     {
@@ -737,54 +498,6 @@
       }
     },
     {
-      "hospital_id": "kdocs-amap-b01d70106b",
-      "name": "内蒙古自治区第三医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B01D70106B",
-        "name": "内蒙古第三医院",
-        "address": "乌兰察布西街23号",
-        "location": "111.697089,40.820986",
-        "pname": "内蒙古自治区",
-        "cityname": "呼和浩特市",
-        "adcode": "",
-        "typecode": "090101"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b01d701pti",
-      "name": "内蒙古自治区人民医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B01D701PTI",
-        "name": "内蒙古自治区人民医院",
-        "address": "昭乌达路26号",
-        "location": "111.694245,40.816876",
-        "pname": "内蒙古自治区",
-        "cityname": "呼和浩特市",
-        "adcode": "",
-        "typecode": "090101"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b01d7023h7",
-      "name": "内蒙古医科大学附属医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B01D7023H7",
-        "name": "内蒙古医科大学附属医院",
-        "address": "通道北街1号(附属医院地铁站A1口旁)",
-        "location": "111.657543,40.820551",
-        "pname": "内蒙古自治区",
-        "cityname": "呼和浩特市",
-        "adcode": "",
-        "typecode": "090101"
-      }
-    },
-    {
       "hospital_id": "kdocs-amap-b020400b9x",
       "name": "江苏徐州东方医院",
       "status": "geocoded",
@@ -812,6 +525,22 @@
         "location": "116.983278,36.656994",
         "pname": "山东省",
         "cityname": "济南市",
+        "typecode": "090101"
+      }
+    },
+    {
+      "hospital_id": "kdocs-amap-b021307zt9",
+      "name": "山东省千佛山医院",
+      "status": "geocoded",
+      "provenance": "evidence",
+      "chosen": {
+        "id": "B021307ZT9",
+        "name": "山东第一医科大学第一附属医院",
+        "address": "千佛山街道经十路16766号",
+        "location": "117.042818,36.647207",
+        "pname": "山东省",
+        "cityname": "济南市",
+        "adcode": "",
         "typecode": "090101"
       }
     },
@@ -944,22 +673,6 @@
       }
     },
     {
-      "hospital_id": "kdocs-amap-b023e075r6",
-      "name": "宁波大学附属康宁医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B023E075R6",
-        "name": "宁波大学附属康宁医院",
-        "address": "庄俞南路1号",
-        "location": "121.621662,29.935166",
-        "pname": "浙江省",
-        "cityname": "宁波市",
-        "adcode": "",
-        "typecode": "090210"
-      }
-    },
-    {
       "hospital_id": "kdocs-amap-b024002a6u",
       "name": "台州市中心医院",
       "status": "geocoded",
@@ -973,21 +686,6 @@
         "cityname": "台州市",
         "adcode": "",
         "typecode": "090101"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b024103zqk",
-      "name": "温州康宁医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B024103ZQK",
-        "name": "温州医科大学附属康宁医院",
-        "address": "黄龙住宅区盛锦路1号",
-        "location": "120.610866,28.008109",
-        "pname": "浙江省",
-        "cityname": "温州市",
-        "typecode": "090210"
       }
     },
     {
@@ -1007,22 +705,6 @@
       }
     },
     {
-      "hospital_id": "kdocs-amap-b025002cf9",
-      "name": "厦门大学附属第一医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B025002CF9",
-        "name": "厦门大学附属第一医院",
-        "address": "镇海路55号(镇海路地铁站2号口步行330米)",
-        "location": "118.088180,24.450940",
-        "pname": "福建省",
-        "cityname": "厦门市",
-        "adcode": "",
-        "typecode": "090101"
-      }
-    },
-    {
       "hospital_id": "kdocs-amap-b025003yih",
       "name": "厦门仙岳医院",
       "status": "geocoded",
@@ -1036,22 +718,6 @@
         "cityname": "厦门市",
         "adcode": "",
         "typecode": "090101"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b027b016c8",
-      "name": "聊城市第四人民医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B027B016C8",
-        "name": "聊城市第四人民医院",
-        "address": "花园北路49号",
-        "location": "115.997131,36.464073",
-        "pname": "山东省",
-        "cityname": "聊城市",
-        "adcode": "",
-        "typecode": "090100"
       }
     },
     {
@@ -1084,22 +750,6 @@
         "cityname": "长沙市",
         "adcode": "",
         "typecode": "090101"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b02db03kph",
-      "name": "湖南儿童医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B02DB03KPH",
-        "name": "湖南省儿童医院",
-        "address": "梓园路86号",
-        "location": "112.989376,28.173845",
-        "pname": "湖南省",
-        "cityname": "长沙市",
-        "adcode": "",
-        "typecode": "090200"
       }
     },
     {
@@ -1148,22 +798,6 @@
         "cityname": "江门市",
         "adcode": "",
         "typecode": "090101"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b02f37veig",
-      "name": "深圳市康宁医院国际门诊",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B02F37VEIG",
-        "name": "深圳市康宁医院(罗湖分院)",
-        "address": "翠竹街道翠岭社区翠竹路1080号",
-        "location": "114.131093,22.563840",
-        "pname": "广东省",
-        "cityname": "深圳市",
-        "adcode": "",
-        "typecode": ""
       }
     },
     {
@@ -1228,37 +862,6 @@
         "cityname": "玉林市",
         "adcode": "",
         "typecode": "090210"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b031702kil",
-      "name": "南昌大学第一附属医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B031702KIL",
-        "name": "南昌大学第一附属医院(东湖院区)",
-        "address": "永外正街17号",
-        "location": "115.910291,28.686539",
-        "pname": "江西省",
-        "cityname": "南昌市",
-        "typecode": "090101"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b031d00l7w",
-      "name": "赣州市第三人民医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B031D00L7W",
-        "name": "赣州市第三人民医院章江院区",
-        "address": "章江北大道10号",
-        "location": "114.952446,25.832405",
-        "pname": "江西省",
-        "cityname": "赣州市",
-        "adcode": "",
-        "typecode": "090200"
       }
     },
     {
@@ -1374,22 +977,6 @@
       }
     },
     {
-      "hospital_id": "kdocs-amap-b036b00twx",
-      "name": "云南 保山市第三人民医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B036B00TWX",
-        "name": "保山市第三人民医院",
-        "address": "小梨园",
-        "location": "99.148932,25.105915",
-        "pname": "云南省",
-        "cityname": "保山市",
-        "adcode": "",
-        "typecode": "090100"
-      }
-    },
-    {
       "hospital_id": "kdocs-amap-b037b00887",
       "name": "拉萨市人民医院",
       "status": "geocoded",
@@ -1403,54 +990,6 @@
         "cityname": "拉萨市",
         "adcode": "",
         "typecode": "090101"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b038202b8m",
-      "name": "海南省安宁医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B038202B8M",
-        "name": "海南省安宁医院",
-        "address": "南海大道东10号",
-        "location": "110.337253,19.994608",
-        "pname": "海南省",
-        "cityname": "海口市",
-        "adcode": "",
-        "typecode": "090210"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b03820oyol",
-      "name": "海南医学院第一附属医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B03820OYOL",
-        "name": "海南医科大学第一附属医院",
-        "address": "龙华路31号",
-        "location": "110.333100,20.029055",
-        "pname": "海南省",
-        "cityname": "海口市",
-        "adcode": "",
-        "typecode": "090101"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b03830ncek",
-      "name": "中国人民解放军总医院（海南）",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B03830NCEK",
-        "name": "中国人民解放军总医院海南医院",
-        "address": "江林路80号",
-        "location": "109.713613,18.290343",
-        "pname": "海南省",
-        "cityname": "三亚市",
-        "adcode": "",
-        "typecode": "090100"
       }
     },
     {
@@ -1534,22 +1073,6 @@
       }
     },
     {
-      "hospital_id": "kdocs-amap-b03b7012b8",
-      "name": "宁夏医科大学总医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B03B7012B8",
-        "name": "宁夏医科大学总医院",
-        "address": "胜利街804号",
-        "location": "106.276807,38.433555",
-        "pname": "宁夏回族自治区",
-        "cityname": "银川市",
-        "adcode": "",
-        "typecode": "090101"
-      }
-    },
-    {
       "hospital_id": "kdocs-amap-b03df04gda",
       "name": "新疆维吾尔自治区人民医院",
       "status": "geocoded",
@@ -1566,22 +1089,6 @@
       }
     },
     {
-      "hospital_id": "kdocs-amap-b03df05bdu",
-      "name": "乌鲁木齐市南湖医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B03DF05BDU",
-        "name": "乌鲁木齐南湖医院",
-        "address": "南湖西路42号",
-        "location": "87.604670,43.824681",
-        "pname": "新疆维吾尔自治区",
-        "cityname": "乌鲁木齐市",
-        "adcode": "",
-        "typecode": "090100"
-      }
-    },
-    {
       "hospital_id": "kdocs-amap-b03df060qx",
       "name": "新疆医科大学第一附属医院",
       "status": "geocoded",
@@ -1595,22 +1102,6 @@
         "cityname": "乌鲁木齐市",
         "adcode": "",
         "typecode": "090101"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b03e400drv",
-      "name": "尉犁县人民医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B03E400DRV",
-        "name": "尉犁县人民医院",
-        "address": "解放路7号",
-        "location": "86.266280,41.341616",
-        "pname": "新疆维吾尔自治区",
-        "cityname": "巴音郭楞蒙古自治州",
-        "adcode": "",
-        "typecode": "090100"
       }
     },
     {
@@ -1663,7 +1154,7 @@
     },
     {
       "hospital_id": "kdocs-amap-b0fff5uy3v",
-      "name": "中山大学附属第三医院",
+      "name": "中山大学附属第三医院：",
       "status": "geocoded",
       "provenance": "evidence",
       "chosen": {
@@ -1725,22 +1216,6 @@
       }
     },
     {
-      "hospital_id": "kdocs-amap-b0fffglyoy",
-      "name": "海南省肿瘤医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B0FFFGLYOY",
-        "name": "海南省肿瘤医院",
-        "address": "长滨西四街6号",
-        "location": "110.184966,20.042245",
-        "pname": "海南省",
-        "cityname": "海口市",
-        "adcode": "",
-        "typecode": "090207|090100"
-      }
-    },
-    {
       "hospital_id": "kdocs-amap-b0fffgtr83",
       "name": "广州妇女儿童医院",
       "status": "geocoded",
@@ -1757,22 +1232,6 @@
       }
     },
     {
-      "hospital_id": "kdocs-amap-b0ffftfcbu",
-      "name": "云南 玉溪市第二人民医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B0FFFTFCBU",
-        "name": "玉溪市第二人民医院",
-        "address": "高新技术开发区星云路4号",
-        "location": "102.529425,24.335739",
-        "pname": "云南省",
-        "cityname": "玉溪市",
-        "adcode": "",
-        "typecode": "090210"
-      }
-    },
-    {
       "hospital_id": "kdocs-amap-b0fffv30j7",
       "name": "成都军大医院",
       "status": "geocoded",
@@ -1786,38 +1245,6 @@
         "cityname": "成都市",
         "adcode": "",
         "typecode": "090200|090100"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b0fffx8hqy",
-      "name": "西藏自治区人民医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B0FFFX8HQY",
-        "name": "西藏自治区人民医院",
-        "address": "林廓北路18号",
-        "location": "91.127083,29.656341",
-        "pname": "西藏自治区",
-        "cityname": "拉萨市",
-        "adcode": "",
-        "typecode": "090101"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b0ffg0gsog",
-      "name": "宁夏回族自治区宁安医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B0FFG0GSOG",
-        "name": "宁夏回族自治区宁安医院",
-        "address": "金波南街236号",
-        "location": "106.149407,38.465251",
-        "pname": "宁夏回族自治区",
-        "cityname": "银川市",
-        "adcode": "",
-        "typecode": "090100"
       }
     },
     {
@@ -1850,37 +1277,6 @@
         "cityname": "西安市",
         "adcode": "",
         "typecode": "090210|090100"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b0ffg8hlts",
-      "name": "浙江大学医学院附属第二医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B0FFG8HLTS",
-        "name": "浙江大学医学院附属第二医院(解放路院区)",
-        "address": "小营街道解放路88号",
-        "location": "120.177439,30.251172",
-        "pname": "浙江省",
-        "cityname": "杭州市",
-        "typecode": "090101"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b0ffgg4mze",
-      "name": "云南 大理州第二人民医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B0FFGG4MZE",
-        "name": "大理州第二人民医院",
-        "address": "创新工业园区满江红山路(琪年地产对面)",
-        "location": "100.281235,25.619268",
-        "pname": "云南省",
-        "cityname": "大理白族自治州",
-        "adcode": "",
-        "typecode": "090100"
       }
     },
     {
@@ -1996,54 +1392,6 @@
       }
     },
     {
-      "hospital_id": "kdocs-amap-b0ffi8gls5",
-      "name": "吉林省神经精神病医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B0FFI8GLS5",
-        "name": "吉林省脑科医院",
-        "address": "公园北街",
-        "location": "124.361098,43.176839",
-        "pname": "吉林省",
-        "cityname": "四平市",
-        "adcode": "",
-        "typecode": "090208"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b0ffi99oq6",
-      "name": "河北省荣军医院（保定）",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B0FFI99OQ6",
-        "name": "河北省荣军医院",
-        "address": "莲池南大街2296号",
-        "location": "115.482474,38.799502",
-        "pname": "河北省",
-        "cityname": "保定市",
-        "adcode": "",
-        "typecode": "090100"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b0ffidakp6",
-      "name": "乌鲁木齐药业集团附属医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B0FFIDAKP6",
-        "name": "乌鲁木齐药业集团附属医院",
-        "address": "昆明路363号第六层",
-        "location": "87.572965,43.859169",
-        "pname": "新疆维吾尔自治区",
-        "cityname": "乌鲁木齐市",
-        "adcode": "",
-        "typecode": "090100"
-      }
-    },
-    {
       "hospital_id": "kdocs-amap-b0ffijsua0",
       "name": "武汉大学人民医院",
       "status": "geocoded",
@@ -2073,38 +1421,6 @@
         "cityname": "北海市",
         "adcode": "",
         "typecode": "090101"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b0ffj5cou2",
-      "name": "成都棕南医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B0FFJ5COU2",
-        "name": "成都棕南医院精神科",
-        "address": "玉林街道二环路南二段19号民航科技大厦一楼",
-        "location": "104.070439,30.620726",
-        "pname": "四川省",
-        "cityname": "成都市",
-        "adcode": "",
-        "typecode": "090100"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b0ffj82akl",
-      "name": "临沂市荣军医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B0FFJ82AKL",
-        "name": "临沂市荣军优抚医院",
-        "address": "桃园路1号(蓝湾国际A区北门东70米)",
-        "location": "118.336925,35.078825",
-        "pname": "山东省",
-        "cityname": "临沂市",
-        "adcode": "",
-        "typecode": "090100|090200"
       }
     },
     {
@@ -2283,22 +1599,6 @@
       }
     },
     {
-      "hospital_id": "kdocs-amap-b0ib2l08gg",
-      "name": "四川省人民医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B0IB2L08GG",
-        "name": "四川省人民医院",
-        "address": "一环路西2段32号(青羊宫地铁站A口步行80米)",
-        "location": "104.039285,30.663179",
-        "pname": "四川省",
-        "cityname": "成都市",
-        "adcode": "",
-        "typecode": "090101"
-      }
-    },
-    {
       "hospital_id": "kdocs-amap-b0idlasvge",
       "name": "山东省精神卫生中心",
       "status": "geocoded",
@@ -2358,22 +1658,6 @@
         "location": "119.092504,36.680601",
         "pname": "山东省",
         "cityname": "潍坊市",
-        "adcode": "",
-        "typecode": "090000"
-      }
-    },
-    {
-      "hospital_id": "kdocs-amap-b0l3vrj70t",
-      "name": "赣南医学院第一附属医院",
-      "status": "geocoded",
-      "provenance": "evidence",
-      "chosen": {
-        "id": "B0L3VRJ70T",
-        "name": "赣南医科大学第一附属医院",
-        "address": "金龙大道与933乡道交叉口西南80米",
-        "location": "114.811045,25.718437",
-        "pname": "江西省",
-        "cityname": "赣州市",
         "adcode": "",
         "typecode": "090000"
       }

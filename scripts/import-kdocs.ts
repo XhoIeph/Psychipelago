@@ -49,7 +49,7 @@ export function readReviewedSourceDocument(): SourceDocument {
 const SHEET_DISORDERS: Record<string, Report['disorders']> = {
   cptsd: ['cptsd'],
   'osdd-did': ['osdd', 'did'],
-  人格障碍: ['pd'],
+  人格障碍有repo: ['pd'],
 }
 
 /** 姓名格里的状态附注（触发风险、目前已离职等），与姓名分开保存。 */
@@ -331,6 +331,7 @@ export function sourceRows(document: SourceDocument): SourceRow[] {
     for (let index = 1; index < sheet.values.length; index++) {
       const cells = sheet.values[index].map(cell => (cell ?? '').trim())
       if (!cells.some(Boolean)) continue
+      if (cells[0].includes('以下待搜索')) break
       if (cells[0] === '地区' && cells[1] === '医院名称' && (cells[2] === '' || cells[2] === '诊室') && cells[3]?.startsWith('姓名')) continue
       const sheetRow = index + 1
       const excelRow = sheetRow + (sheet.source_row_offset ?? 0)
@@ -459,7 +460,7 @@ export function reportsFromDocument(document: SourceDocument): Report[] {
         ...(row.department ? { department: row.department } : {}),
         ...(row.doctors.length ? { doctor_name_raw: row.doctors.join('、') } : {}),
         disorders: row.disorders,
-        ...(row.sheet === '人格障碍' ? { source_topics: ['人格障碍'] } : {}),
+        ...(row.sheet.startsWith('人格障碍') ? { source_topics: ['人格障碍'] } : {}),
         stage: 'unknown',
         experience: null,
         evidence_quote: quote,
