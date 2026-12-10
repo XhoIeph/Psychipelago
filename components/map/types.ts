@@ -5,6 +5,7 @@ export type MapDoctorProfile = {
   hospital_id: string
   name: string
   department: string
+  note?: string
   disorders?: readonly string[]
   evaluation_items?: { text: string }[]
 }

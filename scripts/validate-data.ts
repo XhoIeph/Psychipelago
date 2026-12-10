@@ -15,7 +15,7 @@ import { isDeepStrictEqual } from 'node:util'
 import { LOCATION_EVIDENCE } from './lib/amap.ts'
 import type { LocationRun } from './lib/amap.ts'
 import { evidenceHospitalId, readManualLocations } from './lib/locations.ts'
-import { reportsWithLocations, doctorsWithLocations, hospitalsWithOverrides, SOURCE_CAPTURE } from './import-kdocs.ts'
+import { reportsWithLocations, doctorsWithLocations, hospitalsWithOverrides, sanitizeDoctorNote, SOURCE_CAPTURE } from './import-kdocs.ts'
 import type { SourceDocument } from './import-kdocs.ts'
 import { applyOverrides, loadOverrides } from './lib/overrides.ts'
 import type { OverrideKind } from './lib/overrides.ts'
@@ -63,7 +63,9 @@ for (const [name, value] of Object.entries({ hospitals: hospitalsRaw, doctors: d
   rejectPrivateFields(value, name)
 }
 for (const doctor of (doctorsRaw as { items?: Array<Record<string, unknown>> } | null)?.items ?? []) {
-  if ('note' in doctor) errors.push(`doctors.json → ${String(doctor.id)}: 公开数据不得包含医生备注`)
+  if (typeof doctor.note === 'string' && sanitizeDoctorNote(doctor.note) !== doctor.note) {
+    errors.push(`doctors.json → ${String(doctor.id)}: 医生备注必须去除联系方式、账号和链接`)
+  }
 }
 for (const report of (reportsRaw as { items?: Array<Record<string, unknown>> } | null)?.items ?? []) {
   const context = report.evidence_context as Record<string, unknown> | undefined

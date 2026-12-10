@@ -19,7 +19,7 @@ function document(note, evaluation) {
   }
 }
 
-test('public lead export excludes the local-only doctor note and source row locator', () => {
+test('public lead export excludes the doctor note and source row locator', () => {
   const [report] = reportsFromDocument(document('LOCAL_ONLY_NOTE', 'PATIENT_FEEDBACK'))
   assert.equal(report.evidence_quote, 'PATIENT_FEEDBACK')
   assert.equal(report.evidence_context, undefined)
@@ -30,6 +30,15 @@ test('public lead export excludes the local-only doctor note and source row loca
 
 test('doctor notes alone do not create a public lead', () => {
   assert.deepEqual(reportsFromDocument(document('LOCAL_ONLY_NOTE', '')), [])
+})
+
+test('doctor notes are published only after contact details are removed', () => {
+  const source = document('公开简介，电话 13812345678，邮箱 doctor@example.com', '')
+  source.feedback_reviewed = true
+  const [doctor] = doctorsFromDocument(source, [])
+  assert.match(doctor.note, /公开简介/)
+  assert.equal(doctor.note.includes('13812345678'), false)
+  assert.equal(doctor.note.includes('doctor@example.com'), false)
 })
 
 test('public messages stay separate from each patient feedback', () => {
@@ -53,7 +62,7 @@ test('public messages stay separate from each patient feedback', () => {
   assert.equal(JSON.stringify(reports).includes('13812345678'), false)
 })
 
-test('a cell headed 备注 remains local and is not published as a public message', () => {
+test('a cell headed 备注 is not published as a public message', () => {
   const source = document('LOCAL_ONLY_NOTE', 'PATIENT_FEEDBACK')
   source.feedback_reviewed = true
   source.public_messages_reviewed = true
@@ -61,6 +70,8 @@ test('a cell headed 备注 remains local and is not published as a public messag
   assert.deepEqual(reports.map(item => [item.lead_type, item.evidence_quote]), [
     ['patient_feedback', 'PATIENT_FEEDBACK'],
   ])
+  const [doctor] = doctorsFromDocument(source, reports)
+  assert.equal(doctor.note, 'LOCAL_ONLY_NOTE')
 })
 
 test('feedback export removes direct contact and account identifiers', () => {

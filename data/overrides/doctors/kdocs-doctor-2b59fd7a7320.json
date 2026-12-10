@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "doctors",
+  "id": "kdocs-doctor-2b59fd7a7320",
+  "action": "patch",
+  "reason": "按厦门市仙岳医院官网公开简介，王文强出诊门诊为心理多学科门诊",
+  "by": "manual",
+  "at": "2026-12-11",
+  "source_value": {
+    "department": "心理科"
+  },
+  "set": {
+    "department": "心理多学科门诊"
+  }
+}

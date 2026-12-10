@@ -181,7 +181,8 @@ test('三张主表经过审核后可重放，公开线索不带工作表定位�
   assert.deepEqual(document.sheets.map((sheet) => sheet.name), ['cptsd', 'osdd-did', '人格障碍'])
   assert.ok(reports.every((report) => report.source_url === undefined &&
     report.source_post_id === undefined && report.evidence_context === undefined))
-  assert.ok(doctors.every((doctor) => !('note' in doctor)))
+  assert.ok(doctors.some((doctor) => typeof doctor.note === 'string' && doctor.note.length > 0))
+  assert.ok(doctors.every((doctor) => !doctor.note || !/(?:1[3-9]\d{9}|[\w.+-]+@[\w.-]+\.[a-z]{2,}|https?:\/\/)/iu.test(doctor.note)))
   assert.ok(isDeepStrictEqual(reports, expected), 'Curated reports differ from the reviewed import and overrides')
   assert.equal(reportsFileSchema.safeParse(readJson('data/curated/reports.json')).success, true)
   assert.equal(doctorsFileSchema.safeParse(readJson('data/curated/doctors.json')).success, true)
@@ -299,6 +300,9 @@ test('机构名与地区会去除不可见格式字符后再与定位依据匹�
 test('医生档案与本批线索、定位和覆盖层可完整重放', { skip: !hasSnapshot }, () => {
   const hospitalIds = new Set(readJson('data/curated/hospitals.json').items.map(item => item.id))
   assert.deepEqual(doctors, applyStoredOverrides('doctors', doctorsWithLocations(document, expected)))
+  const wang = doctors.find((doctor) => doctor.name === '王文强')
+  assert.equal(wang?.department, '心理多学科门诊')
+  assert.ok(wang?.note?.includes('人格障碍'))
   assert.equal(new Set(doctors.map(doctor => doctor.id)).size, doctors.length)
   assert.ok(doctors.every(doctor => doctor.disorders.length > 0), '没有评价的医生名录也应保留来源表病种分类')
   const rosterOnly = doctors.filter(doctor => !doctor.evaluation && !doctor.evaluation_items?.length)

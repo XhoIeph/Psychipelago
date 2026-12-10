@@ -103,6 +103,8 @@ export const doctorSchema = z.object({
   credentials: z.array(z.string()),
   profile_urls: z.array(httpUrl),
   specialties: z.array(z.string()),
+  /** 来源表里的公开简介、专长或就诊说明；导入时已去除联系方式。 */
+  note: z.string().min(1).optional(),
   official_sources: z.array(httpUrl),
   /** 只写真正逐个核对过的日期；整批导入日不是核对日，没有依据就留空 */
   last_verified_at: isoDate.optional(),

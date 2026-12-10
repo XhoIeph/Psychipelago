@@ -151,6 +151,12 @@ function redactContactDetails(text: string): string {
     .replace(/@[\p{L}\p{N}_-]{2,}/gu, '〔账号已隐去〕')
 }
 
+/** 备注是公开简介或就诊说明，不是患者发言；仍要经过同一套联系方式清理。 */
+export function sanitizeDoctorNote(text: string): string {
+  const cleaned = redactContactDetails(text.replace(/\r\n?/gu, '\n')).trim()
+  return /^[?？。、，,;；\s]+$/u.test(cleaned) ? '' : cleaned
+}
+
 export function sanitizePublicFeedback(text: string): string {
   return redactContactDetails(cleanCommentText(text))
 }
@@ -360,6 +366,9 @@ export function sourceRows(document: SourceDocument): SourceRow[] {
       const department = isPerson ? departmentCell : ''
       const annotation = annotations.length ? `（${annotations.join('，')}）` : ''
       const comments = evaluationComments(cells[5] ?? '')
+      const noteCell = noteColumn >= 0
+        ? (cells[noteColumn] ?? '').trim()
+        : publicMessageColumn < 0 ? (cells[4] ?? '').trim() : ''
       const baseId = createHash('sha256').update(JSON.stringify([region, hospital, department, nameCell, comments])).digest('hex').slice(0, 16)
       const occurrence = (reportIds.get(baseId) ?? 0) + 1
       reportIds.set(baseId, occurrence)
@@ -376,7 +385,7 @@ export function sourceRows(document: SourceDocument): SourceRow[] {
         // 姓名格原文：整段科室介绍被截成名称后，原文仍留在这一行的线索里。
         label: isPerson ? '' : name,
         annotation,
-        note: noteColumn >= 0 ? (cells[noteColumn] ?? '').trim() : publicMessageColumn < 0 ? (cells[4] ?? '').trim() : '',
+        note: sanitizeDoctorNote(noteCell),
         publicMessage: publicMessageColumn >= 0 ? redactContactDetails((cells[publicMessageColumn] ?? '').trim()) : '',
         comments,
         disorders: SHEET_DISORDERS[sheet.name] ?? ['other'],
@@ -619,6 +628,7 @@ export function doctorsFromDocument(document: SourceDocument, reports: Report[],
     name: string
     department: string
     disorders: Report['disorders']
+    note: string
     evaluations: { text: string; source: string }[]
   }>()
   for (const row of sourceRows(document).flatMap(row => row.doctors.map(doctor => ({ ...row, doctor })))) {
@@ -637,9 +647,11 @@ export function doctorsFromDocument(document: SourceDocument, reports: Report[],
         name: row.doctor,
         department: '',
         disorders: [],
+        note: '',
         evaluations: [],
       }
       if (!group.department && row.department) group.department = row.department
+      if (!group.note && row.note) group.note = row.note
       group.disorders = DISORDER_ORDER.filter(id => group.disorders.includes(id) || row.disorders.includes(id))
       // A multi-site row identifies the clinician at each facility, but does not identify where the visit occurred.
       if (!multiSite || reportHospitalId === hospitalId || reportHospitalIds.includes(hospitalId)) {
@@ -668,7 +680,8 @@ export function doctorsFromDocument(document: SourceDocument, reports: Report[],
       title: '',
       credentials: [],
       profile_urls: [],
-      specialties: [],
+      specialties: specialtiesFromNote(group.note),
+      ...(group.note ? { note: group.note } : {}),
       official_sources: [],
       ...(group.evaluations.length ? { evaluation_items: group.evaluations } : {}),
       // 只有真的重复时才写 true；没有评价、或评价有自己的内容，都不写这个键
