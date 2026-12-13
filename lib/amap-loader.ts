@@ -17,7 +17,10 @@ export function loadAmap(): Promise<typeof AMap> {
         key, version: '2.0', plugins: ['AMap.Scale'],
       })),
       timeout,
-    ]).catch(() => { throw new Error('高德地图加载失败，请检查 JS API 配置与安全代理') })
+    ]).catch(() => {
+      sdk = undefined
+      throw new Error('高德地图加载失败，请检查 JS API 配置与安全代理')
+    })
   }
   return sdk!
 }

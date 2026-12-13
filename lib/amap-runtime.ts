@@ -48,6 +48,9 @@ type AmapInternalMap = AMap.Map & {
   bZ?: { dynamic?: { get?: (key: string) => unknown } }
 }
 
+// AMap may reuse painted tiles across SPA map instances after clearing its per-instance load flags.
+let mapBaseLayerVerified = false
+
 // The SDK owns geographic rendering; React owns the surrounding application and selection.
 export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, options: {
   hospitals: MapHospital[]
@@ -75,6 +78,12 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
   /** 初始主题；之后切换走 setTheme()。 */
   theme: Theme
 }) {
+  const baseMapStartedAt = performance.now()
+  let basePaintedAt = 0
+  let baseRenderRequested = false
+  let baseRequestCheckAt = 0
+  let checkedBaseMapResources = 0
+  let baseRequestFailed = false
   const colorScale = densityScale(options.stats)
   let size = new MapPoint(container.clientWidth, container.clientHeight)
   function countryFrame() {
@@ -116,7 +125,6 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
   let readyFired = false
   let readyRaf = 0
   let settledFrames = 0
-  let basePaintedAt = 0
   const internalMap = map as unknown as AmapInternalMap
   const liveNodes = new Map<string, LiveNode>()
   let pinOrbit: { node: LiveNode; hide(): void } | undefined
@@ -577,19 +585,37 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
     clearReadyWatchers()
     options.ready()
   }
-  function isSourceTilesLoaded(src: AmapInternalSource | undefined) {
-    if (!src || typeof src.ha !== 'function' || typeof src.ra !== 'function') return true
-    if (!src.a_ || !src.aa) return false
+  function sourceTilesState(src: AmapInternalSource | undefined): 'ready' | 'pending' | 'unknown' {
+    if (!src || typeof src.ha !== 'function' || typeof src.ra !== 'function') return 'unknown'
+    if (src.a_ === false) return 'pending'
+    if (src.a_ !== true || !src.aa) return 'unknown'
     const z = src.ra(src.aa.optimalZoom)
     const required = src.ha(src.aa.bounds, z) ?? []
     const loaded = src.sa ?? []
-    if (required.length === 0 || loaded.length < required.length) return false
+    if (required.length === 0) return 'unknown'
+    if (loaded.length < required.length) return 'pending'
     const keys = new Set(loaded.map((tile) => tile.key))
-    return required.every((tile) => keys.has(tile.key))
+    return required.every((tile) => keys.has(tile.key)) ? 'ready' : 'pending'
+  }
+  function hasFailedBaseMapRequest() {
+    if (performance.now() - baseRequestCheckAt < 250) return baseRequestFailed
+    baseRequestCheckAt = performance.now()
+    const resources = performance.getEntriesByType('resource') as PerformanceResourceTiming[]
+    for (const entry of resources.slice(checkedBaseMapResources)) {
+      if (entry.startTime < baseMapStartedAt) continue
+      const url = new URL(entry.name)
+      const isBaseTile = (url.hostname === 'jsapi.amap.com' && url.pathname === '/web_map/get_tile')
+        || (/^jsapi-data\d+\.amap\.com$/.test(url.hostname) && url.pathname.includes('/tile/'))
+      const isBaseStyle = url.hostname === 'custyle.amap.com' && url.pathname === '/web/rendering/vdata/getMergedStyleData'
+      if ((isBaseTile || isBaseStyle) && (entry.responseStatus === 0 || entry.responseStatus >= 400)) baseRequestFailed = true
+    }
+    checkedBaseMapResources = resources.length
+    return baseRequestFailed
   }
   function isInitialViewPainted() {
     if (!internalMap.complete || !densityLoaded || cameraTween) {
       basePaintedAt = 0
+      baseRenderRequested = false
       return false
     }
     const yh = internalMap.Mv?.Yh
@@ -598,28 +624,38 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
       const overlays = vec?._overlays ?? []
       if (provinces.size > 0 && (overlays.length === 0 || overlays.some((item) => item && item._needUpdate))) {
         basePaintedAt = 0
+        baseRenderRequested = false
         return false
       }
-      if (!basePaintedAt) basePaintedAt = performance.now()
-      const tilesReady = isSourceTilesLoaded(yh.nebula) && isSourceTilesLoaded(yh.nebulaLabel)
-      const dyn = internalMap.bZ?.dynamic
-      const dynReady = !(dyn && typeof dyn.get === 'function')
-        || Boolean(dyn.get('firstAllLoaded') && dyn.get('firstLabelDataAllLoaded') && dyn.get('firstPaint'))
-      if (!tilesReady || !dynReady) {
-        // On second SPA visits after map.destroy(), AMap paints from cache without re-populating `nebula.a_` or `firstPaint`.
-        if (performance.now() - basePaintedAt < 650) return false
-        internalMap.render?.()
-      }
+    }
+    if (!basePaintedAt) basePaintedAt = performance.now()
+    const tileStates: ('ready' | 'pending' | 'unknown')[] = yh
+      ? [sourceTilesState(yh.nebula), sourceTilesState(yh.nebulaLabel)]
+      : ['unknown', 'unknown'] as const
+    const dyn = internalMap.bZ?.dynamic
+    const dynGet = dyn?.get
+    const dynValues: unknown[] = typeof dynGet === 'function'
+      ? ['firstAllLoaded', 'firstLabelDataAllLoaded', 'firstPaint'].map((key) => dynGet.call(dyn, key))
+      : [true]
+    const hasPendingTiles = tileStates.includes('pending') || dynValues.includes(false)
+    const hasTileState = tileStates.some((state) => state !== 'unknown')
+    const trackersReady = tileStates.every((state) => state === 'ready') && dynValues.every((value) => value === true)
+    if (trackersReady) {
+      mapBaseLayerVerified = true
       return true
     }
-    const dyn = internalMap.bZ?.dynamic
-    if (dyn && typeof dyn.get === 'function') {
-      if (!dyn.get('firstAllLoaded') || !dyn.get('firstLabelDataAllLoaded') || !dyn.get('firstPaint')) {
-        if (!basePaintedAt) basePaintedAt = performance.now()
-        if (performance.now() - basePaintedAt < 650) return false
-      }
+    if (performance.now() - basePaintedAt < 650) return false
+    if (!baseRenderRequested) {
+      baseRenderRequested = true
+      internalMap.render?.()
     }
-    return true
+    // `complete` is the public fallback when private trackers are absent or a cached map instance leaves them empty.
+    const baseRequestsSucceeded = !hasFailedBaseMapRequest()
+    if (!hasPendingTiles && baseRequestsSucceeded && (!hasTileState || mapBaseLayerVerified)) {
+      mapBaseLayerVerified = true
+      return true
+    }
+    return false
   }
   function pollInitialReady() {
     readyRaf = 0
