@@ -508,7 +508,9 @@ input[type='checkbox'] { width:17px; height:17px; accent-color:var(--tc-accent);
 .tc-mapapp:has(.tc-mapapp-canvas--nodes) .tc-mapapp-legend { display:none; }
 .tc-ramp { display:inline-block; width:94px; height:8px; border-radius:8px; background:linear-gradient(90deg,var(--tc-ramp-1),var(--tc-ramp-2),var(--tc-ramp-3),var(--tc-ramp-4),var(--tc-ramp-5)); }
 .tc-mapapp-error,.tc-map-loading { position:absolute; z-index:var(--tc-z-ctl); top:90px; right:20px; max-width:calc(100% - 40px); padding:12px 18px; border-radius:12px; font-size:13px; }
-.tc-mapapp-error { color:var(--tc-danger); background:var(--tc-danger-soft); border:1px solid color-mix(in srgb,var(--tc-danger) 32%,transparent); }
+.tc-mapapp-error { display:flex; align-items:center; gap:12px; color:var(--tc-danger); background:var(--tc-danger-soft); border:1px solid color-mix(in srgb,var(--tc-danger) 32%,transparent); }
+.tc-mapapp-error > span { min-width:0; }
+.tc-mapapp-error .tc-mapapp-ctl { flex:none; white-space:nowrap; }
 .tc-map-loading { color:var(--tc-text-muted); background:var(--tc-surface); box-shadow:var(--tc-shadow); }
 /* 手机底卡：把手、搜索、层级标题与浏览内容都在卡里；桌面不渲染它。 */
 .sheet { position:absolute; left:0; right:0; bottom:0; z-index:var(--tc-z-sheet); display:flex; flex-direction:column; height:var(--tc-sheet-h); background:var(--tc-surface); border-radius:22px 22px 0 0; box-shadow:0 -1px 0 #193b380f,0 -12px 40px -8px #092a2738; transition:height 340ms cubic-bezier(.32,.72,0,1); }

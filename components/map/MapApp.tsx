@@ -164,6 +164,7 @@ export function MapApp(props: Props) {
   const [mapError, setMapError] = useState('')
   const [mapReady, setMapReady] = useState(false)
   const [densityReady, setDensityReady] = useState(false)
+  const [mapAttempt, setMapAttempt] = useState(0)
   const { signalMapSettled, mapRevealPending } = usePageTransition() ?? {}
   const initialViewReady = mapReady && densityReady
   const mapSettled = initialViewReady || Boolean(mapError)
@@ -628,7 +629,7 @@ export function MapApp(props: Props) {
     void setup()
     return dispose
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [mapAttempt])
 
   useEffect(() => {
     if (mapSettled) signalMapSettled?.(initialViewReady && !mapError)
@@ -1318,7 +1319,13 @@ export function MapApp(props: Props) {
       {!mapReady && !mapError && <div className="tc-map-loading" role="status">正在加载全国地图…</div>}
       {mapError && (
         <div className="tc-mapapp-error" role="alert">
-          地图加载失败：{mapError}（其余数据仍可在侧边栏浏览）
+          <span>地图加载失败：{mapError}（其余数据仍可在侧边栏浏览）</span>
+          <button type="button" className="tc-mapapp-ctl" onClick={() => {
+            setMapError('')
+            setMapReady(false)
+            setDensityReady(false)
+            setMapAttempt((attempt) => attempt + 1)
+          }}>重试</button>
         </div>
       )}
 
@@ -1522,7 +1529,6 @@ export function MapApp(props: Props) {
 
       {!activeDisorderIds && countLimits.length > 0 && (
         <div className="tc-mapapp-legend">
-          <span>线索为主，医生名录为辅</span>
           <span
             className="tc-ramp"
             aria-hidden="true"
@@ -1545,7 +1551,7 @@ export function MapApp(props: Props) {
         </button>
       </div>
       {/* A modal enters the top layer, so it must wait for the loading curtain to leave. */}
-      {mapSettled && !mapRevealPending && <MapPrivacyDialog>{props.privacyNotice}</MapPrivacyDialog>}
+      {mapSettled && !mapError && !mapRevealPending && <MapPrivacyDialog>{props.privacyNotice}</MapPrivacyDialog>}
     </div>
   )
 }
