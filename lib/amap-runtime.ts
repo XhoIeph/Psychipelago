@@ -107,7 +107,7 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
     chinaViewportKeep(size),
   )
   const map = new sdk.Map(container, {
-    mapStyle: options.theme === 'dark' ? 'amap://styles/grey' : 'amap://styles/fresh',
+    mapStyle: options.theme === 'dark' ? 'amap://styles/grey' : 'amap://styles/whitesmoke',
     // 标注层压在矢量色块之上：否则省份密度填充会把底图文字染成灰绿。
     labelzIndex: 130,
     viewMode: '2D',
@@ -718,7 +718,7 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
     setTheme(next: Theme) {
       if (next === theme) return
       theme = next
-      map.setMapStyle(next === 'dark' ? 'amap://styles/grey' : 'amap://styles/fresh')
+      map.setMapStyle(next === 'dark' ? 'amap://styles/grey' : 'amap://styles/whitesmoke')
       paintProvinces()
       if (raised.size) drawProvinceLift()
     },
