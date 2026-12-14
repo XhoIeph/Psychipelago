@@ -2,6 +2,7 @@ import { gsap } from 'gsap'
 import type { MapHospital, MapProvinceStat } from '../components/map/types'
 import { MAP_MAX_ZOOM, MapPoint, project, unproject, fitMapBounds, fitProvinceFrame, type GeoPoint, type MapCamera, type MapPadding } from './map-camera'
 import { CHINA_BOUNDS, chinaViewportKeep, constrainChinaCenter } from './map-sidebar'
+import { canUsePaintedMapFallback } from './map-ready'
 import { gcjCoordinateTree, type CoordinateTree } from './map-coordinates'
 import { mapNodeLayout, NODE_SPACING } from './map-nodes'
 import { NODE_ZOOM_THRESHOLD, showMapNodes } from './map-mode'
@@ -67,9 +68,6 @@ type AmapInternalMap = AMap.Map & {
   Mv?: { Yh?: Record<string, AmapInternalSource> }
   bZ?: { dynamic?: { get?: (key: string) => unknown } }
 }
-
-// AMap may reuse painted tiles across SPA map instances after clearing its per-instance load flags.
-let mapBaseLayerVerified = false
 
 // The SDK owns geographic rendering; React owns the surrounding application and selection.
 export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, options: {
@@ -657,11 +655,8 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
     const dynValues: unknown[] = typeof dynGet === 'function'
       ? ['firstAllLoaded', 'firstLabelDataAllLoaded', 'firstPaint'].map((key) => dynGet.call(dyn, key))
       : [true]
-    const hasPendingTiles = tileStates.includes('pending') || dynValues.includes(false)
-    const hasTileState = tileStates.some((state) => state !== 'unknown')
     const trackersReady = tileStates.every((state) => state === 'ready') && dynValues.every((value) => value === true)
     if (trackersReady) {
-      mapBaseLayerVerified = true
       return true
     }
     if (performance.now() - basePaintedAt < 650) return false
@@ -669,13 +664,9 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
       baseRenderRequested = true
       internalMap.render?.()
     }
-    // `complete` is the public fallback when private trackers are absent or a cached map instance leaves them empty.
+    // AMap does not expose private tile state consistently across its supported SDK builds.
     const baseRequestsSucceeded = !hasFailedBaseMapRequest()
-    if (!hasPendingTiles && baseRequestsSucceeded && (!hasTileState || mapBaseLayerVerified)) {
-      mapBaseLayerVerified = true
-      return true
-    }
-    return false
+    return canUsePaintedMapFallback(tileStates, dynValues, baseRequestsSucceeded)
   }
   function pollInitialReady() {
     readyRaf = 0

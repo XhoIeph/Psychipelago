@@ -8,6 +8,15 @@ import { showMapNodes } from '../lib/map-mode.ts'
 import { groupMapNodes, hospitalLocateZoom, mapNodeLayout, NODE_SPACING } from '../lib/map-nodes.ts'
 import { mapHospitalInputs } from '../lib/map-coordinates.ts'
 import { densityColor, densityLimits, densityScale, densityScore, densitySwatch } from '../lib/map-density.ts'
+import { canUsePaintedMapFallback } from '../lib/map-ready.ts'
+
+test('AMap 完成且已绘制时，仅未知瓦片追踪状态不阻塞地图显示', () => {
+  assert.equal(canUsePaintedMapFallback(['ready', 'unknown'], [true, true, true], true), true)
+  assert.equal(canUsePaintedMapFallback(['unknown', 'unknown'], [true], true), true)
+  assert.equal(canUsePaintedMapFallback(['pending', 'unknown'], [true, true, true], true), false)
+  assert.equal(canUsePaintedMapFallback(['ready', 'unknown'], [true, false, true], true), false)
+  assert.equal(canUsePaintedMapFallback(['ready', 'unknown'], [true, true, true], false), false)
+})
 
 test('省级填色按线索优先的归一化加权分档', () => {
   const stats = {
