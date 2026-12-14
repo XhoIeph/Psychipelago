@@ -1,5 +1,38 @@
 /** 地图应用内部使用的轻量数据形状（服务端页面组装后传入） */
-import type { MapLeadType } from '@/lib/map-lead-records'
+import type { Disorder, Hospital, Report } from '@/lib/schema'
+
+/** 地图客户端实际读取的线索字段；服务端只投影这些字段，避免把整份来源对象重复序列化进 RSC。 */
+export type MapReport = Pick<Report,
+  | 'id'
+  | 'lead_type'
+  | 'hospital_id'
+  | 'hospital_ids'
+  | 'hospital_name_raw'
+  | 'hospital_region'
+  | 'department'
+  | 'doctor_name_raw'
+  | 'disorders'
+  | 'source_topics'
+  | 'evidence_quote'
+  | 'evidence_full_text'
+>
+
+/** 地图侧栏、检索和详情读取的机构字段。 */
+export type MapHospitalInfo = Pick<Hospital,
+  | 'id'
+  | 'name'
+  | 'aliases'
+  | 'adcode'
+  | 'province'
+  | 'city'
+  | 'departments'
+  | 'address'
+  | 'location_status'
+> & {
+  trauma_service: Pick<Hospital['trauma_service'], 'evidence'>
+}
+
+export type MapDisorder = Pick<Disorder, 'id' | 'name_zh' | 'name_en'>
 
 export type MapDoctorProfile = {
   hospital_id: string
@@ -31,23 +64,6 @@ export type MapHospital = {
   lng: number
   coordinateSource?: string
   leads: number
-}
-
-export type MapLead = {
-  id: string
-  leadType?: MapLeadType
-  quote: string
-  contextNote?: string
-  stage: string
-  publishedAt?: string
-  /** 只有公开来源才给外链；原始表格的地址属于不外流的材料，站点上一律不出现 */
-  url?: string
-  /** 长评价的完整原文；比 quote 长时才给，供「展开原文」使用 */
-  fullText?: string
-  /** 线索原文里的医生姓名，照录 `doctor_name_raw`；没有姓名时不出现 */
-  doctorName?: string
-  /** 线索原文标注的病症 id（cptsd / osdd / did / pd…），用于卡片上的病症标签；旧数据可能没有 */
-  disorders?: string[]
 }
 
 export type MapProvinceStat = {

@@ -11,8 +11,8 @@ export function reportHospitalIds(report: Pick<Report, 'hospital_ids' | 'hospita
   return report.hospital_ids?.length ? report.hospital_ids : report.hospital_id ? [report.hospital_id] : []
 }
 
-export function indexMapLeads(reports: readonly Report[]): Map<string, Report[]> {
-  const index = new Map<string, Report[]>()
+export function indexMapLeads<T extends Pick<Report, 'hospital_ids' | 'hospital_id'>>(reports: readonly T[]): Map<string, T[]> {
+  const index = new Map<string, T[]>()
   for (const report of reports) {
     for (const id of new Set(reportHospitalIds(report))) {
       const records = index.get(id)

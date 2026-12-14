@@ -1,8 +1,8 @@
 import { ChevronRight } from 'lucide-react'
 import { MAP_LEAD_TYPES } from '@/lib/map-lead-records'
-import type { Report } from '@/lib/schema'
+import type { MapReport } from './types'
 
-export function MapLeadSections({ reports, collapsed = false }: { reports: Report[]; collapsed?: boolean }) {
+export function MapLeadSections({ reports, collapsed = false }: { reports: MapReport[]; collapsed?: boolean }) {
   return MAP_LEAD_TYPES.map(({ id, label }) => {
     const entries = reports.filter(report => report.lead_type === id)
     if (collapsed && entries.length === 0) return null

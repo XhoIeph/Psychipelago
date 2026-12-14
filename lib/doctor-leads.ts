@@ -1,5 +1,6 @@
 import { reportHospitalIds } from './map-lead-records.ts'
-import type { DisorderId, Hospital, Report } from './schema'
+import type { DisorderId } from './schema'
+import type { MapHospitalInfo, MapReport } from '../components/map/types'
 import { matchesSearch } from './search'
 import { DISORDER_DISPLAY_LABELS } from './disorder-labels'
 
@@ -82,7 +83,7 @@ function disorderRank(id: DisorderId): number {
 }
 
 /** 线索所属病症：无病症或缺省时归入 other，未知值同样归入 other */
-function disordersOf(report: Report): DisorderId[] {
+function disordersOf(report: MapReport): DisorderId[] {
   const ids = (report.disorders ?? []).filter(isDisorderId)
   return ids.length ? ids : ['other']
 }
@@ -99,7 +100,7 @@ export function splitDoctorNames(raw: string | undefined | null): string[] {
 }
 
 /** 医生线索的检索文本：医生 / 机构 / 省市 / 病症 / 线索摘录（可用空格、逗号、顿号、分号 AND 组合） */
-export function doctorLeadSearchText(lead: DoctorLead, reports: Report[]): string {
+export function doctorLeadSearchText(lead: DoctorLead, reports: readonly MapReport[]): string {
   const related = reports.filter((report) => lead.reportIds.includes(report.id))
   const quotes = related.flatMap((report) => [
     report.evidence_quote,
@@ -113,7 +114,7 @@ export function doctorLeadSearchText(lead: DoctorLead, reports: Report[]): strin
 }
 
 /** 判断单条医生线索是否命中关键词（与地图侧栏、独立页共用同一判定） */
-export function matchesDoctorLead(lead: DoctorLead, query: string | undefined, reports: Report[]): boolean {
+export function matchesDoctorLead(lead: DoctorLead, query: string | undefined, reports: readonly MapReport[]): boolean {
   if (!query || !query.trim()) return true
   return matchesSearch(doctorLeadSearchText(lead, reports), query)
 }
@@ -130,7 +131,7 @@ function compareLeads(a: DoctorLead, b: DoctorLead): number {
  * 建立索引：与查询无关，可按机构 / 医生 / 病症直接取。
  * 未建档的机构保留原文名称；只有原文也未点名机构时才跳过。
  */
-export function buildDoctorLeadIndex(hospitals: Hospital[], reports: Report[]): DoctorLeadIndex {
+export function buildDoctorLeadIndex(hospitals: MapHospitalInfo[], reports: readonly MapReport[]): DoctorLeadIndex {
   const hospitalById = new Map(hospitals.map((hospital) => [hospital.id, hospital]))
   const leads = new Map<string, DoctorLead>()
   const entries = new Map<string, DoctorLead>()
@@ -200,8 +201,8 @@ export function buildDoctorLeadIndex(hospitals: Hospital[], reports: Report[]): 
  * @returns 非空分组，顺序固定为 cptsd, bpd, osdd, did, ptsd, other
  */
 export function aggregateDoctorLeads(
-  hospitals: Hospital[],
-  reports: Report[],
+  hospitals: MapHospitalInfo[],
+  reports: MapReport[],
   query = '',
 ): DoctorLeadGroup[] {
   const { entries } = buildDoctorLeadIndex(hospitals, reports)
@@ -249,7 +250,7 @@ export function aggregateDoctorLeads(
 }
 
 /** 便捷封装：一次性拿到分组与索引（索引可按机构 / 医生直接取，无需再次过滤） */
-export function buildDoctorLeads(hospitals: Hospital[], reports: Report[], query = '') {
+export function buildDoctorLeads(hospitals: MapHospitalInfo[], reports: MapReport[], query = '') {
   return {
     groups: aggregateDoctorLeads(hospitals, reports, query),
     index: buildDoctorLeadIndex(hospitals, reports),

@@ -1,11 +1,18 @@
 'use client'
 
 import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { hospitalSearchTiers, matchesSearch, searchRelevance, searchTier } from '@/lib/search'
+import {
+  compactSearch,
+  hospitalSearchTiers,
+  matchesNormalizedSearch,
+  prepareSearchQuery,
+  searchRelevanceNormalized,
+  searchTierNormalized,
+} from '@/lib/search'
 import { indexMapLeads, reportHospitalIds } from '@/lib/map-lead-records'
 import { isDirectoryOnlyReport } from '@/lib/report-directory'
 import { knownText } from '@/lib/hospital-row'
-import { buildDoctorLeadIndex, matchesDoctorLead, splitDoctorNames } from '@/lib/doctor-leads'
+import { buildDoctorLeadIndex, doctorLeadSearchText, splitDoctorNames, type DoctorLead } from '@/lib/doctor-leads'
 import { displayDisorderLabels, disorderDisplayLabel, disorderDisplayRank, DISORDER_FILTER_GROUPS } from '@/lib/disorder-labels'
 import { loadAmap } from '@/lib/amap-loader'
 import { createAmapRuntime, prefetchProvinceGeometry } from '@/lib/amap-runtime'
@@ -16,7 +23,7 @@ import type { MapCamera } from '@/lib/map-camera'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { sidebarCameraFrame } from '@/lib/map-sidebar'
-import type { Disorder, Hospital, Province, Report } from '@/lib/schema'
+import type { Province } from '@/lib/schema'
 import { HospitalExplorer, type DisorderGroup, type ResultFilter } from '@/components/HospitalExplorer'
 import { Sidebar, type SidebarTabId } from './Sidebar'
 import { MapSheet, type SheetHeights, type SheetLevel, type SheetStop } from './MapSheet'
@@ -26,7 +33,7 @@ import { ThemeToggle } from './ThemeToggle'
 import { HospitalDetail } from './HospitalDetail'
 import { DoctorDetail, type DoctorDisorderStat } from './DoctorDetail'
 import { ProvinceDetail } from './ProvinceDetail'
-import type { MapDoctorProfile, MapHospital, MapLead, MapProvinceStat, SearchGroup, SearchResult } from './types'
+import type { MapDisorder, MapDoctorProfile, MapHospital, MapHospitalInfo, MapProvinceStat, MapReport, SearchGroup, SearchResult } from './types'
 import { TransitionLink, usePageTransition } from '@/components/PageTransition'
 import { ClipboardList, Home, Info, LocateFixed, Menu, Search, X } from 'lucide-react'
 
@@ -123,12 +130,10 @@ function useCornerCards(isDesktopRef: { current: boolean }) {
 type Props = {
   provinces: Province[]
   mapHospitals: MapHospital[]
-  leadsByHospital: Record<string, MapLead[]>
   provinceStats: Record<string, MapProvinceStat>
-  hospitals: Hospital[]
-  reports: Report[]
-  disorders: Disorder[]
-  reportCounts: Record<string, number>
+  hospitals: MapHospitalInfo[]
+  reports: MapReport[]
+  disorders: MapDisorder[]
   doctorProfiles: MapDoctorProfile[]
   privacyNotice: ReactNode
 }
@@ -148,6 +153,15 @@ export function MapApp(props: Props) {
   const propsRef = useRef(props)
   propsRef.current = props
   const reportsByHospital = useMemo(() => indexMapLeads(props.reports), [props.reports])
+  const reportsByHospitalRef = useRef(reportsByHospital)
+  reportsByHospitalRef.current = reportsByHospital
+  const reportCounts = useMemo(
+    () => Object.fromEntries(props.hospitals.map((hospital) => [
+      hospital.id,
+      reportsByHospital.get(hospital.id)?.length ?? 0,
+    ])),
+    [props.hospitals, reportsByHospital],
+  )
   const sidebarRef = useRef<HTMLElement | null>(null)
   const burgerRef = useRef<HTMLButtonElement | null>(null)
   const projectRef = useRef<HTMLDivElement | null>(null)
@@ -220,13 +234,23 @@ export function MapApp(props: Props) {
   }, [])
 
   useEffect(() => {
-    const update = () => {
-      setViewportHeight(window.innerHeight)
-      setViewportWidth(window.innerWidth)
+    let frame = 0
+    const apply = () => {
+      frame = 0
+      const nextHeight = window.innerHeight
+      const nextWidth = window.innerWidth
+      setViewportHeight((current) => (current === nextHeight ? current : nextHeight))
+      setViewportWidth((current) => (current === nextWidth ? current : nextWidth))
     }
-    update()
-    window.addEventListener('resize', update)
-    return () => window.removeEventListener('resize', update)
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(apply)
+    }
+    apply()
+    window.addEventListener('resize', schedule)
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame)
+      window.removeEventListener('resize', schedule)
+    }
   }, [])
 
   // 视口变窄时把宽度夹回上限，但不动存储：窗口再放宽仍回到用户拖过的值。
@@ -586,13 +610,13 @@ export function MapApp(props: Props) {
           province: () => provinceRef.current,
           activeIds: () => activeIdsRef.current,
           pinLeadCount: id => {
+            const reports = reportsByHospitalRef.current.get(id) ?? []
             const hits = matchingLeadIdsRef.current
-            return hits ? (propsRef.current.leadsByHospital[id] ?? []).filter(lead => hits.has(lead.id)).length
-              : propsRef.current.reportCounts[id] ?? 0
+            return hits ? reports.filter(report => hits.has(report.id)).length : reports.length
           },
-          pinKeywords: id => [...new Set((propsRef.current.leadsByHospital[id] ?? [])
-            .filter(lead => !matchingLeadIdsRef.current || matchingLeadIdsRef.current.has(lead.id))
-            .flatMap(lead => displayDisorderLabels(lead.disorders)))]
+          pinKeywords: id => [...new Set((reportsByHospitalRef.current.get(id) ?? [])
+            .filter(report => !matchingLeadIdsRef.current || matchingLeadIdsRef.current.has(report.id))
+            .flatMap(report => displayDisorderLabels(report.disorders)))]
             .filter(label => label !== disorderDisplayLabel('other'))
             .sort((a, b) => disorderDisplayRank(a) - disorderDisplayRank(b)).slice(0, 3),
           selectHospital: pickHospital, selectProvince, interruptDock: () => cancelDockCameraRef.current?.(),
@@ -741,14 +765,118 @@ export function MapApp(props: Props) {
     if (desktopRef.current) setSidebarOpen(true)
   }
 
+  // Query-independent search data. Rebuilt only when the dataset or active filter changes.
+  const searchIndex = useMemo(() => {
+    const hospitalById = new Map(props.hospitals.map((hospital) => [hospital.id, hospital]))
+    const doctorReportById = new Map(props.reports.map((report) => [report.id, report]))
+    const profileByKey = new Map(props.doctorProfiles.map(profile => [`doctor-${profile.hospital_id}-${profile.name}`, profile]))
+    const doctorCountByHospital = new Map<string, number>()
+    for (const profile of props.doctorProfiles) {
+      doctorCountByHospital.set(profile.hospital_id, (doctorCountByHospital.get(profile.hospital_id) ?? 0) + 1)
+    }
+    const hospitalTiers = new Map(props.hospitals.map((hospital) => [
+      hospital.id,
+      hospitalSearchTiers(hospital, props.reports).map(compactSearch),
+    ]))
+    return { hospitalById, doctorReportById, profileByKey, doctorCountByHospital, hospitalTiers }
+  }, [props.doctorProfiles, props.hospitals, props.reports])
+
+  const matchingReports = useMemo(
+    () => matchingLeadIds ? props.reports.filter((report) => matchingLeadIds.has(report.id)) : props.reports,
+    [matchingLeadIds, props.reports],
+  )
+
+  const doctorSearchIndex = useMemo(() => {
+    const leadItems: {
+      entry: DoctorLead
+      key: string
+      hospital: MapHospitalInfo | undefined
+      disorders: string[]
+      label: string
+      tiers: string[]
+      fallback: string
+    }[] = []
+    const { leads } = buildDoctorLeadIndex(props.hospitals, matchingReports)
+    for (const entry of leads.values()) {
+      const key = `doctor-${entry.hospitalId ?? entry.hospitalName}-${entry.name}`
+      const profile = searchIndex.profileByKey.get(key)
+      const disorders = profile?.disorders?.filter(id => !activeDisorderIds || activeDisorderIds.has(id)) ?? []
+      const label = displayDisorderLabels([...entry.disorders, ...disorders]).join(' / ')
+      const hospital = entry.hospitalId ? searchIndex.hospitalById.get(entry.hospitalId) : undefined
+      const tiers = [
+        entry.name,
+        [entry.hospitalName, hospital?.city ?? '', hospital?.province ?? ''].join(' '),
+        [label, ...entry.disorders, ...disorders].join(' '),
+        entry.reportIds.flatMap((id) => {
+          const report = searchIndex.doctorReportById.get(id)
+          return report ? [report.evidence_quote, report.evidence_full_text ?? '', ...(report.source_topics ?? [])] : []
+        }).join(' '),
+      ].map(compactSearch)
+      const fallback = compactSearch(doctorLeadSearchText(entry, matchingReports))
+      leadItems.push({ entry, key, hospital, disorders, label, tiers, fallback })
+    }
+    const profileItems: {
+      profile: MapDoctorProfile
+      key: string
+      hospital: MapHospitalInfo
+      labels: string
+      tiers: string[]
+    }[] = []
+    for (const profile of props.doctorProfiles) {
+      const hospital = searchIndex.hospitalById.get(profile.hospital_id)
+      if (!hospital) continue
+      const key = `doctor-${profile.hospital_id}-${profile.name}`
+      const ids = profile.disorders?.filter(id => !activeDisorderIds || activeDisorderIds.has(id)) ?? []
+      if (activeDisorderIds && ids.length === 0) continue
+      const labels = ids.length ? displayDisorderLabels(ids).join(' / ') : ''
+      const tiers = [profile.name, [hospital.name, hospital.city, hospital.province].join(' '), [labels, ...ids].join(' ')]
+        .map(compactSearch)
+      profileItems.push({ profile, key, hospital, labels, tiers })
+    }
+    return { leadItems, profileItems }
+  }, [activeDisorderIds, matchingReports, props.doctorProfiles, props.hospitals, searchIndex])
+
+  const disorderSearchIndex = useMemo(() => {
+    // 病症按显示标签分组：源文档只有 cptsd / osdd-did / 人格障碍 三段，osdd 与 did 合成一行。
+    const disorderBuckets = new Map<string, { label: string; ids: string[]; haystack: string[] }>()
+    for (const disorder of props.disorders) {
+      const label = disorderDisplayLabel(disorder.id)
+      const bucket = disorderBuckets.get(label) ?? { label, ids: [], haystack: [] }
+      bucket.ids.push(disorder.id)
+      bucket.haystack.push(disorder.name_zh, disorder.name_en, disorder.id)
+      disorderBuckets.set(label, bucket)
+    }
+    const disorderItems = [...disorderBuckets.values()].map((bucket) => {
+      const wanted = new Set(bucket.ids)
+      const hits = props.reports.filter((report) => report.disorders.some((id) => wanted.has(id)))
+      return {
+        bucket,
+        hits,
+        matchText: compactSearch([bucket.label, ...bucket.haystack].join(' ')),
+        relevanceFields: bucket.haystack.map(compactSearch),
+      }
+    })
+    const topicItems = [...new Set(props.reports.flatMap((report) => report.source_topics ?? []))].map((topic) => {
+      const related = props.reports.filter((report) => report.source_topics?.includes(topic))
+      return {
+        topic,
+        count: related.length,
+        hospitalIds: [...new Set(related.flatMap(reportHospitalIds))],
+        normalized: compactSearch(topic),
+      }
+    })
+    return { disorderItems, topicItems }
+  }, [props.disorders, props.reports])
+
   // Search keeps the same region, institution, doctor and disorder entry points.
   const searchResults = useMemo<SearchResult[]>(() => {
     const q = query.trim()
     if (!q) return []
+    const plan = prepareSearchQuery(q)
     const results: { result: SearchResult; relevance: number }[] = []
     for (const province of propsRef.current.provinces) {
-      const provinceText = `${province.name} ${province.short_name}`
-      if (matchesSearch(provinceText, q)) {
+      const provinceText = compactSearch(`${province.name} ${province.short_name}`)
+      if (matchesNormalizedSearch(provinceText, plan)) {
         results.push({
           result: {
             key: `province-${province.adcode}`,
@@ -760,24 +888,23 @@ export function MapApp(props: Props) {
               selectProvince(province.adcode)
             },
           },
-          relevance: searchRelevance(q, [provinceText]),
+          relevance: searchRelevanceNormalized([provinceText], plan),
         })
       }
     }
     // 筛选态下搜索层也要用命中集合：结果行的「线索 N 条」必须等于点进去详情的 N 条。
-    const reports = propsRef.current.reports
     const hitLeadIds = matchingLeadIds
     const leadCountOf = (hospitalId: string) => hitLeadIds
-      ? reports.filter((report) => reportHospitalIds(report).includes(hospitalId) && hitLeadIds.has(report.id)).length
-      : propsRef.current.reportCounts[hospitalId] ?? 0
+      ? (reportsByHospital.get(hospitalId) ?? []).filter((report) => hitLeadIds.has(report.id)).length
+      : reportCounts[hospitalId] ?? 0
 
     const hospitals: { result: SearchResult; tier: number; count: number; relevance: number }[] = []
     for (const hospital of propsRef.current.hospitals) {
-      const tiers = hospitalSearchTiers(hospital, propsRef.current.reports)
-      const tier = searchTier(q, tiers)
+      const tiers = searchIndex.hospitalTiers.get(hospital.id) ?? []
+      const tier = searchTierNormalized(tiers, plan)
       if (tier >= 4) continue
       const count = leadCountOf(hospital.id)
-      const doctorCount = propsRef.current.doctorProfiles.filter(profile => profile.hospital_id === hospital.id).length
+      const doctorCount = searchIndex.doctorCountByHospital.get(hospital.id) ?? 0
       if (activeHospitalIds && !activeHospitalIds.has(hospital.id)) continue
       const pending = hospital.location_status === 'pending'
       hospitals.push({
@@ -793,7 +920,7 @@ export function MapApp(props: Props) {
         },
         tier,
         count,
-        relevance: searchRelevance(q, tiers),
+        relevance: searchRelevanceNormalized(tiers, plan),
       })
     }
     // 相关性优先：名称命中 > 省市命中 > 科室/服务说明 > 只有原文，同级按线索数、再按名称。
@@ -802,30 +929,12 @@ export function MapApp(props: Props) {
     // Share doctor aggregation with both browsing surfaces.
     const doctors: { result: SearchResult; tier: number; count: number; relevance: number }[] = []
     const doctorKeys = new Set<string>()
-    const doctorReportById = new Map(reports.map((report) => [report.id, report]))
-    const hospitalById = new Map(propsRef.current.hospitals.map((hospital) => [hospital.id, hospital]))
-    const profileByKey = new Map(propsRef.current.doctorProfiles.map(profile => [`doctor-${profile.hospital_id}-${profile.name}`, profile]))
-    const matchingReports = hitLeadIds ? reports.filter(report => hitLeadIds.has(report.id)) : reports
-    const { leads: doctorLeadIndex } = buildDoctorLeadIndex(propsRef.current.hospitals, matchingReports)
-    for (const entry of doctorLeadIndex.values()) {
-      const key = `doctor-${entry.hospitalId ?? entry.hospitalName}-${entry.name}`
-      const disorders = profileByKey.get(key)?.disorders
-        ?.filter(id => !activeDisorderIds || activeDisorderIds.has(id)) ?? []
-      const label = displayDisorderLabels([...entry.disorders, ...disorders]).join(' / ')
+    for (const item of doctorSearchIndex.leadItems) {
+      const key = item.key
       if (doctorKeys.has(key)) continue
-      const hospital = entry.hospitalId ? hospitalById.get(entry.hospitalId) : undefined
-      // 医生同样按相关性排：姓名 > 所属医院/城市 > 只有线索原文。
-      const doctorTiers = [
-        entry.name,
-        [entry.hospitalName, hospital?.city ?? '', hospital?.province ?? ''].join(' '),
-        [label, ...entry.disorders, ...disorders].join(' '),
-        entry.reportIds.flatMap((id) => {
-          const report = doctorReportById.get(id)
-          return report ? [report.evidence_quote, report.evidence_full_text ?? '', ...(report.source_topics ?? [])] : []
-        }).join(' '),
-      ]
-      const tier = searchTier(q, doctorTiers)
-      if (tier === doctorTiers.length && !matchesDoctorLead(entry, q, matchingReports)) continue
+      const { entry, label } = item
+      const tier = searchTierNormalized(item.tiers, plan)
+      if (tier === item.tiers.length && !matchesNormalizedSearch(item.fallback, plan)) continue
       doctorKeys.add(key)
       doctors.push({
         result: {
@@ -842,27 +951,21 @@ export function MapApp(props: Props) {
             }
             // A lead without a linked record resolves to the institutions that carry its name.
             const hospitalIds = propsRef.current.hospitals
-              .filter((hospital) => hospital.name === entry.hospitalName)
-              .map((hospital) => hospital.id)
+              .filter((candidate) => candidate.name === entry.hospitalName)
+              .map((candidate) => candidate.id)
             enterFilter({ hospitalIds }, [])
           },
         },
         tier,
         count: entry.leadCount,
-        relevance: searchRelevance(q, doctorTiers),
+        relevance: searchRelevanceNormalized(item.tiers, plan),
       })
     }
-    for (const profile of propsRef.current.doctorProfiles) {
-      const hospital = hospitalById.get(profile.hospital_id)
-      if (!hospital) continue
-      const key = `doctor-${profile.hospital_id}-${profile.name}`
+    for (const item of doctorSearchIndex.profileItems) {
+      const { profile, key, hospital, labels } = item
       if (doctorKeys.has(key)) continue
-      const ids = profile.disorders?.filter(id => !activeDisorderIds || activeDisorderIds.has(id)) ?? []
-      if (activeDisorderIds && ids.length === 0) continue
-      const labels = ids.length ? displayDisorderLabels(ids).join(' / ') : ''
-      const tiers = [profile.name, [hospital.name, hospital.city, hospital.province].join(' '), [labels, ...ids].join(' ')]
-      const tier = searchTier(q, tiers)
-      if (tier === tiers.length) continue
+      const tier = searchTierNormalized(item.tiers, plan)
+      if (tier === item.tiers.length) continue
       doctorKeys.add(key)
       doctors.push({
         result: {
@@ -874,25 +977,15 @@ export function MapApp(props: Props) {
             setSelectedDoctor({ hospitalId: hospital.id, name: profile.name })
           },
         },
-        tier, count: 0, relevance: searchRelevance(q, tiers),
+        tier, count: 0, relevance: searchRelevanceNormalized(item.tiers, plan),
       })
     }
     doctors.sort((a, b) => a.tier - b.tier || a.relevance - b.relevance || b.count - a.count || a.result.label.localeCompare(b.result.label, 'zh-Hans-CN'))
 
-    // 病症按显示标签分组：源文档只有 cptsd / osdd-did / 人格障碍 三段，osdd 与 did 合成一行。
-    const disorderBuckets = new Map<string, { label: string; ids: string[]; haystack: string[] }>()
-    for (const disorder of propsRef.current.disorders) {
-      const label = disorderDisplayLabel(disorder.id)
-      const bucket = disorderBuckets.get(label) ?? { label, ids: [], haystack: [] }
-      bucket.ids.push(disorder.id)
-      bucket.haystack.push(disorder.name_zh, disorder.name_en, disorder.id)
-      disorderBuckets.set(label, bucket)
-    }
     const disorders: { result: SearchResult; relevance: number }[] = []
-    for (const bucket of disorderBuckets.values()) {
-      if (!matchesSearch([bucket.label, ...bucket.haystack].join(' '), q)) continue
-      const hits = propsRef.current.reports.filter((report) =>
-        report.disorders.some((id) => bucket.ids.includes(id)))
+    for (const item of disorderSearchIndex.disorderItems) {
+      const { bucket, hits } = item
+      if (!matchesNormalizedSearch(item.matchText, plan)) continue
       disorders.push({
         result: {
           key: `disorder-${bucket.label}`,
@@ -901,38 +994,33 @@ export function MapApp(props: Props) {
           sub: `${hits.length} 条线索`,
           run: () => {
             // 搜索命中的病症点亮面板里对应那一行，内容区回到省份列表。
-            const groupId = DISORDER_FILTER_GROUPS.find((item) => item.label === bucket.label)?.id
+            const groupId = DISORDER_FILTER_GROUPS.find((group) => group.label === bucket.label)?.id
             // 没有对应筛选组（0 条线索的标签）时什么都不动，焦点由 runResult 还给搜索框。
             resultFocusRef.current = groupId ? RESULT_FOCUS_TITLE : null
             if (groupId) enterFilter(null, [groupId])
           },
         },
-        relevance: searchRelevance(q, bucket.haystack),
+        relevance: searchRelevanceNormalized(item.relevanceFields, plan),
       })
     }
-    const sourceTopics = new Set(propsRef.current.reports.flatMap((report) => report.source_topics ?? []))
     // 话题与病症共用一个组：同名时只留病症那行，否则「人格障碍」会出现两次。
     const groupedLabels = new Set(disorders.map((item) => item.result.label))
-    for (const topic of sourceTopics) {
-      if (!matchesSearch(topic, q)) continue
-      if (groupedLabels.has(topic)) continue
-      groupedLabels.add(topic)
-      const count = propsRef.current.reports.filter((report) => report.source_topics?.includes(topic)).length
+    for (const item of disorderSearchIndex.topicItems) {
+      if (!matchesNormalizedSearch(item.normalized, plan)) continue
+      if (groupedLabels.has(item.topic)) continue
+      groupedLabels.add(item.topic)
       disorders.push({
         result: {
-          key: `topic-${topic}`,
+          key: `topic-${item.topic}`,
           group: '病症',
-          label: topic,
-          sub: `${count} 条线索`,
+          label: item.topic,
+          sub: `${item.count} 条线索`,
           run: () => {
-            const hospitalIds = [...new Set(propsRef.current.reports
-              .filter((report) => report.source_topics?.includes(topic))
-              .flatMap(reportHospitalIds))]
             resultFocusRef.current = RESULT_FOCUS_TITLE
-            enterFilter({ hospitalIds }, [])
+            enterFilter({ hospitalIds: item.hospitalIds }, [])
           },
         },
-        relevance: searchRelevance(q, [topic]),
+        relevance: searchRelevanceNormalized([item.normalized], plan),
       })
     }
     const groups = [
@@ -945,7 +1033,7 @@ export function MapApp(props: Props) {
     groups.sort((a, b) => a.items[0].relevance - b.items[0].relevance || groupOrder.indexOf(a.group) - groupOrder.indexOf(b.group))
     return groups.flatMap((group) => group.items.map((item) => item.result))
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [query, matchingLeadIds, activeHospitalIds, activeDisorderIds])
+  }, [query, matchingLeadIds, activeHospitalIds, activeDisorderIds, searchIndex, doctorSearchIndex, disorderSearchIndex, reportCounts, reportsByHospital])
 
   const grouped = useMemo(() => {
     const order = [...new Set(searchResults.map((item) => item.group))]
@@ -1099,7 +1187,7 @@ export function MapApp(props: Props) {
         <HospitalExplorer
           hospitals={props.hospitals}
           provinces={props.provinces}
-          reportCounts={props.reportCounts}
+          reportCounts={reportCounts}
           variant="compact"
           onSelectHospital={openHospital}
           onSelectProvince={openProvince}
@@ -1118,7 +1206,7 @@ export function MapApp(props: Props) {
       <HospitalExplorer
         hospitals={props.hospitals}
         provinces={props.provinces}
-        reportCounts={props.reportCounts}
+        reportCounts={reportCounts}
         variant="compact"
         onSelectHospital={openHospital}
         onSelectProvince={openProvince}
@@ -1385,14 +1473,14 @@ export function MapApp(props: Props) {
             }}
           />
           {query && <button type="button" className="tc-search-clear" aria-label="清除搜索" onClick={() => { setQuery(''); setActiveResult(-1) }}><X size={16} aria-hidden="true" /></button>}
-          {query.trim() && searchResults.length === 0 && (
+          {isDesktop && query.trim() && searchResults.length === 0 && (
             <div className="tc-mapapp-no-results" role="status">
               {activeDisorderIds
                 ? '当前筛选下没有匹配结果，试试取消病症筛选。'
                 : '没有找到匹配结果，试试省份、医院或医生名称。'}
             </div>
           )}
-          {searchResults.length > 0 && (
+          {isDesktop && searchResults.length > 0 && (
             <ul className="tc-mapapp-results" id="tc-map-search-results" role="listbox" aria-label="搜索结果">
               {grouped.map((entry) => (
                 <li key={entry.group} role="group" aria-label={entry.group}>

@@ -4,11 +4,10 @@ import { ChevronLeft, MapPin } from 'lucide-react'
 import { knownText } from '@/lib/hospital-row'
 import { splitDoctorNames } from '@/lib/doctor-leads'
 import { displayDisorderLabels } from '@/lib/disorder-labels'
-import type { Hospital, Report } from '@/lib/schema'
-import type { MapDoctorProfile } from './types'
+import type { MapDoctorProfile, MapHospitalInfo, MapReport } from './types'
 
 /** 没有 disorders 字段的旧线索不出标签，避免整站冒出一堆「其他」 */
-function disorderLabelsOf(lead: Report): string[] {
+function disorderLabelsOf(lead: MapReport): string[] {
   return lead.disorders?.length ? displayDisorderLabels(lead.disorders) : []
 }
 
@@ -22,8 +21,8 @@ export function HospitalDetail({
   onLocate,
   onSelectDoctor,
 }: {
-  hospital: Hospital
-  leads: Report[]
+  hospital: MapHospitalInfo
+  leads: MapReport[]
   /** 省份简称：返回按钮和没有城市时的兜底都写它。 */
   provinceName: string
   doctorProfiles?: MapDoctorProfile[]
@@ -44,7 +43,7 @@ export function HospitalDetail({
     const ids = profile?.disorders?.filter(id => !activeDisorderIds || activeDisorderIds.has(id))
     return ids?.length ? displayDisorderLabels(ids) : []
   }
-  const reportsByDoctor = new Map<string, Report[]>()
+  const reportsByDoctor = new Map<string, MapReport[]>()
   for (const lead of leads) {
     for (const name of splitDoctorNames(lead.doctor_name_raw ?? '')) {
       const reports = reportsByDoctor.get(name) ?? []

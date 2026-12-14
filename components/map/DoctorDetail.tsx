@@ -1,8 +1,7 @@
 'use client'
 
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import type { Hospital, Report } from '@/lib/schema'
-import type { MapDoctorProfile } from './types'
+import type { MapDoctorProfile, MapHospitalInfo, MapReport } from './types'
 
 export type DoctorDisorderStat = { id: string; label: string }
 
@@ -16,10 +15,10 @@ export function DoctorDetail({
   onBackToHospital,
 }: {
   name: string
-  hospital: Hospital
+  hospital: MapHospitalInfo
   disorders: DoctorDisorderStat[]
   profile: MapDoctorProfile | null
-  reports: Report[]
+  reports: MapReport[]
   hasTypedLeads: boolean
   onBackToHospital: () => void
 }) {

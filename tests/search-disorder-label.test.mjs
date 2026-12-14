@@ -1,6 +1,16 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { matchesSearch, normalizeSearch, searchRelevance } from '../lib/search.ts'
+import {
+  compactSearch,
+  matchesNormalizedSearch,
+  matchesSearch,
+  normalizeSearch,
+  prepareSearchQuery,
+  searchRelevance,
+  searchRelevanceNormalized,
+  searchTier,
+  searchTierNormalized,
+} from '../lib/search.ts'
 import { isDirectoryOnlyReport } from '../lib/report-directory.ts'
 import { DISORDER_DISPLAY_LABELS, DISORDER_FILTER_GROUPS } from '../lib/disorder-labels.ts'
 import { readFileSync } from 'node:fs'
@@ -117,4 +127,15 @@ test('医院简称能匹配正式院名，市北线索复用既有机构点', ()
   assert.equal(cityNorth.status, 'published')
   assert.equal(cityNorth.hospital_id, qingdao.id)
   assert.ok(matchesSearch(qingdao.name, '市北院区'))
+})
+
+test('预解析检索计划与逐次调用结果一致', () => {
+  const fields = ['北京回龙观医院', '北京 · 回龙观', '李健博 喀什地区第一人民医院', '线索原文']
+  const normalized = fields.map(compactSearch)
+  for (const query of ['回龙观', '李健博喀什', 'PTSD/C-PTSD', 'osdd did', '北京安定', '??']) {
+    const plan = prepareSearchQuery(query)
+    assert.equal(matchesNormalizedSearch(compactSearch(fields.join(' ')), plan), matchesSearch(fields.join(' '), query))
+    assert.equal(searchRelevanceNormalized(normalized, plan), searchRelevance(query, fields))
+    assert.equal(searchTierNormalized(normalized, plan), searchTier(query, fields))
+  }
 })

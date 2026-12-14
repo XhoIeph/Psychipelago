@@ -309,6 +309,7 @@ export function applyMultiPose(
 const GLYPH_BY_NAME = Object.fromEntries(EMBLEM_GLYPHS.map((glyph) => [glyph.name, glyph]))
 const PILLAR_NAMES = ['p1', 'p2'] as const
 const LETTER_NAMES = ['s', 'y', 'c', 'h', 'i', 'e', 'l', 'a', 'g'] as const
+const FLOAT_PERIOD = 4.2
 
 // The tall pillars travel less so the narrower gaps stay open through the wave.
 const FLOAT_AMPLITUDE: Readonly<Record<string, number>> = {
@@ -355,19 +356,24 @@ export function HomeEmblem() {
       const mark = svg.querySelector<SVGGElement>('[data-glyph-wrap="mark"]')
       const glyphNodes = Array.from(svg.querySelectorAll<SVGPathElement>('[data-glyph]'))
       const byName = new Map(glyphNodes.map((node) => [node.dataset.glyph ?? '', node]))
-      const floating = Array.from(svg.querySelectorAll<SVGGElement>('[data-float]'), (node) => {
-        const box = node.getBBox()
-        const center = (box.x + box.width / 2 - EMBLEM_ORIGIN.x) / EMBLEM_VIEWBOX.width
-        return { node, phaseOffset: -center * Math.PI * 1.65, amplitude: FLOAT_AMPLITUDE[node.dataset.float!] }
-      })
       if (!stage || !plus || !mark) return
       const pieces = Array.from(stage.querySelectorAll<SVGGElement>('[data-scatter]'))
 
       const media = gsap.matchMedia()
 
       media.add('(prefers-reduced-motion: no-preference)', () => {
+        const floating = Array.from(stage.querySelectorAll<SVGGElement>('[data-float]'), (node) => ({ node, box: node.getBBox() }))
+        for (const { node, box } of floating) {
+          const center = (box.x + box.width / 2 - EMBLEM_ORIGIN.x) / EMBLEM_VIEWBOX.width
+          node.style.setProperty('--tc-float-delay', `${-FLOAT_PERIOD * (1 - center * 0.825)}s`)
+          node.style.setProperty('--tc-float-height', `${FLOAT_AMPLITUDE[node.dataset.float!]}px`)
+        }
+        stage.style.setProperty('--tc-float-period', `${FLOAT_PERIOD}s`)
+        stage.style.setProperty('--tc-float-gain', '0')
+        stage.setAttribute('data-wave', '')
+
         const pose: PoseChannels = { ...POSE_KEYFRAMES[0]! }
-        const motion = { mix: 0, phase: 0, introBlend: 0 }
+        const motion = { mix: 0, introBlend: 0 }
         let hasDeformed = false
         let mixTween: gsap.core.Tween | undefined
         let tapCycle: gsap.core.Timeline | undefined
@@ -381,7 +387,7 @@ export function HomeEmblem() {
           }
         }
 
-        const draw = () => {
+        const drawMorph = () => {
           if (motion.mix > 0.001) {
             applyMultiPose(byName, pose, motion.mix)
             hasDeformed = true
@@ -389,25 +395,20 @@ export function HomeEmblem() {
             resetPaths()
             hasDeformed = false
           }
+        }
 
-          const floatAmp = (1 - motion.mix) * motion.introBlend
-          if (floatAmp <= 0.001) {
-            for (const { node } of floating) node.removeAttribute('transform')
-            return
-          }
-
-          for (const { node, phaseOffset, amplitude } of floating) {
-            const p = motion.phase + phaseOffset
-            // Shape the cosine wave with a subtle second harmonic for buoyant MG crest/trough cadence.
-            const shaped = p + 0.14 * Math.sin(p)
-            const x = 6 * Math.sin(shaped) * floatAmp
-            const y = -Math.cos(shaped) * amplitude * floatAmp
-            node.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`)
-          }
+        // CSS runs the wave; only the intro and morph fades change its envelope.
+        const setFloatGain = () => {
+          const gain = (1 - motion.mix) * motion.introBlend
+          stage.style.setProperty('--tc-float-gain', gain <= 0.001 ? '0' : String(gain))
+        }
+        const updateMix = () => {
+          setFloatGain()
+          if (morph.paused()) drawMorph()
         }
 
         // Crisp MG choreography with 45ms lead/follow between left and right compartments.
-        const morph = gsap.timeline({ paused: true, repeat: -1 })
+        const morph = gsap.timeline({ paused: true, repeat: -1, onUpdate: drawMorph })
         const sequence = [
           { pose: POSE_KEYFRAMES[1]!, move: 0.46, hold: 0.2, ease: 'expo.inOut', leadRight: false },
           { pose: POSE_KEYFRAMES[2]!, move: 0.44, hold: 0.18, ease: 'power4.inOut', leadRight: false },
@@ -427,14 +428,6 @@ export function HomeEmblem() {
         const singleCycleDuration = morph.duration()
         morph.timeScale(1.15)
 
-        const waveFloat = gsap.to(motion, {
-          phase: Math.PI * 2,
-          duration: 4.2,
-          ease: 'none',
-          repeat: -1,
-          onUpdate: draw,
-        })
-
         const plusBreath = gsap.to(plus, {
           scale: 1.032,
           transformOrigin: '50% 50%',
@@ -452,7 +445,7 @@ export function HomeEmblem() {
         })
 
         intro
-          .to(motion, { introBlend: 1, duration: 0.65, ease: 'power2.out' }, 0.25)
+          .to(motion, { introBlend: 1, duration: 0.65, ease: 'power2.out', onUpdate: setFloatGain }, 0.25)
           .from(
             pillars,
             {
@@ -513,6 +506,7 @@ export function HomeEmblem() {
             mix: 0,
             duration: 0.54,
             ease: 'power2.inOut',
+            onUpdate: updateMix,
             onComplete: () => {
               if (!isHovering) {
                 morph.pause(0)
@@ -570,6 +564,7 @@ export function HomeEmblem() {
               mix: 1,
               duration: 0.3,
               ease: 'power3.out',
+              onUpdate: updateMix,
             })
           },
           leave: () => {
@@ -589,6 +584,7 @@ export function HomeEmblem() {
               mix: 1,
               duration: 0.28,
               ease: 'power3.out',
+              onUpdate: updateMix,
             })
             tapCycle = gsap.timeline()
             tapCycle.to({}, { duration: singleCycleDuration / 1.15 - 0.15 }).add(() => {
@@ -609,11 +605,16 @@ export function HomeEmblem() {
           tapCycle?.kill()
           scatterTween?.kill()
           plusBreath.kill()
-          waveFloat.kill()
           intro.kill()
           morph.kill()
           resetPaths()
-          for (const { node } of floating) node.removeAttribute('transform')
+          stage.removeAttribute('data-wave')
+          stage.style.removeProperty('--tc-float-gain')
+          stage.style.removeProperty('--tc-float-period')
+          for (const { node } of floating) {
+            node.style.removeProperty('--tc-float-delay')
+            node.style.removeProperty('--tc-float-height')
+          }
           gsap.set([stage, ...pieces, ...pillars, ...letters, plus, mark], { clearProps: 'all' })
         }
       })
