@@ -3,9 +3,8 @@
 import { ChevronLeft, ChevronRight, MapPin } from 'lucide-react'
 import { DisorderChips } from '@/components/DisorderChips'
 import { knownText } from '@/lib/hospital-row'
-import type { Hospital } from '@/lib/schema'
 import type { DisorderGroup } from '@/components/HospitalExplorer'
-import type { MapHospital } from './types'
+import type { MapHospital, MapHospitalInfo } from './types'
 
 type Props = {
   /** 省名用简称：卡头标题与地图上的省名保持一致。 */
@@ -14,7 +13,7 @@ type Props = {
   provinceFullName?: string
   stat?: { reports: number }
   hospitals: MapHospital[]
-  pendingHospitals: Hospital[]
+  pendingHospitals: MapHospitalInfo[]
   onBackToCountry: () => void
   onZoomToProvince: () => void
   onSelectHospital: (id: string) => void

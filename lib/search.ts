@@ -1,5 +1,5 @@
 import { reportHospitalIds } from './map-lead-records.ts'
-import type { Hospital, Report } from './schema'
+import type { MapHospitalInfo, MapReport } from '../components/map/types'
 
 const wordSegmenter = new Intl.Segmenter('zh-CN', { granularity: 'word' })
 const searchSeparators = /[\p{White_Space}\p{P}\p{S}]+/u
@@ -22,7 +22,7 @@ export function normalizeSearch(text: string): string {
     .replace(/精卫(?!填海)/gu, '精神卫生中心')
 }
 
-function compactSearch(text: string): string {
+export function compactSearch(text: string): string {
   return normalizeSearch(text).replace(compactSeparators, '')
 }
 
@@ -52,39 +52,55 @@ function searchTerms(query: string): string[] {
   return terms.map((term) => term.replace(compactSeparators, '')).filter(Boolean)
 }
 
-export function matchesSearch(text: string, query: string): boolean {
-  if (!query.trim()) return true
-  const haystack = compactSearch(text)
-  const terms = searchTerms(query)
-  return terms.length > 0 && terms.every((term) => haystack.includes(term))
+/** 一次查询只分词一次；同一轮到几百个候选的比较都复用这份结果。 */
+export type SearchPlan = {
+  terms: string[]
+  phrase: string
 }
 
-/** 越小越相关；字段按名称、省市、服务信息、线索内容排列。 */
-export function searchRelevance(query: string, fields: readonly string[]): number {
-  const terms = searchTerms(query)
-  if (!terms.length) return Number.POSITIVE_INFINITY
-  const searchableFields = fields.map(compactSearch)
-  const fieldRanks = terms.map((term) => searchableFields.findIndex((field) => field.includes(term)))
+export function prepareSearchQuery(query: string): SearchPlan {
+  return { terms: searchTerms(query), phrase: compactSearch(query) }
+}
+
+export function matchesNormalizedSearch(haystack: string, plan: SearchPlan): boolean {
+  return plan.terms.length > 0 && plan.terms.every((term) => haystack.includes(term))
+}
+
+export function matchesSearch(text: string, query: string): boolean {
+  if (!query.trim()) return true
+  return matchesNormalizedSearch(compactSearch(text), prepareSearchQuery(query))
+}
+
+export function searchRelevanceNormalized(fields: readonly string[], plan: SearchPlan): number {
+  if (!plan.terms.length) return Number.POSITIVE_INFINITY
+  const fieldRanks = plan.terms.map((term) => fields.findIndex((field) => field.includes(term)))
   if (fieldRanks.some((rank) => rank < 0)) return Number.POSITIVE_INFINITY
 
   const maxRank = Math.max(...fieldRanks)
   const averageRank = fieldRanks.reduce((sum, rank) => sum + rank, 0) / fieldRanks.length
-  const phrase = compactSearch(query)
-  const exactPhraseMatch = phrase && searchableFields.some((field) => field.includes(phrase))
+  const exactPhraseMatch = plan.phrase && fields.some((field) => field.includes(plan.phrase))
   return maxRank * 100 + averageRank * 10 + (exactPhraseMatch ? 0 : 1)
 }
 
-/** 返回所有关键词命中的最弱字段层级，字段级别见 searchRelevance。 */
-export function searchTier(query: string, tiers: readonly string[]): number {
-  const terms = searchTerms(query)
-  if (!terms.length) return tiers.length
-  const fieldRanks = terms.map((term) => tiers.findIndex((text) => compactSearch(text).includes(term)))
+/** 越小越相关；字段按名称、省市、服务信息、线索内容排列。 */
+export function searchRelevance(query: string, fields: readonly string[]): number {
+  return searchRelevanceNormalized(fields.map(compactSearch), prepareSearchQuery(query))
+}
+
+export function searchTierNormalized(tiers: readonly string[], plan: SearchPlan): number {
+  if (!plan.terms.length) return tiers.length
+  const fieldRanks = plan.terms.map((term) => tiers.findIndex((text) => text.includes(term)))
   if (fieldRanks.some((rank) => rank < 0)) return tiers.length
   return Math.max(...fieldRanks)
 }
 
+/** 返回所有关键词命中的最弱字段层级，字段级别见 searchRelevance。 */
+export function searchTier(query: string, tiers: readonly string[]): number {
+  return searchTierNormalized(tiers.map(compactSearch), prepareSearchQuery(query))
+}
+
 /** 医院检索文本按相关性分层，供搜索结果排序。 */
-export function hospitalSearchTiers(hospital: Hospital, reports: Report[]): string[] {
+export function hospitalSearchTiers(hospital: MapHospitalInfo, reports: readonly MapReport[]): string[] {
   const related = reports.filter(report => reportHospitalIds(report).includes(hospital.id))
   return [
     [hospital.name, ...hospital.aliases].join(' '),

@@ -4,7 +4,8 @@ import { useMemo } from 'react'
 import { ChevronRight } from 'lucide-react'
 import { DisorderChips } from '@/components/DisorderChips'
 import { hospitalRowMeta } from '@/lib/hospital-row'
-import type { Hospital, Province } from '@/lib/schema'
+import type { Province } from '@/lib/schema'
+import type { MapHospitalInfo } from '@/components/map/types'
 
 /** 一个病症分组：筛选条的一枚点位，带上它命中的机构与线索数 */
 export type DisorderGroup = {
@@ -23,7 +24,7 @@ export type ResultFilter = {
 const REGION_ORDER = ['华北', '东北', '华东', '华中', '华南', '西南', '西北', '港澳台'] as const
 
 type Props = {
-  hospitals: Hospital[]
+  hospitals: MapHospitalInfo[]
   provinces: Province[]
   reportCounts: Record<string, number>
   /** compact：适配侧边栏窄面板的布局（默认 page 不变） */
@@ -122,7 +123,7 @@ export function HospitalExplorer({
   }
 
   // 机构行：名称一行、城市与条数一行，行尾一枚右箭头。
-  const rows = (items: Hospital[]) => (
+  const rows = (items: MapHospitalInfo[]) => (
     <ul className="tc-hospital-list">
       {items.map((hospital) => (
         <li key={hospital.id}>

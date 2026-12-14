@@ -150,15 +150,15 @@ export default function HomePage() {
                 <dd><a href="mailto:psychipelago@outlook.com">psychipelago@outlook.com</a></dd>
               </div>
               <div>
-                <dt><img className="tc-github-mark" src={`${basePath}/brand/github.svg`} alt="" width={22} height={22} />GitHub</dt>
+                <dt><img className="tc-github-mark" src={`${basePath}/brand/github.svg`} alt="" width={22} height={22} loading="lazy" decoding="async" />GitHub</dt>
                 <dd><a href="https://github.com/XhoIeph/Psychipelago">XhoIeph/Psychipelago</a></dd>
               </div>
               <div>
-                <dt><img src={`${basePath}/brand/xiaohongshu.svg`} alt="" width={22} height={22} />小红书</dt>
+                <dt><img src={`${basePath}/brand/xiaohongshu.svg`} alt="" width={22} height={22} loading="lazy" decoding="async" />小红书</dt>
                 <dd><a href="https://www.xiaohongshu.com/user/profile/684922bb000000001d0178b7">群岛 Psychipelago</a></dd>
               </div>
               <div>
-                <dt><img className="tc-home-wechat-mark" src={`${basePath}/brand/wechat.svg`} alt="" width={22} height={22} />微信公众号</dt>
+                <dt><img className="tc-home-wechat-mark" src={`${basePath}/brand/wechat.svg`} alt="" width={22} height={22} loading="lazy" decoding="async" />微信公众号</dt>
                 <dd><WeChatProfileLink /></dd>
               </div>
             </dl>

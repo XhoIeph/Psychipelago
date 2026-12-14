@@ -44,7 +44,7 @@ type LiveNode = { marker: AMap.Marker; element: HTMLButtonElement; members: MapH
 type ProvinceEntry = {
   shapes: AMap.Polygon[]
   rings: number[][][][]
-  hoverPath: Path2D
+  hoverPath?: Path2D
   bounds: { southWest: GeoPoint; northEast: GeoPoint; center: GeoPoint }
   mainBounds: [GeoPoint, GeoPoint]
 }
@@ -52,6 +52,21 @@ type ProvinceLift = { path: Path2D; x: number; y: number; span: number; opacity:
 const provinceLight = {
   light: ['rgba(159,213,181,.56)', 'rgba(83,158,104,.31)'],
   dark: ['rgba(143,215,168,.36)', 'rgba(143,215,168,.20)'],
+}
+
+function provinceHitPath(rings: number[][][][]): Path2D {
+  const path = new Path2D()
+  for (const polygon of rings) {
+    for (const ring of polygon) {
+      ring.forEach(([lng, lat], index) => {
+        const { x, y } = project([lat, lng], PROVINCE_HIT_ZOOM)
+        if (index === 0) path.moveTo(x, y)
+        else path.lineTo(x, y)
+      })
+      path.closePath()
+    }
+  }
+  return path
 }
 type AmapTileCoord = { x: number; y: number; z: number; key: string }
 type AmapInternalSource = {
@@ -291,7 +306,9 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
           if (animateEntry) gsap.set(body, { autoAlpha: 0, scale: .8 })
           else gsap.set(body, { autoAlpha: 1, scale: 1 })
         }
+        const wasExiting = Boolean(node.exit)
         node.exit?.kill(); node.exit = undefined
+        if (wasExiting && !created) gsap.set(node.element.firstElementChild, { autoAlpha: 1, scale: 1 })
         node.element.inert = !nodesOn
         node.element.setAttribute('aria-label', entry.members.length === 1
           ? `${entry.members[0].name} · ${options.pinLeadCount(entry.members[0].id)} 条线索`
@@ -314,15 +331,6 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
         node.element.inert = true
         node.exit = gsap.to(node.element.firstElementChild, { autoAlpha: 0, scale: .92, duration: reduced() ? 0 : .32, overwrite: true,
           onComplete: () => { map.remove(node.marker); liveNodes.delete(key) } })
-      }
-      // 自愈：入场/退场 tween 被打断后，节点会停在半透明，后续只有新建的钉才播入场，
-      // 于是一枚钉会一直发灰。没有在播（或待播）的 tween 却不到 1 的，直接在位拉满。
-      for (const node of liveNodes.values()) {
-        if (node.exit) continue
-        const body = node.element.firstElementChild
-        if (!(body instanceof HTMLElement)) continue
-        if (gsap.getTweensOf(body).length > 0) continue
-        if (Number(getComputedStyle(body).opacity) < .985) gsap.set(body, { autoAlpha: 1, scale: 1 })
       }
     })
     syncSelection()
@@ -454,8 +462,10 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
     const location = map.containerToLngLat(new sdk.Pixel(pixel.x, pixel.y))
     const lat = location.getLat(), lng = location.getLng()
     const point = project({ lat, lng }, PROVINCE_HIT_ZOOM)
-    for (const [adcode, { bounds: { southWest, northEast }, hoverPath }] of provinces) {
+    for (const [adcode, entry] of provinces) {
+      const { southWest, northEast } = entry.bounds
       if (lat < southWest.lat || lat > northEast.lat || lng < southWest.lng || lng > northEast.lng) continue
+      const hoverPath = entry.hoverPath ??= provinceHitPath(entry.rings)
       if (hitCanvas.isPointInPath(hoverPath, point.x, point.y, 'evenodd')) return adcode
     }
   }
@@ -761,6 +771,7 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
     async loadDensity() {
       const geo = await prefetchProvinceGeometry()
       if (disposed) return
+      const addedShapes: AMap.Polygon[] = []
       for (const feature of geo.features) {
         const adcode = String(feature.properties.adcode)
         if (adcode.endsWith('_JD')) continue
@@ -770,7 +781,6 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
           : [feature.geometry.coordinates]
         const shapes: AMap.Polygon[] = []
         const provinceRings: number[][][][] = []
-        const hoverPath = new Path2D()
         let minLng = Number.POSITIVE_INFINITY, minLat = Number.POSITIVE_INFINITY
         let maxLng = Number.NEGATIVE_INFINITY, maxLat = Number.NEGATIVE_INFINITY
         let mainBounds: [GeoPoint, GeoPoint] | undefined
@@ -791,14 +801,10 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
             mainBounds = [{ lng: west, lat: south }, { lng: east, lat: north }]
           }
           for (const ring of rings) {
-            ring.forEach(([lng, lat], index) => {
+            ring.forEach(([lng, lat]) => {
               minLng = Math.min(minLng, lng); maxLng = Math.max(maxLng, lng)
               minLat = Math.min(minLat, lat); maxLat = Math.max(maxLat, lat)
-              const { x, y } = project([lat, lng], PROVINCE_HIT_ZOOM)
-              if (index === 0) hoverPath.moveTo(x, y)
-              else hoverPath.lineTo(x, y)
             })
-            hoverPath.closePath()
           }
           const shape = new sdk.Polygon()
           shape.setOptions({ path: rings as unknown as AMap.LngLatLike[][][],
@@ -806,14 +812,12 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
             strokeColor: palettes[theme].stroke, strokeWeight: 1.1, zIndex: 20, bubble: false, cursor: 'pointer',
           })
           shapes.push(shape)
-          map.add(shape)
-          if (nodesOn) shape.hide()
+          addedShapes.push(shape)
         }
         if (!mainBounds) continue
         provinces.set(adcode, {
           shapes,
           rings: provinceRings,
-          hoverPath,
           mainBounds,
           bounds: {
             southWest: { lng: minLng, lat: minLat },
@@ -821,6 +825,10 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
             center: { lng: (minLng + maxLng) / 2, lat: (minLat + maxLat) / 2 },
           },
         })
+      }
+      if (addedShapes.length) {
+        map.add(addedShapes)
+        if (nodesOn) for (const shape of addedShapes) shape.hide()
       }
       paintProvinces()
       densityLoaded = true
