@@ -8,7 +8,7 @@ import { knownText } from '@/lib/hospital-row'
 import { buildDoctorLeadIndex, matchesDoctorLead, splitDoctorNames } from '@/lib/doctor-leads'
 import { displayDisorderLabels, disorderDisplayLabel, disorderDisplayRank, DISORDER_FILTER_GROUPS } from '@/lib/disorder-labels'
 import { loadAmap } from '@/lib/amap-loader'
-import { createAmapRuntime } from '@/lib/amap-runtime'
+import { createAmapRuntime, prefetchProvinceGeometry } from '@/lib/amap-runtime'
 import { hospitalLocateZoom } from '@/lib/map-nodes'
 import { DENSITY_OPACITY, densityLimits, densitySwatch } from '@/lib/map-density'
 import { applyTheme, readTheme, togglePageTheme, type Theme } from '@/lib/theme'
@@ -576,6 +576,8 @@ export function MapApp(props: Props) {
     }, 25000)
     async function setup() {
       try {
+        // 省界和 SDK 互不依赖，先把下载起起来，别让它排在 SDK 后面串行等。
+        void prefetchProvinceGeometry().catch(() => {})
         const sdk = await loadAmap()
         if (disposed || !containerRef.current) return
         runtime = createAmapRuntime(sdk, containerRef.current, {

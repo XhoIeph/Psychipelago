@@ -18,6 +18,26 @@ const palettes: Record<Theme, { hitFill: string; hitStroke: string; hitOpacity: 
   dark: { hitFill: '#8fd7a8', hitStroke: 'rgba(143,215,168,.5)', hitOpacity: .24, missOpacity: .02, stroke: '#4a5f57' },
 }
 type Geometry = { features: { properties: { adcode: string | number; name?: string }; geometry: { type?: string; coordinates: CoordinateTree } }[] }
+
+let provinceGeometry: Promise<Geometry> | undefined
+
+/**
+ * 省界数据要等下载完才画得出填充。把它压在 SDK 加载之后会让地图白等一个来回，
+ * 地图页在加载 SDK 前就先调用这里，让下载与 SDK 初始化并行。
+ */
+export function prefetchProvinceGeometry(): Promise<Geometry> {
+  provinceGeometry ??= fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/geo/china-provinces.json`)
+    .then((response) => {
+      if (!response.ok) throw new Error(`省界加载失败：HTTP ${response.status}`)
+      return response.json() as Promise<Geometry>
+    })
+    .catch((error: unknown) => {
+      provinceGeometry = undefined
+      throw error
+    })
+  return provinceGeometry
+}
+
 type LiveNode = { marker: AMap.Marker; element: HTMLButtonElement; members: MapHospital[]; exit?: gsap.core.Tween }
 /** 省面可能是 MultiPolygon：每个多边形单独建实例，飞地与岛屿才不会连成一整块。 */
 type ProvinceEntry = {
@@ -748,9 +768,7 @@ export function createAmapRuntime(sdk: typeof AMap, container: HTMLDivElement, o
       }
     },
     async loadDensity() {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/geo/china-provinces.json`)
-      if (!response.ok) throw new Error(`省界加载失败：HTTP ${response.status}`)
-      const geo: Geometry = await response.json()
+      const geo = await prefetchProvinceGeometry()
       if (disposed) return
       for (const feature of geo.features) {
         const adcode = String(feature.properties.adcode)

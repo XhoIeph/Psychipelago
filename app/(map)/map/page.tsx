@@ -59,24 +59,32 @@ export default function MapPage() {
   )
 
   return (
-    <MapApp
-      provinces={provinces}
-      mapHospitals={mapHospitals}
-      leadsByHospital={leadsByHospital}
-      provinceStats={statMap}
-      hospitals={hospitals}
-      reports={publicReports}
-      disorders={disorders}
-      reportCounts={reportCounts}
-      doctorProfiles={doctors.map((doctor) => ({
-        hospital_id: doctor.hospital_id,
-        name: doctor.name,
-        department: doctor.department,
-        note: doctor.note,
-        disorders: 'disorders' in doctor && Array.isArray(doctor.disorders) ? doctor.disorders : [],
-        evaluation_items: doctor.evaluation_items?.map(({ text }) => ({ text })),
-      }))}
-      privacyNotice={<MapPrivacyNotice />}
-    />
+    <>
+      {/* 跨境链路上每个新域名的 DNS + TLS 要花掉两三个来回，地图 SDK 与安全代理的连接提前建好。 */}
+      <link rel="preconnect" href="https://webapi.amap.com" />
+      <link rel="preconnect" href="https://jsapi.amap.com" />
+      {process.env.NEXT_PUBLIC_AMAP_SERVICE_HOST
+        ? <link rel="preconnect" href={process.env.NEXT_PUBLIC_AMAP_SERVICE_HOST} />
+        : null}
+      <MapApp
+        provinces={provinces}
+        mapHospitals={mapHospitals}
+        leadsByHospital={leadsByHospital}
+        provinceStats={statMap}
+        hospitals={hospitals}
+        reports={publicReports}
+        disorders={disorders}
+        reportCounts={reportCounts}
+        doctorProfiles={doctors.map((doctor) => ({
+          hospital_id: doctor.hospital_id,
+          name: doctor.name,
+          department: doctor.department,
+          note: doctor.note,
+          disorders: 'disorders' in doctor && Array.isArray(doctor.disorders) ? doctor.disorders : [],
+          evaluation_items: doctor.evaluation_items?.map(({ text }) => ({ text })),
+        }))}
+        privacyNotice={<MapPrivacyNotice />}
+      />
+    </>
   )
 }
