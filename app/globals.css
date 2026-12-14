@@ -1,9 +1,9 @@
 /* TraumaCompass shared visual tokens. The map SDK owns geographic transforms. */
 :root {
-  --tc-bg:#f2f8f1; --tc-surface:#fcfefa; --tc-surface-muted:#e7f0e6;
-  --tc-border:#d2e1d4; --tc-border-strong:#6d8877;
+  --tc-bg:#f2f8f6; --tc-surface:#fcfefd; --tc-surface-muted:#e7f2ee;
+  --tc-border:#d2e2de; --tc-border-strong:#6d8877;
   --tc-text:#193b38; --tc-text-muted:#536b66; --tc-text-faint:#566c64;
-  --tc-accent:#246d47; --tc-accent-soft:#e8f3ea; --tc-accent-strong:#1f5c3a;
+  --tc-accent:#246d47; --tc-accent-soft:#e8f3ee; --tc-accent-strong:#1f5c3a;
   --tc-official:#146347; --tc-official-soft:#e7f5ed;
   --tc-corroborated:#795c15; --tc-corroborated-soft:#fbf2dc;
   --tc-unverified:#875422; --tc-unverified-soft:#fbf0e6;
@@ -1459,7 +1459,7 @@ body.tc-sidebar-resizing { cursor:col-resize; user-select:none; }
 .tc-main:has(.tc-home) > .tc-container { max-width:none; padding-inline:0; }
 .tc-main {
   --tc-water-light:#fff;
-  --tc-water-mint:#d5f1d7;
+  --tc-water-mint:#d5f1e7;
   --tc-water-reef:#abdcc0;
   position:relative;
   isolation:isolate;
