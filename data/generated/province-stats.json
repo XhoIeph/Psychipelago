@@ -2,10 +2,10 @@
   "schema_version": "1.0.0",
   "generated_at": "2026-12-10T19:50:28.110Z",
   "totals": {
-    "reports": 203,
+    "reports": 202,
     "reports_unlocated": 0,
     "hospitals": 106,
-    "doctors": 211,
+    "doctors": 209,
     "provinces_with_reports": 26,
     "provinces_with_hospitals": 26
   },
@@ -272,21 +272,21 @@
     },
     {
       "adcode": "370000",
-      "reports_total": 10,
+      "reports_total": 9,
       "reports_by_disorder": {
         "cptsd": 8,
         "bpd": 0
       },
       "reports_by_platform": {
-        "web": 10
+        "web": 9
       },
       "hospitals_total": 7,
       "hospitals_with_service_evidence": 0,
-      "doctors_total": 13,
+      "doctors_total": 11,
       "verification": {
         "official": 0,
         "corroborated": 0,
-        "unverified": 10
+        "unverified": 9
       }
     },
     {

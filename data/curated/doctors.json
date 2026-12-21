@@ -2748,41 +2748,6 @@
       "official_sources": []
     },
     {
-      "id": "kdocs-doctor-49d24a748ff8",
-      "name": "乔东东",
-      "hospital_id": "kdocs-amap-b0idlasvge",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": [],
-      "evaluation_items": [
-        {
-          "text": "有反馈推荐该医生，认为其专业能力强，可诊断人格障碍；目前主要在儿少方向，不坐心理咨询门诊。（反馈日期：2026年9月）",
-          "source": "maintainer-workbook"
-        }
-      ],
-      "evaluation_echoes_report": true
-    },
-    {
-      "id": "kdocs-doctor-0d2691cdc36d",
-      "name": "曾波涛",
-      "hospital_id": "kdocs-amap-b02140828v",
-      "department": "",
-      "disorders": [
-        "pd"
-      ],
-      "title": "",
-      "credentials": [],
-      "profile_urls": [],
-      "specialties": [],
-      "official_sources": []
-    },
-    {
       "id": "kdocs-doctor-90800e78ceb8",
       "name": "任俊赏",
       "hospital_id": "kdocs-amap-b03aa0mxxt",

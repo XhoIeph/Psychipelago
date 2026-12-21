@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "reports",
+  "id": "lead-0968734d0adaf9d6",
+  "action": "remove",
+  "reason": "维护者要求从公开线索库移除",
+  "by": "manual",
+  "at": "2026-12-21"
+}
