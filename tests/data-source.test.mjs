@@ -325,6 +325,13 @@ test('保真断言的让路只发给覆盖层里真实存在的字段', () => {
   // 让路是绕过保真断言的唯一通道，所以它必须能被对账：每条 patch 覆盖都要命中一条真线索，
   // 每条被让路的记录都要有一份覆盖文件。少一份就说明名单与实际脱节了。
   for (const record of reportOverrides) {
+    if (record.action === 'remove') {
+      assert.ok(
+        !reports.some((report) => report.id === record.id),
+        `已撤下的线索仍留在公开数据：${record.id}`,
+      )
+      continue
+    }
     assert.ok(
       reports.some((report) => report.id === record.id),
       `覆盖层指向了不存在的线索：${record.id}`,

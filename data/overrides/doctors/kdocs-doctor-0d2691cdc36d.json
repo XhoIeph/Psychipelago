@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "doctors",
+  "id": "kdocs-doctor-0d2691cdc36d",
+  "action": "remove",
+  "reason": "维护者要求从公开线索库移除",
+  "by": "manual",
+  "at": "2026-12-21"
+}
